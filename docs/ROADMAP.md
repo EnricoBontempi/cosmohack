@@ -648,7 +648,7 @@ Si procede in ordine. Alla fine di ogni compito si spunta la casella **nello ste
 ### Fase 4: consegna (entro il 16 gennaio)
 
 - [x] 4.1 Come funziona, spiegato
-- [ ] 4.2 Crediti
+- [x] 4.2 Crediti
 - [ ] 4.3 ⏳ README e uso dell'AI (H6)
 - [ ] 4.4 Copione del video
 - [ ] 4.5 ⏳ Controllo finale e blocco (H7, H8)

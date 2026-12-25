@@ -34,6 +34,7 @@
 - 3.9 Foto della missione.
 - 3.10 Errori, connessione assente, accessibilità (trovati e corretti 3 testi/foto che uscivano dallo schermo).
 - 4.1 Come funziona, spiegato.
+- 4.2 Crediti.
 
 ## Problemi aperti
 

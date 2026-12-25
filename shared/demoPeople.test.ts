@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { expect, test } from "vitest";
 import { CITIES } from "./catalog";
 import { DEMO_BOTS, READY_PHOTOS, READY_PROFILES, demoPhotos } from "./demoPeople";
@@ -21,4 +21,11 @@ test("has a file and a credit for every real photo", () => {
     expect(existsSync(`public/demo/people/${name}.webp`), name).toBe(true);
     expect(credits, name).toContain(`${name}.webp`);
   }
+});
+
+test("credits every file the app serves", () => {
+  const credits = readFileSync("docs/CREDITS.md", "utf8");
+  const files = readdirSync("public", { recursive: true, withFileTypes: true }).filter((entry) => entry.isFile());
+  expect(files.length).toBeGreaterThan(0);
+  for (const file of files) expect(credits).toContain(file.name);
 });
