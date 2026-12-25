@@ -129,7 +129,7 @@ describe("photos", () => {
 
     await expect(set([{ storageId: await upload(t, 1_000_001) }])).rejects.toThrow("INVALID_INPUT");
     await expect(set([{ storageId: await upload(t, 100, "text/html") }])).rejects.toThrow("INVALID_INPUT");
-    await expect(set([{ path: "/demo/people/you-new.svg" }])).rejects.toThrow("INVALID_INPUT");
+    await expect(set([{ path: "/demo/people/you-new.webp" }])).rejects.toThrow("INVALID_INPUT");
     await expect(set([{ storageId: theirs }])).rejects.toThrow("INVALID_INPUT");
     await expect(set([])).rejects.toThrow("INVALID_INPUT");
     await expect(set([{}])).rejects.toThrow("INVALID_INPUT");

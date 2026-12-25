@@ -13,49 +13,37 @@ export const TOPICS = [
 ] as const;
 export type Topic = (typeof TOPICS)[number]["key"];
 
-export const MISSIONS = [
-  { key: "sandwich", title: "Eat the sandwich locals argue about", topic: "food", stamp: "SANDWICH", icon: "Sandwich", firstAllowed: true },
-  { key: "coffee", title: "Order coffee without looking like a tourist", topic: "food", stamp: "COFFEE", icon: "Coffee", firstAllowed: true },
-  { key: "shared-kitchen", title: "Cook one dish from each other's country, in a shared kitchen", topic: "food", stamp: "TWO DISHES", icon: "CookingPot", firstAllowed: false },
-  { key: "sim-card", title: "Get a SIM card without being ripped off", topic: "bureaucracy", stamp: "SIM CARD", icon: "Smartphone", firstAllowed: true },
-  { key: "public-office", title: "Survive one public office together", topic: "bureaucracy", stamp: "SURVIVED", icon: "Landmark", firstAllowed: true },
-  { key: "transport-pass", title: "Buy the right transport pass", topic: "bureaucracy", stamp: "RIGHT PASS", icon: "TramFront", firstAllowed: true },
-  { key: "free-view", title: "Find the best view that's free", topic: "hidden", stamp: "FREE VIEW", icon: "Mountain", firstAllowed: true },
-  { key: "zero-tourists", title: "Go somewhere with zero tourists", topic: "hidden", stamp: "NO TOURISTS", icon: "EyeOff", firstAllowed: true },
-  { key: "five-words", title: "Learn five words your professor wouldn't teach you", topic: "language", stamp: "FIVE WORDS", icon: "MessageCircle", firstAllowed: true },
-  { key: "get-lost", title: "Get lost for one hour, no maps", topic: "hidden", stamp: "GOT LOST", icon: "Compass", firstAllowed: true },
-  { key: "study-spot", title: "Find a study spot that isn't the library", topic: "study", stamp: "NOT LIBRARY", icon: "Library", firstAllowed: true },
-  { key: "loud-bar", title: "Watch a match in the loudest bar", topic: "nightlife", stamp: "LOUD BAR", icon: "Beer", firstAllowed: true },
-  { key: "student-night", title: "Do the student night everyone talks about", topic: "nightlife", stamp: "THAT NIGHT", icon: "PartyPopper", firstAllowed: true },
-  { key: "play-badly", title: "Play something badly together", topic: "sport", stamp: "PLAYED BADLY", icon: "Volleyball", firstAllowed: true },
-] as const;
-export type Mission = (typeof MISSIONS)[number];
-export type MissionKey = Mission["key"];
-
+/** `color` paints the whole app while you are in that city, `soft` is its background, `pop` the highlight. */
 export const CITIES = [
   {
-    key: "milan",
-    name: "Milan",
-    country: "IT",
-    aliases: ["milan", "milano"],
-    stamp: "MILANO",
+    key: "milan", name: "Milan", country: "IT", language: "it", aliases: ["milan", "milano"], stamp: "MILANO",
+    color: "#C8283C", soft: "#FCEDEE", pop: "#FFD166",
     universities: ["Politecnico di Milano", "Università degli Studi di Milano", "Università Bocconi", "Università di Milano-Bicocca", "Università Cattolica", "IULM", "Other"],
   },
   {
-    key: "madrid",
-    name: "Madrid",
-    country: "ES",
-    aliases: ["madrid"],
-    stamp: "MADRID",
+    key: "madrid", name: "Madrid", country: "ES", language: "es", aliases: ["madrid"], stamp: "MADRID",
+    color: "#7A35C2", soft: "#F4ECFB", pop: "#FFC94D",
     universities: ["Universidad Complutense de Madrid", "Universidad Autónoma de Madrid", "Universidad Carlos III de Madrid", "Universidad Politécnica de Madrid", "Universidad Rey Juan Carlos", "IE University", "Other"],
   },
   {
-    key: "copenhagen",
-    name: "Copenhagen",
-    country: "DK",
-    aliases: ["copenhagen", "kobenhavn", "københavn"],
-    stamp: "KØBENHAVN",
+    key: "copenhagen", name: "Copenhagen", country: "DK", language: "da", aliases: ["copenhagen", "kobenhavn", "københavn"], stamp: "KØBENHAVN",
+    color: "#00707A", soft: "#E6F4F4", pop: "#FFB38A",
     universities: ["University of Copenhagen", "Copenhagen Business School", "Technical University of Denmark", "IT University of Copenhagen", "Roskilde University", "Other"],
+  },
+  {
+    key: "paris", name: "Paris", country: "FR", language: "fr", aliases: ["paris", "parigi"], stamp: "PARIS",
+    color: "#2450D6", soft: "#EBF0FD", pop: "#FFB8CB",
+    universities: ["Sorbonne Université", "Université Paris Cité", "Université Paris 1 Panthéon-Sorbonne", "Université PSL", "Sciences Po", "HEC Paris", "Other"],
+  },
+  {
+    key: "berlin", name: "Berlin", country: "DE", language: "de", aliases: ["berlin", "berlino"], stamp: "BERLIN",
+    color: "#2B2A33", soft: "#F1F0EC", pop: "#FFE11A",
+    universities: ["Freie Universität Berlin", "Humboldt-Universität zu Berlin", "Technische Universität Berlin", "Universität der Künste Berlin", "HTW Berlin", "Hertie School", "Other"],
+  },
+  {
+    key: "lisbon", name: "Lisbon", country: "PT", language: "pt", aliases: ["lisbon", "lisboa", "lisbona"], stamp: "LISBOA",
+    color: "#B54708", soft: "#FDF1E4", pop: "#8FD3F4",
+    universities: ["Universidade de Lisboa", "Instituto Superior Técnico", "Universidade NOVA de Lisboa", "Iscte", "Universidade Católica Portuguesa", "Universidade Lusófona", "Other"],
   },
 ] as const;
 export type CityId = (typeof CITIES)[number]["key"];
@@ -82,6 +70,7 @@ export const SHOW_OPTIONS = [
   { key: "everyone", label: "Everyone" },
   { key: "women", label: "Women" },
   { key: "men", label: "Men" },
+  { key: "nonbinary", label: "Non-binary" },
 ] as const;
 export type ShowFilter = (typeof SHOW_OPTIONS)[number]["key"];
 
@@ -116,10 +105,6 @@ export type Language = (typeof LANGUAGES)[number];
 
 export function cityById(id: string) {
   return CITIES.find((city) => city.key === id);
-}
-
-export function missionByKey(key: string) {
-  return MISSIONS.find((mission) => mission.key === key);
 }
 
 export function topicLabel(key: string): string {

@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { DEMO_BOTS } from "../shared/demoPeople";
+import { CITIES } from "../shared/catalog";
 import { api } from "./_generated/api";
 import { addPerson, newTest, newToken, type PersonOverrides, type Test } from "./test.helpers";
 
@@ -80,13 +81,54 @@ describe("feed", () => {
     expect(await newTest().query(api.discover.feed, { token: newToken(), today: today() })).toBeNull();
   });
 
-  test.each(["new", "local"] as const)("in the demo a %s first sees someone shy, then four who like them", async (role) => {
+  const demos = CITIES.flatMap((city) => (["new", "local"] as const).map((role) => [city.key, role] as const));
+
+  test.each(demos)("in the %s demo a %s first sees someone shy, then four who like them", async (cityId, role) => {
     const t = newTest();
     const token = newToken();
-    await t.mutation(api.demo.start, { token, role });
+    await t.mutation(api.demo.start, { token, role, cityId });
     const cards = (await feed(t, token)).cards.slice(0, 5);
-    const replies = cards.map((card) => DEMO_BOTS.find((b) => b.nickname === card.nickname && b.cityId === "milan")!.reply);
+    const replies = cards.map((card) => DEMO_BOTS.find((b) => b.nickname === card.nickname && b.cityId === cityId && b.role !== role)!.reply);
     expect(replies).toEqual(["shy", "likes", "likes", "likes", "likes"]);
+  });
+
+  test.each(demos)("in the %s demo a %s has people to see with every gender filter, and only those", async (cityId, role) => {
+    const t = newTest();
+    const token = newToken();
+    await t.mutation(api.demo.start, { token, role, cityId });
+    for (const [showMe, gender, count] of [["women", "woman", 4], ["men", "man", 4], ["nonbinary", "nonbinary", 3]] as const) {
+      await t.mutation(api.profiles.setFilters, { token, filters: { showMe, showMeTo: "everyone", languages: [], topics: [] } });
+      const { cards, hiddenByMyFilters } = await feed(t, token);
+      expect(cards).toHaveLength(count);
+      expect(hiddenByMyFilters).toBe(11 - count);
+      for (const card of cards) {
+        expect(DEMO_BOTS.find((b) => b.nickname === card.nickname && b.cityId === cityId && b.role !== role)!.gender).toBe(gender);
+      }
+    }
+  });
+});
+
+describe("seeSkipped", () => {
+  test("brings back who I skipped, but not a yes, a block or someone my filters hide", async () => {
+    const t = newTest();
+    const me = await addPerson(t);
+    const [skipped, liked, blocked, hidden] = [
+      await local(t),
+      await local(t),
+      await local(t),
+      await local(t, { profile: { gender: "man" } }),
+    ];
+    const swipe = (profileId: typeof me.profileId, yes: boolean) => t.mutation(api.discover.swipe, { token: me.token, profileId, yes });
+    for (const person of [skipped, blocked, hidden]) await swipe(person.profileId, false);
+    await swipe(liked.profileId, true);
+    await t.mutation(api.safety.block, { token: me.token, profileId: blocked.profileId });
+    await t.mutation(api.safety.unblock, { token: me.token, profileId: blocked.profileId });
+    await t.mutation(api.profiles.setFilters, { token: me.token, filters: { showMe: "women", showMeTo: "everyone", languages: [], topics: [] } });
+
+    expect(await feed(t, me.token)).toMatchObject({ cards: [], skipped: 1 });
+    await t.mutation(api.discover.seeSkipped, { token: me.token });
+    expect(await ids(t, me.token)).toEqual([skipped.profileId]);
+    expect((await feed(t, me.token)).skipped).toBe(0);
   });
 });
 

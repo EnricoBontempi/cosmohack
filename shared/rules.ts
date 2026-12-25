@@ -1,5 +1,6 @@
-import { COMPLIMENTS, MISSIONS, type ComplimentKind, type Gender, type MissionKey, type Role, type ShowFilter } from "./catalog";
+import { COMPLIMENTS, type CityId, type ComplimentKind, type Gender, type Role, type ShowFilter } from "./catalog";
 import { COMPLIMENT_MIN_PEOPLE, DECK_SIZE, RECENT_DAYS } from "./limits";
+import { missionsIn, type Mission, type MissionKey } from "./missions";
 
 export type Filters = {
   showMe: ShowFilter;
@@ -21,9 +22,11 @@ export type Side = {
   filters: Filters;
 };
 
+const SHOWN_GENDER = { women: "woman", men: "man", nonbinary: "nonbinary" } as const;
+
+/** Whoever prefers not to say is only shown to "everyone". */
 export function genderMatches(filter: ShowFilter, gender: Gender): boolean {
-  if (filter === "everyone") return true;
-  return filter === "women" ? gender === "woman" : gender === "man";
+  return filter === "everyone" || SHOWN_GENDER[filter] === gender;
 }
 
 /** An empty filter list means "no filter". */
@@ -117,24 +120,6 @@ export function guideLevel(count: number) {
   return { level: LEVELS[index].level, nextAt: LEVELS[index + 1]?.from ?? null, nextLevel: LEVELS[index + 1]?.level ?? null };
 }
 
-/** Three groups, best first: offered and wanted, offered or wanted, the rest. */
-export function buildDeck(newTopics: string[], localTopics: string[], doneKeys: string[], isFirst: boolean): MissionKey[][] {
-  const available = MISSIONS.filter((m) => !doneKeys.includes(m.key) && (!isFirst || m.firstAllowed));
-  const wanted = (topic: string) => newTopics.includes(topic);
-  const offered = (topic: string) => localTopics.includes(topic);
-  const groups = [
-    available.filter((m) => wanted(m.topic) && offered(m.topic)),
-    available.filter((m) => wanted(m.topic) !== offered(m.topic)),
-    available.filter((m) => !wanted(m.topic) && !offered(m.topic)),
-  ];
-  let room = DECK_SIZE;
-  return groups.map((group) => {
-    const keys = group.slice(0, room).map((m) => m.key);
-    room -= keys.length;
-    return keys;
-  });
-}
-
 function shuffle<T>(items: T[], random: () => number): T[] {
   const result = [...items];
   for (let i = result.length - 1; i > 0; i--) {
@@ -142,6 +127,49 @@ function shuffle<T>(items: T[], random: () => number): T[] {
     [result[i], result[j]] = [result[j], result[i]];
   }
   return result;
+}
+
+/** City missions and general ones in turn, so every deck tastes of the city. */
+function mixed(missions: Mission[], random: () => number): MissionKey[] {
+  const shuffled = shuffle(missions, random);
+  const own = shuffled.filter((m) => m.city);
+  const anywhere = shuffled.filter((m) => !m.city);
+  const longest = Math.max(own.length, anywhere.length);
+  return Array.from({ length: longest }, (_, i) => [own[i], anywhere[i]]).flat().filter(Boolean).map((m) => m.key);
+}
+
+/** How many cards each group gets at first: mostly shared topics, but never only those. */
+const GROUP_SHARE = [4, 3, 1];
+
+export type DeckInput = {
+  cityId: CityId;
+  newTopics: string[];
+  localTopics: string[];
+  doneKeys: string[];
+  /** Their first mission together has to be in a public place. */
+  isFirst: boolean;
+};
+
+/** Three groups, best first: offered and wanted, offered or wanted, the rest. */
+export function buildDeck({ cityId, newTopics, localTopics, doneKeys, isFirst }: DeckInput, random: () => number): MissionKey[][] {
+  const available = missionsIn(cityId).filter((m) => !doneKeys.includes(m.key) && !(isFirst && m.firstAllowed === false));
+  const wanted = (m: Mission) => newTopics.includes(m.topic);
+  const offered = (m: Mission) => localTopics.includes(m.topic);
+  const groups = [
+    available.filter((m) => wanted(m) && offered(m)),
+    available.filter((m) => wanted(m) !== offered(m)),
+    available.filter((m) => !wanted(m) && !offered(m)),
+  ].map((group) => mixed(group, random));
+
+  const deck = groups.map((group, i) => group.slice(0, GROUP_SHARE[i]));
+  let room = DECK_SIZE - deck.flat().length;
+  // A group can be too short: the best of what is left takes its place.
+  groups.forEach((group, i) => {
+    const extra = group.slice(GROUP_SHARE[i], GROUP_SHARE[i] + room);
+    deck[i].push(...extra);
+    room -= extra.length;
+  });
+  return deck;
 }
 
 /** Both get the same missions, group by group, in a different order. */

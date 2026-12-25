@@ -24,10 +24,14 @@ export async function createRound(ctx: MutationCtx, match: Match) {
     .withIndex("by_match", (q) => q.eq("matchId", match._id).eq("status", "done"))
     .collect();
   const groups = buildDeck(
-    await topicsIn(ctx, match.newId, match.cityId),
-    await topicsIn(ctx, match.localId, match.cityId),
-    done.map((mission) => mission.missionKey),
-    match.doneCount === 0,
+    {
+      cityId: match.cityId,
+      newTopics: await topicsIn(ctx, match.newId, match.cityId),
+      localTopics: await topicsIn(ctx, match.localId, match.cityId),
+      doneKeys: done.map((mission) => mission.missionKey),
+      isFirst: match.doneCount === 0,
+    },
+    Math.random,
   );
   const roundId = await ctx.db.insert("rounds", {
     world: match.world,

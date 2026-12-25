@@ -35,7 +35,7 @@ export async function addPerson(t: Test, overrides: PersonOverrides = {}) {
       homeCountry: "IT",
       homeCity: "Bari",
       languages: ["en"],
-      photos: [{ path: "/demo/people/you-new.svg" }],
+      photos: [{ path: "/demo/people/you-new.webp" }],
       prompts: [
         { key: "place", text: "the coffee is good" },
         { key: "along", text: "you walk fast" },

@@ -56,7 +56,7 @@ const queries: Record<string, { call: Call; reaches?: boolean }> = {
 const mutations: Record<string, { call: Call; error?: string }> = {
   "profiles.update": { call: (w, token) => w.t.mutation(api.profiles.update, { token, nickname: "Changed" }) },
   "profiles.getUploadUrl": { call: (w, token) => w.t.mutation(api.profiles.getUploadUrl, { token }) },
-  "profiles.setPhotos": { call: (w, token) => w.t.mutation(api.profiles.setPhotos, { token, photos: [{ path: "/demo/people/you-new.svg" }] }) },
+  "profiles.setPhotos": { call: (w, token) => w.t.mutation(api.profiles.setPhotos, { token, photos: [{ path: "/demo/people/you-new.webp" }] }) },
   "profiles.setStay": { call: (w, token) => w.t.mutation(api.profiles.setStay, { token, ...stay }) },
   "profiles.setFilters": { call: (w, token) => w.t.mutation(api.profiles.setFilters, { token, filters: { ...filters, languages: [], topics: [] } }) },
   "profiles.setPaused": { call: (w, token) => w.t.mutation(api.profiles.setPaused, { token, paused: true }) },
@@ -67,6 +67,7 @@ const mutations: Record<string, { call: Call; error?: string }> = {
     error: "NOT_AVAILABLE",
   },
   "discover.undoNo": { call: (w, token) => w.t.mutation(api.discover.undoNo, { token }) },
+  "discover.seeSkipped": { call: (w, token) => w.t.mutation(api.discover.seeSkipped, { token }) },
   "matches.vote": {
     call: (w, token) => w.t.mutation(api.matches.vote, { token, matchId: w.matchId, missionKey: "study-spot", yes: true }),
     error: "NOT_FOUND",

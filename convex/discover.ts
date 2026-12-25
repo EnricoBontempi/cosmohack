@@ -20,8 +20,8 @@ async function mySwipe(ctx: QueryCtx, from: Id<"profiles">, to: Id<"profiles">) 
 
 type Candidate = { profile: Doc<"profiles">; stay: Doc<"stays">; side: Side };
 
-/** People of the other role in my city that I have not decided on yet. */
-async function undecided(ctx: QueryCtx, me: Person): Promise<Candidate[]> {
+/** People of the other role in my city: the ones I have not decided on yet, and the ones I skipped. */
+async function peopleAround(ctx: QueryCtx, me: Person): Promise<{ undecided: Candidate[]; skipped: Candidate[] }> {
   const stays = await ctx.db
     .query("stays")
     .withIndex("by_feed", (q) =>
@@ -29,15 +29,19 @@ async function undecided(ctx: QueryCtx, me: Person): Promise<Candidate[]> {
     )
     .take(FEED_CANDIDATES);
 
-  const candidates: Candidate[] = [];
+  const undecided: Candidate[] = [];
+  const skipped: Candidate[] = [];
   for (const stay of stays) {
     const profile = await ctx.db.get("profiles", stay.profileId);
     if (!profile || profile.photos.length === 0) continue;
-    if (await mySwipe(ctx, me.profile._id, profile._id)) continue;
+    const swipe = await mySwipe(ctx, me.profile._id, profile._id);
+    if (swipe?.yes || swipe?.blocked) continue;
     if (await isBlocked(ctx, me.profile._id, profile._id)) continue;
-    candidates.push({ profile, stay, side: loadSide(profile, stay) });
+    // Whoever I unmatched stays gone, even if I had only swiped no.
+    if (swipe && (await findMatch(ctx, me.profile._id, profile._id))) continue;
+    (swipe ? skipped : undecided).push({ profile, stay, side: loadSide(profile, stay) });
   }
-  return candidates;
+  return { undecided, skipped };
 }
 
 function rank(me: Person, candidates: Candidate[], today: string, boost?: string): Candidate[] {
@@ -72,24 +76,28 @@ function rank(me: Person, candidates: Candidate[], today: string, boost?: string
 
 export const feed = query({
   args: { token: v.string(), today: v.string(), boost: v.optional(v.string()) },
-  returns: v.union(v.object({ cards: v.array(cardValidator), yesLeft: v.number(), hiddenByMyFilters: v.number() }), v.null()),
+  returns: v.union(
+    v.object({ cards: v.array(cardValidator), yesLeft: v.number(), hiddenByMyFilters: v.number(), skipped: v.number() }),
+    v.null(),
+  ),
   handler: async (ctx, { token, today, boost }) => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(today)) fail("INVALID_INPUT", "today");
     const found = await getMe(ctx, token);
     const me = found && (await loadPerson(ctx, found._id));
     if (!me) return null;
 
-    const candidates = await undecided(ctx, me);
+    const { undecided, skipped } = await peopleAround(ctx, me);
     const mine = loadSide(me.profile, me.stay);
     const open: Side = { ...mine, filters: { showMe: "everyone", showMeTo: "everyone", languages: [], topics: [] as Topic[] } };
-    const visible = candidates.filter((c) => canMeet(mine, c.side));
-    const hiddenByMyFilters = candidates.filter((c) => canMeet(open, c.side)).length - visible.length;
+    const visible = undecided.filter((c) => canMeet(mine, c.side));
+    const hiddenByMyFilters = undecided.filter((c) => canMeet(open, c.side)).length - visible.length;
 
     const best = rank(me, visible, today, boost).slice(0, FEED_SIZE);
     return {
       cards: await Promise.all(best.map((c) => toCard(ctx, c.profile, c.stay))),
       yesLeft: me.usage.yesDay === today ? Math.max(0, YES_PER_DAY - me.usage.yesCount) : YES_PER_DAY,
       hiddenByMyFilters,
+      skipped: skipped.filter((c) => canMeet(mine, c.side)).length,
     };
   },
 });
@@ -175,5 +183,22 @@ export const undoNo = mutation({
     const other = await loadPerson(ctx, last.to);
     if (other) await ctx.db.patch("stays", other.stay._id, { seenCount: Math.max(0, other.stay.seenCount - 1) });
     return { profileId: last.to };
+  },
+});
+
+/** Puts the people I skipped back among the cards, so the deck is never a dead end. */
+export const seeSkipped = mutation({
+  args: { token: v.string() },
+  returns: v.null(),
+  handler: async (ctx, { token }) => {
+    const found = await requireMe(ctx, token);
+    const me = (await loadPerson(ctx, found._id)) ?? fail("NO_PROFILE");
+    const mine = loadSide(me.profile, me.stay);
+    const { skipped } = await peopleAround(ctx, me);
+    for (const { profile } of skipped.filter((c) => canMeet(mine, c.side))) {
+      const swipe = await mySwipe(ctx, me.profile._id, profile._id);
+      if (swipe) await ctx.db.delete("swipes", swipe._id);
+    }
+    return null;
   },
 });

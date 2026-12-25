@@ -1,9 +1,16 @@
 import { v } from "convex/values";
 
 export const roleValidator = v.union(v.literal("new"), v.literal("local"));
-export const cityValidator = v.union(v.literal("milan"), v.literal("madrid"), v.literal("copenhagen"));
+export const cityValidator = v.union(
+  v.literal("milan"),
+  v.literal("madrid"),
+  v.literal("copenhagen"),
+  v.literal("paris"),
+  v.literal("berlin"),
+  v.literal("lisbon"),
+);
 export const genderValidator = v.union(v.literal("woman"), v.literal("man"), v.literal("nonbinary"), v.literal("undisclosed"));
-export const showValidator = v.union(v.literal("everyone"), v.literal("women"), v.literal("men"));
+export const showValidator = v.union(v.literal("everyone"), v.literal("women"), v.literal("men"), v.literal("nonbinary"));
 
 export const promptValidator = v.object({ key: v.string(), text: v.string() });
 export const filtersValidator = v.object({

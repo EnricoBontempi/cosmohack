@@ -59,7 +59,8 @@ export default defineSchema({
     .index("by_world", ["world"])
     .index("by_profile", ["profileId"]),
 
-  swipes: defineTable({ world, from: v.id("profiles"), to: v.id("profiles"), yes: v.boolean() })
+  // `blocked` marks a no that came from a block: "see who you skipped" must not bring it back.
+  swipes: defineTable({ world, from: v.id("profiles"), to: v.id("profiles"), yes: v.boolean(), blocked: v.optional(v.boolean()) })
     .index("by_world", ["world"])
     .index("by_from_to", ["from", "to"])
     .index("by_from_yes", ["from", "yes"])

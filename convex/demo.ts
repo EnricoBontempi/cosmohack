@@ -1,18 +1,18 @@
 import { v } from "convex/values";
 import { CITIES, type CityId, type Role } from "../shared/catalog";
-import { DEMO_BOTS, READY_PROFILES, demoPhotos, type DemoProfile } from "../shared/demoPeople";
+import { DEMO_BOTS, demoPhoto, readyProfile, type DemoProfile } from "../shared/demoPeople";
 import { DEMO_MAX_HUMANS, TOKEN_LENGTH } from "../shared/limits";
 import { dayOf } from "../shared/rules";
 import type { Id } from "./_generated/dataModel";
 import { mutation, type MutationCtx } from "./_generated/server";
 import { fail } from "./model/errors";
 import { getMe, hashToken } from "./model/session";
-import { roleValidator } from "./model/validators";
+import { cityValidator, roleValidator } from "./model/validators";
 
 export const start = mutation({
-  args: { token: v.string(), role: roleValidator, worldId: v.optional(v.string()) },
+  args: { token: v.string(), role: roleValidator, cityId: v.optional(cityValidator), worldId: v.optional(v.string()) },
   returns: v.null(),
-  handler: async (ctx, { token, role, worldId }) => {
+  handler: async (ctx, { token, role, cityId = "milan", worldId }) => {
     if (token.length !== TOKEN_LENGTH || !/^[0-9a-f]+$/.test(token)) fail("INVALID_INPUT", "token");
     if (await getMe(ctx, token)) fail("ALREADY_EXISTS");
 
@@ -20,10 +20,10 @@ export const start = mutation({
     const joined = (await ctx.db.get("worlds", world))!.joined;
     await ctx.db.patch("worlds", world, { joined: joined + 1 });
 
-    const me = await addReadyProfile(ctx, world, role, await hashToken(token));
+    const me = await addReadyProfile(ctx, world, role, cityId, await hashToken(token));
     await addBotLikes(ctx, world, me);
-    if (role === "new") await addStamps(ctx, world, me);
-    else await addGuidedPeople(ctx, world, me);
+    if (role === "new") await addStamps(ctx, world, me, cityId);
+    else await addGuidedPeople(ctx, world, me, cityId);
     return null;
   },
 });
@@ -36,10 +36,12 @@ async function joinableWorld(ctx: MutationCtx, worldId: string): Promise<Id<"wor
   return world._id;
 }
 
+const universitiesIn = (cityId: CityId) => CITIES.find((city) => city.key === cityId)!.universities.filter((name) => name !== "Other");
+
 async function createWorld(ctx: MutationCtx): Promise<Id<"worlds">> {
   const world = await ctx.db.insert("worlds", { joined: 0 });
   for (const [index, bot] of DEMO_BOTS.entries()) {
-    const universities = CITIES.find((city) => city.key === bot.cityId)!.universities.filter((name) => name !== "Other");
+    const universities = universitiesIn(bot.cityId);
     await addProfile(ctx, world, bot, {
       profile: { kind: "bot", botReply: bot.reply },
       stay: {
@@ -47,19 +49,19 @@ async function createWorld(ctx: MutationCtx): Promise<Id<"worlds">> {
         ...(bot.role === "new" ? { arriveMonth: monthsFromNow(-(1 + (index % 4))), leaveMonth: monthsFromNow(3 + (index % 4)) } : {}),
         seenCount: bot.seenCount,
         guidedCount: bot.guidedCount,
-        compliments: bot.compliments ?? {},
+        compliments: bot.compliments,
       },
     });
   }
   return world;
 }
 
-async function addReadyProfile(ctx: MutationCtx, world: string, role: Role, tokenHash: string): Promise<Id<"profiles">> {
-  const ready = READY_PROFILES[role];
+async function addReadyProfile(ctx: MutationCtx, world: string, role: Role, cityId: CityId, tokenHash: string): Promise<Id<"profiles">> {
+  const ready = readyProfile(role, cityId);
   return await addProfile(ctx, world, ready, {
     profile: { kind: "human", tokenHash },
     stay: {
-      university: ready.university,
+      university: universitiesIn(cityId)[0],
       ...(role === "new" ? { arriveMonth: monthsFromNow(-1), leaveMonth: monthsFromNow(5) } : {}),
       seenCount: 0,
       guidedCount: 0,
@@ -91,7 +93,7 @@ async function addProfile(ctx: MutationCtx, world: string, person: DemoProfile, 
     homeCity: person.homeCity,
     homeUniversity: person.homeUniversity,
     languages: person.languages,
-    photos: demoPhotos(person.demoId).map((path) => ({ path })),
+    photos: [{ path: demoPhoto(person.demoId) }],
     prompts: person.prompts,
     filters: { showMe: "everyone", showMeTo: "everyone", languages: [], topics: [] },
     paused: false,
@@ -134,16 +136,16 @@ async function addBotLikes(ctx: MutationCtx, world: string, me: Id<"profiles">) 
 }
 
 /** A short history, so the first mission already shows a living passport. */
-async function addStamps(ctx: MutationCtx, world: string, me: Id<"profiles">) {
-  for (const missionKey of ["student-night", "study-spot"]) {
-    await ctx.db.insert("stamps", { world, profileId: me, cityId: "milan", missionKey });
+async function addStamps(ctx: MutationCtx, world: string, me: Id<"profiles">, cityId: CityId) {
+  for (const missionKey of ["transport-pass", "study-spot"]) {
+    await ctx.db.insert("stamps", { world, profileId: me, cityId, missionKey });
   }
 }
 
-async function addGuidedPeople(ctx: MutationCtx, world: string, me: Id<"profiles">) {
-  const cityId: CityId = "milan";
-  const guided = ["madrid-new-1", "madrid-new-2", "madrid-new-3", "copenhagen-new-1"];
-  for (const demoId of guided) {
+async function addGuidedPeople(ctx: MutationCtx, world: string, me: Id<"profiles">, cityId: CityId) {
+  // Newcomers of another city: the ones here still have to be met.
+  const guided = DEMO_BOTS.filter((bot) => bot.role === "new" && bot.cityId !== cityId).slice(0, 4);
+  for (const { demoId } of guided) {
     const bot = await botByDemoId(ctx, world, demoId);
     if (bot) await ctx.db.insert("guided", { world, localId: me, cityId, newId: bot._id, country: bot.homeCountry });
   }

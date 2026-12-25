@@ -10,7 +10,9 @@ import { answerProposal, castVote } from "./model/rounds";
 // Demo characters act through the same functions as people, and re-read the state before each move.
 
 const args = { matchId: v.id("matches"), botId: v.id("profiles") };
-const SKIPPED_CARDS = [2, 5];
+// Positions in the order the person sees. Never the first card: seeing one pass, and then
+// one that you both like, is what makes the game clear.
+const SKIPPED_CARDS = [0, 2, 3];
 
 async function currentRound(ctx: QueryCtx, botId: Id<"profiles">, matchId: Id<"matches">) {
   const mine = await findMyMatch(ctx, botId, matchId);
@@ -30,7 +32,8 @@ export const vote = internalMutation({
       await answerProposal(ctx, start.match, start.side, proposed, true);
       return null;
     }
-    for (const [index, key] of start.round.deck.entries()) {
+    const theirOrder = start.side === "new" ? start.round.localOrder : start.round.newOrder;
+    for (const [index, key] of theirOrder.entries()) {
       const now = await currentRound(ctx, botId, matchId);
       // A vote may have locked the mission or opened a proposal.
       if (!now || now.round._id !== start.round._id || now.round.proposalOrder) break;

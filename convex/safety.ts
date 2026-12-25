@@ -29,7 +29,8 @@ async function blockPerson(ctx: MutationCtx, me: Doc<"profiles">, other: Doc<"pr
     .query("swipes")
     .withIndex("by_from_to", (q) => q.eq("from", me._id).eq("to", other._id))
     .first();
-  if (!swiped) await ctx.db.insert("swipes", { ...row, yes: false });
+  if (swiped) await ctx.db.patch("swipes", swiped._id, { blocked: true });
+  else await ctx.db.insert("swipes", { ...row, yes: false, blocked: true });
 
   const match = await findMatch(ctx, me._id, other._id);
   if (match?.status === "active") await closeMatch(ctx, match, "block");

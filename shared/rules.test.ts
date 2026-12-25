@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
-import { GENDERS, SHOW_OPTIONS } from "./catalog";
-import { buildDeck, buildProposalOrder, canMeet, dayOf, genderMatches, guideLevel, isActiveMonth, makeOrders, median, scoreCandidate, topCompliments, type ScoreInput, type Side } from "./rules";
+import { CITIES, GENDERS, SHOW_OPTIONS } from "./catalog";
+import { missionByKey, missionsIn } from "./missions";
+import { buildDeck, buildProposalOrder, canMeet, dayOf, genderMatches, guideLevel, isActiveMonth, makeOrders, median, scoreCandidate, topCompliments, type DeckInput, type ScoreInput, type Side } from "./rules";
 
 const open = { showMe: "everyone", showMeTo: "everyone", languages: [], topics: [] } as const;
 const side = (over: Partial<Side>): Side => ({
@@ -15,6 +16,7 @@ describe("genderMatches", () => {
     everyone: { woman: true, man: true, nonbinary: true, undisclosed: true },
     women: { woman: true, man: false, nonbinary: false, undisclosed: false },
     men: { woman: false, man: true, nonbinary: false, undisclosed: false },
+    nonbinary: { woman: false, man: false, nonbinary: true, undisclosed: false },
   };
   test("full table", () => {
     for (const filter of SHOW_OPTIONS)
@@ -92,19 +94,42 @@ test("score adds up each rule and ignores the guide level", () => {
 });
 
 describe("deck", () => {
-  const groups = buildDeck(["food", "bureaucracy"], ["food", "hidden"], [], true);
+  const input: DeckInput = { cityId: "milan", newTopics: ["food", "bureaucracy"], localTopics: ["food", "hidden"], doneKeys: [], isFirst: true };
+  const topicOf = (key: string) => missionByKey(key)!.topic;
+  // A fixed sequence, so a failure can be repeated.
+  const sequence = (seed: number) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const groups = buildDeck(input, sequence(7));
 
-  test("has 8 missions, no kitchen the first time, shared topics first", () => {
-    expect(groups.flat()).toHaveLength(8);
-    expect(groups.flat()).not.toContain("shared-kitchen");
-    expect(groups[0]).toEqual(["sandwich", "coffee"]);
-    expect(groups.flat().slice(0, 2)).toEqual(["sandwich", "coffee"]);
+  test("has 8 different missions, no kitchen the first time, shared topics first", () => {
+    for (let seed = 1; seed <= 50; seed++) {
+      const deck = buildDeck(input, sequence(seed));
+      expect(new Set(deck.flat()).size).toBe(8);
+      expect(deck.flat()).not.toContain("shared-kitchen");
+      expect(deck[0].map(topicOf)).toEqual(["food", "food", "food", "food"]);
+      expect(deck[1].map(topicOf)).not.toContain("food");
+      expect(deck[2]).toHaveLength(1);
+    }
+  });
+
+  test("always has something of the city, and nothing of another one", () => {
+    for (const { key } of CITIES) {
+      for (let seed = 1; seed <= 20; seed++) {
+        const cities = buildDeck({ ...input, cityId: key }, sequence(seed)).flat().map((mission) => missionByKey(mission)!.city);
+        expect(cities).toContain(key);
+        expect(cities.every((city) => city === undefined || city === key)).toBe(true);
+      }
+    }
+  });
+
+  test("fills up to 8 when nothing is shared", () => {
+    expect(buildDeck({ ...input, newTopics: ["study"], localTopics: ["sport"] }, sequence(3)).flat()).toHaveLength(8);
   });
 
   test("allows the kitchen later and leaves out missions already done", () => {
-    const later = buildDeck(["food"], ["food"], ["coffee"], false).flat();
-    expect(later).toContain("shared-kitchen");
-    expect(later).not.toContain("coffee");
+    const all = missionsIn("milan").map((m) => m.key as string);
+    const doneKeys = all.filter((key) => key !== "shared-kitchen" && key !== "coffee");
+    expect(buildDeck({ ...input, doneKeys, isFirst: false }, sequence(1)).flat().sort()).toEqual(["coffee", "shared-kitchen"]);
+    expect(buildDeck({ ...input, doneKeys: all, isFirst: false }, sequence(1)).flat()).toEqual([]);
   });
 
   test("gives two different orders of the same keys", () => {

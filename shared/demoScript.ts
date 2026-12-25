@@ -1,7 +1,7 @@
-export const OPENING = ["Mission accepted. I know exactly where.", "Finally, someone with good taste.", "Deal. Wear comfortable shoes."];
+export const OPENING = ["It's a plan. I know exactly where.", "Finally, someone with good taste. When?", "Deal. Wear comfortable shoes."];
 
 export const QUICK_ANSWERS: Record<string, string> = {
-  "Today?": "Today works. 6pm, by the tram stop?",
+  "Today?": "Today works. 6pm, outside the metro?",
   "This week?": "Thursday. I have a free afternoon and no plan.",
   "You choose the place": "Dangerous. I'm choosing the place.",
 };

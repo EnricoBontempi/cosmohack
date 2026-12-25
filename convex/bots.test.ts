@@ -32,11 +32,11 @@ describe("demo characters", () => {
     const { t, token, matchId, match, messages, wait } = game;
     await lockByLiking(game);
     expect((await match()).mission).not.toBeNull();
-    expect((await messages()).map((m) => m.text)).toEqual(["Mission accepted. I know exactly where."]);
+    expect((await messages()).map((m) => m.text)).toEqual(["It's a plan. I know exactly where."]);
 
     await t.mutation(api.messages.send, { token, matchId, text: "Today?" });
     await wait();
-    expect((await messages()).at(-1)!.text).toBe("Today works. 6pm, by the tram stop?");
+    expect((await messages()).at(-1)!.text).toBe("Today works. 6pm, outside the metro?");
     await t.mutation(api.messages.send, { token, matchId, text: "See you" });
     await wait();
     expect((await messages()).at(-1)).toMatchObject({ mine: false, text: "No umbrella? Brave." });
@@ -47,6 +47,13 @@ describe("demo characters", () => {
     const passport = await t.query(api.passport.get, { token });
     if (role === "new") expect(passport).toMatchObject({ stamps: { length: 3 } });
     else expect(passport).toMatchObject({ guidedCount: 5, level: "Go-to guide" });
+  });
+
+  test("does not like the first card, so the first yes never decides alone", async () => {
+    const { t, token, matchId, match } = await play("new");
+    const [first, second] = (await match()).round!.cards;
+    expect(await t.mutation(api.matches.vote, { token, matchId, missionKey: first, yes: true })).toEqual({ result: "saved" });
+    expect(await t.mutation(api.matches.vote, { token, matchId, missionKey: second, yes: true })).toEqual({ result: "locked" });
   });
 
   test("accepts a proposal", async () => {
