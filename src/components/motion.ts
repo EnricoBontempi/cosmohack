@@ -23,12 +23,12 @@ export const MATCH = {
   squashMs: 80,
   flashMs: 120,
   vibrate: [20, 30, 40],
-  tilt: 8,
+  tilt: 5,
   settleMs: 350,
   textDelayMs: 600,
   textMs: 300,
   textScale: 1.8,
-  textTilt: -6,
+  textTilt: -3,
   buttonsDelayMs: 900,
 } as const;
 
@@ -45,4 +45,8 @@ export const STAMP = {
 } as const;
 
 export const FADE_MS = 150;
-export const SHEET_MS = 200;
+/** The safety note waits for the "It's a plan!" stamp to land. */
+export const SAFETY_DELAY_MS = 1200;
+/** How long each city stays on the first page. */
+export const CITY_SLIDE_MS = 3500;
+export const CITY_FADE_MS = 900;

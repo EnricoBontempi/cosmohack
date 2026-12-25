@@ -1,9 +1,10 @@
 import { useMutation, useQuery } from "convex/react";
+import { Ban, ChevronRight, MapPin, Pause, Pencil, Play, SlidersHorizontal, Trash2, UserPlus, type LucideIcon } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { api } from "../../../convex/_generated/api";
-import { Button } from "../../components/Button";
 import { ConfirmSheet } from "../../components/ConfirmSheet";
+import { InviteQr } from "../../components/InviteQr";
 import { LocalSuggestion } from "../../components/LocalSuggestion";
 import { PersonCard, type Card } from "../../components/PersonCard";
 import { TabBar } from "../../components/TabBar";
@@ -36,6 +37,7 @@ export function Profile() {
   const passport = useQuery(api.passport.get, token ? { token } : "skip");
   const setPaused = useMutation(api.profiles.setPaused);
   const [filtering, setFiltering] = useState(false);
+  const [inviting, setInviting] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState("");
   if (!me) return null;
@@ -57,22 +59,17 @@ export function Profile() {
           <PersonCard card={ownCard(me, passport?.role === "local" ? passport.guidedCount : null)} />
         </div>
         {me.paused && <p>You're on pause. Nobody sees you, and you don't see them.</p>}
-        <Button onClick={() => navigate("/profile/edit")}>Edit profile</Button>
-        <Button variant="light" onClick={() => navigate("/profile/city")}>
-          Change city
-        </Button>
-        <Button variant="light" onClick={() => setFiltering(true)}>
-          Filters
-        </Button>
-        <Button variant="light" onClick={togglePause}>
-          {me.paused ? "Resume" : "Pause"}
-        </Button>
-        <Button variant="light" onClick={() => navigate("/profile/blocked")}>
-          Blocked people
-        </Button>
-        <Button variant="danger" onClick={() => setDeleting(true)}>
-          Delete everything
-        </Button>
+        <ul className={styles.rows}>
+          <Row Icon={Pencil} label="Edit profile" onClick={() => navigate("/profile/edit")} />
+          <Row Icon={MapPin} label="Change city" onClick={() => navigate("/profile/city")} />
+          <Row Icon={SlidersHorizontal} label="Filters" onClick={() => setFiltering(true)} />
+          {!me.demo && <Row Icon={UserPlus} label="Invite a friend" onClick={() => setInviting(true)} />}
+        </ul>
+        <ul className={styles.rows}>
+          <Row Icon={me.paused ? Play : Pause} label={me.paused ? "Resume" : "Pause"} onClick={togglePause} />
+          <Row Icon={Ban} label="Blocked people" onClick={() => navigate("/profile/blocked")} />
+          <Row Icon={Trash2} label="Delete everything" onClick={() => setDeleting(true)} />
+        </ul>
         {error && <p className="error" role="alert">{error}</p>}
       </main>
       <TabBar />
@@ -89,7 +86,20 @@ export function Profile() {
           onClose={() => setDeleting(false)}
         />
       )}
+      {inviting && <InviteQr me={me} onClose={() => setInviting(false)} />}
       {filtering && <Filters token={token!} role={me.stay.role} value={me.filters} onClose={() => setFiltering(false)} />}
     </>
+  );
+}
+
+function Row({ Icon, label, onClick }: { Icon: LucideIcon; label: string; onClick: () => void }) {
+  return (
+    <li>
+      <button type="button" className={styles.row} onClick={onClick}>
+        <Icon size={20} aria-hidden />
+        {label}
+        <ChevronRight size={20} aria-hidden />
+      </button>
+    </li>
   );
 }

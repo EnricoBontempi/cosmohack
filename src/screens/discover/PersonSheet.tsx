@@ -26,6 +26,9 @@ export function PersonSheet({ token, profileId, name, onClose }: Props) {
       {person === null && <p>This isn't here anymore.</p>}
       {person && (
         <>
+          {person.photoUrls.map((url, index) => (
+            <img key={url} className={styles.photo} src={url} alt={`Photo ${index + 1} of ${person.nickname}`} />
+          ))}
           <p>{headline(person)}</p>
           {person.guidedCount !== null && <p className={styles.level}>{guideLine(person.guidedCount)}</p>}
           {person.topCompliments.length > 0 && (
@@ -42,6 +45,7 @@ export function PersonSheet({ token, profileId, name, onClose }: Props) {
               {prompt.text}
             </p>
           ))}
+          <h3>{person.role === "local" ? "Can help with" : "Looking for"}</h3>
           <ul className={styles.tags} aria-label={person.role === "local" ? "Offers" : "Looking for"}>
             {person.topics.map((topic) => (
               <li key={topic} className={styles.tag}>
@@ -70,9 +74,6 @@ export function PersonSheet({ token, profileId, name, onClose }: Props) {
             <dt>Speaks</dt>
             <dd>{person.languages.map(languageName).join(", ")}</dd>
           </dl>
-          {person.photoUrls.map((url, index) => (
-            <img key={url} className={styles.photo} src={url} alt={`Photo ${index + 1} of ${person.nickname}`} />
-          ))}
           <Button variant="link" onClick={() => setSafety(true)}>
             Block or report
           </Button>

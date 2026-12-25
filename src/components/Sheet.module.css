@@ -4,39 +4,53 @@
   max-height: 92dvh;
   margin: auto auto 0;
   padding: 0;
-  border: var(--border);
-  border-bottom: 0;
-  border-radius: var(--radius) var(--radius) 0 0;
+  border: 0;
+  border-radius: var(--round-l) var(--round-l) 0 0;
   background: var(--sheet);
   color: var(--ink);
   overflow-y: auto;
-  animation: rise 200ms ease-out;
+  animation: rise 220ms cubic-bezier(.2, .8, .3, 1);
 }
 
 .sheet::backdrop {
-  background: rgb(23 21 59 / .6);
+  background: rgb(26 21 35 / .55);
 }
 
 .body {
   display: flex;
   flex-direction: column;
   gap: var(--s3);
-  padding: var(--s3) var(--margin) calc(var(--s4) + env(safe-area-inset-bottom));
+  padding: var(--s3) 20px calc(var(--s5) + env(safe-area-inset-bottom));
 }
 
 .header {
+  position: sticky;
+  z-index: 1;
+  top: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--s2);
+  margin: calc(-1 * var(--s3)) -20px 0;
+  padding: var(--s3) var(--s3) var(--s1) 20px;
+  background: var(--sheet);
+}
+
+/* A long name wraps instead of pushing the panel sideways. */
+.header h2 {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .close {
+  display: grid;
   flex: none;
+  place-items: center;
   width: var(--touch);
   height: var(--touch);
   border: 0;
-  background: none;
+  border-radius: 50%;
+  background: var(--ground);
 }
 
 @keyframes rise {
@@ -49,10 +63,4 @@
   .sheet {
     animation: none;
   }
-}
-
-/* A long name wraps instead of pushing the panel sideways. */
-.header h2 {
-  min-width: 0;
-  overflow-wrap: anywhere;
 }

@@ -1,8 +1,15 @@
+.join {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
 .header {
   display: flex;
   flex: none;
   align-items: center;
-  gap: var(--s2);
+  gap: var(--s3);
   padding: var(--s2) var(--margin);
 }
 
@@ -13,30 +20,34 @@
   width: var(--touch);
   height: var(--touch);
   border: 0;
-  background: none;
+  border-radius: 50%;
+  background: var(--sheet);
+  box-shadow: inset 0 0 0 1.5px var(--line);
 }
 
 .progress {
   display: grid;
   flex: 1;
   grid-template-columns: repeat(4, 1fr);
-  gap: var(--s1);
+  gap: 5px;
 }
 
 .done,
 .todo {
-  height: 8px;
-  border: var(--border);
-  background: var(--sheet);
+  height: 6px;
+  border-radius: var(--pill);
+  background: var(--line);
 }
 
 .done {
-  background: var(--ink);
+  background: var(--city);
 }
 
 .footer {
   display: flex;
   flex: none;
   flex-direction: column;
-  padding: var(--s2) var(--margin) var(--s3);
+  padding: 10px var(--margin) var(--s4);
+  background: var(--sheet);
+  box-shadow: 0 -1px 0 var(--line);
 }

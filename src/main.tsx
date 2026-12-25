@@ -1,4 +1,5 @@
-import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/figtree/wght.css";
+import "@fontsource-variable/gabarito/wght.css";
 import "./styles/tokens.css";
 import "./styles/base.css";
 import { ConvexProvider, ConvexReactClient } from "convex/react";

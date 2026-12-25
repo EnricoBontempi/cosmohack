@@ -1,12 +1,16 @@
 :root {
-  --ink: #17153B;
-  --paper: #DFEEE6;
-  --sheet: #FBFDFB;
-  --violet: #5B2BD9;
-  --sun: #FFC53D;
-  --red: #C8232C;
-  --teal: #006D77;
-  --muted: #4B4A6B;
+  --ink: #1A1523;
+  --muted: #655E6F;
+  --line: #E6E2EA;
+  --ground: #F6F4F8;
+  --sheet: #FFFFFF;
+  --red: #B91C2B;
+  --shade: rgb(26 21 35 / .72);
+
+  /* Before there is a city. Inside one, lib/theme.ts replaces these three. */
+  --city: #D63A2F;
+  --city-soft: #FDEFEC;
+  --city-pop: #FFD166;
 
   --s1: 4px;
   --s2: 8px;
@@ -15,10 +19,18 @@
   --s5: 24px;
   --s6: 32px;
 
-  --radius: 6px;
-  --border: 2px solid var(--ink);
-  --margin: var(--s3);
+  --round-s: 12px;
+  --round: 18px;
+  --round-l: 28px;
+  --pill: 999px;
+  --lift: 0 1px 2px rgb(26 21 35 / .06), 0 6px 20px rgb(26 21 35 / .08);
+  --float: 0 2px 6px rgb(26 21 35 / .10), 0 14px 36px rgb(26 21 35 / .16);
+
+  --title: "Gabarito Variable", "Figtree Variable", sans-serif;
+  --text: "Figtree Variable", sans-serif;
+
+  --margin: 16px;
   --width: 440px;
   --touch: 44px;
-  --button: 56px;
+  --button: 52px;
 }

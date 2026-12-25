@@ -3,43 +3,53 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 112px;
-  height: 112px;
-  padding: var(--s1);
-  border: 4px double currentColor;
-  font-stretch: 125%;
-  font-weight: 900;
+  gap: 2px;
+  width: 104px;
+  height: 104px;
+  padding: 6px;
+  border: 5px double currentColor;
+  color: var(--stamp);
+  font-family: var(--title);
+  font-weight: 800;
   line-height: 1;
   text-align: center;
-  mix-blend-mode: multiply;
 }
 
+/* Every city has its own shape, as real passport stamps do. */
 .milan {
-  height: 84px;
-  color: var(--red);
+  height: 88px;
+  border-radius: 6px;
 }
 
 .madrid {
   border-radius: 50%;
-  color: var(--violet);
 }
 
 .copenhagen {
-  border-radius: 24px;
-  color: var(--teal);
+  border-radius: 26px;
 }
 
-.missing {
-  border-style: dashed;
-  color: var(--muted);
-  opacity: 0.45;
+.paris {
+  width: 108px;
+  height: 96px;
+  border-radius: 50%;
+}
+
+.berlin {
+  height: 96px;
+  border-radius: 0 28px 0 28px;
+}
+
+.lisbon {
+  border-radius: 52px 52px 10px 10px;
 }
 
 .label {
-  font-size: 12px;
+  max-width: 88px;
+  font-size: 12.5px;
 }
 
 .place {
-  font-size: 12px;
-  font-stretch: 75%;
+  font-size: 11px;
+  font-weight: 600;
 }

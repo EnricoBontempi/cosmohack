@@ -1,15 +1,17 @@
 import { useQuery } from "convex/react";
+import { ChevronRight } from "lucide-react";
 import { Link, useNavigate } from "react-router";
 import { api } from "../../../convex/_generated/api";
-import { missionByKey } from "../../../shared/catalog";
+import { missionByKey } from "../../../shared/missions";
 import { Button } from "../../components/Button";
 import { TabBar } from "../../components/TabBar";
 import { TopBar } from "../../components/TopBar";
+import { MissionIcon } from "../../components/TopicIcon";
 import { useSession } from "../../lib/session";
 import styles from "./Matches.module.css";
 
 export function Matches() {
-  const { token } = useSession();
+  const { token, me } = useSession();
   const navigate = useNavigate();
   const matches = useQuery(api.matches.list, token ? { token } : "skip");
 
@@ -19,8 +21,10 @@ export function Matches() {
       <main className="screen">
         {matches?.length === 0 && (
           <div className={styles.empty}>
-            <p>No matches yet. Someone's out there, also not swiping.</p>
-            <Button onClick={() => navigate("/discover")}>Discover</Button>
+            <img src={`/cities/${me?.stay.cityId}.webp`} alt="" />
+            <h2>No matches yet.</h2>
+            <p>When you and someone else both say yes, they show up here and you pick a mission together.</p>
+            <Button onClick={() => navigate("/discover")}>Meet people</Button>
           </div>
         )}
         <ul className={styles.list}>
@@ -30,15 +34,23 @@ export function Matches() {
                 <img className={styles.photo} src={match.other.photoUrl ?? undefined} alt="" />
                 <span className={styles.text}>
                   <span className={styles.name}>{match.other.nickname}</span>
-                  <span className={styles.line}>{match.missionKey ? missionByKey(match.missionKey)?.title : "Pick a mission"}</span>
+                  {match.missionKey ? (
+                    <span className={styles.plan}>
+                      <MissionIcon mission={match.missionKey} />
+                      <span>{missionByKey(match.missionKey)?.title}</span>
+                    </span>
+                  ) : (
+                    <span className={styles.todo}>Pick a mission</span>
+                  )}
                   {match.lastMessage && (
-                    <span className={`${styles.line} muted`}>
+                    <span className={styles.line}>
                       {match.lastMessage.mine ? "You: " : ""}
                       {match.lastMessage.text}
                     </span>
                   )}
                   {match.expiresSoon && <span className={styles.expires}>Expires soon</span>}
                 </span>
+                <ChevronRight size={20} aria-hidden />
               </Link>
             </li>
           ))}

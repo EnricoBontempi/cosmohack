@@ -82,17 +82,8 @@ export function Chat() {
       <TopBar title={name} back="/matches" profile={false} action={more} />
       <main className={styles.chat}>
         <MissionHeader token={token!} match={match} />
-        {match.chatOpen && (
-          <div className={styles.quick}>
-            {QUICK_REPLIES.map((reply) => (
-              <Button key={reply.key} variant="light" onClick={() => post(reply.text)}>
-                {reply.text}
-              </Button>
-            ))}
-          </div>
-        )}
         <div className={styles.messages} role="log" aria-label="Messages">
-          {match.chatOpen && messages?.length === 0 && <p className="muted">Mission accepted. Now pick a time.</p>}
+          {match.chatOpen && messages?.length === 0 && <p className={styles.hint}>{`Say hi to ${name} and agree on a time.`}</p>}
           {messages?.map((message) => (
             <p key={message.id} className={message.mine ? styles.mine : styles.theirs}>
               <span className="visuallyHidden">{message.mine ? "You: " : `${name}: `}</span>
@@ -102,6 +93,15 @@ export function Chat() {
           {memory && <MissionPhoto token={token!} missionId={memory.missionId} photo={memory.photo} />}
           <div ref={bottom} />
         </div>
+        {match.chatOpen && mission && (
+          <div className={styles.quick}>
+            {QUICK_REPLIES.map((reply) => (
+              <Button key={reply.key} variant="light" onClick={() => post(reply.text)}>
+                {reply.text}
+              </Button>
+            ))}
+          </div>
+        )}
         {error && <p className={`error ${styles.error}`} role="alert">{error}</p>}
         {match.chatOpen && (
           <form className={styles.form} onSubmit={submit}>
@@ -111,10 +111,11 @@ export function Chat() {
               value={text}
               maxLength={MESSAGE_MAX}
               enterKeyHint="send"
+              placeholder={`Message ${name}`}
               onChange={(event) => setText(event.target.value)}
             />
             <button type="submit" className={styles.send} aria-label="Send" disabled={!text.trim()}>
-              <SendHorizontal aria-hidden />
+              <SendHorizontal size={21} aria-hidden />
             </button>
           </form>
         )}

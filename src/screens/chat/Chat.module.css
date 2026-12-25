@@ -17,23 +17,8 @@
   width: var(--touch);
   height: var(--touch);
   border: 0;
+  border-radius: 50%;
   background: none;
-}
-
-.quick {
-  display: flex;
-  flex: none;
-  gap: var(--s1);
-  padding: var(--s2) var(--margin) 0;
-  overflow-x: auto;
-}
-
-.quick button {
-  flex: 1 0 auto;
-  min-height: var(--touch);
-  padding: var(--s1) var(--s2);
-  font-size: 13px;
-  white-space: nowrap;
 }
 
 .messages {
@@ -42,29 +27,55 @@
   flex-direction: column;
   gap: var(--s2);
   min-height: 0;
-  padding: var(--s2) var(--margin);
+  padding: var(--s4) var(--margin);
   overflow-y: auto;
+}
+
+.hint {
+  margin: auto;
+  color: var(--muted);
+  text-align: center;
 }
 
 .mine,
 .theirs {
   max-width: 80%;
-  padding: var(--s2) var(--s3);
-  border: var(--border);
-  border-radius: var(--radius);
+  padding: 9px 15px;
+  border-radius: 20px;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
 
 .mine {
   align-self: flex-end;
-  background: var(--violet);
+  border-bottom-right-radius: 6px;
+  background: var(--city);
   color: var(--sheet);
 }
 
 .theirs {
   align-self: flex-start;
+  border-bottom-left-radius: 6px;
   background: var(--sheet);
+  box-shadow: var(--lift);
+}
+
+.quick {
+  display: flex;
+  flex: none;
+  gap: 6px;
+  padding: 2px var(--margin) 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.quick button {
+  flex: 1 0 auto;
+  min-height: 40px;
+  padding: 0 14px;
+  font-family: var(--text);
+  font-size: 14.5px;
+  white-space: nowrap;
 }
 
 .error {
@@ -75,16 +86,16 @@
   display: flex;
   flex: none;
   gap: var(--s2);
-  padding: var(--s2) var(--margin);
+  padding: 10px var(--margin) 12px;
 }
 
 .input {
   flex: 1;
   min-width: 0;
-  min-height: var(--touch);
-  padding: var(--s2) var(--s3);
-  border: var(--border);
-  border-radius: var(--radius);
+  min-height: 48px;
+  padding: var(--s2) 18px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--pill);
   background: var(--sheet);
 }
 
@@ -92,14 +103,14 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: var(--touch);
-  height: var(--touch);
-  border: var(--border);
-  border-radius: var(--radius);
-  background: var(--violet);
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--city);
   color: var(--sheet);
 }
 
 .send:disabled {
-  opacity: 0.4;
+  opacity: .4;
 }

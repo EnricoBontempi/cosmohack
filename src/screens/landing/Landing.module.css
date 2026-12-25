@@ -1,42 +1,131 @@
 .landing {
+  position: relative;
   display: flex;
   flex: 1;
   flex-direction: column;
-  justify-content: flex-end;
-  align-items: flex-start;
-  gap: var(--s4);
+  justify-content: space-between;
   min-height: 0;
-  padding: var(--s4) var(--margin) var(--s5);
-  background-position: center;
-  background-size: cover;
+  overflow-y: auto;
+  background: var(--city);
+  transition: background 900ms;
 }
 
-.name {
-  margin-bottom: auto;
-  padding: var(--s1) var(--s2);
-  border: var(--border);
-  background: var(--sun);
-  font-size: 24px;
+.photos {
+  position: absolute;
+  inset: 0 0 180px;
+  overflow: hidden;
+}
+
+.photo {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+  transition-property: opacity;
+}
+
+.top {
+  position: relative;
+  padding: 18px 20px 72px;
+  background: linear-gradient(to bottom, rgb(26 21 35 / .78) 0%, rgb(26 21 35 / .5) 65%, rgb(26 21 35 / 0) 100%);
+  color: var(--sheet);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--title);
+  font-size: 18px;
+  font-weight: 700;
 }
 
 .headline {
-  font-size: 40px;
-  font-stretch: 75%;
+  margin-top: 22px;
+  font-size: clamp(34px, 11vw, 48px);
   font-weight: 800;
-  line-height: 1;
+  line-height: .98;
+  letter-spacing: -.02em;
 }
 
-.actions {
+.cities {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+  font-size: min(3.75vw, 15.5px);
+  font-weight: 700;
+}
+
+.city,
+.here {
+  color: rgb(255 255 255 / .75);
+}
+
+.here {
+  color: var(--city-pop);
+}
+
+.panel {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--s2);
-  width: 100%;
+  gap: 10px;
+  margin: 0 10px 10px;
+  padding: 18px 16px 14px;
+  border-radius: var(--round-l);
+  background: var(--sheet);
+  box-shadow: var(--float);
 }
 
-.problem {
-  padding: var(--s2) var(--s3);
-  border: var(--border);
-  border-radius: var(--radius);
-  background: var(--sheet);
-  font-weight: 800;
+.panel > button {
+  transition: background 900ms;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s1);
+  margin-bottom: 6px;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--city-pop);
+}
+
+.note {
+  color: var(--muted);
+  font-size: 13.5px;
+  text-align: center;
+}
+
+@media (max-height: 700px) {
+  .top {
+    padding-bottom: 40px;
+  }
+
+  .headline {
+    margin-top: 12px;
+  }
+
+  .cities {
+    margin-top: 8px;
+  }
 }

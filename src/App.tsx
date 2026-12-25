@@ -9,6 +9,7 @@ import { MatchMoment } from "./components/MatchMoment";
 import { OfflineBanner } from "./components/OfflineBanner";
 import { StampMoment } from "./components/StampMoment";
 import { setMode, useSession } from "./lib/session";
+import { cityTheme } from "./lib/theme";
 import { Chat } from "./screens/chat/Chat";
 import { Discover } from "./screens/discover/Discover";
 import { Join } from "./screens/join/Join";
@@ -65,7 +66,7 @@ export function App() {
   const outside = (screen: ReactNode) => (me ? <Navigate to="/discover" replace /> : screen);
 
   return (
-    <div className="app">
+    <div className="app" style={cityTheme(me?.stay.cityId)}>
       <OfflineBanner />
       {me?.demo && <DemoBanner />}
       <ErrorBoundary>

@@ -4,6 +4,6 @@
   flex-direction: column;
   justify-content: center;
   gap: var(--s4);
-  padding: var(--margin);
+  padding: var(--s5);
   text-align: center;
 }

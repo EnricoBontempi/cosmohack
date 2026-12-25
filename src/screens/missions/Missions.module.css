@@ -1,16 +1,85 @@
+/* overflow-wrap: a nickname can be twenty letters without a space. */
 .missions {
-  overflow-x: hidden;
+  overflow-wrap: anywhere;
+  gap: 10px;
+  padding-top: 0;
+  padding-bottom: 12px;
 }
 
-.count {
-  font-size: 13px;
-  font-weight: 600;
+.explain {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 14px;
+  border-radius: var(--round);
+  background: var(--city-soft);
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.explain p {
+  min-width: 0;
+}
+
+.explain strong {
+  font-weight: 700;
+}
+
+.faces {
+  display: flex;
+  flex: none;
+}
+
+.faces > * {
+  width: 40px;
+  height: 40px;
+  border: 2.5px solid var(--sheet);
+  border-radius: 50%;
+  background: var(--city);
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.faces > :last-child {
+  margin-left: -12px;
+}
+
+.progress {
+  display: flex;
+  flex: none;
+  gap: 4px;
+}
+
+.past,
+.now,
+.todo {
+  flex: 1;
+  height: 5px;
+  border-radius: var(--pill);
+  background: var(--line);
+}
+
+.past {
+  background: var(--city);
+}
+
+.now {
+  background: var(--city-pop);
 }
 
 .still {
-  position: relative;
   flex: 1;
-  min-height: 320px;
+  min-height: 0;
+}
+
+.next {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--s1);
+  text-align: center;
 }
 
 .actions {
@@ -21,27 +90,50 @@
   gap: var(--s2);
 }
 
+.actions button {
+  min-height: 56px;
+}
+
+.waiting {
+  font-weight: 600;
+  text-align: center;
+}
+
 .note {
   display: flex;
   flex: 1;
   flex-direction: column;
+  align-items: stretch;
   justify-content: center;
-  align-items: center;
-  gap: var(--s3);
+  gap: var(--s4);
+  padding: 0 var(--s4);
   text-align: center;
+}
+
+.note .faces {
+  align-self: center;
+}
+
+.note .faces > * {
+  width: 84px;
+  height: 84px;
 }
 
 .locked {
   position: absolute;
-  right: var(--s4);
-  bottom: var(--s4);
-  padding: var(--s2) var(--s3);
-  border: 4px double var(--violet);
+  top: 24%;
+  left: 50%;
+  margin-left: -112px;
+  width: 224px;
+  padding: 12px 0;
+  border: 6px double currentColor;
+  border-radius: var(--round-s);
   background: var(--sheet);
-  color: var(--violet);
-  font-size: 24px;
-  font-stretch: 125%;
-  font-weight: 900;
+  box-shadow: var(--float);
+  color: var(--city);
+  font-family: var(--title);
+  font-size: 33px;
+  font-weight: 800;
   line-height: 1;
-  text-transform: uppercase;
+  text-align: center;
 }

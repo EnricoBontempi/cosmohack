@@ -23,7 +23,7 @@ export function StepPhotos({ value, onChange }: { value: PhotoItem[]; onChange: 
   return (
     <>
       <h2>Your photos</h2>
-      <p className="small">The first one is your card.</p>
+      <p className="muted">The first one is your card. Show your face, not a landscape.</p>
       <ul className={styles.grid}>
         {value.map((photo, index) => (
           <li key={photo.url} className={styles.cell}>

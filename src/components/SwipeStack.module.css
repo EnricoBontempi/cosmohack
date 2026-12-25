@@ -14,26 +14,26 @@
 
 .stamp {
   position: absolute;
-  top: var(--s6);
-  padding: var(--s1) var(--s3);
-  border: 4px double currentColor;
-  border-radius: var(--radius);
+  top: 56px;
+  padding: 6px 14px;
+  border: 5px solid currentColor;
+  border-radius: var(--round-s);
   background: var(--sheet);
-  font-size: 34px;
-  font-stretch: 125%;
-  font-weight: 900;
+  font-family: var(--title);
+  font-size: 32px;
+  font-weight: 800;
   line-height: 1;
   pointer-events: none;
 }
 
 .yes {
-  left: var(--s4);
-  color: var(--violet);
-  transform: rotate(-14deg);
+  left: var(--s5);
+  color: var(--city);
+  transform: rotate(-12deg);
 }
 
 .no {
-  right: var(--s4);
+  right: var(--s5);
   color: var(--ink);
   transform: rotate(10deg);
 }

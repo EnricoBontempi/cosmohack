@@ -16,8 +16,9 @@ import styles from "./Filters.module.css";
 
 export type FilterValues = Me["filters"];
 
-export const hasFilters = (f: FilterValues) =>
-  f.showMe !== "everyone" || f.showMeTo !== "everyone" || f.languages.length > 0 || f.topics.length > 0;
+/** Filters that only show inside the panel: who you see is always on the screen. */
+export const hasMoreFilters = (f: FilterValues) =>
+  f.showMeTo !== "everyone" || f.languages.length > 0 || f.topics.length > 0;
 
 const languages = LANGUAGES.map((code) => ({ key: code, label: languageName(code) })).sort((a, b) => a.label.localeCompare(b.label));
 
@@ -42,10 +43,10 @@ export function Filters({ token, role, value, onClose }: Props) {
   return (
     <Sheet title="Filters" onClose={onClose}>
       <h3>Show me</h3>
-      <Choice label="Show me" options={SHOW_OPTIONS} value={filters.showMe} onChange={(showMe) => set({ showMe: showMe as FilterValues["showMe"] })} />
-      <h3>Show me to</h3>
-      <Choice label="Show me to" options={SHOW_OPTIONS} value={filters.showMeTo} onChange={(showMeTo) => set({ showMeTo: showMeTo as FilterValues["showMeTo"] })} />
-      <p className="small">Filters work both ways. If you can't see them, they can't see you.</p>
+      <Choice label="Show me" options={SHOW_OPTIONS} value={filters.showMe} columns={2} onChange={(showMe) => set({ showMe: showMe as FilterValues["showMe"] })} />
+      <h3>Who can see me</h3>
+      <Choice label="Who can see me" options={SHOW_OPTIONS} value={filters.showMeTo} columns={2} onChange={(showMeTo) => set({ showMeTo: showMeTo as FilterValues["showMeTo"] })} />
+      <p className="small muted">Filters work both ways. If you can't see them, they can't see you.</p>
       <h3>Languages</h3>
       <div className={styles.chips}>
         {filters.languages.map((code) => (

@@ -9,9 +9,9 @@
 .photo {
   width: 160px;
   height: 160px;
-  border: var(--border);
-  border-radius: var(--radius);
-  background: var(--sheet);
+  border: 4px solid var(--sheet);
+  border-radius: var(--round);
+  box-shadow: var(--lift);
   object-fit: cover;
 }
 
@@ -20,13 +20,13 @@
   align-items: center;
   gap: var(--s2);
   min-height: var(--touch);
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .check input {
   width: 22px;
   height: 22px;
-  accent-color: var(--violet);
+  accent-color: var(--city);
 }
 
 .add {
@@ -34,14 +34,22 @@
   align-items: center;
   gap: var(--s2);
   min-height: var(--touch);
-  padding: 0 var(--s3);
-  border: var(--border);
-  border-radius: var(--radius);
-  background: var(--sheet);
-  font-weight: 800;
+  padding: 0 18px;
+  border: 1.5px dashed currentColor;
+  border-radius: var(--pill);
+  font-weight: 600;
   cursor: pointer;
 }
 
 .add:focus-within {
-  outline: 3px solid var(--violet);
+  outline: 3px solid var(--city-pop);
+}
+
+/* It also sits on the city colour. */
+.box .remove {
+  color: inherit;
+}
+
+.box .note {
+  opacity: .85;
 }

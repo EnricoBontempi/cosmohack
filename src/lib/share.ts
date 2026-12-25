@@ -1,7 +1,7 @@
 import type { Me } from "./session";
 
 /** The link in the QR. In a demo it also invites into the same world, with the other role. */
-export function cityLink(me: Me): string {
+export function inviteLink(me: Me): string {
   const url = new URL("/", window.location.origin);
   url.searchParams.set("city", me.stay.cityId);
   if (me.worldId) {

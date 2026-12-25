@@ -1,9 +1,17 @@
 .banner {
+  display: flex;
   flex: none;
-  min-height: var(--touch);
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
   border: 0;
-  border-bottom: var(--border);
-  background: var(--sun);
-  font-size: 13px;
-  font-weight: 800;
+  background: var(--ink);
+  color: var(--sheet);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.banner svg {
+  color: var(--city-pop);
 }

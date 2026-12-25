@@ -1,4 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
+import { CITIES } from "../../shared/catalog";
+import { DEMO_BOTS } from "../../shared/demoPeople";
 import { enterDemo, lockMission, matchInDemo, sayYes, topName } from "./demo.helpers";
 import { shoot } from "./screens";
 
@@ -7,12 +9,12 @@ for (const role of ["New here", "Local"] as const) {
     await enterDemo(page, role);
     await expect(page.getByRole("button", { name: "Demo: simulated people" })).toBeVisible();
     await page.reload();
-    await expect(page.getByRole("heading", { name: "Discover" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /^(Locals|New) in / })).toBeVisible();
     await shoot(page, "shell");
     await page.getByRole("button", { name: "Demo: simulated people" }).click();
     await shoot(page, "demo-panel");
     await page.getByRole("button", { name: "Exit demo" }).click();
-    await expect(page.getByRole("button", { name: "Start" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Create my profile" })).toBeVisible();
   });
 }
 
@@ -57,7 +59,7 @@ test("the second yes is a match, shown once and listed", async ({ page }) => {
   await page.getByRole("button", { name: "Keep swiping" }).click();
 
   await page.reload();
-  await expect(page.getByRole("heading", { name: "Discover" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^(Locals|New) in / })).toBeVisible();
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.getByRole("link", { name: "Matches" }).click();
   await expect(page.getByRole("link", { name: new RegExp(second) })).toBeVisible();
@@ -76,7 +78,7 @@ test("a quick reply gets an answer, and the field stays visible with a keyboard 
   await lockMission(page);
   await page.getByRole("button", { name: "Open chat" }).click();
   await page.getByRole("button", { name: "Today?" }).click();
-  await expect(page.getByRole("log")).toContainText("Today works. 6pm, by the tram stop?");
+  await expect(page.getByRole("log")).toContainText("Today works. 6pm, outside the metro?");
   await shoot(page, "chat");
 
   await page.setViewportSize({ width: 360, height: 360 });
@@ -100,7 +102,7 @@ test("Done! gives a stamp and a passport with three", async ({ page }) => {
   await page.getByRole("button", { name: "Made me laugh" }).click();
   await expect(page.getByText("Leave one compliment?")).toHaveCount(0);
   await page.getByRole("button", { name: "See passport" }).click();
-  await expect(page.getByText("3 of 14")).toBeVisible();
+  await expect(page.getByText("3 of 32 stamps")).toBeVisible();
   await expect(page.getByRole("main")).not.toContainText(/Guide|people/);
   await shoot(page, "passport-new");
 });
@@ -113,24 +115,74 @@ test("a Local reaches Go-to guide", async ({ page }) => {
   await shoot(page, "passport-local");
 });
 
-test("filters: only women, then nobody and a count of who is hidden", async ({ page }) => {
+const milanLocals = DEMO_BOTS.filter((bot) => bot.cityId === "milan" && bot.role === "local");
+
+/** Says no to the top card and returns who it was. */
+async function sayNo(page: Page): Promise<string> {
+  const name = (await topName(page).getAttribute("aria-label"))!;
+  await page.getByRole("button", { name: "Not today" }).click();
+  await expect(page.locator(`[data-top] article[aria-label="${name}"]`)).toHaveCount(0);
+  return name;
+}
+
+for (const [option, gender] of [["Women", "woman"], ["Men", "man"], ["Non-binary", "nonbinary"]] as const) {
+  test(`${option}: only them, and at the end one tap shows everyone`, async ({ page }) => {
+    const wanted = milanLocals.filter((bot) => bot.gender === gender).map((bot) => bot.nickname);
+    expect(wanted.length).toBeGreaterThanOrEqual(3);
+    await enterDemo(page, "New here");
+    await page.getByRole("group", { name: "Who you see" }).getByRole("button", { name: option, exact: true }).click();
+    await expect(async () => expect(wanted).toContain(await topName(page).getAttribute("aria-label", { timeout: 1000 }))).toPass();
+    await shoot(page, `only-${gender}`);
+
+    const seen: string[] = [];
+    while (seen.length < wanted.length) seen.push(await sayNo(page));
+    expect(seen.sort()).toEqual(wanted.sort());
+    await expect(page.getByRole("heading", { name: "No one else with these filters" })).toBeVisible();
+    await expect(page.getByText(`${milanLocals.length - wanted.length} people hidden by your filters.`)).toBeVisible();
+    await shoot(page, "no-more-cards");
+    await page.getByRole("button", { name: "Show everyone" }).click();
+    await expect(topName(page)).toBeVisible();
+    expect(wanted).not.toContain(await topName(page).getAttribute("aria-label"));
+  });
+}
+
+test("the filter panel narrows by language and says that it is on", async ({ page }) => {
   await enterDemo(page, "New here");
   await page.getByRole("button", { name: "Filters" }).click();
-  await page.getByRole("group", { name: "Show me", exact: true }).getByRole("button", { name: "Women" }).click();
+  await page.getByLabel("Add a language").fill("Ital");
+  await page.getByRole("button", { name: "Italian" }).click();
   await shoot(page, "filters");
   await page.getByRole("button", { name: "Apply" }).click();
-  await expect(page.getByRole("img", { name: "Filters are on" })).toBeVisible();
+  await expect(page.getByRole("img", { name: "More filters are on" })).toBeVisible();
+  await expect(topName(page)).toBeVisible();
+});
 
-  const women = ["Giulia", "Chiara", "Ilaria"];
-  for (let seen = 0; seen < women.length; seen++) {
-    const name = (await topName(page).getAttribute("aria-label"))!;
-    expect(women).toContain(name);
-    await page.getByRole("button", { name: "Not today" }).click();
-    await expect(page.locator(`[data-top] article[aria-label="${name}"]`)).toHaveCount(0);
+test("the end of the cards is not the end: skipped people come back", async ({ page }) => {
+  await enterDemo(page, "New here");
+  for (let count = 0; count < milanLocals.length; count++) await sayNo(page);
+  await expect(page.getByRole("heading", { name: "You've seen everyone in Milan" })).toBeVisible();
+  await shoot(page, "seen-everyone");
+  await page.getByRole("button", { name: `Look again at ${milanLocals.length} people you skipped` }).click();
+  await expect(topName(page)).toBeVisible();
+  await sayNo(page);
+  await expect(topName(page)).toBeVisible();
+});
+
+test("the demo runs in every city, with its own people and missions", async ({ page }) => {
+  for (const city of CITIES) {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Try the demo" }).click();
+    await page.getByRole("group", { name: "City" }).getByRole("button", { name: city.name }).click();
+    await page.getByRole("button", { name: "New here", exact: true }).click();
+    await expect(page.getByRole("heading", { name: `Locals in ${city.name}` })).toBeVisible();
+    await expect(topName(page)).toContainText(city.name);
+    await shoot(page, `city-${city.key}`);
+    await page.getByRole("link", { name: "Passport" }).click();
+    await expect(page.getByRole("heading", { name: `Only in ${city.name}` })).toBeVisible();
+    await expect(page.getByText("2 of 32 stamps")).toBeVisible();
+    await shoot(page, `passport-${city.key}`);
+    await page.getByRole("button", { name: "Demo: simulated people" }).click();
+    await page.getByRole("button", { name: "Exit demo" }).click();
+    await expect(page.getByRole("button", { name: "Create my profile" })).toBeVisible();
   }
-  await expect(page.getByRole("heading", { name: "That's everyone for today" })).toBeVisible();
-  await expect(page.getByText("5 more if you widen your filters.")).toBeVisible();
-  await shoot(page, "no-more-cards");
-  await page.getByRole("button", { name: "Open filters" }).click();
-  await expect(page.getByRole("dialog", { name: "Filters" })).toBeVisible();
 });

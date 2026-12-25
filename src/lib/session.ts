@@ -1,7 +1,7 @@
 import { useMutation, useQuery } from "convex/react";
 import type { FunctionReturnType } from "convex/server";
 import { useSyncExternalStore } from "react";
-import type { Role } from "../../shared/catalog";
+import type { CityId, Role } from "../../shared/catalog";
 import { api } from "../../convex/_generated/api";
 
 export type Mode = "real" | "demo";
@@ -57,11 +57,14 @@ export function useSession() {
   // undefined means "still loading": nobody should be redirected yet.
   const me = token ? found : null;
 
-  async function startDemo(role: Role, worldId?: string) {
+  /** A phone that was already in a demo leaves nobody behind in the old one. */
+  async function startDemo(role: Role, where: { cityId?: CityId; worldId?: string } = {}) {
     const demoToken = newToken();
-    await startOnServer({ token: demoToken, role, worldId });
+    await startOnServer({ token: demoToken, role, ...where });
+    const oldToken = localStorage.getItem(TOKEN_KEYS.demo);
     localStorage.setItem(TOKEN_KEYS.demo, demoToken);
     setMode("demo");
+    if (oldToken) void deleteMe({ token: oldToken }).catch(() => undefined); // It may be gone already.
   }
 
   function exitDemo() {
@@ -70,9 +73,7 @@ export function useSession() {
   }
 
   async function resetDemo() {
-    if (!me) return;
-    await deleteMe({ token: token! });
-    await startDemo(me.stay.role);
+    if (me) await startDemo(me.stay.role, { cityId: me.stay.cityId });
   }
 
   async function deleteEverything() {

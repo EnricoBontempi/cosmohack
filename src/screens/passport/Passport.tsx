@@ -1,13 +1,15 @@
 import { useQuery } from "convex/react";
+import { Share2 } from "lucide-react";
 import { useState } from "react";
 import { api } from "../../../convex/_generated/api";
 import { cityById, type CityId } from "../../../shared/catalog";
-import { Button } from "../../components/Button";
+import { missionsIn } from "../../../shared/missions";
 import { Chip } from "../../components/Chip";
 import { TabBar } from "../../components/TabBar";
 import { TopBar } from "../../components/TopBar";
 import { useSession } from "../../lib/session";
 import { shareImage } from "../../lib/share";
+import { cityTheme } from "../../lib/theme";
 import { GuidePanel } from "./GuidePanel";
 import styles from "./Passport.module.css";
 import { drawPassport } from "./shareImage";
@@ -31,7 +33,7 @@ export function Passport() {
   return (
     <>
       <TopBar title="Passport" />
-      <main className="screen">
+      <main className="screen" style={cityTheme(passport?.cityId)}>
         {passport && passport.cities.length > 1 && (
           <div className={styles.cities}>
             {passport.cities.map((city) => (
@@ -41,16 +43,33 @@ export function Passport() {
             ))}
           </div>
         )}
-        {passport?.role === "new" && <StampBook cityId={passport.cityId} stamps={passport.stamps} />}
-        {passport?.role === "local" && <GuidePanel guidedCount={passport.guidedCount} countries={passport.countries} compliments={passport.topCompliments} />}
         {passport && (
-          <Button variant="light" onClick={share}>
-            Share
-          </Button>
+          <header className={styles.cover}>
+            <img src={`/cities/${passport.cityId}.webp`} alt="" />
+            <div className={styles.text}>
+              <p>{passport.role === "new" ? "Passport" : "Local in"}</p>
+              <h2>{cityById(passport.cityId)?.name}</h2>
+              {passport.role === "new" && <Progress done={passport.stamps.length} total={missionsIn(passport.cityId).length} />}
+            </div>
+            <button type="button" className={styles.share} aria-label="Share" onClick={share}>
+              <Share2 size={21} aria-hidden />
+            </button>
+          </header>
         )}
         {error && <p className="error" role="alert">{error}</p>}
+        {passport?.role === "new" && <StampBook cityId={passport.cityId} stamps={passport.stamps} />}
+        {passport?.role === "local" && <GuidePanel guidedCount={passport.guidedCount} countries={passport.countries} compliments={passport.topCompliments} />}
       </main>
       <TabBar />
+    </>
+  );
+}
+
+function Progress({ done, total }: { done: number; total: number }) {
+  return (
+    <>
+      <p className={styles.count}>{`${done} of ${total} stamps`}</p>
+      <progress className={styles.bar} max={total} value={done} aria-label="Stamps" />
     </>
   );
 }

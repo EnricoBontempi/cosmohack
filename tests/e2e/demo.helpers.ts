@@ -7,7 +7,7 @@ export async function enterDemo(page: Page, role: "New here" | "Local") {
   await page.getByRole("button", { name: "Try the demo" }).click();
   await shoot(page, "demo-choice");
   await page.getByRole("button", { name: role, exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Discover" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^(Locals|New) in / })).toBeVisible();
 }
 
 /** The card that is on top. Its accessible name is the nickname or the mission. */
@@ -30,7 +30,7 @@ export async function matchInDemo(page: Page, role: "New here" | "Local") {
 
 /** Says yes to missions until one locks. Returns how many taps it took. */
 export async function lockMission(page: Page): Promise<number> {
-  const locked = page.getByText("Mission locked.");
+  const locked = page.getByText("It's a plan!");
   let taps = 0;
   await shoot(page, "missions");
   await expect(async () => {

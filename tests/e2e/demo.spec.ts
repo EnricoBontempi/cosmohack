@@ -28,7 +28,7 @@ for (const role of ["New here", "Local"] as const) {
     await expect(page.getByRole("heading", { name: "Stamped!" })).toBeVisible();
     const tapsToStamp = taps;
     await tap(button("See passport"));
-    await expect(page.getByRole("main")).toContainText(role === "New here" ? "3 of 14" : "Go-to guide");
+    await expect(page.getByRole("main")).toContainText(role === "New here" ? "3 of 32 stamps" : "Go-to guide");
 
     console.log(`${role}: ${tapsToStamp} taps to the stamp, ${Math.round((Date.now() - started) / 1000)} s`);
     expect(tapsToStamp).toBeLessThanOrEqual(MAX_TAPS);
@@ -45,7 +45,7 @@ async function sayYes(page: Page, tap: Tap) {
 }
 
 async function lockMission(page: Page, tap: Tap) {
-  const locked = page.getByText("Mission locked.");
+  const locked = page.getByText("It's a plan!");
   await expect(async () => {
     if (!(await locked.isVisible())) await tap(page.getByRole("button", { name: "I'm in" }));
     await expect(locked).toBeVisible({ timeout: 1000 });
@@ -82,7 +82,7 @@ test("becomes a Local at home, then comes back to the same two stamps", async ({
   await page.getByRole("group", { name: "City", exact: true }).getByRole("button", { name: "Milan" }).click();
   await button("Save").click();
   await page.getByRole("link", { name: "Passport" }).click();
-  await expect(page.getByText("2 of 14")).toBeVisible();
+  await expect(page.getByText("2 of 32 stamps")).toBeVisible();
 });
 
 test("reminds about safety once, and a missing stamp leads to someone who offers it", async ({ page }) => {

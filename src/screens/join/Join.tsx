@@ -8,6 +8,7 @@ import { validatePrompts } from "../../../shared/validate";
 import { Button } from "../../components/Button";
 import { errorText } from "../../lib/errors";
 import { ensureRealToken } from "../../lib/session";
+import { cityTheme } from "../../lib/theme";
 import { uploadInBackground, type PhotoItem } from "../../lib/upload";
 import { cityError, emptyDraft, stayData, youError, type Draft } from "./draft";
 import styles from "./Join.module.css";
@@ -60,7 +61,7 @@ export function Join() {
   }
 
   return (
-    <>
+    <div className={styles.join} style={cityTheme(draft.city.cityId)}>
       <header className={styles.header}>
         <button type="button" className={styles.back} aria-label="Back" onClick={() => (step === 0 ? navigate("/") : set({ step: step - 1 }))}>
           <ArrowLeft aria-hidden />
@@ -96,6 +97,6 @@ export function Join() {
           </Button>
         )}
       </footer>
-    </>
+    </div>
   );
 }

@@ -4,13 +4,13 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--s2);
-  padding: var(--s2);
-  border: var(--border);
-  border-radius: var(--radius);
-  background: var(--sun);
-  font-weight: 800;
+  padding: 10px 10px 10px 16px;
+  border-radius: var(--round);
+  background: var(--city-pop);
+  color: var(--ink);
+  font-weight: 600;
 }
 
-.banner button {
-  flex: none;
+.banner > button {
+  min-height: var(--touch);
 }

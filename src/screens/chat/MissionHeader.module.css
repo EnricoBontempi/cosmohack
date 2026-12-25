@@ -2,27 +2,96 @@
   display: flex;
   flex: none;
   flex-direction: column;
-  gap: var(--s2);
-  padding: var(--s2) var(--margin);
-  border-top: var(--border);
-  border-bottom: var(--border);
+  gap: 10px;
+  margin: 0 var(--margin);
+  padding: 12px;
+  border-radius: var(--round);
   background: var(--sheet);
+  box-shadow: var(--lift);
+}
+
+.mission {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.photo {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  background: var(--city-soft);
+  object-fit: cover;
+  object-position: 50% 30%;
 }
 
 .title {
+  font-size: 18px;
+}
+
+.how {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.steps {
+  display: grid;
+  counter-reset: step;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: var(--s1);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.steps li {
   display: flex;
   align-items: center;
-  gap: var(--s2);
-  font-size: 20px;
+  gap: 6px;
+}
+
+.steps li::before {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--city-pop);
+  content: counter(step);
+  counter-increment: step;
+  font-size: 12.5px;
+  font-weight: 700;
 }
 
 .actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto;
   gap: var(--s2);
 }
 
 .actions button {
   min-height: var(--touch);
+}
+
+.waiting {
+  font-weight: 600;
+}
+
+/* With the keyboard up there is only room for the mission and its button. */
+@media (max-height: 480px) {
+  .how,
+  .steps,
+  .header > p {
+    display: none;
+  }
+
+  .photo {
+    width: 40px;
+    height: 40px;
+  }
 }

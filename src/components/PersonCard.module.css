@@ -6,9 +6,10 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border: var(--border);
-  border-radius: var(--radius);
-  background: var(--sheet);
+  border-radius: var(--round-l);
+  background: var(--ink);
+  box-shadow: var(--lift);
+  color: var(--sheet);
 }
 
 .photoArea {
@@ -20,109 +21,154 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 20%;
+  object-position: 50% 15%;
   pointer-events: none;
 }
 
 .dashes {
   position: absolute;
-  top: var(--s2);
-  right: var(--s2);
-  left: var(--s2);
+  top: 10px;
+  right: 18px;
+  left: 18px;
   display: flex;
-  gap: var(--s1);
+  gap: 5px;
 }
 
 .dash,
 .dashOn {
   flex: 1;
-  height: 5px;
-  border: 1px solid var(--ink);
-  background: var(--sheet);
+  height: 4px;
+  border-radius: var(--pill);
+  background: rgb(255 255 255 / .45);
 }
 
 .dashOn {
-  background: var(--sun);
+  background: var(--sheet);
 }
 
+/* The text sits on the photo: the shade keeps it readable on any picture. */
 .info {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 72px 18px 18px;
+  background: linear-gradient(to top, rgb(26 21 35 / .94) 0%, rgb(26 21 35 / .82) 55%, rgb(26 21 35 / 0) 100%);
   pointer-events: none;
 }
 
 .label {
-  display: block;
-  max-width: calc(100% - var(--s4));
-  margin: 0 0 calc(-1 * var(--s1)) var(--s2);
-  padding: var(--s2) var(--s3);
-  border: var(--border);
-  background: var(--sheet);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s2);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
   text-align: left;
-  transform: rotate(-1.5deg);
   pointer-events: auto;
 }
 
-.label:disabled {
-  color: var(--ink);
+.label > span:first-child {
+  min-width: 0;
 }
 
 .name {
   display: block;
   overflow-wrap: anywhere;
-  font-size: 40px;
-  font-stretch: 75%;
-  font-weight: 800;
-  line-height: 1;
+  font-family: var(--title);
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  line-height: 1.02;
 }
 
 .from {
   display: block;
-  font-size: 13px;
-  font-weight: 600;
+  margin-top: 3px;
+  font-size: 14.5px;
+  font-weight: 500;
+}
+
+.more {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / .2);
 }
 
 .prompt {
-  padding: var(--s3) var(--s3) var(--s2);
-  background: var(--ink);
-  color: var(--sheet);
   overflow-wrap: anywhere;
 }
 
 .promptStart {
   display: block;
-  font-size: 13px;
-  font-weight: 600;
+  color: rgb(255 255 255 / .8);
+  font-size: 13.5px;
 }
 
 .answer {
   display: block;
+  font-size: 17px;
+  font-weight: 600;
   line-height: 1.25;
 }
 
 .topics {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--s1);
-  padding: var(--s2);
-  border-top: var(--border);
-  background: var(--sheet);
-  list-style: none;
+  gap: 6px;
 }
 
 .topic {
   display: flex;
   align-items: center;
-  gap: var(--s1);
-  padding: 2px var(--s2);
-  border: var(--border);
-  font-size: 13px;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: var(--pill);
+  background: rgb(255 255 255 / .18);
+  font-size: 13.5px;
   font-weight: 600;
 }
 
 .level {
-  padding: var(--s1) var(--s3);
-  border-top: var(--border);
-  background: var(--sun);
+  position: absolute;
+  top: 24px;
+  left: 14px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: var(--pill);
+  background: var(--city-pop);
+  color: var(--ink);
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+/* Short phones: the face matters more than the padding. */
+@media (max-height: 700px) {
+  .info {
+    gap: 7px;
+    padding: 48px 14px 14px;
+  }
+
+  .name {
+    font-size: 28px;
+  }
+
+  .answer {
+    font-size: 15.5px;
+  }
+
+  .topic {
+    gap: 4px;
+    padding: 3px 8px;
+    font-size: 12.5px;
+  }
 }

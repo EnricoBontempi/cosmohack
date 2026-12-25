@@ -1,10 +1,48 @@
 .card {
   flex: none;
-  height: min(520px, 70vh);
+  width: min(100%, 320px);
+  height: min(440px, 62vh);
+  margin: 0 auto;
+}
+
+.rows {
+  flex: none;
+  overflow: hidden;
+  border-radius: var(--round);
+  background: var(--sheet);
+  box-shadow: var(--lift);
+}
+
+.rows li + li {
+  border-top: 1px solid var(--line);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 54px;
+  padding: 0 var(--s4);
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-align: left;
+}
+
+.row svg:first-child {
+  color: var(--city);
+}
+
+.row svg:last-child {
+  color: var(--muted);
 }
 
 .footer {
-  padding: var(--s2) var(--margin) var(--s3);
+  padding: 10px var(--margin) var(--s4);
+  background: var(--sheet);
+  box-shadow: 0 -1px 0 var(--line);
 }
 
 .footer button {

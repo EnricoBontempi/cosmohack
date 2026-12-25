@@ -3,7 +3,7 @@
   flex: none;
   grid-template-columns: repeat(3, 1fr);
   background: var(--sheet);
-  border-top: var(--border);
+  box-shadow: 0 -1px 0 var(--line);
 }
 
 .tab {
@@ -11,29 +11,37 @@
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  min-height: var(--button);
-  padding: var(--s1) 0 var(--s2);
-  border-top: 4px solid transparent;
-  font-size: 13px;
+  min-height: 58px;
+  padding: 6px 0 var(--s2);
+  color: var(--muted);
+  font-size: 12.5px;
   font-weight: 600;
   text-decoration: none;
-}
-
-.tab[aria-current="page"] {
-  border-top-color: var(--ink);
 }
 
 .icon {
   position: relative;
   display: flex;
+  padding: 3px 18px;
+  border-radius: var(--pill);
+}
+
+.tab[aria-current="page"] {
+  color: var(--ink);
+}
+
+.tab[aria-current="page"] .icon {
+  background: var(--city);
+  color: var(--sheet);
 }
 
 .dot {
   position: absolute;
-  top: -3px;
-  right: -7px;
-  width: 10px;
-  height: 10px;
+  top: 0;
+  right: 12px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--sheet);
   border-radius: 50%;
   background: var(--red);
 }

@@ -3,13 +3,13 @@
   align-items: center;
   gap: var(--s2);
   min-height: var(--touch);
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .check input {
   width: 24px;
   height: 24px;
-  accent-color: var(--violet);
+  accent-color: var(--city);
 }
 
 .languages {

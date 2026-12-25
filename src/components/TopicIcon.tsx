@@ -1,13 +1,20 @@
 import {
-  Beer, BookOpen, Coffee, Compass, CookingPot, Dumbbell, EyeOff, FileText, House, Landmark, Languages, Library,
-  MapPin, MessageCircle, Moon, Mountain, PartyPopper, Sandwich, Smartphone, TramFront, Utensils, Volleyball,
+  Armchair, Beer, Bike, BookOpen, CircleDot, Clapperboard, Coffee, Compass, CookingPot, Croissant, Dices, Drumstick,
+  Dumbbell, EyeOff, FileText, Fish, Flame, Footprints, Goal, GraduationCap, Guitar, House, IdCard, KeyRound, Lamp,
+  Landmark, Languages, Library, MapPin, Martini, Megaphone, MessageCircle, MicVocal, Moon, Mountain, Palette,
+  PartyPopper, Pizza, Sailboat, Sandwich, Ship, ShoppingBasket, Smartphone, Stamp, Store, Sunset, Tag, TrainFront,
+  TrainTrack, TramFront, Trees, Utensils, UtensilsCrossed, Volleyball, Waves, Wind, Wine,
 } from "lucide-react";
-import { MISSIONS, TOPICS } from "../../shared/catalog";
+import { TOPICS } from "../../shared/catalog";
+import { missionByKey } from "../../shared/missions";
 import styles from "./TopicIcon.module.css";
 
 const ICONS = {
-  Beer, BookOpen, Coffee, Compass, CookingPot, Dumbbell, EyeOff, FileText, House, Landmark, Languages, Library,
-  MapPin, MessageCircle, Moon, Mountain, PartyPopper, Sandwich, Smartphone, TramFront, Utensils, Volleyball,
+  Armchair, Beer, Bike, BookOpen, CircleDot, Clapperboard, Coffee, Compass, CookingPot, Croissant, Dices, Drumstick,
+  Dumbbell, EyeOff, FileText, Fish, Flame, Footprints, Goal, GraduationCap, Guitar, House, IdCard, KeyRound, Lamp,
+  Landmark, Languages, Library, MapPin, Martini, Megaphone, MessageCircle, MicVocal, Moon, Mountain, Palette,
+  PartyPopper, Pizza, Sailboat, Sandwich, Ship, ShoppingBasket, Smartphone, Stamp, Store, Sunset, Tag, TrainFront,
+  TrainTrack, TramFront, Trees, Utensils, UtensilsCrossed, Volleyball, Waves, Wind, Wine,
 };
 
 export function TopicIcon({ topic, size = 16 }: { topic: string; size?: number }) {
@@ -18,7 +25,7 @@ export function TopicIcon({ topic, size = 16 }: { topic: string; size?: number }
 }
 
 export function MissionIcon({ mission, size = 16 }: { mission: string; size?: number }) {
-  const found = MISSIONS.find((m) => m.key === mission);
+  const found = missionByKey(mission);
   if (!found) return null;
   const Icon = ICONS[found.icon];
   return <Icon className={styles.icon} size={size} aria-hidden />;

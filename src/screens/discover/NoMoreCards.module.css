@@ -2,9 +2,32 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  justify-content: center;
-  gap: var(--s3);
+  align-items: stretch;
+  justify-content: safe center;
+  gap: 10px;
   min-height: 0;
+  padding: var(--s4);
   overflow-y: auto;
+  border-radius: var(--round-l);
+  background: var(--sheet);
+  box-shadow: var(--lift);
   text-align: center;
+}
+
+.photo {
+  flex: 1 1 60px;
+  width: 100%;
+  min-height: 60px;
+  max-height: 380px;
+  margin-bottom: var(--s1);
+  border-radius: var(--round);
+  object-fit: cover;
+  object-position: 50% 65%;
+}
+
+/* Short phones: only the buttons. */
+@media (max-height: 700px) {
+  .photo {
+    display: none;
+  }
 }

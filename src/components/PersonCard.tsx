@@ -1,3 +1,4 @@
+import { Award, ChevronUp } from "lucide-react";
 import { useState, type MouseEvent } from "react";
 import { PROMPTS, topicLabel } from "../../shared/catalog";
 import { guideLine, headline } from "../../shared/format";
@@ -35,10 +36,23 @@ export function PersonCard({ card, onOpen }: { card: Card; onOpen?: () => void }
           </div>
         )}
       </div>
+      {card.guidedCount !== null && (
+        <p className={styles.level}>
+          <Award size={15} aria-hidden />
+          {guideLine(card.guidedCount)}
+        </p>
+      )}
       <div className={styles.info}>
         <button type="button" className={styles.label} onClick={onOpen} disabled={!onOpen}>
-          <span className={styles.name}>{card.nickname}</span>
-          <span className={styles.from}>{headline(card)}</span>
+          <span>
+            <span className={styles.name}>{card.nickname}</span>
+            <span className={styles.from}>{headline(card)}</span>
+          </span>
+          {onOpen && (
+            <span className={styles.more}>
+              <ChevronUp size={22} aria-hidden />
+            </span>
+          )}
         </button>
         <p className={styles.prompt}>
           <span className={styles.promptStart}>{promptStart(card.prompt.key)}</span>
@@ -52,7 +66,6 @@ export function PersonCard({ card, onOpen }: { card: Card; onOpen?: () => void }
             </li>
           ))}
         </ul>
-        {card.guidedCount !== null && <p className={styles.level}>{guideLine(card.guidedCount)}</p>}
       </div>
     </article>
   );

@@ -11,7 +11,7 @@ test.describe("with reduced motion", () => {
     await page.getByRole("button", { name: "Open chat" }).click();
     await page.getByRole("button", { name: "Done!" }).click();
     await page.getByRole("button", { name: "See passport" }).click();
-    await expect(page.getByText("3 of 14")).toBeVisible();
+    await expect(page.getByText("3 of 32 stamps")).toBeVisible();
   });
 });
 
@@ -41,9 +41,10 @@ test("the demo works with the keyboard only, up to a locked mission", async ({ p
   }
   await press("Pick a mission");
   await expect(async () => {
-    if (!(await page.getByText("Mission locked.").isVisible())) await page.keyboard.press("ArrowRight");
-    await expect(page.getByText("Mission locked.")).toBeVisible({ timeout: 1000 });
+    if (!(await page.getByText("It's a plan!").isVisible())) await page.keyboard.press("ArrowRight");
+    await expect(page.getByText("It's a plan!")).toBeVisible({ timeout: 1000 });
   }).toPass();
+  await expect(page.getByRole("dialog", { name: "Meet in public. Tell a friend." })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
@@ -116,7 +117,7 @@ test("the longest name also fits where the other person reads it", async ({ brow
   await first.getByRole("button", { name: "Demo: simulated people" }).click();
   await first.getByRole("button", { name: "Bring a second phone" }).click();
   await first.getByRole("button", { name: "Share link" }).click();
-  await expect(first.getByRole("status").filter({ hasText: "Link copied" })).toBeVisible();
+  await expect(first.getByText("Link copied")).toBeVisible();
   await second.goto(await first.evaluate(() => navigator.clipboard.readText()));
   await second.getByRole("button", { name: "Join the demo as a Local" }).click();
 

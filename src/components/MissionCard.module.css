@@ -1,37 +1,85 @@
 .card {
   position: relative;
-  width: 100%;
-  height: 100%;
-}
-
-/* The left edge is perforated, like a ticket torn off a roll. */
-.ticket {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  gap: var(--s4);
+  justify-content: space-between;
   width: 100%;
   height: 100%;
-  padding: var(--s5) var(--s4) var(--s5) var(--s5);
   overflow: hidden;
-  border: var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--round-l);
+  background: var(--ink);
+  box-shadow: var(--lift);
+  color: var(--sheet);
+}
+
+.photo {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  pointer-events: none;
+}
+
+.tags {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 14px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.topic,
+.only {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: var(--pill);
   background: var(--sheet);
-  mask: radial-gradient(circle at 0 50%, transparent 5px, #000 6px) 0 0 / 100% 20px;
+  color: var(--ink);
+}
+
+.only {
+  background: var(--city-pop);
+}
+
+.info {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: 72px 18px 18px;
+  background: linear-gradient(to top, rgb(26 21 35 / .95) 0%, rgb(26 21 35 / .84) 60%, rgb(26 21 35 / 0) 100%);
 }
 
 .title {
-  font-size: 44px;
-  line-height: 1;
+  font-size: 29px;
+  line-height: 1.05;
 }
 
-.topic {
+.facts {
   display: flex;
   align-items: center;
-  gap: var(--s1);
-  padding: var(--s1) var(--s2);
-  border: var(--border);
-  font-size: 13px;
+  gap: 5px;
+  font-size: 14.5px;
   font-weight: 600;
+}
+
+.facts span:not(:last-child) {
+  margin-right: 10px;
+}
+
+@media (max-height: 700px) {
+  .info {
+    gap: 6px;
+    padding: 48px 14px 14px;
+    font-size: 15px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
 }

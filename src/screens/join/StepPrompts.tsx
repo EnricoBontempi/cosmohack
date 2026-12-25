@@ -12,6 +12,7 @@ export function StepPrompts({ value, onChange }: { value: PromptAnswer[]; onChan
 
   return (
     <>
+      <h2>Finish two sentences</h2>
       {value.map((prompt, index) => (
         <div key={index} className={styles.prompt}>
           <Field label={`Sentence ${index + 1}`}>
@@ -41,7 +42,7 @@ export function TopicPicker({ role, value, onChange }: { role: string; value: st
   return (
     <>
       <h2>{title}</h2>
-      <p className="small">Pick one to three.</p>
+      <p className="muted">Pick one to three.</p>
       <div className={styles.topics} role="group" aria-label={title}>
         {TOPICS.map((topic) => (
           <Chip key={topic.key} selected={value.includes(topic.key)} disabled={!value.includes(topic.key) && value.length >= 3} onClick={() => toggle(topic.key)}>

@@ -32,12 +32,12 @@ export function MatchMoment() {
     setCurrentId(null);
   }
 
-  return <Celebration key={current.matchId} matchId={current.matchId} mine={me.photos[0]?.url} theirs={current.other.photoUrl} onClose={close} />;
+  return <Celebration key={current.matchId} matchId={current.matchId} mine={me.photos[0]?.url} theirs={current.other.photoUrl} name={current.other.nickname} onClose={close} />;
 }
 
-type Props = { matchId: string; mine?: string; theirs: string | null; onClose: () => void };
+type Props = { matchId: string; mine?: string; theirs: string | null; name: string; onClose: () => void };
 
-function Celebration({ matchId, mine, theirs, onClose }: Props) {
+function Celebration({ matchId, mine, theirs, name, onClose }: Props) {
   const reduced = useReducedMotion();
   const navigate = useNavigate();
   const seconds = (ms: number) => ms / 1000;
@@ -81,7 +81,6 @@ function Celebration({ matchId, mine, theirs, onClose }: Props) {
         )}
         <div className={styles.ticket}>
           <motion.img className={styles.half} src={mine} alt="" {...half(-1)} />
-          <div className={styles.perforation} />
           <motion.img className={styles.half} src={theirs ?? undefined} alt="" {...half(1)} />
         </div>
         <motion.h2
@@ -97,6 +96,10 @@ function Celebration({ matchId, mine, theirs, onClose }: Props) {
         >
           You picked each other.
         </motion.h2>
+        <motion.div className={styles.next} {...fade(MATCH.buttonsDelayMs)}>
+          <p className={styles.nextTitle}>Now find something to do together</p>
+          <p>{`You and ${name} each swipe the same missions. The first one you both like is your plan.`}</p>
+        </motion.div>
         <motion.div className={styles.buttons} {...fade(MATCH.buttonsDelayMs)}>
           <Button
             onClick={() => {

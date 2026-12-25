@@ -7,7 +7,7 @@ export type NewProfile = { city: "Milan" | "Madrid" | "Copenhagen"; role: "I jus
 /** Steps one and two, as a person would fill them in. */
 async function fillCityAndYou(page: Page, { city, role, nickname }: NewProfile) {
   await page.goto("/");
-  await page.getByRole("button", { name: "Start" }).click();
+  await page.getByRole("button", { name: "Create my profile" }).click();
   await page.getByRole("button", { name: city }).click();
   await page.getByLabel("Your university there").selectOption("Other");
   await page.getByRole("button", { name: role }).click();
@@ -52,15 +52,30 @@ export async function createProfile(page: Page, profile: NewProfile) {
   await page.getByRole("button", { name: "Food" }).click();
   await shoot(page, `join-prompts-${profile.nickname}`);
   await page.getByRole("button", { name: "Show me people" }).click();
-  await expect(page.getByRole("heading", { name: "Discover" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^(Locals|New) in / })).toBeVisible();
 }
 
 test("all four steps with a photo lead to the cards, and the photo loses its metadata", async ({ page }) => {
   await createProfile(page, { city: "Milan", role: "I know this place", nickname: "Carla" });
   // Nobody new here in the real Milan yet.
-  await expect(page.getByRole("heading", { name: "That's everyone for today" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "You're early in Milan" })).toBeVisible();
   await expect(page.getByText("Add a photo to start swiping.")).toBeHidden();
+  await shoot(page, "nobody-yet");
 
+  // An empty city is not a dead end: the invitation explains itself and the demo is one tap away.
+  await page.getByRole("button", { name: "Invite a friend" }).click();
+  await expect(page.getByRole("dialog")).toContainText("Ask a friend to scan this.");
+  await shoot(page, "invite-friend");
+  await page.getByRole("button", { name: "Close" }).click();
+  await page.getByRole("button", { name: "Try the demo" }).click();
+  await page.getByRole("button", { name: "Local", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "New in Milan" })).toBeVisible();
+  await expect(page.locator("[data-top] article")).toBeVisible();
+
+  // The real profile is still there afterwards.
+  await page.getByRole("button", { name: "Demo: simulated people" }).click();
+  await page.getByRole("button", { name: "Exit demo" }).click();
+  await expect(page.getByRole("heading", { name: "You're early in Milan" })).toBeVisible();
 });
 
 test("a prepared photo is a smaller JPEG without any metadata", async ({ page }) => {
@@ -92,10 +107,10 @@ test("a second phone joins the demo from the QR and they match", async ({ browse
 
   await first.getByRole("button", { name: "Demo: simulated people" }).click();
   await first.getByRole("button", { name: "Bring a second phone" }).click();
-  await expect(first.getByRole("img", { name: "QR code of the city link" })).toBeVisible();
+  await expect(first.getByRole("img", { name: "QR code of the invitation" })).toBeVisible();
   await shoot(first, "qr");
   await first.getByRole("button", { name: "Share link" }).click();
-  await expect(first.getByRole("status")).toHaveText("Link copied");
+  await expect(first.getByText("Link copied")).toBeVisible();
   const link = await first.evaluate(() => navigator.clipboard.readText());
 
   const second = await (await newPhone()).newPage();
@@ -122,16 +137,16 @@ test("an old invitation falls back to the normal way in", async ({ page }) => {
   await page.goto("/?city=madrid&demo=nothing&role=local");
   await page.getByRole("button", { name: "Join the demo as a Local" }).click();
   await expect(page.getByRole("alert")).toHaveText("This demo has ended. Start your own.");
-  await expect(page.getByRole("button", { name: "Start" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Create my profile" })).toBeVisible();
 });
 
 test("a city link leaves the demo for the real app", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Try the demo" }).click();
   await page.getByRole("button", { name: "New here", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Discover" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^(Locals|New) in / })).toBeVisible();
   await page.goto("/?city=copenhagen");
-  await expect(page.getByRole("button", { name: "Start" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Create my profile" })).toBeVisible();
 });
 
 test("two people in the real Copenhagen go from nothing to a stamp", async ({ browser }) => {
@@ -146,7 +161,7 @@ test("two people in the real Copenhagen go from nothing to a stamp", async ({ br
   for (const page of both) await page.getByRole("button", { name: "Pick a mission" }).click();
 
   // Whoever votes, the other sees it happen. Yes to everything until one locks.
-  const locked = newcomer.getByText("Mission locked.");
+  const locked = newcomer.getByText("It's a plan!");
   await expect(async () => {
     for (const page of both) {
       const yes = page.getByRole("button", { name: "I'm in" });
@@ -168,7 +183,7 @@ test("two people in the real Copenhagen go from nothing to a stamp", async ({ br
   for (const page of both) await expect(page.getByRole("heading", { name: "Stamped!" })).toBeVisible();
   await expect(local.getByRole("dialog")).toContainText("You showed 1 person around");
   await newcomer.getByRole("button", { name: "See passport" }).click();
-  await expect(newcomer.getByText("1 of 14")).toBeVisible();
+  await expect(newcomer.getByText("1 of 32 stamps")).toBeVisible();
 
   await newcomer.context().close();
   await local.context().close();
@@ -182,7 +197,7 @@ async function matchTwoPhones(first: Page, second: Page) {
   await first.getByRole("button", { name: "Demo: simulated people" }).click();
   await first.getByRole("button", { name: "Bring a second phone" }).click();
   await first.getByRole("button", { name: "Share link" }).click();
-  await expect(first.getByRole("status")).toHaveText("Link copied");
+  await expect(first.getByText("Link copied")).toBeVisible();
   await second.goto(await first.evaluate(() => navigator.clipboard.readText()));
   await second.getByRole("button", { name: "Join the demo as a Local" }).click();
   // Only once the second phone is in: the first deals again when the panel closes.
@@ -199,7 +214,7 @@ async function matchTwoPhones(first: Page, second: Page) {
       const yes = page.getByRole("button", { name: "I'm in" });
       if (await yes.isVisible()) await yes.click({ timeout: 1000 });
     }
-    await expect(first.getByText("Mission locked.")).toBeVisible({ timeout: 1000 });
+    await expect(first.getByText("It's a plan!")).toBeVisible({ timeout: 1000 });
   }).toPass();
   for (const page of both) {
     await page.getByRole("button", { name: "Got it" }).click();
@@ -241,9 +256,9 @@ test("delete everything goes back to the first page", async ({ page }) => {
   await page.getByRole("button", { name: "Delete everything" }).click();
   await shoot(page, "delete-everything");
   await page.getByRole("dialog").getByRole("button", { name: "Delete everything" }).click();
-  await expect(page.getByRole("button", { name: "Start" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Create my profile" })).toBeVisible();
   await page.reload();
-  await expect(page.getByRole("button", { name: "Start" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Create my profile" })).toBeVisible();
 });
 
 test("reset demo starts over", async ({ page }) => {
@@ -253,7 +268,7 @@ test("reset demo starts over", async ({ page }) => {
   await page.getByRole("button", { name: "Yes, you" }).click();
   await page.getByRole("button", { name: "Demo: simulated people" }).click();
   await page.getByRole("button", { name: "Reset demo" }).click();
-  await expect(page.getByRole("heading", { name: "Discover" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^(Locals|New) in / })).toBeVisible();
   await expect(page.getByRole("button", { name: "Undo last no" })).toBeDisabled();
   await expect(page.locator("[data-top] article")).toBeVisible();
 });

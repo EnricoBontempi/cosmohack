@@ -7,7 +7,8 @@ const cloudChromium = "/opt/pw-browsers/chromium";
 export default defineConfig({
   testDir: "tests/e2e",
   timeout: 60_000,
-  workers: 1,
+  // One browser per file. Files that use the real app stay out of each other's cities.
+  workers: 3,
   reporter: "list",
   use: {
     ...devices["Pixel 7"],

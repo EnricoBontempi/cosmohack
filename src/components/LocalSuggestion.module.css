@@ -1,12 +1,11 @@
 .box {
   display: flex;
   flex-direction: column;
-  gap: var(--s2);
+  gap: var(--s3);
   align-self: stretch;
-  padding: var(--s3);
-  border: var(--border);
-  border-radius: var(--radius);
-  background: var(--sun);
-  font-weight: 800;
+  padding: var(--s4);
+  border-radius: var(--round);
+  background: var(--city-soft);
+  font-weight: 600;
   text-align: center;
 }

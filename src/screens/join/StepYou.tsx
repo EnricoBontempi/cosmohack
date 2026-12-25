@@ -20,6 +20,7 @@ export function StepYou({ value, onChange }: { value: YouDraft; onChange: (value
 
   return (
     <>
+      <h2>Who are you?</h2>
       <Field label="Nickname" error={value.nickname !== "" && wrong === "nickname"}>
         <input value={value.nickname} maxLength={NICKNAME_MAX} autoComplete="nickname" onChange={(event) => set({ nickname: event.target.value })} />
       </Field>

@@ -1,39 +1,53 @@
 .button {
   display: inline-flex;
+  flex: none;
   align-items: center;
   justify-content: center;
   gap: var(--s2);
   min-width: var(--touch);
   min-height: var(--button);
-  padding: var(--s2) var(--s4);
-  border: var(--border);
-  border-radius: var(--radius);
-  font-weight: 800;
+  padding: var(--s2) 20px;
+  border: 0;
+  border-radius: var(--pill);
+  font-family: var(--title);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
   text-decoration: none;
+  transition: transform 120ms, filter 120ms;
+}
+
+.button:active:not(:disabled) {
+  transform: scale(.97);
 }
 
 .button:disabled {
-  opacity: 0.5;
+  opacity: .45;
 }
 
 .primary {
-  background: var(--violet);
+  background: var(--city);
   color: var(--sheet);
 }
 
 .light {
+  color: var(--ink);
   background: var(--sheet);
+  box-shadow: inset 0 0 0 1.5px var(--line);
 }
 
 .danger {
-  background: var(--sheet);
-  border-color: var(--red);
-  color: var(--red);
+  background: var(--red);
+  color: var(--sheet);
 }
 
 .link {
   min-height: var(--touch);
-  border-color: transparent;
   background: none;
+  color: var(--muted);
+  font-family: var(--text);
+  font-size: 15px;
   text-decoration: underline;
+  text-underline-offset: 3px;
 }

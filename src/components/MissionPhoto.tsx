@@ -59,7 +59,7 @@ export function MissionPhoto({ token, missionId, photo }: Props) {
             </Button>
           )}
           {photo.mine && (
-            <Button variant="link" onClick={() => attempt(() => setPhoto({ token, missionId, storageId: null }))}>
+            <Button variant="link" className={styles.remove} onClick={() => attempt(() => setPhoto({ token, missionId, storageId: null }))}>
               Remove photo
             </Button>
           )}
@@ -71,7 +71,7 @@ export function MissionPhoto({ token, missionId, photo }: Props) {
           <input className="visuallyHidden" type="file" accept="image/*" disabled={uploading} onChange={add} />
         </label>
       )}
-      <p className="small muted">Only you two can see it.</p>
+      <p className={`small ${styles.note}`}>Only you two can see it.</p>
       {error && <p className="error" role="alert">{error}</p>}
     </div>
   );
