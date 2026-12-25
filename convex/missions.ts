@@ -1,4 +1,5 @@
 import { v } from "convex/values";
+import { COMPLIMENTS } from "../shared/catalog";
 import type { Id } from "./_generated/dataModel";
 import { mutation, type QueryCtx } from "./_generated/server";
 import { requireMyMatch } from "./model/access";
@@ -31,5 +32,34 @@ export const confirmDone = mutation({
   handler: async (ctx, { token, missionId }) => {
     const { match, mission, side } = await requireOpenMission(ctx, token, missionId);
     return { completed: await confirm(ctx, match, mission, side) };
+  },
+});
+
+/** One per mission, from the newcomer. Each couple counts once for each kind. */
+export const compliment = mutation({
+  args: { token: v.string(), missionId: v.id("missions"), kind: v.string() },
+  returns: v.null(),
+  handler: async (ctx, { token, missionId, kind }) => {
+    const me = await requireMe(ctx, token);
+    const mission = (await ctx.db.get("missions", missionId)) ?? fail("NOT_FOUND");
+    const { side } = await requireMyMatch(ctx, me._id, mission.matchId);
+    if (side !== "new" || mission.status !== "done") fail("NOT_FOUND");
+    if (!COMPLIMENTS.some((c) => c.key === kind)) fail("INVALID_INPUT", "kind");
+    if (mission.compliment) return null;
+    await ctx.db.patch("missions", missionId, { compliment: kind });
+
+    const { world, localId, newId, cityId } = mission;
+    const known = await ctx.db
+      .query("compliments")
+      .withIndex("by_unique", (q) => q.eq("localId", localId).eq("cityId", cityId).eq("newId", newId).eq("kind", kind))
+      .first();
+    if (known) return null;
+    await ctx.db.insert("compliments", { world, localId, cityId, newId, kind });
+    const stay = await ctx.db
+      .query("stays")
+      .withIndex("by_profile_city", (q) => q.eq("profileId", localId).eq("cityId", cityId))
+      .unique();
+    if (stay) await ctx.db.patch("stays", stay._id, { compliments: { ...stay.compliments, [kind]: (stay.compliments[kind] ?? 0) + 1 } });
+    return null;
   },
 });

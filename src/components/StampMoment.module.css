@@ -28,3 +28,36 @@
 .line {
   margin-bottom: var(--s2);
 }
+
+.compliment {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s2);
+  margin-bottom: var(--s2);
+}
+
+.kinds {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s2);
+}
+
+/* Short phones: keep the buttons within reach under the compliments. */
+@media (max-height: 700px) {
+  .moment {
+    justify-content: flex-start;
+    gap: var(--s2);
+  }
+
+  .stamp {
+    margin: 0;
+    zoom: 1.2;
+  }
+
+  .after .compliment {
+    gap: var(--s1);
+    margin-bottom: 0;
+  }
+}

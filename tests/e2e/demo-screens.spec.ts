@@ -97,6 +97,8 @@ async function finishMission(page: Page, role: "New here" | "Local") {
 test("Done! gives a stamp and a passport with three", async ({ page }) => {
   await finishMission(page, "New here");
   await expect(page.getByRole("dialog")).not.toContainText("showed");
+  await page.getByRole("button", { name: "Made me laugh" }).click();
+  await expect(page.getByText("Leave one compliment?")).toHaveCount(0);
   await page.getByRole("button", { name: "See passport" }).click();
   await expect(page.getByText("3 of 14")).toBeVisible();
   await expect(page.getByRole("main")).not.toContainText(/Guide|people/);

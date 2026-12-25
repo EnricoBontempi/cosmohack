@@ -78,6 +78,7 @@ const mutations: Record<string, { call: Call; error?: string }> = {
   "matches.unmatch": { call: (w, token) => w.t.mutation(api.matches.unmatch, { token, matchId: w.matchId }), error: "NOT_FOUND" },
   "missions.cancel": { call: (w, token) => w.t.mutation(api.missions.cancel, { token, missionId: w.missionId }), error: "NOT_FOUND" },
   "missions.confirmDone": { call: (w, token) => w.t.mutation(api.missions.confirmDone, { token, missionId: w.missionId }), error: "NOT_FOUND" },
+  "missions.compliment": { call: (w, token) => w.t.mutation(api.missions.compliment, { token, missionId: w.missionId, kind: "laugh" }), error: "NOT_FOUND" },
   "messages.send": { call: (w, token) => w.t.mutation(api.messages.send, { token, matchId: w.matchId, text: "hi" }), error: "NOT_FOUND" },
   // Anyone in the same world may block or report; people elsewhere are covered below.
   "safety.block": { call: (w, token) => w.t.mutation(api.safety.block, { token, profileId: w.newcomer.profileId }) },

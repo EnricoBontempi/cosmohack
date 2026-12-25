@@ -75,3 +75,43 @@ describe("completion", () => {
     expect((await getMatch(t, match.local.token, match.matchId)).chatOpen).toBe(true);
   });
 });
+
+describe("compliments", () => {
+  async function done(t: Test, match: Match) {
+    await complete(t, match);
+    return (await getMatch(t, match.newcomer.token, match.matchId)).lastDone!.missionId;
+  }
+  const give = (t: Test, token: string, missionId: Id<"missions">, kind = "laugh") => t.mutation(api.missions.compliment, { token, missionId, kind });
+  const top = async (t: Test, token: string) => ((await passport(t, token)) as { topCompliments: string[] }).topCompliments;
+
+  test("show up once three different people gave the same one", async () => {
+    const t = newTest();
+    const local = await addPerson(t, { stay: { role: "local" } });
+    const first = await addMatch(t, undefined, local);
+    // Three times from the same person counts as one.
+    for (let i = 0; i < 3; i++) await give(t, first.newcomer.token, await done(t, first));
+    for (let i = 0; i < 2; i++) {
+      expect(await top(t, local.token)).toEqual([]);
+      const match = await addMatch(t, undefined, local);
+      await give(t, match.newcomer.token, await done(t, match));
+    }
+    expect(await top(t, local.token)).toEqual(["laugh"]);
+  });
+
+  test("are one per mission, after it is done, and never from a Local", async () => {
+    const t = newTest();
+    const match = await addMatch(t);
+    await agree(t, match);
+    const missionId = await openMission(t, match);
+    await expect(give(t, match.newcomer.token, missionId)).rejects.toThrow("NOT_FOUND");
+    await confirm(t, match.newcomer.token, missionId);
+    await confirm(t, match.local.token, missionId);
+
+    await expect(give(t, match.local.token, missionId)).rejects.toThrow("NOT_FOUND");
+    await expect(give(t, match.newcomer.token, missionId, "rude")).rejects.toThrow("INVALID_INPUT");
+    await give(t, match.newcomer.token, missionId, "taste");
+    await give(t, match.newcomer.token, missionId, "laugh");
+    const rows = await t.run((ctx) => ctx.db.query("compliments").collect());
+    expect(rows.map((row) => row.kind)).toEqual(["taste"]);
+  });
+});

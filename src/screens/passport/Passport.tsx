@@ -42,7 +42,7 @@ export function Passport() {
           </div>
         )}
         {passport?.role === "new" && <StampBook cityId={passport.cityId} stamps={passport.stamps} />}
-        {passport?.role === "local" && <GuidePanel guidedCount={passport.guidedCount} countries={passport.countries} />}
+        {passport?.role === "local" && <GuidePanel guidedCount={passport.guidedCount} countries={passport.countries} compliments={passport.topCompliments} />}
         {passport && (
           <Button variant="light" onClick={share}>
             Share

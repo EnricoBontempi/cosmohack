@@ -1,13 +1,16 @@
-import { useQuery } from "convex/react";
+import { useMutation, useQuery } from "convex/react";
 import { motion, useAnimate, useReducedMotion } from "motion/react";
 import { useEffect, useState, type ReactNode } from "react";
 import { useNavigate } from "react-router";
 import { api } from "../../convex/_generated/api";
 import type { Id } from "../../convex/_generated/dataModel";
+import { COMPLIMENTS } from "../../shared/catalog";
 import { passportLine } from "../../shared/format";
+import { errorText } from "../lib/errors";
 import { markSeen, readSeen } from "../lib/seen";
 import { useSession } from "../lib/session";
 import { Button } from "./Button";
+import { Chip } from "./Chip";
 import { FullScreen } from "./FullScreen";
 import { FADE_MS, STAMP } from "./motion";
 import { Stamp, stampTilt } from "./Stamp";
@@ -41,6 +44,7 @@ function Celebration({ token, matchId, onClose }: { token: string; matchId: Id<"
   return (
     <FullScreen label="Stamped!" onClose={onClose}>
       <Stamped cityId={match.cityId} missionKey={missionKey} matchId={matchId} onClose={onClose}>
+        {match.myRole === "new" && !match.lastDone.compliment && <Compliment token={token} missionId={match.lastDone.missionId} />}
         {passport?.role === "local" && (
           <p className={styles.line}>
             {passportLine(passport.guidedCount)}
@@ -50,6 +54,39 @@ function Celebration({ token, matchId, onClose }: { token: string; matchId: Id<"
         )}
       </Stamped>
     </FullScreen>
+  );
+}
+
+/** Words, not scores: one ready-made thank you, or none. */
+function Compliment({ token, missionId }: { token: string; missionId: Id<"missions"> }) {
+  const give = useMutation(api.missions.compliment);
+  const [skipped, setSkipped] = useState(false);
+  const [error, setError] = useState("");
+  if (skipped) return null;
+
+  async function choose(kind: string) {
+    try {
+      await give({ token, missionId, kind });
+    } catch (failure) {
+      setError(errorText(failure));
+    }
+  }
+
+  return (
+    <div className={styles.compliment} role="group" aria-label="Leave one compliment?">
+      <p>Leave one compliment?</p>
+      <div className={styles.kinds}>
+        {COMPLIMENTS.map((compliment) => (
+          <Chip key={compliment.key} selected={false} onClick={() => choose(compliment.key)}>
+            {compliment.label}
+          </Chip>
+        ))}
+      </div>
+      <Button variant="link" onClick={() => setSkipped(true)}>
+        Skip
+      </Button>
+      {error && <p className="error" role="alert">{error}</p>}
+    </div>
   );
 }
 

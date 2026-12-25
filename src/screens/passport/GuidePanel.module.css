@@ -18,3 +18,18 @@
   font-size: 32px;
   list-style: none;
 }
+
+.compliments {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s2);
+  list-style: none;
+}
+
+.compliments li {
+  padding: var(--s1) var(--s3);
+  border: var(--border);
+  background: var(--sun);
+  font-weight: 800;
+}

@@ -639,7 +639,7 @@ Si procede in ordine. Alla fine di ogni compito si spunta la casella **nello ste
 - [x] 3.5 Elimina tutto e pulizia delle demo
 - [x] 3.6 Avviso di sicurezza e timbri mancanti
 - [x] 3.7 Immagine da condividere
-- [ ] 3.8 Complimenti
+- [x] 3.8 Complimenti
 - [ ] 3.9 Foto della missione
 - [ ] 3.10 Errori, connessione assente, accessibilità
 - [ ] 3.11 Velocità e consumi
