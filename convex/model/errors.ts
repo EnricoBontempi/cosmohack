@@ -12,6 +12,8 @@ export type ErrorCode =
   | "CHAT_LOCKED"
   | "MISSION_NOT_OPEN"
   | "STALE"
+  | "BAD_TIME"
+  | "NOT_NOW"
   | "WORLD_NOT_FOUND"
   | "WORLD_FULL";
 

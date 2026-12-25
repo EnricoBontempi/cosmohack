@@ -2,28 +2,20 @@ import { v } from "convex/values";
 import { COMPLIMENTS } from "../shared/catalog";
 import type { Id } from "./_generated/dataModel";
 import { mutation, type QueryCtx } from "./_generated/server";
-import { requireMyMatch } from "./model/access";
+import { requireMyMatch, requireOpenMission } from "./model/access";
+import { redeemCode as redeem, showCode as show } from "./model/codes";
 import { fail } from "./model/errors";
-import { confirmDone as confirm, endMission } from "./model/missions";
+import { acceptMeeting as accept, proposeMeeting as propose } from "./model/plans";
+import { endMission } from "./model/missions";
 import { isNewImage } from "./model/photos";
 import { requireMe } from "./model/session";
 
-/** An open mission of an active match that I am part of. */
-async function requireOpenMission(ctx: QueryCtx, token: string, missionId: Id<"missions">) {
-  const me = await requireMe(ctx, token);
-  const mission = (await ctx.db.get("missions", missionId)) ?? fail("NOT_FOUND");
-  const { match, side } = await requireMyMatch(ctx, me._id, mission.matchId);
-  if (mission.status !== "open") fail("MISSION_NOT_OPEN");
-  return { me, match, mission, side };
-}
-
-/** A mission of an active match that happened, or that one of the two says happened. */
+/** A mission of an active match that happened. */
 async function requireHappened(ctx: QueryCtx, token: string, missionId: Id<"missions">) {
   const me = await requireMe(ctx, token);
   const mission = (await ctx.db.get("missions", missionId)) ?? fail("NOT_FOUND");
   const { side } = await requireMyMatch(ctx, me._id, mission.matchId);
-  const confirmed = mission.newDoneAt !== undefined || mission.localDoneAt !== undefined;
-  if (mission.status !== "done" && !(mission.status === "open" && confirmed)) fail("MISSION_NOT_OPEN");
+  if (mission.status !== "done") fail("MISSION_NOT_OPEN");
   return { me, mission, side };
 }
 
@@ -69,12 +61,43 @@ export const cancel = mutation({
   },
 });
 
-export const confirmDone = mutation({
+/** What my screen shows when we are together. It lasts a minute and works once. */
+export const showCode = mutation({
   args: { token: v.string(), missionId: v.id("missions") },
-  returns: v.object({ completed: v.boolean() }),
+  returns: v.object({ code: v.string() }),
   handler: async (ctx, { token, missionId }) => {
+    const { me, match, mission } = await requireOpenMission(ctx, token, missionId);
+    return await show(ctx, match, mission, me._id);
+  },
+});
+
+/** The code on the other person's screen, scanned or typed: the only way to a stamp. */
+export const redeemCode = mutation({
+  args: { token: v.string(), missionId: v.id("missions"), code: v.string() },
+  returns: v.object({ result: v.union(v.literal("stamped"), v.literal("wrong"), v.literal("expired")) }),
+  handler: async (ctx, { token, missionId, code }) => {
+    const { me, match, mission } = await requireOpenMission(ctx, token, missionId);
+    return { result: await redeem(ctx, match, mission, me._id, code) };
+  },
+});
+
+export const proposeMeeting = mutation({
+  args: { token: v.string(), missionId: v.id("missions"), at: v.number(), placeKey: v.optional(v.string()), placeName: v.optional(v.string()) },
+  returns: v.null(),
+  handler: async (ctx, { token, missionId, ...proposal }) => {
     const { match, mission, side } = await requireOpenMission(ctx, token, missionId);
-    return { completed: await confirm(ctx, match, mission, side) };
+    await propose(ctx, match, mission, side, proposal);
+    return null;
+  },
+});
+
+export const acceptMeeting = mutation({
+  args: { token: v.string(), missionId: v.id("missions"), version: v.number() },
+  returns: v.null(),
+  handler: async (ctx, { token, missionId, version }) => {
+    const { match, mission, side } = await requireOpenMission(ctx, token, missionId);
+    await accept(ctx, match, mission, side, version);
+    return null;
   },
 });
 

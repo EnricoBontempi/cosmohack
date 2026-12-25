@@ -1,5 +1,5 @@
 import { animate, motion, useMotionValue, useReducedMotion, useTransform, type MotionValue, type PanInfo } from "motion/react";
-import { useEffect, useImperativeHandle, useRef, type MouseEvent, type PointerEvent, type ReactNode, type Ref } from "react";
+import { useEffect, useLayoutEffect, useImperativeHandle, useRef, type MouseEvent, type PointerEvent, type ReactNode, type Ref } from "react";
 import { FADE_MS, SWIPE } from "./motion";
 import styles from "./SwipeStack.module.css";
 
@@ -25,7 +25,8 @@ export function SwipeStack({ top, next, yesText, noText, onDecide, onDragChange,
 
   useEffect(() => progress.set(0), [top.id, progress]);
 
-  useEffect(() => {
+  // Before the first paint: a key pressed as soon as the card shows must not be lost.
+  useLayoutEffect(() => {
     function onKey(event: KeyboardEvent) {
       const typing = event.target instanceof HTMLElement && event.target.closest("input, textarea, select, dialog");
       if (typing || document.querySelector("dialog[open]")) return;

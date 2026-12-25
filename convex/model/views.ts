@@ -17,6 +17,7 @@ export async function toCard(ctx: QueryCtx, profile: Doc<"profiles">, stay: Doc<
     prompt: profile.prompts[0],
     topics: stay.topics,
     guidedCount: stay.role === "local" ? stay.guidedCount : null,
+    studentBadge: profile.studentBadge !== undefined,
   };
 }
 

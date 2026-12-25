@@ -7,6 +7,10 @@ export const CITY_SCENES = {
   paris: "a zinc-roofed Paris street at dusk seen from a narrow balcony, café lights on below, the Eiffel Tower small and far away in a pale pink sky",
   berlin: "a yellow U-Bahn train crossing the red-brick Oberbaum Bridge in Berlin, the TV tower far behind, cyclists in the foreground seen from behind, crisp late-afternoon light",
   lisbon: "a yellow tram climbing a steep tiled street in Lisbon, laundry on the balconies, a slice of the blue river at the end of the street, warm morning light",
+  newyork: "a quiet Brooklyn street of brownstones with tall stoops at golden hour, two friends seen from behind sitting on the steps with paper cups, the Manhattan skyline small and hazy at the end of the street",
+  tokyo: "a narrow Tokyo side street at blue hour, warm lanterns and bicycles by the doors, tangled power lines above, two friends seen from behind sharing one clear umbrella, wet asphalt reflecting the lights",
+  bangkok: "a long wooden canal boat passing under a low bridge in Bangkok, old shophouses with plants on the balconies on both sides, glass towers far behind, golden light after rain",
+  mumbai: "the curved seafront of Marine Drive in Mumbai at dusk, street lights just coming on along the bay, friends seen from behind sitting on the sea wall, a warm hazy sky",
 };
 
 export const MISSION_SCENES = {
@@ -83,4 +87,56 @@ export const MISSION_SCENES = {
   "lisbon-ferry": "the wake of an orange-and-white ferry on the Tagus river, Lisbon's hills behind, a hand on the railing",
   "lisbon-ladra": "blankets on the ground covered in old tiles, cameras, plates and toys at Lisbon's Feira da Ladra, a hand picking up a tile",
   "lisbon-nif": "a hand holding a form and a paper queue ticket in front of a tiled Portuguese public building, an espresso in the other hand, text not readable",
+
+  "newyork-bagel": "a hand holding an everything bagel cut in half and overfilled with cream cheese, wrapped in white paper, a busy bagel counter blurred behind",
+  "newyork-ferry": "the railing of a big orange ferry in New York harbour, two friends seen from behind with their hair in the wind, the Statue of Liberty small on the horizon",
+  "newyork-chess": "a stone chess table in Washington Square Park, two pairs of hands over the pieces, a chess clock, autumn leaves on the ground",
+  "newyork-idnyc": "a folder of documents, a pen and a paper queue ticket on two plastic chairs in a bright New York public office, text not readable",
+  "newyork-comedy": "a tiny black-box comedy stage with four empty chairs and one spotlight, two performers seen from behind mid-gesture, the audience as silhouettes",
+  "newyork-reading-room": "the long Rose Main Reading Room of the New York Public Library, a ceiling painted with clouds, rows of brass lamps and readers seen from behind",
+  "newyork-queens": "a paper plate of steaming dumplings with red chilli sauce on a street ledge in Jackson Heights, Queens, two hands with forks, an elevated train line blurred behind",
+
+  "tokyo-ramen": "a hand pressing a button on an old ramen ticket machine full of small coloured buttons, writing not readable, steam and a wooden counter blurred behind",
+  "tokyo-arcade": "two pairs of hands on the joysticks and buttons of an old arcade cabinet in Tokyo, coins lined up on the edge, screen glow out of focus",
+  "tokyo-address": "two hands filling in a form with small boxes at a tidy ward office desk in Tokyo, a pen on a string, a paper queue ticket, text not readable",
+  "tokyo-books": "shelves of worn second-hand books on the pavement outside a Jimbocho bookshop in Tokyo, a hand pulling one out, writing not readable",
+  "tokyo-tram": "a small single-car Tokyo tram passing very close to back gardens with potted plants and laundry, soft morning light",
+  "tokyo-taiso": "a group of people in a Tokyo park early in the morning seen from behind, arms stretched up in time, a small radio on a bench, long shadows",
+  "tokyo-rakugo": "a purple cushion and a folded paper fan on an empty wooden stage in an old Tokyo theatre, rows of paper lanterns, the audience as silhouettes",
+
+  "bangkok-noodles": "a leaning tower of small empty noodle bowls on a metal table by a canal in Bangkok, one full bowl of dark broth noodles, a hand adding a bowl to the stack",
+  "bangkok-yaowarat": "a street food stall in Bangkok's Chinatown at night, steam and flames from a wok, two hands holding paper trays, glowing neon signs blurred so they can't be read",
+  "bangkok-boat": "a hand gripping a rope on the side of a crowded canal boat in Bangkok, brown water splashing against a plastic sheet, houses sliding by",
+  "bangkok-aerobics": "a big outdoor aerobics class in a Bangkok park at dusk seen from behind, arms up, one person going the wrong way, city towers behind the trees",
+  "bangkok-tm30": "a folder of forms, a door key and a small paper receipt on a plastic chair in a large public office in Bangkok, text not readable",
+  "bangkok-chatuchak": "two people seen from behind in a narrow Bangkok market lane, one carrying a leafy potted plant, the other a woven lamp, stalls full of pots",
+  "bangkok-spicy": "a plate of green papaya salad on a small market table, a hand holding up one tiny red chilli, a glass of iced water within reach",
+
+  "mumbai-vadapav": "a hand holding a vada pav with a golden potato fritter, green and red chutney and crispy crumbs falling out, a busy Mumbai pavement stall blurred behind",
+  "mumbai-necklace": "two friends seen from behind on the sea wall of Marine Drive in Mumbai in blue evening light, a long curve of glowing street lights around the bay",
+  "mumbai-maidan": "a tennis ball in the air over a dusty Mumbai cricket ground, a batter seen from behind, several other games in the background, palm trees and a stone clock tower",
+  "mumbai-concession": "a hand passing a stamped form through a railway ticket window in Mumbai, a local train and commuters blurred behind, text not readable",
+  "mumbai-chorbazaar": "a crowded antique stall in a Mumbai lane: brass lamps, old clocks, a gramophone, a hand lifting a dusty telephone",
+  "mumbai-sassoon": "an open notebook and a glass of tea on a garden table behind an old stone library in Mumbai, arched windows and leafy shade",
+  "mumbai-marathi": "heaps of orange and yellow marigolds at a Mumbai flower market at sunrise, a seller's hands weighing a bunch on a scale",
+};
+
+/** The themes of the city feed. Never one real venue: the app says that these are illustrations. */
+export const FEED_SCENES = {
+  arcade: "a row of old arcade cabinets in a dim room, two pairs of hands on the buttons, coloured screen glow, screens out of focus",
+  bakery: "a tray of golden pastries just out of the oven behind the glass of a small bakery, a hand pointing at one, flour on the counter",
+  bookshop: "crooked piles of second-hand books in a narrow bookshop, a hand pulling one out, titles not readable",
+  brunch: "a small wooden table by a window with eggs on toast, two coffees and crumbs, two forks reaching for the same plate",
+  cinema: "the worn red seats of a tiny old cinema seen from the last row, a few heads in silhouette, a beam of light from the projector",
+  comedy: "a small basement stage with a microphone stand, a stool and a brick wall, the audience as silhouettes laughing",
+  dancefloor: "couples dancing in an old ballroom with a wooden floor, seen from behind, warm string lights, motion blur",
+  gallery: "two friends seen from behind in a white gallery room, heads tilted at a huge invented abstract sculpture",
+  jazz: "a double bass and a saxophone on a tiny cellar stage, a musician's hands lit by one warm lamp, small round tables in the dark",
+  karaoke: "a hand holding up a microphone in an open-air stone amphitheatre, a cheerful crowd seen from behind, late sunlight",
+  nightmarket: "a street of food stalls at night, steam rising under warm bulbs, people seen from behind sharing a plate, signs not readable",
+  park: "friends seen from behind on a big lawn in a city park late in the afternoon, a ball in the air, long shadows, bikes on the grass",
+  ramen: "a steaming bowl of ramen on a narrow wooden counter, a hand lifting noodles with chopsticks, the cook's back in the steam",
+  river: "friends seen from behind sitting on the edge of a canal in the evening, feet over the water, lights reflecting, a bag of snacks between them",
+  skyline: "two friends seen from behind at a railing high above a big city at dusk, the first windows lighting up, no famous building",
+  streetfood: "two hands holding a messy piece of street food in paper, a sizzling hot plate and a busy pavement stall blurred behind",
 };

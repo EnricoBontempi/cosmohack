@@ -13,37 +13,57 @@ export const TOPICS = [
 ] as const;
 export type Topic = (typeof TOPICS)[number]["key"];
 
-/** `color` paints the whole app while you are in that city, `soft` is its background, `pop` the highlight. */
+/** `color` paints the whole app while you are in that city, `soft` is its background, `pop` the highlight. Times of a meeting are in `timeZone`. */
 export const CITIES = [
   {
-    key: "milan", name: "Milan", country: "IT", language: "it", aliases: ["milan", "milano"], stamp: "MILANO",
+    key: "milan", name: "Milan", country: "IT", language: "it", aliases: ["milan", "milano"], stamp: "MILANO", timeZone: "Europe/Rome",
     color: "#C8283C", soft: "#FCEDEE", pop: "#FFD166",
     universities: ["Politecnico di Milano", "Università degli Studi di Milano", "Università Bocconi", "Università di Milano-Bicocca", "Università Cattolica", "IULM", "Other"],
   },
   {
-    key: "madrid", name: "Madrid", country: "ES", language: "es", aliases: ["madrid"], stamp: "MADRID",
+    key: "madrid", name: "Madrid", country: "ES", language: "es", aliases: ["madrid"], stamp: "MADRID", timeZone: "Europe/Madrid",
     color: "#7A35C2", soft: "#F4ECFB", pop: "#FFC94D",
     universities: ["Universidad Complutense de Madrid", "Universidad Autónoma de Madrid", "Universidad Carlos III de Madrid", "Universidad Politécnica de Madrid", "Universidad Rey Juan Carlos", "IE University", "Other"],
   },
   {
-    key: "copenhagen", name: "Copenhagen", country: "DK", language: "da", aliases: ["copenhagen", "kobenhavn", "københavn"], stamp: "KØBENHAVN",
+    key: "copenhagen", name: "Copenhagen", country: "DK", language: "da", aliases: ["copenhagen", "kobenhavn", "københavn"], stamp: "KØBENHAVN", timeZone: "Europe/Copenhagen",
     color: "#00707A", soft: "#E6F4F4", pop: "#FFB38A",
     universities: ["University of Copenhagen", "Copenhagen Business School", "Technical University of Denmark", "IT University of Copenhagen", "Roskilde University", "Other"],
   },
   {
-    key: "paris", name: "Paris", country: "FR", language: "fr", aliases: ["paris", "parigi"], stamp: "PARIS",
+    key: "paris", name: "Paris", country: "FR", language: "fr", aliases: ["paris", "parigi"], stamp: "PARIS", timeZone: "Europe/Paris",
     color: "#2450D6", soft: "#EBF0FD", pop: "#FFB8CB",
     universities: ["Sorbonne Université", "Université Paris Cité", "Université Paris 1 Panthéon-Sorbonne", "Université PSL", "Sciences Po", "HEC Paris", "Other"],
   },
   {
-    key: "berlin", name: "Berlin", country: "DE", language: "de", aliases: ["berlin", "berlino"], stamp: "BERLIN",
+    key: "berlin", name: "Berlin", country: "DE", language: "de", aliases: ["berlin", "berlino"], stamp: "BERLIN", timeZone: "Europe/Berlin",
     color: "#2B2A33", soft: "#F1F0EC", pop: "#FFE11A",
     universities: ["Freie Universität Berlin", "Humboldt-Universität zu Berlin", "Technische Universität Berlin", "Universität der Künste Berlin", "HTW Berlin", "Hertie School", "Other"],
   },
   {
-    key: "lisbon", name: "Lisbon", country: "PT", language: "pt", aliases: ["lisbon", "lisboa", "lisbona"], stamp: "LISBOA",
+    key: "lisbon", name: "Lisbon", country: "PT", language: "pt", aliases: ["lisbon", "lisboa", "lisbona"], stamp: "LISBOA", timeZone: "Europe/Lisbon",
     color: "#B54708", soft: "#FDF1E4", pop: "#8FD3F4",
     universities: ["Universidade de Lisboa", "Instituto Superior Técnico", "Universidade NOVA de Lisboa", "Iscte", "Universidade Católica Portuguesa", "Universidade Lusófona", "Other"],
+  },
+  {
+    key: "newyork", name: "New York", country: "US", language: "en", aliases: ["new york", "new york city", "nyc"], stamp: "NEW YORK", timeZone: "America/New_York",
+    color: "#1D3557", soft: "#EBF0F6", pop: "#F7C948",
+    universities: ["New York University", "Columbia University", "The City University of New York", "Fordham University", "The New School", "Pratt Institute", "Other"],
+  },
+  {
+    key: "tokyo", name: "Tokyo", country: "JP", language: "ja", aliases: ["tokyo", "tokio"], stamp: "TOKYO", timeZone: "Asia/Tokyo",
+    color: "#B3186D", soft: "#FCEBF4", pop: "#A7E8E0",
+    universities: ["The University of Tokyo", "Waseda University", "Keio University", "Sophia University", "Institute of Science Tokyo", "Hitotsubashi University", "Other"],
+  },
+  {
+    key: "bangkok", name: "Bangkok", country: "TH", language: "th", aliases: ["bangkok", "krung thep"], stamp: "BANGKOK", timeZone: "Asia/Bangkok",
+    color: "#75590A", soft: "#F8F3E3", pop: "#FFB0CB",
+    universities: ["Chulalongkorn University", "Thammasat University", "Mahidol University", "Kasetsart University", "King Mongkut's University of Technology Thonburi", "Silpakorn University", "Other"],
+  },
+  {
+    key: "mumbai", name: "Mumbai", country: "IN", language: "hi", aliases: ["mumbai", "bombay"], stamp: "MUMBAI", timeZone: "Asia/Kolkata",
+    color: "#0F6B3A", soft: "#E8F5EC", pop: "#FFB347",
+    universities: ["University of Mumbai", "IIT Bombay", "Tata Institute of Social Sciences", "St. Xavier's College", "SNDT Women's University", "NMIMS", "Other"],
   },
 ] as const;
 export type CityId = (typeof CITIES)[number]["key"];

@@ -20,7 +20,7 @@ async function readings(t: Test, token: string, other: Id<"profiles">, matchId?:
   };
 }
 
-const PRIVATE_FIELDS = ["openMissions", "seenCount", "hidden", "botReply", "closedReason", "pendingKey", "remainingMs"];
+const PRIVATE_FIELDS = ["openMissions", "seenCount", "hidden", "botReply", "closedReason", "pendingKey", "remainingMs", "wishes", "code"];
 
 function expectNoPrivateFields(answers: unknown) {
   const text = JSON.stringify(answers);

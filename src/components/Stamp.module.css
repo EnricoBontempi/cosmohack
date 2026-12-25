@@ -44,6 +44,26 @@
   border-radius: 52px 52px 10px 10px;
 }
 
+.newyork {
+  width: 92px;
+  height: 108px;
+  border-radius: 6px;
+}
+
+.tokyo {
+  border-radius: 10px 10px 52px 52px;
+}
+
+.bangkok {
+  height: 96px;
+  border-radius: 40px 40px 40px 6px;
+}
+
+.mumbai {
+  height: 96px;
+  border-radius: 28px 0 28px 0;
+}
+
 .label {
   max-width: 88px;
   font-size: 12.5px;

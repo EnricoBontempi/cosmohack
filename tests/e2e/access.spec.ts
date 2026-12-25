@@ -9,7 +9,7 @@ test.describe("with reduced motion", () => {
     await matchInDemo(page, "New here");
     await lockMission(page);
     await page.getByRole("button", { name: "Open chat" }).click();
-    await page.getByRole("button", { name: "Done!" }).click();
+    await page.getByRole("button", { name: "We're together" }).click();
     await page.getByRole("button", { name: "See passport" }).click();
     await expect(page.getByText("3 of 32 stamps")).toBeVisible();
   });

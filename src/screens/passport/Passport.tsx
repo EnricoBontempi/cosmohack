@@ -1,6 +1,7 @@
 import { useQuery } from "convex/react";
-import { Share2 } from "lucide-react";
+import { Map as MapIcon, Share2 } from "lucide-react";
 import { useState } from "react";
+import { Link } from "react-router";
 import { api } from "../../../convex/_generated/api";
 import { cityById, type CityId } from "../../../shared/catalog";
 import { missionsIn } from "../../../shared/missions";
@@ -51,13 +52,17 @@ export function Passport() {
               <h2>{cityById(passport.cityId)?.name}</h2>
               {passport.role === "new" && <Progress done={passport.stamps.length} total={missionsIn(passport.cityId).length} />}
             </div>
+            <Link to={`/map?city=${passport.cityId}`} className={styles.map}>
+              <MapIcon size={18} aria-hidden />
+              Map
+            </Link>
             <button type="button" className={styles.share} aria-label="Share" onClick={share}>
               <Share2 size={21} aria-hidden />
             </button>
           </header>
         )}
         {error && <p className="error" role="alert">{error}</p>}
-        {passport?.role === "new" && <StampBook cityId={passport.cityId} stamps={passport.stamps} />}
+        {passport?.role === "new" && <StampBook token={token!} cityId={passport.cityId} stamps={passport.stamps} />}
         {passport?.role === "local" && <GuidePanel guidedCount={passport.guidedCount} countries={passport.countries} compliments={passport.topCompliments} />}
       </main>
       <TabBar />

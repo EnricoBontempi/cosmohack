@@ -1,0 +1,117 @@
+.feed {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--ink);
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+}
+
+.post {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  overflow: hidden;
+  color: var(--sheet);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.post > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The shade keeps the words readable on any picture. */
+.text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 90px 18px 16px;
+  background: linear-gradient(to top, rgb(26 21 35 / .96) 0%, rgb(26 21 35 / .84) 65%, rgb(26 21 35 / 0) 100%);
+}
+
+.text h2 {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.kind {
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: var(--pill);
+  background: var(--city-pop);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.sponsored {
+  background: var(--sheet);
+}
+
+.place {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  min-height: 32px;
+  font-weight: 600;
+}
+
+.mission {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.title {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.saved {
+  min-height: 32px;
+  border: 0;
+  background: none;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.source {
+  display: flex;
+  gap: 6px;
+  color: rgb(255 255 255 / .8);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+
+.source svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.toMap {
+  position: absolute;
+  z-index: 1;
+  top: 50px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--touch);
+  padding: 0 var(--s4);
+  border-radius: var(--pill);
+  background: var(--sheet);
+  box-shadow: var(--float);
+  font-weight: 600;
+  text-decoration: none;
+}

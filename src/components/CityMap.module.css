@@ -1,0 +1,74 @@
+.map {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--line);
+  font-family: var(--text);
+}
+
+.pin {
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--sheet);
+  border-radius: 50%;
+  background: var(--city);
+  color: var(--sheet);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.place::after {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sheet);
+  content: "";
+}
+
+/* Already done: the colour of the stamps in the app, and a tick. */
+.stamp {
+  background: var(--city-pop);
+  color: var(--ink);
+}
+
+.stamp::after {
+  content: "\2713";
+}
+
+.selected {
+  outline: 4px solid var(--ink);
+}
+
+.me,
+.them {
+  background: var(--ink);
+  transition: transform 1800ms linear;
+}
+
+.me span,
+.them span {
+  position: absolute;
+  bottom: 28px;
+  padding: 3px 10px;
+  border-radius: var(--pill);
+  background: var(--ink);
+}
+
+.them,
+.them span {
+  background: var(--red);
+}
+
+.still .me,
+.still .them {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .me,
+  .them {
+    transition: none;
+  }
+}

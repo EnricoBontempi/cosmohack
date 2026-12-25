@@ -2,7 +2,7 @@
 import { CITIES } from "../shared/catalog.ts";
 import { PORTRAITS, demoPhoto } from "../shared/demoPeople.ts";
 import { MISSIONS, missionPhoto } from "../shared/missions.ts";
-import { CITY_SCENES, MISSION_SCENES } from "./scenes.mjs";
+import { CITY_SCENES, FEED_SCENES, MISSION_SCENES } from "./scenes.mjs";
 
 const country = new Intl.DisplayNames(["en"], { type: "region" });
 
@@ -88,4 +88,20 @@ const cities = CITIES.map((city) => ({
   prompt: scenePrompt(CITY_SCENES[city.key], "Vertical 9:16 photo"),
 }));
 
-export const IMAGES = [...cities, ...missions, ...people];
+const feed = Object.entries(FEED_SCENES).map(([theme, scene]) => ({
+  id: `feed-${theme}`,
+  kind: "feed",
+  ...TALL,
+  target: `public/feed/${theme}.webp`,
+  prompt: scenePrompt(scene, "Vertical 9:16 photo"),
+}));
+
+export const IMAGES = [...cities, ...missions, ...feed, ...people];
+
+/** Who generates what, A or B. Nobody's list changes when pictures are added: only the new ones are shared out. */
+export function shareOut(images, known) {
+  const halves = new Map(images.filter(({ id }) => known.has(id)).map(({ id }) => [id, known.get(id)]));
+  const count = (half) => [...halves.values()].filter((value) => value === half).length;
+  for (const { id } of images) if (!halves.has(id)) halves.set(id, count("A") <= count("B") ? "A" : "B");
+  return halves;
+}

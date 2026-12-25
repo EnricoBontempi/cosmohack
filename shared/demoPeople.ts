@@ -5,6 +5,10 @@ import { LISBON_LOCALS, LISBON_NEWCOMERS } from "./people/lisbon.ts";
 import { MADRID_LOCALS, MADRID_NEWCOMERS } from "./people/madrid.ts";
 import { MILAN_LOCALS, MILAN_NEWCOMERS } from "./people/milan.ts";
 import { PARIS_LOCALS, PARIS_NEWCOMERS } from "./people/paris.ts";
+import { NEWYORK_LOCALS, NEWYORK_NEWCOMERS } from "./people/newyork.ts";
+import { TOKYO_LOCALS, TOKYO_NEWCOMERS } from "./people/tokyo.ts";
+import { BANGKOK_LOCALS, BANGKOK_NEWCOMERS } from "./people/bangkok.ts";
+import { MUMBAI_LOCALS, MUMBAI_NEWCOMERS } from "./people/mumbai.ts";
 import type { Look, PersonData } from "./people/types.ts";
 
 // Everyone here is made up.
@@ -43,6 +47,10 @@ const PEOPLE: Record<CityId, Record<Role, PersonData[]>> = {
   paris: { local: PARIS_LOCALS, new: PARIS_NEWCOMERS },
   berlin: { local: BERLIN_LOCALS, new: BERLIN_NEWCOMERS },
   lisbon: { local: LISBON_LOCALS, new: LISBON_NEWCOMERS },
+  newyork: { local: NEWYORK_LOCALS, new: NEWYORK_NEWCOMERS },
+  tokyo: { local: TOKYO_LOCALS, new: TOKYO_NEWCOMERS },
+  bangkok: { local: BANGKOK_LOCALS, new: BANGKOK_NEWCOMERS },
+  mumbai: { local: MUMBAI_LOCALS, new: MUMBAI_NEWCOMERS },
 };
 
 /** "João" becomes "joao": the name of a file. */
@@ -87,7 +95,7 @@ export function readyProfile(role: Role, cityId: CityId): DemoProfile {
   if (role === "local") {
     return {
       demoId: "you-local", cityId, role, nickname: "Sam", gender: "undisclosed", homeCity: city.name, homeCountry: city.country,
-      languages: ["en", city.language], topics: READY_TOPICS,
+      languages: [...new Set<Language>(["en", city.language])], topics: READY_TOPICS,
       prompts: [{ key: "place", text: "nobody takes photos of the food" }, { key: "tourist", text: "they walk like they have time" }],
     };
   }

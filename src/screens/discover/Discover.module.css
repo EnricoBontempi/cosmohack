@@ -71,10 +71,14 @@
   justify-content: center;
   gap: var(--s2);
   min-height: 40px;
+  padding: var(--s1) var(--s4);
   border: 0;
-  border-radius: var(--pill);
+  border-radius: var(--round);
   background: var(--city-pop);
+  font-size: 15px;
   font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
 }
 
 .actions {

@@ -132,6 +132,7 @@ export const me = query({
       prompts: profile.prompts,
       filters: profile.filters,
       paused: profile.paused,
+      studentBadge: profile.studentBadge !== undefined,
       stay: {
         cityId: stay.cityId,
         role: stay.role,
@@ -149,6 +150,7 @@ export const me = query({
         topics,
       })),
       openMissions: usage.openMissions,
+      wishes: stay.wishes ?? [],
       suggestLocalCity: suggestLocalCity(profile.homeCity, stays),
     };
   },
@@ -273,6 +275,17 @@ export const setPaused = mutation({
   handler: async (ctx, { token, paused }) => {
     const me = await requireMe(ctx, token);
     await ctx.db.patch("profiles", me._id, { paused });
+    return null;
+  },
+});
+
+/** Simulated on purpose, and labelled so wherever it shows: nothing is checked and no file is received. */
+export const setStudentBadge = mutation({
+  args: { token: v.string(), on: v.boolean() },
+  returns: v.null(),
+  handler: async (ctx, { token, on }) => {
+    const me = await requireMe(ctx, token);
+    await ctx.db.patch("profiles", me._id, { studentBadge: on ? "simulated" : undefined });
     return null;
   },
 });

@@ -9,7 +9,7 @@ const passportValidator = v.union(
     role: v.literal("new"),
     cityId: cityValidator,
     cities: v.array(cityValidator),
-    stamps: v.array(v.object({ missionKey: v.string(), at: v.number() })),
+    stamps: v.array(v.object({ missionKey: v.string(), at: v.number(), placeKey: v.union(v.string(), v.null()) })),
   }),
   v.object({
     role: v.literal("local"),
@@ -50,7 +50,7 @@ export const get = query({
         role: "new" as const,
         cityId: stay.cityId,
         cities,
-        stamps: stamps.map((s) => ({ missionKey: s.missionKey, at: s._creationTime })),
+        stamps: stamps.map((s) => ({ missionKey: s.missionKey, at: s._creationTime, placeKey: s.placeKey ?? null })),
       };
     }
 

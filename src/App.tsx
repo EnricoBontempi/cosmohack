@@ -1,5 +1,5 @@
 import { useMutation } from "convex/react";
-import { useEffect, useRef, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useRef, type ReactNode } from "react";
 import { Navigate, Route, Routes, useSearchParams } from "react-router";
 import { api } from "../convex/_generated/api";
 import { APP_NAME } from "../shared/brand";
@@ -21,6 +21,11 @@ import { Blocked } from "./screens/profile/Blocked";
 import { ChangeCity } from "./screens/profile/ChangeCity";
 import { EditProfile } from "./screens/profile/EditProfile";
 import { Profile } from "./screens/profile/Profile";
+
+// Everything a first visit can do without.
+const CityFeed = lazy(() => import("./screens/city/CityFeed").then((m) => ({ default: m.CityFeed })));
+const MapScreen = lazy(() => import("./screens/map/MapScreen").then((m) => ({ default: m.MapScreen })));
+const ScannedLink = lazy(() => import("./screens/meet/ScannedLink").then((m) => ({ default: m.ScannedLink })));
 
 /** Updates "last active" once per visit. */
 function useTouch(token: string | null, ready: boolean) {
@@ -71,20 +76,25 @@ export function App() {
       {me?.demo && <DemoBanner />}
       <ErrorBoundary>
         {/* A new key means a new person: every screen starts over. */}
-        <Routes key={token}>
-          <Route path="/" element={<Entry />} />
-          <Route path="/join" element={outside(<Join />)} />
-          <Route path="/discover" element={inside(<Discover />)} />
-          <Route path="/matches" element={inside(<Matches />)} />
-          <Route path="/matches/:matchId" element={inside(<Chat />)} />
-          <Route path="/matches/:matchId/missions" element={inside(<Missions />)} />
-          <Route path="/passport" element={inside(<Passport />)} />
-          <Route path="/profile" element={inside(<Profile />)} />
-          <Route path="/profile/edit" element={inside(<EditProfile />)} />
-          <Route path="/profile/city" element={inside(<ChangeCity />)} />
-          <Route path="/profile/blocked" element={inside(<Blocked />)} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+        <Suspense fallback={<main className="screen" aria-busy="true" />}>
+          <Routes key={token}>
+            <Route path="/" element={<Entry />} />
+            <Route path="/join" element={outside(<Join />)} />
+            <Route path="/discover" element={inside(<Discover />)} />
+            <Route path="/city" element={inside(<CityFeed token={token!} me={me!} />)} />
+            <Route path="/map" element={inside(<MapScreen token={token!} homeCity={me?.stay.cityId ?? "milan"} />)} />
+            <Route path="/stamp/:missionId" element={inside(<ScannedLink token={token!} />)} />
+            <Route path="/matches" element={inside(<Matches />)} />
+            <Route path="/matches/:matchId" element={inside(<Chat />)} />
+            <Route path="/matches/:matchId/missions" element={inside(<Missions />)} />
+            <Route path="/passport" element={inside(<Passport />)} />
+            <Route path="/profile" element={inside(<Profile />)} />
+            <Route path="/profile/edit" element={inside(<EditProfile />)} />
+            <Route path="/profile/city" element={inside(<ChangeCity />)} />
+            <Route path="/profile/blocked" element={inside(<Blocked />)} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
         <MatchMoment key={`match-${token}`} />
         <StampMoment key={`stamp-${token}`} />
       </ErrorBoundary>

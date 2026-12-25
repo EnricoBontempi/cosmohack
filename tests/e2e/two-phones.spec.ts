@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import sharp from "sharp";
+import { stampTogether } from "./demo.helpers";
 import { shoot } from "./screens";
 
 export type NewProfile = { city: "Milan" | "Madrid" | "Copenhagen"; role: "I just got here" | "I know this place"; nickname: string };
@@ -178,9 +179,7 @@ test("two people in the real Copenhagen go from nothing to a stamp", async ({ br
   await newcomer.getByRole("button", { name: "Send" }).click();
   await expect(local.getByRole("log")).toContainText("Saturday at ten?");
 
-  await newcomer.getByRole("button", { name: "Done!" }).click();
-  await local.getByRole("button", { name: "Done!" }).click();
-  for (const page of both) await expect(page.getByRole("heading", { name: "Stamped!" })).toBeVisible();
+  await stampTogether(newcomer, local);
   await expect(local.getByRole("dialog")).toContainText("You showed 1 person around");
   await newcomer.getByRole("button", { name: "See passport" }).click();
   await expect(newcomer.getByText("1 of 32 stamps")).toBeVisible();
@@ -278,8 +277,7 @@ test("a mission photo can be shared only after both say yes", async ({ browser }
   const second = await (await browser.newContext()).newPage();
   const both = [first, second];
   await matchTwoPhones(first, second);
-  for (const page of both) await page.getByRole("button", { name: "Done!" }).click();
-  for (const page of both) await expect(page.getByRole("heading", { name: "Stamped!" })).toBeVisible();
+  await stampTogether(second, first);
 
   // The chat behind the stamp shows the same picture, so look inside the moment.
   const [mine, theirs] = both.map((page) => page.getByRole("dialog", { name: "Stamped!" }));

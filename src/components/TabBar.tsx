@@ -1,5 +1,5 @@
 import { useQuery } from "convex/react";
-import { BookMarked, Layers, MessagesSquare } from "lucide-react";
+import { BookMarked, Compass, Layers, MessagesSquare } from "lucide-react";
 import { NavLink } from "react-router";
 import { api } from "../../convex/_generated/api";
 import { useSession } from "../lib/session";
@@ -7,6 +7,7 @@ import styles from "./TabBar.module.css";
 
 const TABS = [
   { to: "/discover", label: "Discover", Icon: Layers },
+  { to: "/city", label: "City", Icon: Compass },
   { to: "/matches", label: "Matches", Icon: MessagesSquare },
   { to: "/passport", label: "Passport", Icon: BookMarked },
 ];

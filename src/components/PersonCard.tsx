@@ -5,6 +5,7 @@ import { guideLine, headline } from "../../shared/format";
 import type { FunctionReturnType } from "convex/server";
 import type { api } from "../../convex/_generated/api";
 import styles from "./PersonCard.module.css";
+import { StudentBadge } from "./StudentBadge";
 import { TopicIcon } from "./TopicIcon";
 
 export type Card = NonNullable<FunctionReturnType<typeof api.discover.feed>>["cards"][number];
@@ -36,12 +37,15 @@ export function PersonCard({ card, onOpen }: { card: Card; onOpen?: () => void }
           </div>
         )}
       </div>
-      {card.guidedCount !== null && (
-        <p className={styles.level}>
-          <Award size={15} aria-hidden />
-          {guideLine(card.guidedCount)}
-        </p>
-      )}
+      <div className={styles.badges}>
+        {card.guidedCount !== null && (
+          <p className={styles.level}>
+            <Award size={15} aria-hidden />
+            {guideLine(card.guidedCount)}
+          </p>
+        )}
+        {card.studentBadge && <StudentBadge />}
+      </div>
       <div className={styles.info}>
         <button type="button" className={styles.label} onClick={onOpen} disabled={!onOpen}>
           <span>

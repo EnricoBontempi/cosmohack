@@ -10,6 +10,17 @@ export async function enterDemo(page: Page, role: "New here" | "Local") {
   await expect(page.getByRole("heading", { name: /^(Locals|New) in / })).toBeVisible();
 }
 
+/** One phone shows the code, the other types it: how two people get their stamp when a camera won't work. */
+export async function stampTogether(shower: Page, scanner: Page) {
+  await shower.getByRole("button", { name: "We're together" }).click();
+  const code = (await shower.getByRole("dialog").locator("strong").textContent())!;
+  await scanner.getByRole("button", { name: "We're together" }).click();
+  await scanner.getByRole("button", { name: "Scan theirs" }).click();
+  await scanner.getByLabel("Or type the 6 characters").fill(code);
+  await scanner.getByRole("button", { name: "Stamp it" }).click();
+  for (const page of [shower, scanner]) await expect(page.getByRole("heading", { name: "Stamped!" })).toBeVisible();
+}
+
 /** The card that is on top. Its accessible name is the nickname or the mission. */
 export const topName = (page: Page) => page.locator("[data-top] article");
 

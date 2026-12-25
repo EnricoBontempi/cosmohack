@@ -1,6 +1,10 @@
 // Writes docs/IMAGES.json. Run it after changing a person, a mission, a city or a scene.
-import { writeFileSync } from "node:fs";
-import { IMAGES } from "./images.mjs";
+import { readFileSync, writeFileSync } from "node:fs";
+import { IMAGES, shareOut } from "./images.mjs";
+
+const FILE = "docs/IMAGES.json";
+const before = JSON.parse(readFileSync(FILE, "utf8")).images;
+const halves = shareOut(IMAGES, new Map(before.map(({ file, half }) => [file.replace(/\.png$/, ""), half])));
 
 const list = {
   how_to: [
@@ -10,7 +14,7 @@ const list = {
     "Some images missing? Their placeholders stay. Run it again whenever you add more.",
   ],
   count: IMAGES.length,
-  images: IMAGES.map(({ id, kind, format, width, height, target, prompt }) => ({ file: `${id}.png`, kind, format, width, height, target, prompt })),
+  images: IMAGES.map(({ id, kind, format, width, height, target, prompt }) => ({ file: `${id}.png`, half: halves.get(id), kind, format, width, height, target, prompt })),
 };
-writeFileSync("docs/IMAGES.json", `${JSON.stringify(list, null, 2)}\n`);
-console.log(`docs/IMAGES.json: ${IMAGES.length} images`);
+writeFileSync(FILE, `${JSON.stringify(list, null, 2)}\n`);
+console.log(`${FILE}: ${IMAGES.length} images`);

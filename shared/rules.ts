@@ -77,10 +77,10 @@ function monthBefore(month: string): string {
   return new Date(Date.UTC(year, number - 2, 1)).toISOString().slice(0, 7);
 }
 
-/** True from the month before arrival until the month of departure. */
-export function isActiveMonth(arrive: string, leave: string, today: string): boolean {
+/** True from the month before arrival until the month of departure, if there is one. */
+export function isActiveMonth(arrive: string, leave: string | undefined, today: string): boolean {
   const month = today.slice(0, 7);
-  return month >= monthBefore(arrive) && month <= leave;
+  return month >= monthBefore(arrive) && (!leave || month <= leave);
 }
 
 export type ScoreInput = {
@@ -102,7 +102,7 @@ export function scoreCandidate(input: ScoreInput): number {
   let score = 3 * input.theirTopics.filter((topic) => input.myTopics.includes(topic)).length;
   if (input.theirLanguages.some((language) => input.myLanguages.includes(language))) score += 2;
   const { theirArriveMonth: arrive, theirLeaveMonth: leave } = input;
-  if (input.myRole === "local" && arrive && leave && isActiveMonth(arrive, leave, input.today)) score += 2;
+  if (input.myRole === "local" && arrive && isActiveMonth(arrive, leave, input.today)) score += 2;
   if (daysBetween(input.theirLastActiveDay, input.today) <= RECENT_DAYS) score += 1;
   if (input.theirSeenCount <= input.medianSeenCount) score += 3;
   return score;
@@ -146,13 +146,17 @@ export type DeckInput = {
   newTopics: string[];
   localTopics: string[];
   doneKeys: string[];
+  /** Missions one of the two saved: they open the deck. */
+  wished?: string[];
   /** Their first mission together has to be in a public place. */
   isFirst: boolean;
 };
 
-/** Three groups, best first: offered and wanted, offered or wanted, the rest. */
-export function buildDeck({ cityId, newTopics, localTopics, doneKeys, isFirst }: DeckInput, random: () => number): MissionKey[][] {
-  const available = missionsIn(cityId).filter((m) => !doneKeys.includes(m.key) && !(isFirst && m.firstAllowed === false));
+/** Saved missions, then three groups, best first: offered and wanted, offered or wanted, the rest. */
+export function buildDeck({ cityId, newTopics, localTopics, doneKeys, wished = [], isFirst }: DeckInput, random: () => number): MissionKey[][] {
+  const possible = missionsIn(cityId).filter((m) => !doneKeys.includes(m.key) && !(isFirst && m.firstAllowed === false));
+  const saved = possible.filter((m) => wished.includes(m.key));
+  const available = possible.filter((m) => !saved.includes(m));
   const wanted = (m: Mission) => newTopics.includes(m.topic);
   const offered = (m: Mission) => localTopics.includes(m.topic);
   const groups = [
@@ -162,14 +166,19 @@ export function buildDeck({ cityId, newTopics, localTopics, doneKeys, isFirst }:
   ].map((group) => mixed(group, random));
 
   const deck = groups.map((group, i) => group.slice(0, GROUP_SHARE[i]));
-  let room = DECK_SIZE - deck.flat().length;
+  let room = DECK_SIZE - saved.length - deck.flat().length;
+  // Saved missions take the place of the least fitting ones.
+  while (room < 0) {
+    deck.findLast((group) => group.length > 0)?.pop();
+    room++;
+  }
   // A group can be too short: the best of what is left takes its place.
   groups.forEach((group, i) => {
     const extra = group.slice(GROUP_SHARE[i], GROUP_SHARE[i] + room);
     deck[i].push(...extra);
     room -= extra.length;
   });
-  return deck;
+  return saved.length > 0 ? [saved.map((m) => m.key), ...deck] : deck;
 }
 
 /** Both get the same missions, group by group, in a different order. */

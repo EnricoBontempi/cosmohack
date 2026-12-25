@@ -92,3 +92,9 @@ export async function agree(t: Test, match: { newcomer: Ready; local: Ready; mat
   await vote(t, match.local.token, match.matchId, key, true);
   return key;
 }
+
+/** The newcomer shows the code and the Local scans it. */
+export async function meet(t: Test, match: { newcomer: Ready; local: Ready }, missionId: Id<"missions">) {
+  const { code } = await t.mutation(api.missions.showCode, { token: match.newcomer.token, missionId });
+  return await t.mutation(api.missions.redeemCode, { token: match.local.token, missionId, code });
+}

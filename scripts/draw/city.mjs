@@ -94,6 +94,30 @@ const SCENES = {
         .join("") + `<path d="M40 830q110 40 230 0" stroke="#7A3A12" stroke-width="4" fill="none"/><path d="M80 842h34v46H80zM134 850h28v38h-28zM184 846h38v42h-38z" fill="#fff"/>`,
     near: () => `<path d="M0 1090L720 1010v500H0z" fill="#7A3208"/><g transform="rotate(-6 360 1000)">${tram(210, 850, "#FFC21A", "#7A3208", "#3D1903")}</g><path d="M0 1130L720 1050M0 1170L720 1090" stroke="#C9702E" stroke-width="6"/>`,
   },
+  newyork: {
+    sky: ["#FFC98F", "#E8896B"], sun: [540, 470, "#FFF3D0"],
+    far: () => `<g fill="#B9617A"><path d="M60 1000V560h80V480h50v80h40v440zM430 1000V500l60-90 60 90v500z"/><path d="M486 300h8v120h-8zM600 1000V620h90v380z"/></g>`,
+    mid: () => `<g fill="#4A3A66"><path d="M110 1010V600h30l30-46 30 46h30v410zM500 1010V600h30l30-46 30 46h30v410z"/></g><g fill="#FFC98F"><path d="M140 800v-90a30 40 0 0 1 60 0v90zM530 800v-90a30 40 0 0 1 60 0v90z"/></g><path d="M-20 700Q90 640 170 560q195 420 390 0 80 80 190 140" fill="none" stroke="#4A3A66" stroke-width="9"/><g stroke="#4A3A66" stroke-width="3">${Array.from({ length: 15 }, (_, i) => `<path d="M${200 + i * 24} ${860}V${Math.round(850 - Math.abs(i - 7) ** 2 * 5)}"/>`).join("")}</g>`,
+    near: () => `<path d="M0 850h720v34H0z" fill="#2E2445"/><path d="M0 1010h720v300H0z" fill="#23415E"/><g stroke="#5D86A3" stroke-width="7" stroke-linecap="round">${[60, 320, 520, 140, 420].map((x, i) => `<path d="M${x} ${1050 + i * 40}h${80 + i * 14}"/>`).join("")}</g><g transform="translate(230 960)"><path d="M0 60h250l-28 60H28z" fill="#F07C2B"/><path d="M34 16h180v44H34zM74 -20h100v36H74z" fill="#F7A04B"/><path d="M50 28h148v14H50z" fill="#2E2445"/></g>`,
+  },
+  tokyo: {
+    sky: ["#8E9BE0", "#F7B4C4"], sun: [360, 430, "#E94B5B"],
+    far: () => `<path d="M-20 980l250-330q30-20 60 0l250 330z" fill="#6E7CC4"/><path d="M196 696l34-46q30-20 60 0l34 46-34 22-30-24-30 26z" fill="#fff"/><g fill="#5A5FA8"><path d="M500 980V600h70v380zM600 980V680h110v300z"/></g>`,
+    mid: () => `${houses(960, "#3A3570", "#FFD28A", [130, 100, 150, 110, 120, 130], false)}<g fill="#D8374A"><path d="M170 1010V730h34v280zM516 1010V730h34v280z"/><path d="M110 700q250 34 500 0v-34q-250 30-500 0zM150 770h420v28H150z"/></g>`,
+    near: () => `<path d="M0 1010h720v300H0z" fill="#1F1B45"/>${[90, 250, 470, 630].map((x) => `<path d="M${x} 880v26" stroke="#1F1B45" stroke-width="5"/><ellipse cx="${x}" cy="940" rx="34" ry="42" fill="#FF8A5B"/><path d="M${x - 30} 924h60M${x - 33} 944h66M${x - 28} 962h56" stroke="#D8374A" stroke-width="4"/>`).join("")}<path d="M0 878h720" stroke="#1F1B45" stroke-width="6"/><path d="M260 1280l70-270h60l70 270z" fill="#4D478A"/>`,
+  },
+  bangkok: {
+    sky: ["#FFD27A", "#F08A5D"], sun: [170, 420, "#FFF6CF"],
+    far: () => `<g fill="#C8654F"><path d="M430 980V520h80v460zM540 980V600h130v380zM40 980V680h90v300z"/></g>`,
+    mid: () => `<g fill="#7A3B69"><path d="M360 380l14 130 40 130 60 160 70 220H176l70-220 60-160 40-130z"/><path d="M120 1010l30-130 14-90 14 90 30 130zM510 1010l30-130 14-90 14 90 30 130z"/></g><g stroke="#FFD27A" stroke-width="7"><path d="M320 620h80M296 700h128M268 790h184M236 890h248"/></g>`,
+    near: () => `<path d="M0 1010h720v300H0z" fill="#0F5E63"/><g stroke="#4FA9A0" stroke-width="7" stroke-linecap="round">${[40, 300, 540, 130, 420].map((x, i) => `<path d="M${x} ${1090 + i * 32}h${70 + i * 16}"/>`).join("")}</g><path d="M60 990q40 70 130 74h330q110-6 170-110l-40 6q-50 50-140 50H190q-80 0-130-20z" fill="#3B1F2B"/><path d="M200 930h290l24 24H176z" fill="#F2B134"/><path d="M200 950v60M300 950v60M400 950v60M486 950v60" stroke="#3B1F2B" stroke-width="8"/>`,
+  },
+  mumbai: {
+    sky: ["#F6A5B5", "#8E6BC1"], sun: [520, 520, "#FFE3B0"],
+    far: () => `<g fill="#6B4FA3">${[20, 110, 190, 290, 380, 470, 580, 650].map((x, i) => `<path d="M${x} 960V${700 - ((i * 67) % 130)}h70v300z"/>`).join("")}</g>`,
+    mid: () => `<g fill="#D98A4E"><path d="M150 1010V690h420v320z"/><path d="M130 670h460v30H130z"/><path d="M170 670v-70h50v70zM500 670v-70h50v70zM160 600a35 46 0 0 1 70 0zM490 600a35 46 0 0 1 70 0zM280 670a80 60 0 0 1 160 0z"/></g><g fill="#5B2F5E"><path d="M300 1010V820a60 74 0 0 1 120 0v190zM186 1010V870a34 44 0 0 1 68 0v140zM466 1010V870a34 44 0 0 1 68 0v140z"/></g>`,
+    near: () => `<path d="M0 1010h720v36H0z" fill="#F4E3CF"/><path d="M0 1046h720v300H0z" fill="#2B2A5E"/><g stroke="#6F78C9" stroke-width="7" stroke-linecap="round">${[60, 280, 500, 160, 400].map((x, i) => `<path d="M${x} ${1100 + i * 34}h${70 + i * 18}"/>`).join("")}</g>${[90, 170, 560, 640].map((x) => `<circle cx="${x}" cy="944" r="18" fill="#1D1B40"/><path d="M${x - 28} 1018c0-80 56-80 56 0z" fill="#1D1B40"/>`).join("")}`,
+  },
 };
 
 export function drawCity(key) {

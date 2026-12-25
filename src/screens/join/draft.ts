@@ -11,7 +11,7 @@ export function monthFromNow(months: number): string {
 }
 
 export function emptyCity(cityId: CityId | "" = ""): CityDraft {
-  return { cityId, university: "", role: "", arriveMonth: monthFromNow(0), leaveMonth: monthFromNow(5) };
+  return { cityId, university: "", role: "", arriveMonth: monthFromNow(0), leaveMonth: "" };
 }
 
 export function emptyDraft(cityId: CityId | ""): Draft {
@@ -32,7 +32,7 @@ export function emptyDraft(cityId: CityId | ""): Draft {
 /** What the server expects: a Local has no dates. */
 export function stayData(city: CityDraft, topics: string[]): StayData {
   const { cityId, university, role, arriveMonth, leaveMonth } = city;
-  return role === "new" ? { cityId, university, role, arriveMonth, leaveMonth, topics } : { cityId, university, role, topics };
+  return role === "new" ? { cityId, university, role, arriveMonth, leaveMonth: leaveMonth || undefined, topics } : { cityId, university, role, topics };
 }
 
 /** The topics come in the last step, so any valid one stands in for them here. */

@@ -1,13 +1,22 @@
-import type { Doc } from "../_generated/dataModel";
+import type { Doc, Id } from "../_generated/dataModel";
 import type { MutationCtx } from "../_generated/server";
-import { changeOpenMissions, nudgeBot, tryPending } from "./matching";
-import { createRound, type Side } from "./rounds";
+import { clearPositions } from "./live";
+import { changeOpenMissions, tryPending } from "./matching";
+import { createRound } from "./rounds";
+
+/** Codes and positions only make sense while the two are meeting. */
+async function forgetMeetingUp(ctx: MutationCtx, missionId: Id<"missions">) {
+  const codes = await ctx.db.query("codes").withIndex("by_mission", (q) => q.eq("missionId", missionId)).collect();
+  for (const code of codes) await ctx.db.delete("codes", code._id);
+  await clearPositions(ctx, missionId);
+}
 
 export type ClosedReason = NonNullable<Doc<"matches">["closedReason"]>;
 
 /** Every way a mission stops goes through here, so slots are always given back. */
 export async function endMission(ctx: MutationCtx, mission: Doc<"missions">, status: "done" | "cancelled" | "expired") {
   if (mission.status !== "open") return;
+  await forgetMeetingUp(ctx, mission._id);
   await ctx.db.patch("missions", mission._id, { status });
   await ctx.db.patch("matches", mission.matchId, { missionId: undefined });
   await changeOpenMissions(ctx, mission.newId, -1);
@@ -34,12 +43,13 @@ export async function closeMatch(ctx: MutationCtx, match: Doc<"matches">, reason
 
 /** One stamp per mission and city, even if done again with someone else. */
 async function addStamp(ctx: MutationCtx, mission: Doc<"missions">) {
-  const { world, newId, cityId, missionKey } = mission;
+  const { world, newId, cityId, missionKey, meeting } = mission;
+  const placeKey = meeting?.accepted ? meeting.placeKey : undefined;
   const stamp = await ctx.db
     .query("stamps")
     .withIndex("by_profile_city", (q) => q.eq("profileId", newId).eq("cityId", cityId).eq("missionKey", missionKey))
     .first();
-  if (!stamp) await ctx.db.insert("stamps", { world, profileId: newId, cityId, missionKey });
+  if (!stamp) await ctx.db.insert("stamps", { world, profileId: newId, cityId, missionKey, placeKey });
 }
 
 /** The Local's number counts different people, not missions. */
@@ -59,22 +69,23 @@ async function countGuided(ctx: MutationCtx, mission: Doc<"missions">) {
   if (stay) await ctx.db.patch("stays", stay._id, { guidedCount: stay.guidedCount + 1 });
 }
 
-/** A mission only counts when both say it happened. */
-export async function confirmDone(ctx: MutationCtx, match: Doc<"matches">, mission: Doc<"missions">, side: Side): Promise<boolean> {
-  const mine = side === "new" ? "newDoneAt" : "localDoneAt";
-  if (mission[mine] !== undefined) return false;
-  const now = Date.now();
-  await ctx.db.patch("missions", mission._id, { [mine]: now });
-  const next = (await ctx.db.get("missions", mission._id))!;
-  if (next.newDoneAt === undefined || next.localDoneAt === undefined) {
-    await nudgeBot(ctx, match, { type: "confirmed", from: side === "new" ? match.newId : match.localId });
-    return false;
-  }
+/** A mission that happened is no longer a wish. */
+async function dropWish(ctx: MutationCtx, profileId: Id<"profiles">, { cityId, missionKey }: Doc<"missions">) {
+  const stay = await ctx.db
+    .query("stays")
+    .withIndex("by_profile_city", (q) => q.eq("profileId", profileId).eq("cityId", cityId))
+    .unique();
+  if (stay?.wishes?.includes(missionKey)) await ctx.db.patch("stays", stay._id, { wishes: stay.wishes.filter((key) => key !== missionKey) });
+}
 
+/** Only `redeemCode` calls this: a mission counts when one has scanned the other's code. */
+export async function completeMission(ctx: MutationCtx, match: Doc<"matches">, mission: Doc<"missions">) {
+  const now = Date.now();
   await ctx.db.patch("missions", mission._id, { completedAt: now });
-  await addStamp(ctx, next);
-  await countGuided(ctx, next);
+  await addStamp(ctx, mission);
+  await countGuided(ctx, mission);
+  await dropWish(ctx, mission.newId, mission);
+  await dropWish(ctx, mission.localId, mission);
   await ctx.db.patch("matches", match._id, { doneCount: match.doneCount + 1, lastDoneMissionId: mission._id, lastActivityAt: now });
-  await endMission(ctx, next, "done");
-  return true;
+  await endMission(ctx, mission, "done");
 }

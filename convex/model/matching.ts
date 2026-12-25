@@ -103,9 +103,10 @@ export type BotEvent =
   | { type: "proposal" }
   | { type: "locked" }
   | { type: "message"; from: Id<"profiles">; text: string }
-  | { type: "confirmed"; from: Id<"profiles"> };
+  | { type: "meeting"; from: Id<"profiles"> }
+  | { type: "code"; from: Id<"profiles"> };
 
-async function botIn(ctx: QueryCtx, match: Doc<"matches">): Promise<Id<"profiles"> | null> {
+export async function botIn(ctx: QueryCtx, match: Doc<"matches">): Promise<Id<"profiles"> | null> {
   for (const id of [match.newId, match.localId]) {
     if ((await ctx.db.get("profiles", id))?.kind === "bot") return id;
   }
@@ -128,7 +129,11 @@ export async function nudgeBot(ctx: MutationCtx, match: Doc<"matches">, event: B
     case "message":
       await ctx.scheduler.runAfter(1500, internal.bots.reply, { ...args, to: event.text });
       return;
-    case "confirmed":
-      await ctx.scheduler.runAfter(1500, internal.bots.confirm, args);
+    case "meeting":
+      await ctx.scheduler.runAfter(1500, internal.bots.agree, args);
+      return;
+    case "code":
+      // Long enough to see the code before the other "phone" scans it.
+      await ctx.scheduler.runAfter(3000, internal.bots.scan, args);
   }
 }

@@ -24,7 +24,7 @@ for (const role of ["New here", "Local"] as const) {
     await lockMission(page, tap);
     await tap(button("Got it"));
     await tap(button("Open chat"));
-    await tap(button("Done!"));
+    await tap(button("We're together"));
     await expect(page.getByRole("heading", { name: "Stamped!" })).toBeVisible();
     const tapsToStamp = taps;
     await tap(button("See passport"));
@@ -103,14 +103,14 @@ test("reminds about safety once, and a missing stamp leads to someone who offers
   await expect(page.getByRole("main")).toContainText("Meet in public. Tell a friend.");
   await expect(warning).toHaveCount(0);
   await page.reload();
-  await expect(button("Done!")).toBeVisible();
+  await expect(button("We're together")).toBeVisible();
   await expect(warning).toHaveCount(0);
 
   await page.goto("/passport");
   await button("Watch a match in the loudest bar: missing").click();
   await shoot(page, "missing-stamp");
   await button("Find someone for this").click();
-  await expect(page.getByText("Showing Nightlife first")).toBeVisible();
+  await expect(page.getByText("Saved: Watch a match in the loudest bar. Who with?")).toBeVisible();
   await expect(page.locator("[data-top] article")).toContainText("Nightlife");
 });
 

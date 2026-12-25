@@ -109,17 +109,21 @@ test("five double yeses at once never take someone past three missions", async (
   expect((await matchesOf(local)).filter((m) => m.missionKey !== null)).toHaveLength(3);
 });
 
-test("two votes at once lock one mission, two confirmations at once give one stamp", async () => {
+test("two votes at once lock one mission, two scans at once give one stamp", async () => {
   const [newcomer, local] = [await person("new"), await person("local")];
   const { matchId, key } = await matched(newcomer, local);
   await Promise.all([vote(newcomer, matchId, key), vote(local, matchId, key)]);
   expect(await openMissions(newcomer)).toBe(1);
   const { mission } = await getMatch(newcomer, matchId);
 
-  const done = await Promise.all(
-    [newcomer, local].map((who) => client.mutation(api.missions.confirmDone, { token: who.token, missionId: mission!.missionId }, together)),
-  );
-  expect(done.filter((result) => result.completed)).toHaveLength(1);
+  // Both show a code and both scan the other's, in the same instant.
+  const missionId = mission!.missionId;
+  const [mine, theirs] = await Promise.all([newcomer, local].map((who) => client.mutation(api.missions.showCode, { token: who.token, missionId }, together)));
+  const answers = await Promise.allSettled([
+    client.mutation(api.missions.redeemCode, { token: newcomer.token, missionId, code: theirs.code }, together),
+    client.mutation(api.missions.redeemCode, { token: local.token, missionId, code: mine.code }, together),
+  ]);
+  expect(answers.filter((answer) => answer.status === "fulfilled" && answer.value.result === "stamped")).toHaveLength(1);
   expect((await client.query(api.passport.get, { token: newcomer.token }))!).toMatchObject({ stamps: [{ missionKey: key }] });
   expect((await client.query(api.passport.get, { token: local.token }))!).toMatchObject({ guidedCount: 1 });
   expect((await getMatch(newcomer, matchId)).doneCount).toBe(1);

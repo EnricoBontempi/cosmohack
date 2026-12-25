@@ -1,35 +1,43 @@
 """Generates the missing photos with the agy CLI. Usage: python3 scripts/generate-photos.py A|B
 
 Two people share the work: each runs their own half, so no picture is made twice.
-A picture is missing while its file is still the drawing committed in BASE.
+A picture is missing while its file is still the drawing listed in scripts/placeholders.json.
+Who makes what is the `half` of each entry in docs/IMAGES.json. Pull before you start.
 It stops by itself when the agy quota runs out; run it again after the reset.
 """
-import glob, json, os, shutil, subprocess, sys, tempfile, time
+import glob, hashlib, json, os, shutil, subprocess, sys, tempfile, time
 
-BASE = "663abe5f398021efd3c95324aa8f834d6c98dba1"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INBOX = os.path.join(REPO, "photos-inbox")
 BRAIN = os.path.expanduser("~/.gemini/antigravity-cli/brain")
 
 
-def git(*args):
-    return subprocess.run(["git", "-C", REPO, *args], capture_output=True, text=True).stdout.strip()
+def read_json(*path):
+    with open(os.path.join(REPO, *path), encoding="utf-8") as file:
+        return json.load(file)
 
 
-def missing(image):
+def fingerprint(target):
+    with open(os.path.join(REPO, target), "rb") as file:
+        return hashlib.sha256(file.read()).hexdigest()
+
+
+def missing(image, drawings):
     name = os.path.splitext(image["file"])[0]
     if glob.glob(os.path.join(INBOX, name + ".*")):
         return False
-    return git("hash-object", image["target"]) == git("rev-parse", f"{BASE}:{image['target']}")
+    if not os.path.exists(os.path.join(REPO, image["target"])):
+        return True
+    return fingerprint(image["target"]) == drawings.get(image["target"])
 
 
 def priority(image):
-    # What a judge sees first: cities, then Milan people, then missions, then everyone else.
+    # What a judge sees first: cities, then Milan people, then missions and the feed, then everyone else.
     if image["kind"] == "city":
         return 0
     if image["kind"] == "person" and image["file"].startswith("milan-"):
         return 1
-    return 2 if image["kind"] == "mission" else 3
+    return 2 if image["kind"] in ("mission", "feed") else 3
 
 
 def generate(image, work):
@@ -56,11 +64,9 @@ def main():
     half = sys.argv[1].upper() if len(sys.argv) > 1 else ""
     if half not in ("A", "B"):
         sys.exit(__doc__)
-    with open(os.path.join(REPO, "docs", "IMAGES.json"), encoding="utf-8") as file:
-        images = json.load(file)["images"]
-    ordered = sorted(images, key=priority)
-    mine = [image for i, image in enumerate(ordered) if i % 2 == (half == "B")]
-    todo = [image for image in mine if missing(image)]
+    drawings = read_json("scripts", "placeholders.json")
+    mine = [image for image in read_json("docs", "IMAGES.json")["images"] if image["half"] == half]
+    todo = [image for image in sorted(mine, key=priority) if missing(image, drawings)]
     print(f"Half {half}: {len(todo)} pictures to make.", flush=True)
     os.makedirs(INBOX, exist_ok=True)
     made = failures = 0

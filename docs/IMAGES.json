@@ -5,10 +5,11 @@
     "Run `npm run photos`. It crops, compresses to WebP and replaces the placeholders. No code changes.",
     "Some images missing? Their placeholders stay. Run it again whenever you add more."
   ],
-  "count": 207,
+  "count": 343,
   "images": [
     {
       "file": "city-milan.png",
+      "half": "A",
       "kind": "city",
       "format": "9:16",
       "width": 1080,
@@ -18,6 +19,7 @@
     },
     {
       "file": "city-madrid.png",
+      "half": "B",
       "kind": "city",
       "format": "9:16",
       "width": 1080,
@@ -27,6 +29,7 @@
     },
     {
       "file": "city-copenhagen.png",
+      "half": "A",
       "kind": "city",
       "format": "9:16",
       "width": 1080,
@@ -36,6 +39,7 @@
     },
     {
       "file": "city-paris.png",
+      "half": "B",
       "kind": "city",
       "format": "9:16",
       "width": 1080,
@@ -45,6 +49,7 @@
     },
     {
       "file": "city-berlin.png",
+      "half": "A",
       "kind": "city",
       "format": "9:16",
       "width": 1080,
@@ -54,6 +59,7 @@
     },
     {
       "file": "city-lisbon.png",
+      "half": "B",
       "kind": "city",
       "format": "9:16",
       "width": 1080,
@@ -62,7 +68,48 @@
       "prompt": "Candid smartphone photo: a yellow tram climbing a steep tiled street in Lisbon, laundry on the balconies, a slice of the blue river at the end of the street, warm morning light. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
     },
     {
+      "file": "city-newyork.png",
+      "half": "B",
+      "kind": "city",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/cities/newyork.webp",
+      "prompt": "Candid smartphone photo: a quiet Brooklyn street of brownstones with tall stoops at golden hour, two friends seen from behind sitting on the steps with paper cups, the Manhattan skyline small and hazy at the end of the street. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "city-tokyo.png",
+      "half": "A",
+      "kind": "city",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/cities/tokyo.webp",
+      "prompt": "Candid smartphone photo: a narrow Tokyo side street at blue hour, warm lanterns and bicycles by the doors, tangled power lines above, two friends seen from behind sharing one clear umbrella, wet asphalt reflecting the lights. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "city-bangkok.png",
+      "half": "B",
+      "kind": "city",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/cities/bangkok.webp",
+      "prompt": "Candid smartphone photo: a long wooden canal boat passing under a low bridge in Bangkok, old shophouses with plants on the balconies on both sides, glass towers far behind, golden light after rain. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "city-mumbai.png",
+      "half": "A",
+      "kind": "city",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/cities/mumbai.webp",
+      "prompt": "Candid smartphone photo: the curved seafront of Marine Drive in Mumbai at dusk, street lights just coming on along the bay, friends seen from behind sitting on the sea wall, a warm hazy sky. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
       "file": "mission-sandwich.png",
+      "half": "A",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -72,6 +119,7 @@
     },
     {
       "file": "mission-coffee.png",
+      "half": "B",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -81,6 +129,7 @@
     },
     {
       "file": "mission-pizza.png",
+      "half": "A",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -90,6 +139,7 @@
     },
     {
       "file": "mission-street-market.png",
+      "half": "B",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -99,6 +149,7 @@
     },
     {
       "file": "mission-shared-kitchen.png",
+      "half": "A",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -108,6 +159,7 @@
     },
     {
       "file": "mission-sim-card.png",
+      "half": "B",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -117,6 +169,7 @@
     },
     {
       "file": "mission-public-office.png",
+      "half": "A",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -126,6 +179,7 @@
     },
     {
       "file": "mission-transport-pass.png",
+      "half": "B",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -135,6 +189,7 @@
     },
     {
       "file": "mission-flat-ads.png",
+      "half": "A",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -144,6 +199,7 @@
     },
     {
       "file": "mission-second-hand.png",
+      "half": "B",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -153,6 +209,7 @@
     },
     {
       "file": "mission-study-spot.png",
+      "half": "A",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -162,6 +219,7 @@
     },
     {
       "file": "mission-other-campus.png",
+      "half": "B",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -171,6 +229,7 @@
     },
     {
       "file": "mission-play-badly.png",
+      "half": "A",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -180,6 +239,7 @@
     },
     {
       "file": "mission-slow-run.png",
+      "half": "B",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -189,6 +249,7 @@
     },
     {
       "file": "mission-free-view.png",
+      "half": "A",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -198,6 +259,7 @@
     },
     {
       "file": "mission-zero-tourists.png",
+      "half": "B",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -207,6 +269,7 @@
     },
     {
       "file": "mission-get-lost.png",
+      "half": "A",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -216,6 +279,7 @@
     },
     {
       "file": "mission-last-stop.png",
+      "half": "B",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -225,6 +289,7 @@
     },
     {
       "file": "mission-free-museum.png",
+      "half": "A",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -234,6 +299,7 @@
     },
     {
       "file": "mission-five-words.png",
+      "half": "B",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -243,6 +309,7 @@
     },
     {
       "file": "mission-order-local.png",
+      "half": "A",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -252,6 +319,7 @@
     },
     {
       "file": "mission-loud-bar.png",
+      "half": "B",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -261,6 +329,7 @@
     },
     {
       "file": "mission-student-night.png",
+      "half": "A",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -270,6 +339,7 @@
     },
     {
       "file": "mission-live-music.png",
+      "half": "B",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -279,6 +349,7 @@
     },
     {
       "file": "mission-board-games.png",
+      "half": "A",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -288,6 +359,7 @@
     },
     {
       "file": "mission-milan-panzerotto.png",
+      "half": "B",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -297,6 +369,7 @@
     },
     {
       "file": "mission-milan-aperitivo.png",
+      "half": "A",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -306,6 +379,7 @@
     },
     {
       "file": "mission-milan-tram.png",
+      "half": "B",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -315,6 +389,7 @@
     },
     {
       "file": "mission-milan-monumentale.png",
+      "half": "A",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -324,6 +399,7 @@
     },
     {
       "file": "mission-milan-calcetto.png",
+      "half": "B",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -333,6 +409,7 @@
     },
     {
       "file": "mission-milan-braidense.png",
+      "half": "A",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -342,6 +419,7 @@
     },
     {
       "file": "mission-milan-dialect.png",
+      "half": "B",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -351,6 +429,7 @@
     },
     {
       "file": "mission-madrid-calamares.png",
+      "half": "A",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -360,6 +439,7 @@
     },
     {
       "file": "mission-madrid-latina.png",
+      "half": "B",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -369,6 +449,7 @@
     },
     {
       "file": "mission-madrid-rastro.png",
+      "half": "A",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -378,6 +459,7 @@
     },
     {
       "file": "mission-madrid-retiro.png",
+      "half": "B",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -387,6 +469,7 @@
     },
     {
       "file": "mission-madrid-debod.png",
+      "half": "A",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -396,6 +479,7 @@
     },
     {
       "file": "mission-madrid-churros.png",
+      "half": "B",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -405,6 +489,7 @@
     },
     {
       "file": "mission-madrid-prado.png",
+      "half": "A",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -414,6 +499,7 @@
     },
     {
       "file": "mission-copenhagen-swim.png",
+      "half": "B",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -423,6 +509,7 @@
     },
     {
       "file": "mission-copenhagen-bike.png",
+      "half": "A",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -432,6 +519,7 @@
     },
     {
       "file": "mission-copenhagen-smorrebrod.png",
+      "half": "B",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -441,6 +529,7 @@
     },
     {
       "file": "mission-copenhagen-assistens.png",
+      "half": "A",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -450,6 +539,7 @@
     },
     {
       "file": "mission-copenhagen-diamond.png",
+      "half": "B",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -459,6 +549,7 @@
     },
     {
       "file": "mission-copenhagen-cpr.png",
+      "half": "A",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -468,6 +559,7 @@
     },
     {
       "file": "mission-copenhagen-rodgrod.png",
+      "half": "B",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -477,6 +569,7 @@
     },
     {
       "file": "mission-paris-baguette.png",
+      "half": "A",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -486,6 +579,7 @@
     },
     {
       "file": "mission-paris-canal.png",
+      "half": "B",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -495,6 +589,7 @@
     },
     {
       "file": "mission-paris-ceinture.png",
+      "half": "A",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -504,6 +599,7 @@
     },
     {
       "file": "mission-paris-cinema.png",
+      "half": "B",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -513,6 +609,7 @@
     },
     {
       "file": "mission-paris-petanque.png",
+      "half": "A",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -522,6 +619,7 @@
     },
     {
       "file": "mission-paris-caf.png",
+      "half": "B",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -531,6 +629,7 @@
     },
     {
       "file": "mission-paris-genevieve.png",
+      "half": "A",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -540,6 +639,7 @@
     },
     {
       "file": "mission-berlin-doner.png",
+      "half": "B",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -549,6 +649,7 @@
     },
     {
       "file": "mission-berlin-tempelhof.png",
+      "half": "A",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -558,6 +659,7 @@
     },
     {
       "file": "mission-berlin-anmeldung.png",
+      "half": "B",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -567,6 +669,7 @@
     },
     {
       "file": "mission-berlin-spati.png",
+      "half": "A",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -576,6 +679,7 @@
     },
     {
       "file": "mission-berlin-drachenberg.png",
+      "half": "B",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -585,6 +689,7 @@
     },
     {
       "file": "mission-berlin-flohmarkt.png",
+      "half": "A",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -594,6 +699,7 @@
     },
     {
       "file": "mission-berlin-karaoke.png",
+      "half": "B",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -603,6 +709,7 @@
     },
     {
       "file": "mission-lisbon-pasteis.png",
+      "half": "A",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -612,6 +719,7 @@
     },
     {
       "file": "mission-lisbon-tram.png",
+      "half": "B",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -621,6 +729,7 @@
     },
     {
       "file": "mission-lisbon-fado.png",
+      "half": "A",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -630,6 +739,7 @@
     },
     {
       "file": "mission-lisbon-surf.png",
+      "half": "B",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -639,6 +749,7 @@
     },
     {
       "file": "mission-lisbon-ferry.png",
+      "half": "A",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -648,6 +759,7 @@
     },
     {
       "file": "mission-lisbon-ladra.png",
+      "half": "B",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -657,6 +769,7 @@
     },
     {
       "file": "mission-lisbon-nif.png",
+      "half": "A",
       "kind": "mission",
       "format": "3:4",
       "width": 900,
@@ -665,7 +778,448 @@
       "prompt": "Candid smartphone photo: a hand holding a form and a paper queue ticket in front of a tiled Portuguese public building, an espresso in the other hand, text not readable. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 3:4 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
     },
     {
+      "file": "mission-newyork-bagel.png",
+      "half": "B",
+      "kind": "mission",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/missions/newyork-bagel.webp",
+      "prompt": "Candid smartphone photo: a hand holding an everything bagel cut in half and overfilled with cream cheese, wrapped in white paper, a busy bagel counter blurred behind. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 3:4 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "mission-newyork-ferry.png",
+      "half": "A",
+      "kind": "mission",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/missions/newyork-ferry.webp",
+      "prompt": "Candid smartphone photo: the railing of a big orange ferry in New York harbour, two friends seen from behind with their hair in the wind, the Statue of Liberty small on the horizon. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 3:4 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "mission-newyork-chess.png",
+      "half": "B",
+      "kind": "mission",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/missions/newyork-chess.webp",
+      "prompt": "Candid smartphone photo: a stone chess table in Washington Square Park, two pairs of hands over the pieces, a chess clock, autumn leaves on the ground. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 3:4 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "mission-newyork-idnyc.png",
+      "half": "A",
+      "kind": "mission",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/missions/newyork-idnyc.webp",
+      "prompt": "Candid smartphone photo: a folder of documents, a pen and a paper queue ticket on two plastic chairs in a bright New York public office, text not readable. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 3:4 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "mission-newyork-comedy.png",
+      "half": "B",
+      "kind": "mission",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/missions/newyork-comedy.webp",
+      "prompt": "Candid smartphone photo: a tiny black-box comedy stage with four empty chairs and one spotlight, two performers seen from behind mid-gesture, the audience as silhouettes. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 3:4 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "mission-newyork-reading-room.png",
+      "half": "A",
+      "kind": "mission",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/missions/newyork-reading-room.webp",
+      "prompt": "Candid smartphone photo: the long Rose Main Reading Room of the New York Public Library, a ceiling painted with clouds, rows of brass lamps and readers seen from behind. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 3:4 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "mission-newyork-queens.png",
+      "half": "B",
+      "kind": "mission",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/missions/newyork-queens.webp",
+      "prompt": "Candid smartphone photo: a paper plate of steaming dumplings with red chilli sauce on a street ledge in Jackson Heights, Queens, two hands with forks, an elevated train line blurred behind. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 3:4 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "mission-tokyo-ramen.png",
+      "half": "A",
+      "kind": "mission",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/missions/tokyo-ramen.webp",
+      "prompt": "Candid smartphone photo: a hand pressing a button on an old ramen ticket machine full of small coloured buttons, writing not readable, steam and a wooden counter blurred behind. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 3:4 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "mission-tokyo-arcade.png",
+      "half": "B",
+      "kind": "mission",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/missions/tokyo-arcade.webp",
+      "prompt": "Candid smartphone photo: two pairs of hands on the joysticks and buttons of an old arcade cabinet in Tokyo, coins lined up on the edge, screen glow out of focus. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 3:4 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "mission-tokyo-address.png",
+      "half": "A",
+      "kind": "mission",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/missions/tokyo-address.webp",
+      "prompt": "Candid smartphone photo: two hands filling in a form with small boxes at a tidy ward office desk in Tokyo, a pen on a string, a paper queue ticket, text not readable. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 3:4 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "mission-tokyo-books.png",
+      "half": "B",
+      "kind": "mission",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/missions/tokyo-books.webp",
+      "prompt": "Candid smartphone photo: shelves of worn second-hand books on the pavement outside a Jimbocho bookshop in Tokyo, a hand pulling one out, writing not readable. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 3:4 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "mission-tokyo-tram.png",
+      "half": "A",
+      "kind": "mission",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/missions/tokyo-tram.webp",
+      "prompt": "Candid smartphone photo: a small single-car Tokyo tram passing very close to back gardens with potted plants and laundry, soft morning light. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 3:4 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "mission-tokyo-taiso.png",
+      "half": "B",
+      "kind": "mission",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/missions/tokyo-taiso.webp",
+      "prompt": "Candid smartphone photo: a group of people in a Tokyo park early in the morning seen from behind, arms stretched up in time, a small radio on a bench, long shadows. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 3:4 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "mission-tokyo-rakugo.png",
+      "half": "A",
+      "kind": "mission",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/missions/tokyo-rakugo.webp",
+      "prompt": "Candid smartphone photo: a purple cushion and a folded paper fan on an empty wooden stage in an old Tokyo theatre, rows of paper lanterns, the audience as silhouettes. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 3:4 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "mission-bangkok-noodles.png",
+      "half": "B",
+      "kind": "mission",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/missions/bangkok-noodles.webp",
+      "prompt": "Candid smartphone photo: a leaning tower of small empty noodle bowls on a metal table by a canal in Bangkok, one full bowl of dark broth noodles, a hand adding a bowl to the stack. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 3:4 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "mission-bangkok-yaowarat.png",
+      "half": "A",
+      "kind": "mission",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/missions/bangkok-yaowarat.webp",
+      "prompt": "Candid smartphone photo: a street food stall in Bangkok's Chinatown at night, steam and flames from a wok, two hands holding paper trays, glowing neon signs blurred so they can't be read. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 3:4 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "mission-bangkok-boat.png",
+      "half": "B",
+      "kind": "mission",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/missions/bangkok-boat.webp",
+      "prompt": "Candid smartphone photo: a hand gripping a rope on the side of a crowded canal boat in Bangkok, brown water splashing against a plastic sheet, houses sliding by. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 3:4 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "mission-bangkok-aerobics.png",
+      "half": "A",
+      "kind": "mission",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/missions/bangkok-aerobics.webp",
+      "prompt": "Candid smartphone photo: a big outdoor aerobics class in a Bangkok park at dusk seen from behind, arms up, one person going the wrong way, city towers behind the trees. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 3:4 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "mission-bangkok-tm30.png",
+      "half": "B",
+      "kind": "mission",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/missions/bangkok-tm30.webp",
+      "prompt": "Candid smartphone photo: a folder of forms, a door key and a small paper receipt on a plastic chair in a large public office in Bangkok, text not readable. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 3:4 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "mission-bangkok-chatuchak.png",
+      "half": "A",
+      "kind": "mission",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/missions/bangkok-chatuchak.webp",
+      "prompt": "Candid smartphone photo: two people seen from behind in a narrow Bangkok market lane, one carrying a leafy potted plant, the other a woven lamp, stalls full of pots. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 3:4 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "mission-bangkok-spicy.png",
+      "half": "B",
+      "kind": "mission",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/missions/bangkok-spicy.webp",
+      "prompt": "Candid smartphone photo: a plate of green papaya salad on a small market table, a hand holding up one tiny red chilli, a glass of iced water within reach. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 3:4 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "mission-mumbai-vadapav.png",
+      "half": "A",
+      "kind": "mission",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/missions/mumbai-vadapav.webp",
+      "prompt": "Candid smartphone photo: a hand holding a vada pav with a golden potato fritter, green and red chutney and crispy crumbs falling out, a busy Mumbai pavement stall blurred behind. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 3:4 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "mission-mumbai-necklace.png",
+      "half": "B",
+      "kind": "mission",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/missions/mumbai-necklace.webp",
+      "prompt": "Candid smartphone photo: two friends seen from behind on the sea wall of Marine Drive in Mumbai in blue evening light, a long curve of glowing street lights around the bay. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 3:4 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "mission-mumbai-maidan.png",
+      "half": "A",
+      "kind": "mission",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/missions/mumbai-maidan.webp",
+      "prompt": "Candid smartphone photo: a tennis ball in the air over a dusty Mumbai cricket ground, a batter seen from behind, several other games in the background, palm trees and a stone clock tower. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 3:4 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "mission-mumbai-concession.png",
+      "half": "B",
+      "kind": "mission",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/missions/mumbai-concession.webp",
+      "prompt": "Candid smartphone photo: a hand passing a stamped form through a railway ticket window in Mumbai, a local train and commuters blurred behind, text not readable. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 3:4 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "mission-mumbai-chorbazaar.png",
+      "half": "A",
+      "kind": "mission",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/missions/mumbai-chorbazaar.webp",
+      "prompt": "Candid smartphone photo: a crowded antique stall in a Mumbai lane: brass lamps, old clocks, a gramophone, a hand lifting a dusty telephone. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 3:4 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "mission-mumbai-sassoon.png",
+      "half": "B",
+      "kind": "mission",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/missions/mumbai-sassoon.webp",
+      "prompt": "Candid smartphone photo: an open notebook and a glass of tea on a garden table behind an old stone library in Mumbai, arched windows and leafy shade. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 3:4 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "mission-mumbai-marathi.png",
+      "half": "A",
+      "kind": "mission",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/missions/mumbai-marathi.webp",
+      "prompt": "Candid smartphone photo: heaps of orange and yellow marigolds at a Mumbai flower market at sunrise, a seller's hands weighing a bunch on a scale. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 3:4 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "feed-arcade.png",
+      "half": "B",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/arcade.webp",
+      "prompt": "Candid smartphone photo: a row of old arcade cabinets in a dim room, two pairs of hands on the buttons, coloured screen glow, screens out of focus. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "feed-bakery.png",
+      "half": "A",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/bakery.webp",
+      "prompt": "Candid smartphone photo: a tray of golden pastries just out of the oven behind the glass of a small bakery, a hand pointing at one, flour on the counter. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "feed-bookshop.png",
+      "half": "B",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/bookshop.webp",
+      "prompt": "Candid smartphone photo: crooked piles of second-hand books in a narrow bookshop, a hand pulling one out, titles not readable. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "feed-brunch.png",
+      "half": "A",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/brunch.webp",
+      "prompt": "Candid smartphone photo: a small wooden table by a window with eggs on toast, two coffees and crumbs, two forks reaching for the same plate. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "feed-cinema.png",
+      "half": "B",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/cinema.webp",
+      "prompt": "Candid smartphone photo: the worn red seats of a tiny old cinema seen from the last row, a few heads in silhouette, a beam of light from the projector. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "feed-comedy.png",
+      "half": "A",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/comedy.webp",
+      "prompt": "Candid smartphone photo: a small basement stage with a microphone stand, a stool and a brick wall, the audience as silhouettes laughing. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "feed-dancefloor.png",
+      "half": "B",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/dancefloor.webp",
+      "prompt": "Candid smartphone photo: couples dancing in an old ballroom with a wooden floor, seen from behind, warm string lights, motion blur. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "feed-gallery.png",
+      "half": "A",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/gallery.webp",
+      "prompt": "Candid smartphone photo: two friends seen from behind in a white gallery room, heads tilted at a huge invented abstract sculpture. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "feed-jazz.png",
+      "half": "B",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/jazz.webp",
+      "prompt": "Candid smartphone photo: a double bass and a saxophone on a tiny cellar stage, a musician's hands lit by one warm lamp, small round tables in the dark. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "feed-karaoke.png",
+      "half": "A",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/karaoke.webp",
+      "prompt": "Candid smartphone photo: a hand holding up a microphone in an open-air stone amphitheatre, a cheerful crowd seen from behind, late sunlight. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "feed-nightmarket.png",
+      "half": "B",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/nightmarket.webp",
+      "prompt": "Candid smartphone photo: a street of food stalls at night, steam rising under warm bulbs, people seen from behind sharing a plate, signs not readable. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "feed-park.png",
+      "half": "A",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/park.webp",
+      "prompt": "Candid smartphone photo: friends seen from behind on a big lawn in a city park late in the afternoon, a ball in the air, long shadows, bikes on the grass. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "feed-ramen.png",
+      "half": "B",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/ramen.webp",
+      "prompt": "Candid smartphone photo: a steaming bowl of ramen on a narrow wooden counter, a hand lifting noodles with chopsticks, the cook's back in the steam. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "feed-river.png",
+      "half": "A",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/river.webp",
+      "prompt": "Candid smartphone photo: friends seen from behind sitting on the edge of a canal in the evening, feet over the water, lights reflecting, a bag of snacks between them. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "feed-skyline.png",
+      "half": "B",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/skyline.webp",
+      "prompt": "Candid smartphone photo: two friends seen from behind at a railing high above a big city at dusk, the first windows lighting up, no famous building. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "feed-streetfood.png",
+      "half": "A",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/streetfood.webp",
+      "prompt": "Candid smartphone photo: two hands holding a messy piece of street food in paper, a sizzling hot plate and a busy pavement stall blurred behind. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
       "file": "milan-giulia.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -675,6 +1229,7 @@
     },
     {
       "file": "milan-davide.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -684,6 +1239,7 @@
     },
     {
       "file": "milan-noa.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -693,6 +1249,7 @@
     },
     {
       "file": "milan-chiara.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -702,6 +1259,7 @@
     },
     {
       "file": "milan-omar.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -711,6 +1269,7 @@
     },
     {
       "file": "milan-robin.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -720,6 +1279,7 @@
     },
     {
       "file": "milan-ilaria.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -729,6 +1289,7 @@
     },
     {
       "file": "milan-matteo.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -738,6 +1299,7 @@
     },
     {
       "file": "milan-andrea.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -747,6 +1309,7 @@
     },
     {
       "file": "milan-fatou.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -756,6 +1319,7 @@
     },
     {
       "file": "milan-tommaso.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -765,6 +1329,7 @@
     },
     {
       "file": "milan-hanna.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -774,6 +1339,7 @@
     },
     {
       "file": "milan-joao.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -783,6 +1349,7 @@
     },
     {
       "file": "milan-sky.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -792,6 +1359,7 @@
     },
     {
       "file": "milan-aisha.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -801,6 +1369,7 @@
     },
     {
       "file": "milan-lukas.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -810,6 +1379,7 @@
     },
     {
       "file": "milan-camille.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -819,6 +1389,7 @@
     },
     {
       "file": "milan-mei.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -828,6 +1399,7 @@
     },
     {
       "file": "milan-erik.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -837,6 +1409,7 @@
     },
     {
       "file": "milan-ash.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -846,6 +1419,7 @@
     },
     {
       "file": "milan-priya.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -855,6 +1429,7 @@
     },
     {
       "file": "milan-diego.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -864,6 +1439,7 @@
     },
     {
       "file": "madrid-lucia.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -873,6 +1449,7 @@
     },
     {
       "file": "madrid-pablo.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -882,6 +1459,7 @@
     },
     {
       "file": "madrid-alex.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -891,6 +1469,7 @@
     },
     {
       "file": "madrid-ines.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -900,6 +1479,7 @@
     },
     {
       "file": "madrid-karim.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -909,6 +1489,7 @@
     },
     {
       "file": "madrid-cris.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -918,6 +1499,7 @@
     },
     {
       "file": "madrid-wenyi.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -927,6 +1509,7 @@
     },
     {
       "file": "madrid-javi.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -936,6 +1519,7 @@
     },
     {
       "file": "madrid-sam.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -945,6 +1529,7 @@
     },
     {
       "file": "madrid-nerea.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -954,6 +1539,7 @@
     },
     {
       "file": "madrid-mateo.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -963,6 +1549,7 @@
     },
     {
       "file": "madrid-tom.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -972,6 +1559,7 @@
     },
     {
       "file": "madrid-sofia.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -981,6 +1569,7 @@
     },
     {
       "file": "madrid-yuki.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -990,6 +1579,7 @@
     },
     {
       "file": "madrid-ingrid.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -999,6 +1589,7 @@
     },
     {
       "file": "madrid-kwame.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1008,6 +1599,7 @@
     },
     {
       "file": "madrid-charlie.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1017,6 +1609,7 @@
     },
     {
       "file": "madrid-nour.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1026,6 +1619,7 @@
     },
     {
       "file": "madrid-tomasz.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1035,6 +1629,7 @@
     },
     {
       "file": "madrid-remy.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1044,6 +1639,7 @@
     },
     {
       "file": "madrid-ximena.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1053,6 +1649,7 @@
     },
     {
       "file": "madrid-arda.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1062,6 +1659,7 @@
     },
     {
       "file": "copenhagen-freja.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1071,6 +1669,7 @@
     },
     {
       "file": "copenhagen-mikkel.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1080,6 +1679,7 @@
     },
     {
       "file": "copenhagen-kit.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1089,6 +1689,7 @@
     },
     {
       "file": "copenhagen-leila.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1098,6 +1699,7 @@
     },
     {
       "file": "copenhagen-anton.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1107,6 +1709,7 @@
     },
     {
       "file": "copenhagen-maxi.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1116,6 +1719,7 @@
     },
     {
       "file": "copenhagen-sofie.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1125,6 +1729,7 @@
     },
     {
       "file": "copenhagen-yusuf.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1134,6 +1739,7 @@
     },
     {
       "file": "copenhagen-storm.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1143,6 +1749,7 @@
     },
     {
       "file": "copenhagen-sanna.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1152,6 +1759,7 @@
     },
     {
       "file": "copenhagen-emil.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1161,6 +1769,7 @@
     },
     {
       "file": "copenhagen-arjun.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1170,6 +1779,7 @@
     },
     {
       "file": "copenhagen-marta.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1179,6 +1789,7 @@
     },
     {
       "file": "copenhagen-lior.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1188,6 +1799,7 @@
     },
     {
       "file": "copenhagen-zoe.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1197,6 +1809,7 @@
     },
     {
       "file": "copenhagen-seung-min.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1206,6 +1819,7 @@
     },
     {
       "file": "copenhagen-alexis.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1215,6 +1829,7 @@
     },
     {
       "file": "copenhagen-amina.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1224,6 +1839,7 @@
     },
     {
       "file": "copenhagen-luca.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1233,6 +1849,7 @@
     },
     {
       "file": "copenhagen-jules.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1242,6 +1859,7 @@
     },
     {
       "file": "copenhagen-elif.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1251,6 +1869,7 @@
     },
     {
       "file": "copenhagen-oisin.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1260,6 +1879,7 @@
     },
     {
       "file": "paris-ines.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1269,6 +1889,7 @@
     },
     {
       "file": "paris-mathis.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1278,6 +1899,7 @@
     },
     {
       "file": "paris-lou.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1287,6 +1909,7 @@
     },
     {
       "file": "paris-aminata.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1296,6 +1919,7 @@
     },
     {
       "file": "paris-hugo.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1305,6 +1929,7 @@
     },
     {
       "file": "paris-charlie.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1314,6 +1939,7 @@
     },
     {
       "file": "paris-linh.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1323,6 +1949,7 @@
     },
     {
       "file": "paris-theo.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1332,6 +1959,7 @@
     },
     {
       "file": "paris-sacha.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1341,6 +1969,7 @@
     },
     {
       "file": "paris-clemence.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1350,6 +1979,7 @@
     },
     {
       "file": "paris-ibrahim.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1359,6 +1989,7 @@
     },
     {
       "file": "paris-emma.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1368,6 +1999,7 @@
     },
     {
       "file": "paris-rafael.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1377,6 +2009,7 @@
     },
     {
       "file": "paris-juno.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1386,6 +2019,7 @@
     },
     {
       "file": "paris-anastasia.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1395,6 +2029,7 @@
     },
     {
       "file": "paris-daniel.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1404,6 +2039,7 @@
     },
     {
       "file": "paris-mika.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1413,6 +2049,7 @@
     },
     {
       "file": "paris-salma.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1422,6 +2059,7 @@
     },
     {
       "file": "paris-nils.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1431,6 +2069,7 @@
     },
     {
       "file": "paris-tao.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1440,6 +2079,7 @@
     },
     {
       "file": "paris-ioana.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1449,6 +2089,7 @@
     },
     {
       "file": "paris-min-jae.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1458,6 +2099,7 @@
     },
     {
       "file": "berlin-jonas.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1467,6 +2109,7 @@
     },
     {
       "file": "berlin-derya.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1476,6 +2119,7 @@
     },
     {
       "file": "berlin-kim.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1485,6 +2129,7 @@
     },
     {
       "file": "berlin-marlene.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1494,6 +2139,7 @@
     },
     {
       "file": "berlin-minh.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1503,6 +2149,7 @@
     },
     {
       "file": "berlin-toni.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1512,6 +2159,7 @@
     },
     {
       "file": "berlin-lena.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1521,6 +2169,7 @@
     },
     {
       "file": "berlin-felix.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1530,6 +2179,7 @@
     },
     {
       "file": "berlin-bo.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1539,6 +2189,7 @@
     },
     {
       "file": "berlin-olga.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1548,6 +2199,7 @@
     },
     {
       "file": "berlin-samir.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1557,6 +2209,7 @@
     },
     {
       "file": "berlin-carla.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1566,6 +2219,7 @@
     },
     {
       "file": "berlin-callum.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1575,6 +2229,7 @@
     },
     {
       "file": "berlin-noor.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1584,6 +2239,7 @@
     },
     {
       "file": "berlin-astrid.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1593,6 +2249,7 @@
     },
     {
       "file": "berlin-emre.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1602,6 +2259,7 @@
     },
     {
       "file": "berlin-river.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1611,6 +2269,7 @@
     },
     {
       "file": "berlin-thandi.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1620,6 +2279,7 @@
     },
     {
       "file": "berlin-giorgos.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1629,6 +2289,7 @@
     },
     {
       "file": "berlin-andy.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1638,6 +2299,7 @@
     },
     {
       "file": "berlin-lucie.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1647,6 +2309,7 @@
     },
     {
       "file": "berlin-mehdi.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1656,6 +2319,7 @@
     },
     {
       "file": "lisbon-beatriz.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1665,6 +2329,7 @@
     },
     {
       "file": "lisbon-tiago.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1674,6 +2339,7 @@
     },
     {
       "file": "lisbon-gui.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1683,6 +2349,7 @@
     },
     {
       "file": "lisbon-mariana.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1692,6 +2359,7 @@
     },
     {
       "file": "lisbon-nelson.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1701,6 +2369,7 @@
     },
     {
       "file": "lisbon-alex.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1710,6 +2379,7 @@
     },
     {
       "file": "lisbon-joana.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1719,6 +2389,7 @@
     },
     {
       "file": "lisbon-rui.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1728,6 +2399,7 @@
     },
     {
       "file": "lisbon-duda.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1737,6 +2409,7 @@
     },
     {
       "file": "lisbon-meera.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1746,6 +2419,7 @@
     },
     {
       "file": "lisbon-duarte.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1755,6 +2429,7 @@
     },
     {
       "file": "lisbon-mathilde.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1764,6 +2439,7 @@
     },
     {
       "file": "lisbon-ben.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1773,6 +2449,7 @@
     },
     {
       "file": "lisbon-nico.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1782,6 +2459,7 @@
     },
     {
       "file": "lisbon-klara.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1791,6 +2469,7 @@
     },
     {
       "file": "lisbon-tunde.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1800,6 +2479,7 @@
     },
     {
       "file": "lisbon-robin.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1809,6 +2489,7 @@
     },
     {
       "file": "lisbon-hana.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1818,6 +2499,7 @@
     },
     {
       "file": "lisbon-piotr.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1827,6 +2509,7 @@
     },
     {
       "file": "lisbon-ari.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1836,6 +2519,7 @@
     },
     {
       "file": "lisbon-valentina.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1845,6 +2529,7 @@
     },
     {
       "file": "lisbon-mirza.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1853,7 +2538,888 @@
       "prompt": "Candid, unposed smartphone snapshot of a 24-year-old man from Sarajevo, Bosnia & Herzegovina, a university student living in Lisbon. Clearly an adult. Appearance: light skin, shaggy dark brown hair. Facial features typical of someone from Bosnia & Herzegovina. He is making coffee in a small copper pot on a camping stove, very focused. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
     },
     {
+      "file": "newyork-destiny.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/newyork-destiny.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 22-year-old woman from New York, United States, of Dominican family origin, a university student living in New York. Clearly an adult. Appearance: brown skin, curly dark brown hair. Facial features typical of someone of Dominican origin. She is sitting on a stoop with a foil-wrapped sandwich on her knees, waving at someone across the street. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "newyork-marcus.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/newyork-marcus.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 24-year-old man from New York, United States, of Trinidadian family origin, a university student living in New York. Clearly an adult. Appearance: dark brown skin, short black hair, a short beard. Facial features typical of someone of Trinidadian origin. He is carrying a crate of records down a subway staircase, chin resting on the top one. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "newyork-quinn.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/newyork-quinn.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 23-year-old non-binary person with an androgynous look from Buffalo, United States, a university student living in New York. Clearly an adult. Appearance: fair skin, shaggy dyed green hair, a small nose ring. Facial features typical of someone from United States. They are measuring a doorway with a tape measure while a sofa waits on the landing. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "newyork-rachel.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/newyork-rachel.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 26-year-old woman from New York, United States, a university student living in New York. Clearly an adult. Appearance: light skin, shoulder-length wavy dark brown hair, everyday glasses. Facial features typical of someone from United States. She is behind a pile of colour-coded folders on a kitchen table, holding up one form in triumph. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "newyork-kevin.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/newyork-kevin.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 23-year-old man from New York, United States, of Chinese family origin, a university student living in New York. Clearly an adult. Appearance: light skin, short black hair, a cap without logos. Facial features typical of someone of Chinese origin. He is leaning on a chain-link fence of a handball court with a small blue ball in his hand. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "newyork-imani.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/newyork-imani.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 25-year-old non-binary person with an androgynous look from Atlanta, United States, of African American family origin, a university student living in New York. Clearly an adult. Appearance: dark brown skin, a natural black afro, a small earring. Facial features typical of someone of African American origin. They are reading from a notebook at an open mic, one hand conducting the air. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "newyork-tenzin.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/newyork-tenzin.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 27-year-old man from Kathmandu, Nepal, of Tibetan family origin, a university student living in New York. Clearly an adult. Appearance: tan skin, black hair in a messy bun. Facial features typical of someone of Tibetan origin. He is folding dumplings at a crowded family table, flour up to his elbows. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "newyork-brooke.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/newyork-brooke.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 21-year-old woman from Columbus, United States, a university student living in New York. Clearly an adult. Appearance: fair skin, dark blond hair in a loose ponytail, freckles. Facial features typical of someone from United States. She is lying on the grass of a campus lawn with a textbook open over her face. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "newyork-mateo.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/newyork-mateo.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 25-year-old man from New York, United States, of Ecuadorian family origin, a university student living in New York. Clearly an adult. Appearance: tan skin, curly dark brown hair, a moustache. Facial features typical of someone of Ecuadorian origin. He is pumping up a flat bike tyre on a rooftop, sleeves rolled up, laughing at the pump. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "newyork-jules.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/newyork-jules.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 22-year-old non-binary person with an androgynous look from New York, United States, a university student living in New York. Clearly an adult. Appearance: olive skin, brown hair in a chin-length bob, a beanie. Facial features typical of someone from United States. They are sketching a water tower from a fire escape, pencil between their teeth. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "newyork-nadia.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/newyork-nadia.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 28-year-old woman from New York, United States, of Bangladeshi family origin, a university student living in New York. Clearly an adult. Appearance: brown skin, long straight black hair. Facial features typical of someone of Bangladeshi origin. She is on the phone in a laundromat, sitting on a dryer with a basket of folded clothes beside her. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "newyork-chloe.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/newyork-chloe.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 23-year-old woman from Melbourne, Australia, a university student living in New York. Clearly an adult. Appearance: light skin, shoulder-length wavy light brown hair, freckles. Facial features typical of someone from Australia. She is struggling with a folded map in the wind on a street corner, laughing at it. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "newyork-tiago.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/newyork-tiago.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 24-year-old man from Recife, Brazil, a university student living in New York. Clearly an adult. Appearance: tan skin, curly black hair, light stubble. Facial features typical of someone from Brazil. He is wearing two scarves and a huge coat on a snowy pavement, thumbs up in mittens. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "newyork-noor.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/newyork-noor.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 25-year-old non-binary person with an androgynous look from Amman, Jordan, a university student living in New York. Clearly an adult. Appearance: olive skin, short black hair, everyday glasses. Facial features typical of someone from Jordan. They are assembling a desk with the instructions upside down, one screw left in their palm. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "newyork-adaeze.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/newyork-adaeze.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 26-year-old woman from Enugu, Nigeria, a university student living in New York. Clearly an adult. Appearance: dark brown skin, long black box braids. Facial features typical of someone from Nigeria. She is in a lab coat eating a snack in a corridor between two experiments, caught mid-bite. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "newyork-minjun.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/newyork-minjun.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 22-year-old man from Daegu, South Korea, a university student living in New York. Clearly an adult. Appearance: light skin, shaggy black hair. Facial features typical of someone from South Korea. He is untangling headphones on a subway platform, one earbud already in. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "newyork-frankie.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/newyork-frankie.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 23-year-old non-binary person with an androgynous look from Glasgow, United Kingdom, a university student living in New York. Clearly an adult. Appearance: fair skin, curly red hair, freckles. Facial features typical of someone from United Kingdom. They are feeding coins into a launderette machine with a duvet over one shoulder. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "newyork-lucia.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/newyork-lucia.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 24-year-old woman from Guadalajara, Mexico, a university student living in New York. Clearly an adult. Appearance: tan skin, dark brown hair in a loose ponytail. Facial features typical of someone from Mexico. She is standing in a queue with a transparent folder hugged to her chest, crossing her fingers. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "newyork-henrik.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/newyork-henrik.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 25-year-old man from Trondheim, Norway, a university student living in New York. Clearly an adult. Appearance: fair skin, short blond hair, a short beard. Facial features typical of someone from Norway. He is stretching against a park bench in running gear, breath visible in the cold. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "newyork-sasha.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/newyork-sasha.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 27-year-old non-binary person with an androgynous look from Tbilisi, Georgia, a university student living in New York. Clearly an adult. Appearance: olive skin, a bleached buzz cut, a small earring. Facial features typical of someone from Georgia. They are repairing a broken synthesiser on the floor with a tiny screwdriver and a torch. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "newyork-ananya.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/newyork-ananya.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 23-year-old woman from Kolkata, India, a university student living in New York. Clearly an adult. Appearance: brown skin, black hair in a messy bun, everyday glasses. Facial features typical of someone from India. She is balancing three library books and a paper cup while opening a door with her elbow. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "newyork-elias.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/newyork-elias.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 26-year-old man from Beirut, Lebanon, a university student living in New York. Clearly an adult. Appearance: olive skin, medium-length wavy dark brown hair, a moustache. Facial features typical of someone from Lebanon. He is watering one small plant on a very large empty windowsill, looking proud. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "tokyo-haruka.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/tokyo-haruka.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 23-year-old woman from Tokyo, Japan, a university student living in Tokyo. Clearly an adult. Appearance: light skin, black hair in a chin-length bob. Facial features typical of someone from Japan. She is blowing on a rice ball that is clearly too hot, sitting on a low wall by a railway crossing. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "tokyo-daichi.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/tokyo-daichi.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 25-year-old man from Osaka, Japan, a university student living in Tokyo. Clearly an adult. Appearance: light skin, shaggy black hair, light stubble. Facial features typical of someone from Japan. He is flipping a savoury pancake with two spatulas and far too much confidence. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "tokyo-ren.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/tokyo-ren.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 22-year-old non-binary person with an androgynous look from Tokyo, Japan, a university student living in Tokyo. Clearly an adult. Appearance: light skin, shaggy dyed blue hair, a small earring. Facial features typical of someone from Japan. They are carrying a guitar case through a very narrow alley, turning sideways to fit. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "tokyo-ayumi.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/tokyo-ayumi.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 27-year-old woman from Sendai, Japan, a university student living in Tokyo. Clearly an adult. Appearance: light skin, long straight dark brown hair. Facial features typical of someone from Japan. She is pointing at one tiny box on a long form with the back of a pen, eyebrows raised. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "tokyo-kenta.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/tokyo-kenta.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 22-year-old man from Tokyo, Japan, a university student living in Tokyo. Clearly an adult. Appearance: light skin, a black buzz cut. Facial features typical of someone from Japan. He is in a baseball glove on a dusty riverside pitch, looking up at a ball in the sun. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "tokyo-sora.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/tokyo-sora.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 24-year-old non-binary person with an androgynous look from Naha, Japan, a university student living in Tokyo. Clearly an adult. Appearance: tan skin, shoulder-length wavy dark brown hair. Facial features typical of someone from Japan. They are pushing an old bicycle up a slope lined with potted plants, basket full of oranges. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "tokyo-emi.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/tokyo-emi.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 21-year-old woman from Tokyo, Japan, a university student living in Tokyo. Clearly an adult. Appearance: fair skin, black hair in a loose ponytail, everyday glasses. Facial features typical of someone from Japan. She is asleep on an open dictionary in a quiet café, pencil still in her hand. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "tokyo-minh.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/tokyo-minh.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 26-year-old man from Da Nang, Vietnam, a university student living in Tokyo. Clearly an adult. Appearance: tan skin, short black hair, everyday glasses. Facial features typical of someone from Vietnam. He is writing characters on a steamed-up window with one finger, explaining the stroke order. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "tokyo-takumi.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/tokyo-takumi.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 24-year-old man from Tokyo, Japan, a university student living in Tokyo. Clearly an adult. Appearance: light skin, short bleached hair, a small earring. Facial features typical of someone from Japan. He is crouched in front of a claw machine, studying the angle like an engineer. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "tokyo-hikaru.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/tokyo-hikaru.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 28-year-old non-binary person with an androgynous look from Sapporo, Japan, a university student living in Tokyo. Clearly an adult. Appearance: fair skin, black hair in a messy bun, a moustache. Facial features typical of someone from Japan. They are sitting cross-legged in a tiny tidy room with a kettle, a lamp and nothing else. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "tokyo-maya.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/tokyo-maya.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 25-year-old woman from Tokyo, Japan, of Japanese and Ghanaian family origin, a university student living in Tokyo. Clearly an adult. Appearance: brown skin, curly black hair. Facial features typical of someone of Japanese and Ghanaian origin. She is skipping rope on a rooftop with the city's water tanks behind her, both feet off the ground. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "tokyo-isabel.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/tokyo-isabel.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 24-year-old woman from Valparaíso, Chile, a university student living in Tokyo. Clearly an adult. Appearance: olive skin, shoulder-length wavy dark brown hair. Facial features typical of someone from Chile. She is looking through a shop window at plastic food models, nose almost on the glass. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "tokyo-callum.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/tokyo-callum.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 23-year-old man from Wellington, New Zealand, a university student living in Tokyo. Clearly an adult. Appearance: fair skin, curly light brown hair, freckles. Facial features typical of someone from New Zealand. He is ducking under a low doorway with a hand on his forehead, clearly too late. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "tokyo-amara.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/tokyo-amara.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 25-year-old non-binary person with an androgynous look from Nairobi, Kenya, a university student living in Tokyo. Clearly an adult. Appearance: dark brown skin, short black hair, everyday glasses. Facial features typical of someone from Kenya. They are soldering a small robot at a messy desk, safety goggles pushed up on their forehead. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "tokyo-freya.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/tokyo-freya.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 26-year-old woman from Aarhus, Denmark, a university student living in Tokyo. Clearly an adult. Appearance: fair skin, blond hair in a messy bun. Facial features typical of someone from Denmark. She is sticking small paper labels on every object in a kitchen, including the kettle. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "tokyo-arjun.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/tokyo-arjun.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 27-year-old man from Pune, India, a university student living in Tokyo. Clearly an adult. Appearance: brown skin, medium-length wavy black hair, a short beard. Facial features typical of someone from India. He is comparing two identical-looking letters from his postbox, scratching his head. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "tokyo-alex.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/tokyo-alex.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 22-year-old non-binary person with an androgynous look from Chicago, United States, of Korean family origin, a university student living in Tokyo. Clearly an adult. Appearance: light skin, dyed pink hair in a chin-length bob. Facial features typical of someone of Korean origin. They are holding a stack of capsule toys against their chest, dropping one. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "tokyo-zeynep.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/tokyo-zeynep.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 23-year-old woman from Izmir, Türkiye, a university student living in Tokyo. Clearly an adult. Appearance: olive skin, long straight black hair. Facial features typical of someone from Türkiye. She is photographing a sleeping cat on a parked scooter, crouched low with one knee on the ground. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "tokyo-oskar.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/tokyo-oskar.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 24-year-old man from Kraków, Poland, a university student living in Tokyo. Clearly an adult. Appearance: fair skin, short dark blond hair, light stubble. Facial features typical of someone from Poland. He is tying a towel around his head at the end of a steep hiking path, city far below. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "tokyo-sam.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/tokyo-sam.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 24-year-old non-binary person with an androgynous look from Manila, Philippines, a university student living in Tokyo. Clearly an adult. Appearance: tan skin, shaggy black hair, a cap without logos. Facial features typical of someone from Philippines. They are rolling up a futon in a small room, arms barely reaching around it. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "tokyo-leila.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/tokyo-leila.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 28-year-old woman from Tunis, Tunisia, a university student living in Tokyo. Clearly an adult. Appearance: tan skin, a simple hijab covering the hair. Facial features typical of someone from Tunisia. She is practising archery in a school gym, one eye closed, very focused. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "tokyo-joaquin.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/tokyo-joaquin.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 25-year-old man from Montevideo, Uruguay, a university student living in Tokyo. Clearly an adult. Appearance: light skin, brown hair in a messy bun, a short beard. Facial features typical of someone from Uruguay. He is holding a thermos under one arm while bowing slightly too low to a shopkeeper. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "bangkok-ploy.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/bangkok-ploy.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 22-year-old woman from Bangkok, Thailand, a university student living in Bangkok. Clearly an adult. Appearance: light skin, black hair in a chin-length bob. Facial features typical of someone from Thailand. She is at a folding table with a wobbly tower of tiny noodle bowls, adding one more on top. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "bangkok-krit.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/bangkok-krit.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 24-year-old man from Bangkok, Thailand, a university student living in Bangkok. Clearly an adult. Appearance: tan skin, short black hair, everyday glasses. Facial features typical of someone from Thailand. He is stepping onto a canal boat with one hand on the rope and a backpack held high. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "bangkok-fah.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/bangkok-fah.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 23-year-old non-binary person with an androgynous look from Chiang Mai, Thailand, a university student living in Bangkok. Clearly an adult. Appearance: light skin, shaggy dyed blue hair, a small earring. Facial features typical of someone from Thailand. They are taping a home-made gig poster to a wall while holding the tape in their teeth. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "bangkok-mook.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/bangkok-mook.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 21-year-old woman from Bangkok, Thailand, a university student living in Bangkok. Clearly an adult. Appearance: light skin, dark brown hair in a loose ponytail. Facial features typical of someone from Thailand. She is teaching a friend to write a Thai letter with a finger on a steamed-up window. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "bangkok-arthit.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/bangkok-arthit.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 26-year-old man from Khon Kaen, Thailand, a university student living in Bangkok. Clearly an adult. Appearance: brown skin, medium-length wavy black hair, a moustache. Facial features typical of someone from Thailand. He is pounding papaya salad in a big clay mortar on a balcony, a lime rolling away. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "bangkok-tawan.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/bangkok-tawan.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 25-year-old non-binary person with an androgynous look from Bangkok, Thailand, a university student living in Bangkok. Clearly an adult. Appearance: tan skin, short bleached hair. Facial features typical of someone from Thailand. They are in the third row of an outdoor aerobics class, going left while everyone goes right. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "bangkok-nim.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/bangkok-nim.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 25-year-old woman from Hat Yai, Thailand, a university student living in Bangkok. Clearly an adult. Appearance: tan skin, a simple hijab covering the hair. Facial features typical of someone from Thailand. She is sorting photocopies into neat piles on an office corridor floor, a highlighter behind her ear. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "bangkok-bank.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/bangkok-bank.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 23-year-old man from Bangkok, Thailand, a university student living in Bangkok. Clearly an adult. Appearance: light skin, shaggy black hair. Facial features typical of someone from Thailand. He is on the back seat of a bus hugging a potted palm taller than he is. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "bangkok-jun.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/bangkok-jun.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 27-year-old non-binary person with an androgynous look from Bangkok, Thailand, a university student living in Bangkok. Clearly an adult. Appearance: fair skin, black hair in a messy bun, everyday glasses. Facial features typical of someone from Thailand. They are asleep upright in a library chair with a highlighter still open in their hand. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "bangkok-leela.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/bangkok-leela.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 24-year-old woman from Mumbai, India, a university student living in Bangkok. Clearly an adult. Appearance: brown skin, long straight black hair, a small nose ring. Facial features typical of someone from India. She is laughing in the back of a tuk-tuk with her hair across her whole face. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "bangkok-felix.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/bangkok-felix.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 28-year-old man from Leipzig, Germany, a university student living in Bangkok. Clearly an adult. Appearance: fair skin, short dark blond hair, a short beard. Facial features typical of someone from Germany. He is dripping with sweat after a slow jog in a city park, saluting a monitor lizard. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "bangkok-tessa.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/bangkok-tessa.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 23-year-old woman from Utrecht, Netherlands, a university student living in Bangkok. Clearly an adult. Appearance: fair skin, shoulder-length wavy dark blond hair, freckles. Facial features typical of someone from Netherlands. She is fanning her open mouth with a menu next to a very small red chilli. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "bangkok-mateus.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/bangkok-mateus.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 24-year-old man from Recife, Brazil, a university student living in Bangkok. Clearly an adult. Appearance: brown skin, curly black hair, light stubble. Facial features typical of someone from Brazil. He is carrying a whole durian at arm's length across a footbridge, nose wrinkled. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "bangkok-quinn.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/bangkok-quinn.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 26-year-old non-binary person with an androgynous look from Portland, United States, a university student living in Bangkok. Clearly an adult. Appearance: light skin, short dyed green hair, everyday glasses. Facial features typical of someone from United States. They are standing under a shop awning in a tropical downpour, pouring water out of one shoe. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "bangkok-wanjiru.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/bangkok-wanjiru.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 25-year-old woman from Nairobi, Kenya, a university student living in Bangkok. Clearly an adult. Appearance: dark brown skin, long black box braids. Facial features typical of someone from Kenya. She is pointing at a food stall with one hand and taking notes with the other. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "bangkok-haruto.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/bangkok-haruto.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 22-year-old man from Fukuoka, Japan, a university student living in Bangkok. Clearly an adult. Appearance: light skin, shaggy black hair. Facial features typical of someone from Japan. He is bowing to a vending machine that has finally given him his change. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "bangkok-remi.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/bangkok-remi.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 23-year-old non-binary person with an androgynous look from Montreal, Canada, a university student living in Bangkok. Clearly an adult. Appearance: olive skin, curly dark brown hair, a moustache. Facial features typical of someone from Canada. They are in a two-person coin karaoke booth, singing to a mango. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "bangkok-sanna.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/bangkok-sanna.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 22-year-old woman from Tampere, Finland, a university student living in Bangkok. Clearly an adult. Appearance: fair skin, blond hair in a messy bun. Facial features typical of someone from Finland. She is sitting on her bed one centimetre from a fan, eyes closed in bliss. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "bangkok-tariq.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/bangkok-tariq.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 27-year-old man from Lahore, Pakistan, a university student living in Bangkok. Clearly an adult. Appearance: tan skin, short black hair, a short beard. Facial features typical of someone from Pakistan. He is holding a thick transparent folder over his head as an umbrella. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "bangkok-kiri.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/bangkok-kiri.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 24-year-old non-binary person with an androgynous look from Wellington, New Zealand, of Māori family origin, a university student living in Bangkok. Clearly an adult. Appearance: tan skin, shoulder-length wavy dark brown hair. Facial features typical of someone of Māori origin. They are riding a rented bike on a raised path through palms, wobbling, both feet off the pedals. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "bangkok-linh.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/bangkok-linh.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 24-year-old woman from Da Nang, Vietnam, a university student living in Bangkok. Clearly an adult. Appearance: light skin, long straight black hair. Facial features typical of someone from Vietnam. She is tasting two fish sauces from two spoons with the face of a judge. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "bangkok-goran.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/bangkok-goran.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 25-year-old man from Zagreb, Croatia, a university student living in Bangkok. Clearly an adult. Appearance: light skin, short brown hair, light stubble. Facial features typical of someone from Croatia. He is lying on a bare mattress in a new room, using a rice cooker box as a table. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "mumbai-tanvi.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/mumbai-tanvi.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 22-year-old woman from Mumbai, India, a university student living in Mumbai. Clearly an adult. Appearance: brown skin, shoulder-length wavy black hair. Facial features typical of someone from India. She is guarding two vada pavs on a sea wall from a very interested crow. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "mumbai-kabir.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/mumbai-kabir.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 25-year-old man from Mumbai, India, a university student living in Mumbai. Clearly an adult. Appearance: tan skin, medium-length wavy black hair, a short beard. Facial features typical of someone from India. He is dipping a buttered bun in a glass of chai at a marble table, dripping on his notes. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "mumbai-isha.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/mumbai-isha.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 23-year-old non-binary person with an androgynous look from Pune, India, a university student living in Mumbai. Clearly an adult. Appearance: brown skin, dyed pink hair in a chin-length bob, a small nose ring. Facial features typical of someone from India. They are reading a script aloud to three stray cats on a theatre step. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "mumbai-zoya.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/mumbai-zoya.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 24-year-old woman from Mumbai, India, a university student living in Mumbai. Clearly an adult. Appearance: tan skin, a simple hijab covering the hair. Facial features typical of someone from India. She is haggling over a brass telephone, already holding it like it's hers. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "mumbai-rohan.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/mumbai-rohan.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 22-year-old man from Mumbai, India, a university student living in Mumbai. Clearly an adult. Appearance: brown skin, short black hair. Facial features typical of someone from India. He is diving for a tennis ball on a dusty cricket ground and missing it completely. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "mumbai-sai.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/mumbai-sai.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 26-year-old non-binary person with an androgynous look from Mumbai, India, a university student living in Mumbai. Clearly an adult. Appearance: brown skin, shaggy black hair, everyday glasses. Facial features typical of someone from India. They are at a railway ticket counter passing a form through the gap like a secret note. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "mumbai-meera.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/mumbai-meera.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 27-year-old woman from Chennai, India, a university student living in Mumbai. Clearly an adult. Appearance: brown skin, black hair in a messy bun, everyday glasses. Facial features typical of someone from India. She is pouring filter coffee between two steel cups from an ambitious height. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "mumbai-neel.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/mumbai-neel.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 21-year-old man from Mumbai, India, a university student living in Mumbai. Clearly an adult. Appearance: tan skin, curly dark brown hair. Facial features typical of someone from India. He is balancing nine second-hand paperbacks under his chin on a busy pavement. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "mumbai-arya.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/mumbai-arya.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 22-year-old non-binary person with an androgynous look from Kochi, India, a university student living in Mumbai. Clearly an adult. Appearance: brown skin, curly black hair, a small earring. Facial features typical of someone from India. They are holding on to a lamp post on a windy promenade as a wave soaks their friend. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "mumbai-pooja.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/mumbai-pooja.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 23-year-old woman from Mumbai, India, a university student living in Mumbai. Clearly an adult. Appearance: tan skin, dark brown hair in two loose braids. Facial features typical of someone from India. She is carrying an armful of orange marigolds through a crowd at sunrise, only her eyes visible. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "mumbai-yusuf.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/mumbai-yusuf.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 28-year-old man from Mombasa, Kenya, a university student living in Mumbai. Clearly an adult. Appearance: dark brown skin, a black buzz cut, a short beard. Facial features typical of someone from Kenya. He is measuring a very small room with his own arms, impressed by the result. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "mumbai-clara.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/mumbai-clara.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 24-year-old woman from Buenos Aires, Argentina, a university student living in Mumbai. Clearly an adult. Appearance: olive skin, long straight dark brown hair. Facial features typical of someone from Argentina. She is drinking tea from a tiny glass with both hands, eyebrows up in surprise. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "mumbai-kwame.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/mumbai-kwame.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 25-year-old man from Accra, Ghana, a university student living in Mumbai. Clearly an adult. Appearance: dark brown skin, short black hair, a moustache. Facial features typical of someone from Ghana. He is lifting a train of paper kites off a rooftop while the string wraps around his leg. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "mumbai-wren.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/mumbai-wren.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 23-year-old non-binary person with an androgynous look from Glasgow, United Kingdom, a university student living in Mumbai. Clearly an adult. Appearance: fair skin, shaggy red hair, freckles. Facial features typical of someone from United Kingdom. They are wearing a sun hat, sunglasses and a scarf at once in a thin strip of shade. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "mumbai-salma.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/mumbai-salma.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 26-year-old woman from Amman, Jordan, a university student living in Mumbai. Clearly an adult. Appearance: olive skin, curly black hair. Facial features typical of someone from Jordan. She is comparing two identical forms under a ceiling fan that keeps blowing them away. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "mumbai-aarne.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/mumbai-aarne.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 24-year-old man from Tartu, Estonia, a university student living in Mumbai. Clearly an adult. Appearance: fair skin, short light brown hair, everyday glasses. Facial features typical of someone from Estonia. He is holding a cricket bat upside down while two children explain the problem. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "mumbai-noor.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/mumbai-noor.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 25-year-old non-binary person with an androgynous look from Dhaka, Bangladesh, a university student living in Mumbai. Clearly an adult. Appearance: brown skin, shoulder-length wavy black hair, a small earring. Facial features typical of someone from Bangladesh. They are eating with their fingers from a steel plate, a friend's hand sneaking in for a bite. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "mumbai-jiah.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/mumbai-jiah.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 22-year-old woman from Busan, South Korea, a university student living in Mumbai. Clearly an adult. Appearance: light skin, dark brown hair in a chin-length bob. Facial features typical of someone from South Korea. She is practising a film dance in front of a mirror with a hairbrush, one step behind the phone. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "mumbai-malik.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/mumbai-malik.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 23-year-old man from Marseille, France, of Algerian family origin, a university student living in Mumbai. Clearly an adult. Appearance: olive skin, a dark brown buzz cut, light stubble. Facial features typical of someone of Algerian origin. He is juggling a football on a beach at low tide, trousers rolled up, one shoe lost. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "mumbai-marlo.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/mumbai-marlo.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 27-year-old non-binary person with an androgynous look from Melbourne, Australia, a university student living in Mumbai. Clearly an adult. Appearance: light skin, curly brown hair, a cap without logos. Facial features typical of someone from Australia. They are drilling a shelf into a wall, spirit level in one hand, clearly not level. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "mumbai-dewi.png",
+      "half": "B",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/mumbai-dewi.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 25-year-old woman from Yogyakarta, Indonesia, a university student living in Mumbai. Clearly an adult. Appearance: tan skin, black hair in a loose ponytail. Facial features typical of someone from Indonesia. She is squeezing past a bicycle in a corridor with a rolled mattress on her shoulder. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "mumbai-emre.png",
+      "half": "A",
+      "kind": "person",
+      "format": "3:4",
+      "width": 900,
+      "height": 1200,
+      "target": "public/demo/people/mumbai-emre.webp",
+      "prompt": "Candid, unposed smartphone snapshot of a 26-year-old man from Izmir, Türkiye, a university student living in Mumbai. Clearly an adult. Appearance: olive skin, medium-length wavy black hair, a moustache. Facial features typical of someone from Türkiye. He is waiting on a station bench at night with a cello case strapped in beside him. Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
       "file": "you-new.png",
+      "half": "B",
       "kind": "person",
       "format": "3:4",
       "width": 900,
@@ -1863,6 +3429,7 @@
     },
     {
       "file": "you-local.png",
+      "half": "A",
       "kind": "person",
       "format": "3:4",
       "width": 900,

@@ -7,12 +7,17 @@
 .city {
   position: relative;
   min-width: 0;
-  height: 92px;
+  height: 60px;
   padding: 0;
   overflow: hidden;
   border: 0;
   border-radius: var(--round);
   background: var(--city);
+}
+
+/* Never one poster alone on half a row. */
+.city:last-child:nth-child(3n + 1) {
+  grid-column: 1 / -1;
 }
 
 .city img {
@@ -27,7 +32,7 @@
   right: 0;
   bottom: 0;
   left: 0;
-  padding: 20px 4px 6px;
+  padding: 16px 4px 4px;
   background: linear-gradient(to top, rgb(26 21 35 / .85), rgb(26 21 35 / 0));
   color: var(--sheet);
   font-family: var(--title);
@@ -42,5 +47,5 @@
 
 .city[aria-pressed="true"] .name {
   background: var(--city);
-  padding-top: 5px;
+  padding-top: 4px;
 }

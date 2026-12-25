@@ -78,25 +78,25 @@ test("a quick reply gets an answer, and the field stays visible with a keyboard 
   await lockMission(page);
   await page.getByRole("button", { name: "Open chat" }).click();
   await page.getByRole("button", { name: "Today?" }).click();
-  await expect(page.getByRole("log")).toContainText("Today works. 6pm, outside the metro?");
+  await expect(page.getByRole("log")).toContainText("Today works. Put a time on the plan up there and I'll say yes.");
   await shoot(page, "chat");
 
   await page.setViewportSize({ width: 360, height: 360 });
   await expect(page.getByRole("textbox", { name: "Message" })).toBeInViewport();
-  await expect(page.getByRole("button", { name: "Done!" })).toBeInViewport();
+  await expect(page.getByRole("button", { name: "We're together" })).toBeInViewport();
 });
 
 async function finishMission(page: Page, role: "New here" | "Local") {
   await matchInDemo(page, role);
   await lockMission(page);
   await page.getByRole("button", { name: "Open chat" }).click();
-  await page.getByRole("button", { name: "Done!" }).click();
+  await page.getByRole("button", { name: "We're together" }).click();
   await expect(page.getByRole("heading", { name: "Stamped!" })).toBeVisible();
   await page.waitForTimeout(900);
   await shoot(page, `stamp-${role === "Local" ? "local" : "new"}`);
 }
 
-test("Done! gives a stamp and a passport with three", async ({ page }) => {
+test("meeting gives a stamp and a passport with three", async ({ page }) => {
   await finishMission(page, "New here");
   await expect(page.getByRole("dialog")).not.toContainText("showed");
   await page.getByRole("button", { name: "Made me laugh" }).click();

@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from "convex/react";
-import { Ban, ChevronRight, MapPin, Pause, Pencil, Play, SlidersHorizontal, Trash2, UserPlus, type LucideIcon } from "lucide-react";
+import { Ban, ChevronRight, GraduationCap, MapPin, Pause, Pencil, Play, SlidersHorizontal, Trash2, UserPlus, type LucideIcon } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { api } from "../../../convex/_generated/api";
@@ -12,6 +12,7 @@ import { TopBar } from "../../components/TopBar";
 import { errorText } from "../../lib/errors";
 import { useSession, type Me } from "../../lib/session";
 import { Filters } from "../discover/Filters";
+import { StudentSheet } from "./StudentSheet";
 import styles from "./Profile.module.css";
 
 /** The card other people get, built from what `me` knows. */
@@ -28,6 +29,7 @@ function ownCard(me: Me, guidedCount: number | null): Card {
     prompt: me.prompts[0],
     topics: me.stay.topics,
     guidedCount,
+    studentBadge: me.studentBadge,
   };
 }
 
@@ -38,6 +40,7 @@ export function Profile() {
   const setPaused = useMutation(api.profiles.setPaused);
   const [filtering, setFiltering] = useState(false);
   const [inviting, setInviting] = useState(false);
+  const [badge, setBadge] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState("");
   if (!me) return null;
@@ -60,6 +63,7 @@ export function Profile() {
         </div>
         {me.paused && <p>You're on pause. Nobody sees you, and you don't see them.</p>}
         <ul className={styles.rows}>
+          <Row Icon={GraduationCap} label={me.studentBadge ? "Student badge: on" : "Get the student badge"} onClick={() => setBadge(true)} />
           <Row Icon={Pencil} label="Edit profile" onClick={() => navigate("/profile/edit")} />
           <Row Icon={MapPin} label="Change city" onClick={() => navigate("/profile/city")} />
           <Row Icon={SlidersHorizontal} label="Filters" onClick={() => setFiltering(true)} />
@@ -86,6 +90,7 @@ export function Profile() {
           onClose={() => setDeleting(false)}
         />
       )}
+      {badge && <StudentSheet token={token!} on={me.studentBadge} onClose={() => setBadge(false)} />}
       {inviting && <InviteQr me={me} onClose={() => setInviting(false)} />}
       {filtering && <Filters token={token!} role={me.stay.role} value={me.filters} onClose={() => setFiltering(false)} />}
     </>

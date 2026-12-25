@@ -13,6 +13,8 @@ const TEXTS: Record<ErrorCode, string> = {
   CHAT_LOCKED: "Pick a mission first. Then talk.",
   MISSION_NOT_OPEN: "This mission is already closed.",
   STALE: "Things moved. Take another look.",
+  BAD_TIME: "Pick a time that is still to come, within the 14 days of this mission.",
+  NOT_NOW: "Live location only works around the time you meet.",
   WORLD_NOT_FOUND: "This demo has ended. Start your own.",
   WORLD_FULL: "This demo is full. Start your own.",
 };

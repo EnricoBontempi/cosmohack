@@ -3,6 +3,7 @@ import type { Doc, Id } from "./_generated/dataModel";
 import { mutation, query, type QueryCtx } from "./_generated/server";
 import { findMyMatch, requireMyMatch } from "./model/access";
 import { activeMatches, isAtLimit } from "./model/matching";
+import { meetingView } from "./model/plans";
 import { closeMatch } from "./model/missions";
 import { photoUrl } from "./model/photos";
 import { answerProposal as answer, castVote, roundView, type Side } from "./model/rounds";
@@ -16,6 +17,7 @@ async function otherPerson(ctx: QueryCtx, match: Doc<"matches">, side: Side) {
     nickname: profile.nickname,
     photoUrl: profile.photos[0] ? await photoUrl(ctx, profile.photos[0]) : null,
     role: side === "new" ? ("local" as const) : ("new" as const),
+    simulated: profile.kind === "bot",
   };
 }
 
@@ -37,6 +39,7 @@ async function photoView(ctx: QueryCtx, mission: Doc<"missions">, side: Side) {
 }
 
 async function toRow(ctx: QueryCtx, match: Doc<"matches">, me: Id<"profiles">) {
+  const side = match.newId === me ? "new" : "local";
   const mission = match.missionId && (await ctx.db.get("missions", match.missionId));
   const done = await lastDone(ctx, match);
   const message = await ctx.db
@@ -46,8 +49,10 @@ async function toRow(ctx: QueryCtx, match: Doc<"matches">, me: Id<"profiles">) {
     .first();
   return {
     matchId: match._id,
-    other: await otherPerson(ctx, match, match.newId === me ? "new" : "local"),
+    cityId: match.cityId,
+    other: await otherPerson(ctx, match, side),
     missionKey: mission?.missionKey ?? null,
+    meeting: mission ? meetingView(mission, side) : null,
     chatOpen: match.chatOpen,
     expiresSoon: match.expiresSoon,
     lastMessage: message ? { text: message.text, mine: message.from === me } : null,
@@ -92,9 +97,8 @@ export const get = query({
         ? {
             missionId: mission._id,
             missionKey: mission.missionKey,
-            iConfirmed: (side === "new" ? mission.newDoneAt : mission.localDoneAt) !== undefined,
-            otherConfirmed: (side === "new" ? mission.localDoneAt : mission.newDoneAt) !== undefined,
-            photo: await photoView(ctx, mission, side),
+            endsAt: mission.endsAt,
+            meeting: meetingView(mission, side),
           }
         : null,
       lastDone: done ? { missionId: done._id, missionKey: done.missionKey, photo: await photoView(ctx, done, side), compliment: done.compliment ?? null } : null,

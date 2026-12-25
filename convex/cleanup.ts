@@ -1,8 +1,10 @@
 import { v } from "convex/values";
 import { DEMO_TTL_MS, EXPIRY_WARNING_MS, PURGE_BATCH, SWEEP_BATCH, WORLD_BATCH } from "../shared/limits";
+import { liveWindow } from "../shared/meeting";
 import { internal } from "./_generated/api";
 import type { Doc, Id, TableNames } from "./_generated/dataModel";
 import { internalMutation, type MutationCtx } from "./_generated/server";
+import { clearPositions } from "./model/live";
 import { closeMatch, endMission } from "./model/missions";
 
 // Matches without `expiresAt` are skipped: in an index, a missing value sorts before every number.
@@ -41,6 +43,18 @@ export const sweep = internalMutation({
     await closeExpiredMatches(ctx, now);
     await warnExpiringMatches(ctx, now);
     await endExpiredMissions(ctx, now);
+    return null;
+  },
+});
+
+/** The window of a meeting is over: nobody's position stays. */
+export const endLive = internalMutation({
+  args: { missionId: v.id("missions") },
+  returns: v.null(),
+  handler: async (ctx, { missionId }) => {
+    const meeting = (await ctx.db.get("missions", missionId))?.meeting;
+    // Moved to another time in the meantime: that one has its own ending.
+    if (!meeting || Date.now() >= liveWindow(meeting.at).to) await clearPositions(ctx, missionId);
     return null;
   },
 });
@@ -115,7 +129,7 @@ export const purgeProfile = internalMutation({
 
 const WORLD_TABLES = [
   "profiles", "stays", "usage", "swipes", "matches", "rounds", "missions",
-  "messages", "stamps", "guided", "compliments", "blocks", "reports",
+  "messages", "codes", "positions", "stamps", "guided", "compliments", "blocks", "reports",
 ] as const;
 
 /** Guests may have uploaded real pictures: the files go before their rows. */

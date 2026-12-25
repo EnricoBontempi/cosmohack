@@ -1,11 +1,15 @@
 import { v } from "convex/values";
 import { CITIES, type CityId, type Role } from "../shared/catalog";
 import { DEMO_BOTS, demoPhoto, readyProfile, type DemoProfile } from "../shared/demoPeople";
-import { DEMO_MAX_HUMANS, TOKEN_LENGTH } from "../shared/limits";
+import { PLACES } from "../shared/feed";
+import { DEMO_JUMP_MS, DEMO_MAX_HUMANS, DEMO_WALK_STEP_MS, TOKEN_LENGTH } from "../shared/limits";
 import { dayOf } from "../shared/rules";
 import type { Id } from "./_generated/dataModel";
 import { mutation, type MutationCtx } from "./_generated/server";
+import { requireOpenMission } from "./model/access";
 import { fail } from "./model/errors";
+import { clearPositions } from "./model/live";
+import { bookWalk } from "./model/plans";
 import { getMe, hashToken } from "./model/session";
 import { cityValidator, roleValidator } from "./model/validators";
 
@@ -28,6 +32,23 @@ export const start = mutation({
   },
 });
 
+/** Nobody can wait for tomorrow in a demo: the meeting moves to ten minutes from now. */
+export const jumpToMeeting = mutation({
+  args: { token: v.string(), missionId: v.id("missions") },
+  returns: v.null(),
+  handler: async (ctx, { token, missionId }) => {
+    const { match, mission } = await requireOpenMission(ctx, token, missionId);
+    if (mission.world === "real") fail("NOT_FOUND");
+    if (!mission.meeting?.accepted) fail("STALE");
+    const now = Date.now();
+    const meeting = { ...mission.meeting, at: now + DEMO_JUMP_MS, version: mission.meeting.version + 1 };
+    await clearPositions(ctx, missionId);
+    await ctx.db.patch("missions", missionId, { meeting });
+    await bookWalk(ctx, match, mission, { ...meeting, from: now, stepMs: DEMO_WALK_STEP_MS });
+    return null;
+  },
+});
+
 async function joinableWorld(ctx: MutationCtx, worldId: string): Promise<Id<"worlds">> {
   const id = ctx.db.normalizeId("worlds", worldId);
   const world = id && (await ctx.db.get("worlds", id));
@@ -43,10 +64,13 @@ async function createWorld(ctx: MutationCtx): Promise<Id<"worlds">> {
   for (const [index, bot] of DEMO_BOTS.entries()) {
     const universities = universitiesIn(bot.cityId);
     await addProfile(ctx, world, bot, {
-      profile: { kind: "bot", botReply: bot.reply },
+      // Four in five have the simulated badge, so both kinds of card can be seen.
+      profile: { kind: "bot", botReply: bot.reply, ...(index % 5 === 4 ? {} : { studentBadge: "simulated" as const }) },
       stay: {
         university: universities[index % universities.length],
-        ...(bot.role === "new" ? { arriveMonth: monthsFromNow(-(1 + (index % 4))), leaveMonth: monthsFromNow(3 + (index % 4)) } : {}),
+        ...(bot.role === "new" ? { arriveMonth: monthsFromNow(-(1 + (index % 4))) } : {}),
+        // One in three is staying for good.
+        ...(bot.role === "new" && index % 3 > 0 ? { leaveMonth: monthsFromNow(3 + (index % 4)) } : {}),
         seenCount: bot.seenCount,
         guidedCount: bot.guidedCount,
         compliments: bot.compliments,
@@ -62,7 +86,7 @@ async function addReadyProfile(ctx: MutationCtx, world: string, role: Role, city
     profile: { kind: "human", tokenHash },
     stay: {
       university: universitiesIn(cityId)[0],
-      ...(role === "new" ? { arriveMonth: monthsFromNow(-1), leaveMonth: monthsFromNow(5) } : {}),
+      ...(role === "new" ? { arriveMonth: monthsFromNow(-1) } : {}),
       seenCount: 0,
       guidedCount: 0,
       compliments: {},
@@ -71,7 +95,7 @@ async function addReadyProfile(ctx: MutationCtx, world: string, role: Role, city
 }
 
 type Extra = {
-  profile: { kind: "human" | "bot"; botReply?: "likes" | "shy"; tokenHash?: string };
+  profile: { kind: "human" | "bot"; botReply?: "likes" | "shy"; tokenHash?: string; studentBadge?: "simulated" };
   stay: {
     university: string;
     arriveMonth?: string;
@@ -138,7 +162,8 @@ async function addBotLikes(ctx: MutationCtx, world: string, me: Id<"profiles">) 
 /** A short history, so the first mission already shows a living passport. */
 async function addStamps(ctx: MutationCtx, world: string, me: Id<"profiles">, cityId: CityId) {
   for (const missionKey of ["transport-pass", "study-spot"]) {
-    await ctx.db.insert("stamps", { world, profileId: me, cityId, missionKey });
+    const place = PLACES[cityId].find(({ missions }) => missions.includes(missionKey));
+    await ctx.db.insert("stamps", { world, profileId: me, cityId, missionKey, placeKey: place?.key });
   }
 }
 

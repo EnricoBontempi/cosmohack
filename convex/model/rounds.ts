@@ -1,4 +1,4 @@
-import { MISSION_TTL_MS } from "../../shared/limits";
+import { MISSION_TTL_MS, WISHES_IN_DECK } from "../../shared/limits";
 import { buildDeck, buildProposalOrder, makeOrders } from "../../shared/rules";
 import type { Doc } from "../_generated/dataModel";
 import type { MutationCtx, QueryCtx } from "../_generated/server";
@@ -10,12 +10,12 @@ export type VoteResult = "saved" | "locked" | "yourLimit";
 type Match = Doc<"matches">;
 type Round = Doc<"rounds">;
 
-async function topicsIn(ctx: QueryCtx, profileId: Match["newId"], cityId: Match["cityId"]): Promise<string[]> {
+async function tastesIn(ctx: QueryCtx, profileId: Match["newId"], cityId: Match["cityId"]) {
   const stay = await ctx.db
     .query("stays")
     .withIndex("by_profile_city", (q) => q.eq("profileId", profileId).eq("cityId", cityId))
     .unique();
-  return stay?.topics ?? [];
+  return { topics: stay?.topics ?? [], wishes: (stay?.wishes ?? []).slice(0, WISHES_IN_DECK) };
 }
 
 export async function createRound(ctx: MutationCtx, match: Match) {
@@ -23,11 +23,14 @@ export async function createRound(ctx: MutationCtx, match: Match) {
     .query("missions")
     .withIndex("by_match", (q) => q.eq("matchId", match._id).eq("status", "done"))
     .collect();
+  const newcomer = await tastesIn(ctx, match.newId, match.cityId);
+  const local = await tastesIn(ctx, match.localId, match.cityId);
   const groups = buildDeck(
     {
       cityId: match.cityId,
-      newTopics: await topicsIn(ctx, match.newId, match.cityId),
-      localTopics: await topicsIn(ctx, match.localId, match.cityId),
+      newTopics: newcomer.topics,
+      localTopics: local.topics,
+      wished: [...newcomer.wishes, ...local.wishes],
       doneKeys: done.map((mission) => mission.missionKey),
       isFirst: match.doneCount === 0,
     },

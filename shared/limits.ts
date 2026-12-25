@@ -24,3 +24,16 @@ export const TOKEN_LENGTH = 64;
 export const SWEEP_BATCH = 100;
 export const PURGE_BATCH = 100;
 export const WORLD_BATCH = 200;
+export const CODE_LENGTH = 6;
+export const CODE_TTL_MS = 60 * 1000;
+export const CODE_TRIES = 5;
+/** Positions can only be shared this long before and after the time of the meeting. */
+export const LIVE_BEFORE_MS = HOUR / 4;
+export const LIVE_AFTER_MS = HOUR / 4;
+export const PLACE_NAME_MAX = 60;
+export const WISHES_MAX = 5;
+/** How many of each person's saved missions open the deck. */
+export const WISHES_IN_DECK = 2;
+export const WALK_STEPS = 20;
+export const DEMO_WALK_STEP_MS = 2000;
+export const DEMO_JUMP_MS = HOUR / 6;

@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { api, internal } from "./_generated/api";
 import type { Id, TableNames } from "./_generated/dataModel";
 import schema from "./schema";
-import { addMatch, addPerson, agree, getMatch, newTest, newToken, type Test } from "./test.helpers";
+import { addMatch, addPerson, agree, getMatch, meet, newTest, newToken, type Test } from "./test.helpers";
 
 const HOUR = 60 * 60 * 1000;
 
@@ -29,9 +29,17 @@ describe("delete everything", () => {
     await t.mutation(api.profiles.setPhotos, { token: newcomer.token, photos: [{ storageId }] });
     await agree(t, match);
     const { mission } = await getMatch(t, newcomer.token, match.matchId);
-    for (const { token } of [newcomer, local]) await t.mutation(api.missions.confirmDone, { token, missionId: mission!.missionId });
+    await meet(t, match, mission!.missionId);
     await agree(t, match);
     await t.mutation(api.messages.send, { token: newcomer.token, matchId: match.matchId, text: "hello" });
+    // Everything a meeting leaves behind: the plan, a code on the screen and a position.
+    const next = (await getMatch(t, newcomer.token, match.matchId)).mission!.missionId;
+    await t.mutation(api.missions.proposeMeeting, { token: newcomer.token, missionId: next, at: Date.now() + 5 * 60_000, placeName: "Main gate" });
+    await t.mutation(api.missions.acceptMeeting, { token: local.token, missionId: next, version: 1 });
+    await t.mutation(api.missions.showCode, { token: newcomer.token, missionId: next });
+    await t.mutation(api.live.share, { token: newcomer.token, missionId: next, lat: 45.46, lng: 9.19 });
+    await t.mutation(api.wishes.add, { token: newcomer.token, missionKey: "coffee" });
+    await t.mutation(api.profiles.setStudentBadge, { token: newcomer.token, on: true });
     const other = await addPerson(t, { stay: { role: "local" } });
     await t.mutation(api.safety.report, { token: newcomer.token, profileId: other.profileId, reason: "fake" });
 
@@ -39,6 +47,7 @@ describe("delete everything", () => {
     await finish(t);
 
     const { guided, ...rest } = await everything(t);
+    expect([rest.missions, rest.codes, rest.positions]).toEqual([[], [], []]);
     expect(JSON.stringify(rest)).not.toContain(newcomer.profileId);
     expect(guided).toHaveLength(1);
     expect(await fileExists(t, storageId)).toBe(false);
@@ -50,7 +59,7 @@ describe("delete everything", () => {
     const second = await addMatch(t);
     await agree(t, second);
     const open = await getMatch(t, second.newcomer.token, second.matchId);
-    for (const { token } of [second.newcomer, second.local]) await t.mutation(api.missions.confirmDone, { token, missionId: open.mission!.missionId });
+    await meet(t, second, open.mission!.missionId);
     await t.mutation(api.profiles.deleteMe, { token: second.local.token });
     await finish(t);
     expect(await t.query(api.passport.get, { token: second.newcomer.token })).toMatchObject({ stamps: [{}] });

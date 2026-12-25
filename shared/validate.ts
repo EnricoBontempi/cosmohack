@@ -70,7 +70,8 @@ export function validateStay(stay: StayData): string | null {
   if (!(city.universities as readonly string[]).includes(stay.university)) return "university";
   if (stay.role === "new") {
     if (!isMonth(stay.arriveMonth)) return "arriveMonth";
-    if (!isMonth(stay.leaveMonth) || stay.leaveMonth! < stay.arriveMonth!) return "leaveMonth";
+    // Whoever is staying, or does not know yet, has no date.
+    if (stay.leaveMonth !== undefined && (!isMonth(stay.leaveMonth) || stay.leaveMonth < stay.arriveMonth!)) return "leaveMonth";
   } else {
     if (stay.arriveMonth !== undefined) return "arriveMonth";
     if (stay.leaveMonth !== undefined) return "leaveMonth";

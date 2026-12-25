@@ -87,7 +87,7 @@ export function Missions() {
           </div>
           <div className={styles.next}>
             <h2>{`You and ${name} both said yes`}</h2>
-            <p>Agree on a time in the chat, go and do it, then both tap Done! to get the stamp.</p>
+            <p>Pick a time and place in the chat and go do it. When you meet, one scans the other's code and you both get the stamp.</p>
           </div>
           <Button onClick={() => navigate(`/matches/${matchId}`)}>Open chat</Button>
           <SafetyReminder token={token!} />

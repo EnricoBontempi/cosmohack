@@ -7,7 +7,7 @@ import { IMAGES } from "./images.mjs";
 
 const INBOX = process.argv[2] ?? "photos-inbox";
 const TYPES = [".png", ".jpg", ".jpeg", ".webp", ".avif"];
-const MAX_BYTES = { person: 130_000, mission: 130_000, city: 220_000 };
+const MAX_BYTES = { person: 130_000, mission: 130_000, city: 220_000, feed: 180_000 };
 
 if (!existsSync(INBOX)) {
   console.error(`Put the originals in ${INBOX}/ first. Names and prompts are in docs/IMAGES.json.`);

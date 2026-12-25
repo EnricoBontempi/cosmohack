@@ -28,6 +28,7 @@ describe("validateProfile", () => {
 describe("validateStay", () => {
   test("accepts both roles", () => {
     expect(validateStay(stay)).toBeNull();
+    expect(validateStay({ ...stay, leaveMonth: undefined })).toBeNull();
     expect(validateStay({ ...stay, role: "local", arriveMonth: undefined, leaveMonth: undefined })).toBeNull();
   });
   test.each<[string, Partial<StayData>]>([

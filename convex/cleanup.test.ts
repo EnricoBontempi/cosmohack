@@ -79,7 +79,7 @@ describe("a match without a mission", () => {
 });
 
 describe("a mission", () => {
-  it("ends after 14 days without a stamp, even if one of the two confirmed", async () => {
+  it("ends after 14 days without a stamp, even with a code on the screen", async () => {
     const t = newTest();
     const busy = await addPerson(t);
     const matches = [];
@@ -91,9 +91,10 @@ describe("a mission", () => {
     await agree(t, matches[3]); // no free slot: it waits
 
     const { mission } = await getMatch(t, busy.token, matches[0].matchId);
-    await t.mutation(api.missions.confirmDone, { token: busy.token, missionId: mission!.missionId });
+    await t.mutation(api.missions.showCode, { token: busy.token, missionId: mission!.missionId });
     await sweepAt(t, START + 14 * DAY + 60_000);
 
+    expect(await t.run((ctx) => ctx.db.query("codes").collect())).toEqual([]);
     expect((await getMatch(t, busy.token, matches[0].matchId)).mission).toBeNull();
     expect((await getMatch(t, busy.token, matches[3].matchId)).mission).not.toBeNull();
     expect((await t.query(api.profiles.me, { token: busy.token }))!.openMissions).toBe(3);

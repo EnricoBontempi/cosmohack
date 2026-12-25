@@ -8,6 +8,7 @@ import { Button } from "../../components/Button";
 import { promptStart } from "../../components/PersonCard";
 import { SafetySheet } from "../../components/SafetySheet";
 import { Sheet } from "../../components/Sheet";
+import { StudentBadge } from "../../components/StudentBadge";
 import { TopicIcon } from "../../components/TopicIcon";
 import { countryName, languageName } from "../../lib/names";
 import styles from "./PersonSheet.module.css";
@@ -31,6 +32,7 @@ export function PersonSheet({ token, profileId, name, onClose }: Props) {
           ))}
           <p>{headline(person)}</p>
           {person.guidedCount !== null && <p className={styles.level}>{guideLine(person.guidedCount)}</p>}
+          {person.studentBadge && <StudentBadge />}
           {person.topCompliments.length > 0 && (
             <ul className={styles.tags} aria-label="Compliments">
               {person.topCompliments.map((kind) => (
@@ -65,10 +67,10 @@ export function PersonSheet({ token, profileId, name, onClose }: Props) {
             )}
             <dt>{`In ${cityById(person.cityId)?.name}`}</dt>
             <dd>{person.university}</dd>
-            {person.arriveMonth && person.leaveMonth && (
+            {person.arriveMonth && (
               <>
                 <dt>Dates</dt>
-                <dd>{`${monthName(person.arriveMonth)} to ${monthName(person.leaveMonth)}`}</dd>
+                <dd>{person.leaveMonth ? `${monthName(person.arriveMonth)} to ${monthName(person.leaveMonth)}` : `From ${monthName(person.arriveMonth)}`}</dd>
               </>
             )}
             <dt>Speaks</dt>

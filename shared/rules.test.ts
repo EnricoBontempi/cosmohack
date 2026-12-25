@@ -78,6 +78,7 @@ test("dates", () => {
   expect(isActiveMonth("2027-02", "2027-06", "2027-01-15")).toBe(true);
   expect(isActiveMonth("2027-02", "2027-06", "2026-12-31")).toBe(false);
   expect(isActiveMonth("2027-02", "2027-06", "2027-07-01")).toBe(false);
+  expect(isActiveMonth("2027-02", undefined, "2030-01-01")).toBe(true);
 });
 
 test("score adds up each rule and ignores the guide level", () => {
@@ -130,6 +131,17 @@ describe("deck", () => {
     const doneKeys = all.filter((key) => key !== "shared-kitchen" && key !== "coffee");
     expect(buildDeck({ ...input, doneKeys, isFirst: false }, sequence(1)).flat().sort()).toEqual(["coffee", "shared-kitchen"]);
     expect(buildDeck({ ...input, doneKeys: all, isFirst: false }, sequence(1)).flat()).toEqual([]);
+  });
+
+  test("puts saved missions first, once, and still stops at 8", () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      const deck = buildDeck({ ...input, wished: ["museum-day", "coffee", "coffee", "made-up"] }, sequence(seed));
+      expect(deck[0].every((key) => ["museum-day", "coffee"].includes(key))).toBe(true);
+      expect(deck[0]).toContain("coffee");
+      expect(deck.flat()).toHaveLength(8);
+      expect(new Set(deck.flat()).size).toBe(8);
+    }
+    expect(buildDeck({ ...input, wished: ["coffee"], doneKeys: ["coffee"] }, sequence(1)).flat()).not.toContain("coffee");
   });
 
   test("gives two different orders of the same keys", () => {

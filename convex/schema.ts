@@ -1,6 +1,6 @@
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
-import { cityValidator, filtersValidator, genderValidator, photoValidator, promptValidator, roleValidator } from "./model/validators";
+import { cityValidator, filtersValidator, genderValidator, meetingValidator, photoValidator, promptValidator, roleValidator } from "./model/validators";
 
 // `world` is "real" or the id of a demo world. Two worlds never see each other.
 const world = v.string();
@@ -26,6 +26,8 @@ export default defineSchema({
     hidden: v.boolean(),
     lastActiveDay: v.string(),
     activeStayId: v.optional(v.id("stays")),
+    // The check is simulated: no file ever arrives here, only that the button was pressed.
+    studentBadge: v.optional(v.literal("simulated")),
   })
     .index("by_tokenHash", ["tokenHash"])
     .index("by_world", ["world"])
@@ -44,6 +46,8 @@ export default defineSchema({
     seenCount: v.number(),
     guidedCount: v.number(),
     compliments: v.record(v.string(), v.number()),
+    // Missions saved from the feed, newest first.
+    wishes: v.optional(v.array(v.string())),
   })
     .index("by_world", ["world"])
     .index("by_profile_city", ["profileId", "cityId"])
@@ -116,8 +120,7 @@ export default defineSchema({
     status: v.union(v.literal("open"), v.literal("done"), v.literal("cancelled"), v.literal("expired")),
     lockedAt: v.number(),
     endsAt: v.number(),
-    newDoneAt: v.optional(v.number()),
-    localDoneAt: v.optional(v.number()),
+    meeting: v.optional(meetingValidator),
     completedAt: v.optional(v.number()),
     photo: v.optional(v.object({ storageId: v.id("_storage"), by: v.id("profiles") })),
     newShareOk: v.boolean(),
@@ -132,7 +135,31 @@ export default defineSchema({
     .index("by_world", ["world"])
     .index("by_match", ["matchId"]),
 
-  stamps: defineTable({ world, profileId: v.id("profiles"), cityId: cityValidator, missionKey: v.string() })
+  // What one phone shows and the other scans. One per person and mission, gone once used.
+  codes: defineTable({
+    world,
+    missionId: v.id("missions"),
+    by: v.id("profiles"),
+    code: v.string(),
+    expiresAt: v.number(),
+    tries: v.number(),
+  })
+    .index("by_world", ["world"])
+    .index("by_mission", ["missionId", "by"]),
+
+  // The last position only, never a trail. Deleted as soon as the window closes.
+  positions: defineTable({
+    world,
+    missionId: v.id("missions"),
+    profileId: v.id("profiles"),
+    lat: v.number(),
+    lng: v.number(),
+    at: v.number(),
+  })
+    .index("by_world", ["world"])
+    .index("by_mission", ["missionId", "profileId"]),
+
+  stamps: defineTable({ world, profileId: v.id("profiles"), cityId: cityValidator, missionKey: v.string(), placeKey: v.optional(v.string()) })
     .index("by_world", ["world"])
     .index("by_profile_city", ["profileId", "cityId", "missionKey"]),
 

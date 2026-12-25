@@ -97,6 +97,42 @@ const ALL = [
   { key: "lisbon-ferry", city: "lisbon", topic: "hidden", title: "Take the ferry to the other side", how: "Ten minutes to Cacilhas. Turn around: that's the real view.", time: "2 h", cost: "€", stamp: "CACILHAS", icon: "Ship" },
   { key: "lisbon-ladra", city: "lisbon", topic: "housing", title: "Dig through the Feira da Ladra", how: "Tuesday or Saturday. Find something for your room and its story.", time: "2 h", cost: "€", stamp: "DA LADRA", icon: "Tag" },
   { key: "lisbon-nif", city: "lisbon", topic: "bureaucracy", title: "Get your NIF without a meltdown", how: "The tax number everything asks for. Your Local knows the quiet office.", time: "2 h", cost: "Free", stamp: "NIF", icon: "IdCard" },
+
+  // New York
+  { key: "newyork-bagel", city: "newyork", topic: "food", title: "Order a bagel like you've done it before", how: "Know your order before the counter. Hesitate and the queue will sigh.", time: "30 min", cost: "€", stamp: "SCHMEAR", icon: "Donut" },
+  { key: "newyork-ferry", city: "newyork", topic: "hidden", title: "Cross the harbour on the free orange boat", how: "The Staten Island Ferry. Stand outside, wave at the Statue, ride back.", time: "2 h", cost: "Free", stamp: "ORANGE BOAT", icon: "Ship" },
+  { key: "newyork-chess", city: "newyork", topic: "sport", title: "Lose at chess to a stranger in the park", how: "Washington Square, southwest corner. Agree on the price before you sit.", time: "1 h", cost: "€", stamp: "CHECKMATE", icon: "Crown" },
+  { key: "newyork-idnyc", city: "newyork", topic: "bureaucracy", title: "Get your IDNYC card on the first try", how: "The city's own ID card. Book a slot, then count your papers together.", time: "2 h", cost: "Free", stamp: "IDNYC", icon: "IdCard" },
+  { key: "newyork-comedy", city: "newyork", topic: "nightlife", title: "Watch a comedy show made up on the spot", how: "Improv, no script. If they want a word from the crowd, it's yours.", time: "2 h", cost: "€€", stamp: "YES, AND", icon: "Theater" },
+  { key: "newyork-reading-room", city: "newyork", topic: "study", title: "Study under a ceiling full of clouds", how: "The Rose Main Reading Room, past the stone lions. Whisper or text.", time: "2 h", cost: "Free", stamp: "STONE LIONS", icon: "BookOpen" },
+  { key: "newyork-queens", city: "newyork", topic: "language", title: "Order lunch in a language you don't speak", how: "Jackson Heights, Queens. Ask the cook how to say it. Then say it.", time: "2 h", cost: "€", stamp: "SAY IT AGAIN", icon: "Languages" },
+
+  // Tokyo
+  { key: "tokyo-ramen", city: "tokyo", topic: "food", title: "Buy your ramen from a machine", how: "Coins in, button, ticket on the counter. The queue is watching you.", time: "1 h", cost: "€", stamp: "SLURP", icon: "Soup" },
+  { key: "tokyo-arcade", city: "tokyo", topic: "nightlife", title: "Lose to strangers at an old arcade", how: "Pick a game older than you. Three rounds each, loudest cheer wins.", time: "1 h", cost: "€", stamp: "INSERT COIN", icon: "Joystick" },
+  { key: "tokyo-address", city: "tokyo", topic: "bureaucracy", title: "Register your address at the ward office", how: "You have 14 days from moving in. The Local helps with the kanji.", time: "2 h", cost: "Free", stamp: "WARD OFFICE", icon: "MapPinHouse" },
+  { key: "tokyo-books", city: "tokyo", topic: "study", title: "Get lost in Jimbocho's bookshops", how: "Each finds a used book for the other. Then curry, like the students do.", time: "2 h", cost: "€", stamp: "BOOK TOWN", icon: "BookMarked" },
+  { key: "tokyo-tram", city: "tokyo", topic: "hidden", title: "Ride the old Toden tram end to end", how: "Thirty stops, close to people's back doors. Get off where it smells good.", time: "2 h", cost: "€", stamp: "SAKURA TRAM", icon: "TramFront" },
+  { key: "tokyo-taiso", city: "tokyo", topic: "sport", title: "Do radio exercises in a park at 6:30 am", how: "Ten minutes, one radio, everybody in time. Copy the oldest person there.", time: "30 min", cost: "Free", stamp: "6:30 AM", icon: "Radio" },
+  { key: "tokyo-rakugo", city: "tokyo", topic: "language", title: "Laugh at a story told in Japanese", how: "Rakugo: one person, one cushion, one fan. Laugh when the room laughs.", time: "2 h", cost: "€€", stamp: "RAKUGO", icon: "Theater" },
+
+  // Bangkok
+  { key: "bangkok-noodles", city: "bangkok", topic: "food", title: "Stack up bowls of boat noodles", how: "The bowls are tiny. The taller tower picks what you do next.", time: "1 h", cost: "€", stamp: "BOWL TOWER", icon: "Soup" },
+  { key: "bangkok-yaowarat", city: "bangkok", topic: "nightlife", title: "Spend an evening eating down Yaowarat", how: "One stall each, then swap. Stop when you run out of road.", time: "2 h", cost: "€", stamp: "YAOWARAT", icon: "Store" },
+  { key: "bangkok-boat", city: "bangkok", topic: "hidden", title: "Take the canal boat like a commuter", how: "Hop on at Phan Fa, hold the rope, keep your mouth shut at the splashes.", time: "1 h", cost: "€", stamp: "KHLONG BOAT", icon: "Ship" },
+  { key: "bangkok-aerobics", city: "bangkok", topic: "sport", title: "Join the park aerobics at sunset", how: "Lumphini Park, back row. Nobody knows the steps there either.", time: "1 h", cost: "Free", stamp: "BACK ROW", icon: "Dumbbell" },
+  { key: "bangkok-tm30", city: "bangkok", topic: "bureaucracy", title: "Solve the mystery of the TM30", how: "Your landlord must report your address. Check it's done, keep the receipt.", time: "2 h", cost: "Free", stamp: "TM30", icon: "MapPinHouse" },
+  { key: "bangkok-chatuchak", city: "bangkok", topic: "housing", title: "Find a plant or a lamp at Chatuchak", how: "Thousands of weekend stalls, one thing for your room. Note the way out.", time: "3 h", cost: "€", stamp: "CHATUCHAK", icon: "Sprout" },
+  { key: "bangkok-spicy", city: "bangkok", topic: "language", title: "Learn to say how spicy, then prove it", how: "Mai phet is not spicy. Order lunch in Thai and live with the answer.", time: "1 h", cost: "€", stamp: "MAI PHET", icon: "Flame" },
+
+  // Mumbai
+  { key: "mumbai-vadapav", city: "mumbai", topic: "food", title: "Eat a vada pav standing up", how: "Get the chutney and the crunchy bits. Then argue about the best stall.", time: "30 min", cost: "€", stamp: "VADA PAV", icon: "Sandwich" },
+  { key: "mumbai-necklace", city: "mumbai", topic: "nightlife", title: "Watch Marine Drive light up", how: "Sit on the sea wall before sunset. Leave when the whole curve is glowing.", time: "2 h", cost: "Free", stamp: "THE NECKLACE", icon: "Sunset" },
+  { key: "mumbai-maidan", city: "mumbai", topic: "sport", title: "Talk your way into a maidan cricket game", how: "Ask politely, field badly, clap for everyone. Oval Maidan is a good start.", time: "2 h", cost: "Free", stamp: "NOT OUT", icon: "Trophy" },
+  { key: "mumbai-concession", city: "mumbai", topic: "bureaucracy", title: "Get your student train concession", how: "Your college issues a form, the station sells the pass. Bring every ID.", time: "2 h", cost: "€", stamp: "LOCAL TRAIN", icon: "TrainFront" },
+  { key: "mumbai-chorbazaar", city: "mumbai", topic: "housing", title: "Dig for room treasure in Chor Bazaar", how: "Old clocks, film posters, odd lamps. Agree on one thing, then haggle.", time: "2 h", cost: "€", stamp: "CHOR BAZAAR", icon: "Gem" },
+  { key: "mumbai-sassoon", city: "mumbai", topic: "study", title: "Study at the David Sassoon Library", how: "Members read upstairs, visitors get the garden. Ask about student rates.", time: "2 h", cost: "€", stamp: "SASSOON", icon: "BookOpen" },
+  { key: "mumbai-marathi", city: "mumbai", topic: "language", title: "Buy flowers in Marathi", how: "Dadar market, early. Learn a hello, a number and a thank you on the way.", time: "1 h", cost: "€", stamp: "NAMASKAR", icon: "Flower2" },
 ] as const satisfies readonly MissionData[];
 
 export type MissionKey = (typeof ALL)[number]["key"];

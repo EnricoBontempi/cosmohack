@@ -13,16 +13,20 @@ import type * as cleanup from "../cleanup.js";
 import type * as crons from "../crons.js";
 import type * as demo from "../demo.js";
 import type * as discover from "../discover.js";
+import type * as live from "../live.js";
 import type * as matches from "../matches.js";
 import type * as messages from "../messages.js";
 import type * as missions from "../missions.js";
 import type * as model_access from "../model/access.js";
 import type * as model_chat from "../model/chat.js";
+import type * as model_codes from "../model/codes.js";
 import type * as model_errors from "../model/errors.js";
+import type * as model_live from "../model/live.js";
 import type * as model_matching from "../model/matching.js";
 import type * as model_meeting from "../model/meeting.js";
 import type * as model_missions from "../model/missions.js";
 import type * as model_photos from "../model/photos.js";
+import type * as model_plans from "../model/plans.js";
 import type * as model_rounds from "../model/rounds.js";
 import type * as model_session from "../model/session.js";
 import type * as model_validators from "../model/validators.js";
@@ -30,6 +34,7 @@ import type * as model_views from "../model/views.js";
 import type * as passport from "../passport.js";
 import type * as profiles from "../profiles.js";
 import type * as safety from "../safety.js";
+import type * as wishes from "../wishes.js";
 
 import type {
   ApiFromModules,
@@ -43,16 +48,20 @@ declare const fullApi: ApiFromModules<{
   crons: typeof crons;
   demo: typeof demo;
   discover: typeof discover;
+  live: typeof live;
   matches: typeof matches;
   messages: typeof messages;
   missions: typeof missions;
   "model/access": typeof model_access;
   "model/chat": typeof model_chat;
+  "model/codes": typeof model_codes;
   "model/errors": typeof model_errors;
+  "model/live": typeof model_live;
   "model/matching": typeof model_matching;
   "model/meeting": typeof model_meeting;
   "model/missions": typeof model_missions;
   "model/photos": typeof model_photos;
+  "model/plans": typeof model_plans;
   "model/rounds": typeof model_rounds;
   "model/session": typeof model_session;
   "model/validators": typeof model_validators;
@@ -60,6 +69,7 @@ declare const fullApi: ApiFromModules<{
   passport: typeof passport;
   profiles: typeof profiles;
   safety: typeof safety;
+  wishes: typeof wishes;
 }>;
 
 /**

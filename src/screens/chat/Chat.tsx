@@ -32,7 +32,7 @@ export function Chat() {
   // Braces matter: newer browsers return a promise here, and React would take it for a cleanup.
   useEffect(() => {
     bottom.current?.scrollIntoView({ block: "end" });
-  }, [messages?.length, match?.mission?.photo?.url]);
+  }, [messages?.length, match?.lastDone?.photo?.url]);
 
   if (match === undefined) return <TopBar title="Chat" back="/matches" profile={false} />;
   if (match === null) {
@@ -68,9 +68,7 @@ export function Chat() {
 
   const name = match.other.nickname;
   const { mission, lastDone } = match;
-  // While one of us waits for the other, the photo is of this mission; after that, of the last one done.
-  const waiting = mission && (mission.iConfirmed || mission.photo) ? mission : null;
-  const memory = waiting ?? (lastDone?.photo ? lastDone : null);
+  const memory = lastDone?.photo ? lastDone : null;
   const more = (
     <button type="button" className={styles.more} aria-label="More options" onClick={() => setMenu(true)}>
       <Ellipsis aria-hidden />
@@ -83,7 +81,7 @@ export function Chat() {
       <main className={styles.chat}>
         <MissionHeader token={token!} match={match} />
         <div className={styles.messages} role="log" aria-label="Messages">
-          {match.chatOpen && messages?.length === 0 && <p className={styles.hint}>{`Say hi to ${name} and agree on a time.`}</p>}
+          {match.chatOpen && messages?.length === 0 && <p className={styles.hint}>{`Say hi to ${name} and set a time up there.`}</p>}
           {messages?.map((message) => (
             <p key={message.id} className={message.mine ? styles.mine : styles.theirs}>
               <span className="visuallyHidden">{message.mine ? "You: " : `${name}: `}</span>

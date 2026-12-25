@@ -36,7 +36,7 @@ export function StepCity({ value, onChange }: { value: CityDraft; onChange: (val
           <Field label="Arriving">
             <input type="month" value={value.arriveMonth} onChange={(event) => set({ arriveMonth: event.target.value })} />
           </Field>
-          <Field label="Leaving" error={cityError(value) === "leaveMonth"}>
+          <Field label="Leaving (optional)" error={cityError(value) === "leaveMonth"}>
             <input type="month" value={value.leaveMonth} onChange={(event) => set({ leaveMonth: event.target.value })} />
           </Field>
         </div>

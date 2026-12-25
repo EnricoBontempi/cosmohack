@@ -8,6 +8,10 @@ export const cityValidator = v.union(
   v.literal("paris"),
   v.literal("berlin"),
   v.literal("lisbon"),
+  v.literal("newyork"),
+  v.literal("tokyo"),
+  v.literal("bangkok"),
+  v.literal("mumbai"),
 );
 export const genderValidator = v.union(v.literal("woman"), v.literal("man"), v.literal("nonbinary"), v.literal("undisclosed"));
 export const showValidator = v.union(v.literal("everyone"), v.literal("women"), v.literal("men"), v.literal("nonbinary"));
@@ -20,6 +24,26 @@ export const filtersValidator = v.object({
   topics: v.array(v.string()),
 });
 export const photoValidator = v.object({ storageId: v.optional(v.id("_storage")), path: v.optional(v.string()) });
+
+/** When and where. `placeKey` is one of our places, `placeName` what somebody typed instead. */
+export const meetingValidator = v.object({
+  at: v.number(),
+  placeKey: v.optional(v.string()),
+  placeName: v.optional(v.string()),
+  by: roleValidator,
+  accepted: v.boolean(),
+  /** Goes up at every change, so nobody accepts something they have not seen. */
+  version: v.number(),
+});
+
+const placeViewValidator = v.object({
+  key: v.union(v.string(), v.null()),
+  name: v.string(),
+  address: v.union(v.string(), v.null()),
+  point: v.union(v.object({ lat: v.number(), lng: v.number() }), v.null()),
+});
+
+const meetingViewValidator = v.object({ at: v.number(), place: placeViewValidator, mine: v.boolean(), accepted: v.boolean(), version: v.number() });
 
 const photoViewValidator = v.object({
   storageId: v.union(v.id("_storage"), v.null()),
@@ -42,6 +66,7 @@ export const meValidator = v.object({
   prompts: v.array(promptValidator),
   filters: filtersValidator,
   paused: v.boolean(),
+  studentBadge: v.boolean(),
   stay: v.object({
     cityId: cityValidator,
     role: roleValidator,
@@ -61,6 +86,7 @@ export const meValidator = v.object({
     }),
   ),
   openMissions: v.number(),
+  wishes: v.array(v.string()),
   suggestLocalCity: v.union(cityValidator, v.null()),
 });
 
@@ -76,6 +102,7 @@ const cardFields = {
   prompt: promptValidator,
   topics: v.array(v.string()),
   guidedCount: v.union(v.number(), v.null()),
+  studentBadge: v.boolean(),
 };
 
 export const cardValidator = v.object(cardFields);
@@ -96,6 +123,8 @@ const otherValidator = v.object({
   nickname: v.string(),
   photoUrl: v.union(v.string(), v.null()),
   role: roleValidator,
+  /** A demo character: nobody is holding the other phone. */
+  simulated: v.boolean(),
 });
 
 export const matchPhotoValidator = v.union(
@@ -105,8 +134,10 @@ export const matchPhotoValidator = v.union(
 
 export const matchRowValidator = v.object({
   matchId: v.id("matches"),
+  cityId: cityValidator,
   other: otherValidator,
   missionKey: v.union(v.string(), v.null()),
+  meeting: v.union(meetingViewValidator, v.null()),
   chatOpen: v.boolean(),
   expiresSoon: v.boolean(),
   lastMessage: v.union(v.object({ text: v.string(), mine: v.boolean() }), v.null()),
@@ -136,9 +167,8 @@ export const matchDetailValidator = v.object({
     v.object({
       missionId: v.id("missions"),
       missionKey: v.string(),
-      iConfirmed: v.boolean(),
-      otherConfirmed: v.boolean(),
-      photo: matchPhotoValidator,
+      endsAt: v.number(),
+      meeting: v.union(meetingViewValidator, v.null()),
     }),
     v.null(),
   ),

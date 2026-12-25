@@ -47,6 +47,7 @@ const queries: Record<string, { call: Call; reaches?: boolean }> = {
   "discover.profile": { call: (w, token) => w.t.query(api.discover.profile, { token, profileId: w.newcomer.profileId }), reaches: true },
   "matches.list": { call: (w, token) => w.t.query(api.matches.list, { token }) },
   "matches.get": { call: (w, token) => w.t.query(api.matches.get, { token, matchId: w.matchId }), reaches: true },
+  "live.get": { call: (w, token) => w.t.query(api.live.get, { token, matchId: w.matchId }), reaches: true },
   "messages.list": { call: (w, token) => w.t.query(api.messages.list, { token, matchId: w.matchId }), reaches: true },
   "passport.get": { call: (w, token) => w.t.query(api.passport.get, { token }) },
   "safety.blocked": { call: (w, token) => w.t.query(api.safety.blocked, { token }) },
@@ -78,7 +79,19 @@ const mutations: Record<string, { call: Call; error?: string }> = {
   },
   "matches.unmatch": { call: (w, token) => w.t.mutation(api.matches.unmatch, { token, matchId: w.matchId }), error: "NOT_FOUND" },
   "missions.cancel": { call: (w, token) => w.t.mutation(api.missions.cancel, { token, missionId: w.missionId }), error: "NOT_FOUND" },
-  "missions.confirmDone": { call: (w, token) => w.t.mutation(api.missions.confirmDone, { token, missionId: w.missionId }), error: "NOT_FOUND" },
+  "missions.showCode": { call: (w, token) => w.t.mutation(api.missions.showCode, { token, missionId: w.missionId }), error: "NOT_FOUND" },
+  "missions.redeemCode": { call: (w, token) => w.t.mutation(api.missions.redeemCode, { token, missionId: w.missionId, code: "000000" }), error: "NOT_FOUND" },
+  "missions.proposeMeeting": {
+    call: (w, token) => w.t.mutation(api.missions.proposeMeeting, { token, missionId: w.missionId, at: Date.now() + 60_000, placeName: "Somewhere dark" }),
+    error: "NOT_FOUND",
+  },
+  "missions.acceptMeeting": { call: (w, token) => w.t.mutation(api.missions.acceptMeeting, { token, missionId: w.missionId, version: 1 }), error: "NOT_FOUND" },
+  "live.share": { call: (w, token) => w.t.mutation(api.live.share, { token, missionId: w.missionId, lat: 45, lng: 9 }), error: "NOT_FOUND" },
+  "live.stop": { call: (w, token) => w.t.mutation(api.live.stop, { token, missionId: w.missionId }), error: "NOT_FOUND" },
+  "demo.jumpToMeeting": { call: (w, token) => w.t.mutation(api.demo.jumpToMeeting, { token, missionId: w.missionId }), error: "NOT_FOUND" },
+  "wishes.add": { call: (w, token) => w.t.mutation(api.wishes.add, { token, missionKey: "coffee" }) },
+  "wishes.remove": { call: (w, token) => w.t.mutation(api.wishes.remove, { token, missionKey: "coffee" }) },
+  "profiles.setStudentBadge": { call: (w, token) => w.t.mutation(api.profiles.setStudentBadge, { token, on: true }) },
   "missions.compliment": { call: (w, token) => w.t.mutation(api.missions.compliment, { token, missionId: w.missionId, kind: "laugh" }), error: "NOT_FOUND" },
   "missions.setPhoto": { call: (w, token) => w.t.mutation(api.missions.setPhoto, { token, missionId: w.missionId, storageId: null }), error: "NOT_FOUND" },
   "missions.setShareOk": { call: (w, token) => w.t.mutation(api.missions.setShareOk, { token, missionId: w.missionId, ok: true }), error: "NOT_FOUND" },
@@ -186,11 +199,17 @@ describe("bending the game", () => {
     await expect(vote).rejects.toThrow("INVALID_INPUT");
   });
 
-  it("cannot confirm for the other person", async () => {
+  it("cannot get a stamp alone, with its own code", async () => {
     const w = await world();
-    const confirm = () => w.t.mutation(api.missions.confirmDone, { token: w.newcomer.token, missionId: w.missionId });
-    expect(await confirm()).toEqual({ completed: false });
-    expect(await confirm()).toEqual({ completed: false });
+    const mine = { token: w.newcomer.token, missionId: w.missionId };
+    const { code } = await w.t.mutation(api.missions.showCode, mine);
+    expect(await w.t.mutation(api.missions.redeemCode, { ...mine, code })).toEqual({ result: "expired" });
+    expect((await getMatch(w.t, w.newcomer.token, w.matchId)).doneCount).toBe(0);
+  });
+
+  it("cannot jump to a meeting outside the demo", async () => {
+    const w = await world();
+    await expect(w.t.mutation(api.demo.jumpToMeeting, { token: w.newcomer.token, missionId: w.missionId })).rejects.toThrow("NOT_FOUND");
   });
 
   it("cannot swipe itself or anyone it could not see", async () => {

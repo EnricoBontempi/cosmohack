@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240" font-family="sans-serif">
+  <rect width="360" height="240" fill="#fff"/>
+  <rect width="360" height="44" fill="#33507A"/>
+  <text x="18" y="28" fill="#fff" font-size="16" font-weight="700">Example University · Student portal</text>
+  <circle cx="54" cy="96" r="28" fill="#D9E1EC"/>
+  <text x="98" y="92" fill="#1A1523" font-size="16" font-weight="700">Sample Student</text>
+  <text x="98" y="114" fill="#655E6F" font-size="13">Enrolled 2026/27 · ID 000000</text>
+  <rect x="18" y="146" width="324" height="14" rx="4" fill="#E6E2EA"/>
+  <rect x="18" y="170" width="250" height="14" rx="4" fill="#E6E2EA"/>
+  <text x="18" y="222" fill="#B91C2B" font-size="13" font-weight="700">SAMPLE, NOT A REAL DOCUMENT</text>
+</svg>

@@ -5,6 +5,7 @@ import { useLocation, useSearchParams } from "react-router";
 import { api } from "../../../convex/_generated/api";
 import type { Id } from "../../../convex/_generated/dataModel";
 import { cityById, SHOW_OPTIONS, topicLabel } from "../../../shared/catalog";
+import { missionByKey } from "../../../shared/missions";
 import { dayOf } from "../../../shared/rules";
 import { Button } from "../../components/Button";
 import { PersonCard, type Card } from "../../components/PersonCard";
@@ -30,6 +31,7 @@ function Deck({ token, me }: { token: string; me: Me }) {
   const [params, setParams] = useSearchParams();
   const visit = useLocation().key;
   const boost = params.get("for") ?? undefined;
+  const wish = missionByKey(params.get("wish") ?? "");
   const feed = useQuery(api.discover.feed, { token, today: dayOf(Date.now()), boost });
   const setPaused = useMutation(api.profiles.setPaused);
   const swipe = useMutation(api.discover.swipe);
@@ -138,7 +140,7 @@ function Deck({ token, me }: { token: string; me: Me }) {
         <AddPhoto token={token} hasPhoto={me.photos.length > 0} />
         {boost && (
           <button type="button" className={styles.boost} onClick={() => setParams({})}>
-            {`Showing ${topicLabel(boost)} first`}
+            {wish ? `Saved: ${wish.title}. Who with?` : `Showing ${topicLabel(boost)} first`}
             <X size={16} aria-label="Stop" />
           </button>
         )}

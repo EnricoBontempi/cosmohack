@@ -135,10 +135,18 @@
   font-weight: 600;
 }
 
-.level {
+.badges {
   position: absolute;
   top: 24px;
+  right: 14px;
   left: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.level {
   display: flex;
   align-items: center;
   gap: 5px;
@@ -148,7 +156,6 @@
   color: var(--ink);
   font-size: 13px;
   font-weight: 700;
-  pointer-events: none;
 }
 
 /* Short phones: the face matters more than the padding. */

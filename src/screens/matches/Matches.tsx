@@ -2,6 +2,8 @@ import { useQuery } from "convex/react";
 import { ChevronRight } from "lucide-react";
 import { Link, useNavigate } from "react-router";
 import { api } from "../../../convex/_generated/api";
+import { cityById } from "../../../shared/catalog";
+import { meetingTime } from "../../../shared/meeting";
 import { missionByKey } from "../../../shared/missions";
 import { Button } from "../../components/Button";
 import { TabBar } from "../../components/TabBar";
@@ -41,6 +43,12 @@ export function Matches() {
                     </span>
                   ) : (
                     <span className={styles.todo}>Pick a mission</span>
+                  )}
+                  {match.meeting && (
+                    <span className={styles.line}>
+                      {match.meeting.accepted ? "" : match.meeting.mine ? "Suggested: " : "New plan: "}
+                      {`${meetingTime(match.meeting.at, Date.now(), cityById(match.cityId)!.timeZone)}, ${match.meeting.place.name}`}
+                    </span>
                   )}
                   {match.lastMessage && (
                     <span className={styles.line}>

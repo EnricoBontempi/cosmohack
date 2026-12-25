@@ -69,24 +69,76 @@
 }
 
 .actions {
-  display: grid;
-  grid-template-columns: 1fr auto;
+  display: flex;
   gap: var(--s2);
 }
 
 .actions button {
+  flex: 1;
   min-height: var(--touch);
+  padding: 0 12px;
+  font-size: 16px;
 }
 
-.waiting {
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.foot button {
+  min-height: 32px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
   font-weight: 600;
+  text-decoration: underline;
+}
+
+.meeting {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: var(--round-s);
+  background: var(--city-soft);
+}
+
+.when {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.when svg {
+  flex: none;
+  color: var(--city);
+}
+
+.choices {
+  display: flex;
+  gap: var(--s2);
+}
+
+.choices button {
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 15px;
+}
+
+.choices button:first-child {
+  flex: 1;
 }
 
 /* With the keyboard up there is only room for the mission and its button. */
 @media (max-height: 480px) {
   .how,
   .steps,
-  .header > p {
+  .foot,
+  .meeting {
     display: none;
   }
 
