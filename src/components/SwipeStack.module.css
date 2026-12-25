@@ -1,0 +1,39 @@
+.stack {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.card {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  user-select: none;
+  cursor: grab;
+}
+
+.stamp {
+  position: absolute;
+  top: var(--s6);
+  padding: var(--s1) var(--s3);
+  border: 4px double currentColor;
+  border-radius: var(--radius);
+  background: var(--sheet);
+  font-size: 34px;
+  font-stretch: 125%;
+  font-weight: 900;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.yes {
+  left: var(--s4);
+  color: var(--violet);
+  transform: rotate(-14deg);
+}
+
+.no {
+  right: var(--s4);
+  color: var(--ink);
+  transform: rotate(10deg);
+}

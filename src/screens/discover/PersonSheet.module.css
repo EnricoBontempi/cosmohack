@@ -1,0 +1,49 @@
+.level {
+  padding: var(--s1) var(--s3);
+  border: var(--border);
+  background: var(--sun);
+  font-weight: 800;
+}
+
+.prompt {
+  overflow-wrap: anywhere;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  list-style: none;
+}
+
+.tag {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  padding: var(--s1) var(--s2);
+  border: var(--border);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s1) var(--s3);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.facts dt {
+  font-weight: 800;
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.photo {
+  width: 100%;
+  border: var(--border);
+  border-radius: var(--radius);
+}

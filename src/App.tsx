@@ -8,6 +8,7 @@ import { ErrorBoundary } from "./components/ErrorBoundary";
 import { TabBar } from "./components/TabBar";
 import { TopBar } from "./components/TopBar";
 import { useSession } from "./lib/session";
+import { Discover } from "./screens/discover/Discover";
 import { Landing } from "./screens/landing/Landing";
 
 /** Stands in for a screen that a later task builds. */
@@ -55,7 +56,7 @@ export function App() {
         <Routes key={token}>
           <Route path="/" element={outside(<Landing />)} />
           <Route path="/join" element={outside(<Placeholder title="Join" />)} />
-          <Route path="/discover" element={inside(<Placeholder title="Discover" />)} />
+          <Route path="/discover" element={inside(<Discover />)} />
           <Route path="/matches" element={inside(<Placeholder title="Matches" />)} />
           <Route path="/matches/:matchId" element={inside(<Placeholder title="Chat" />)} />
           <Route path="/matches/:matchId/missions" element={inside(<Placeholder title="Missions" />)} />

@@ -11,6 +11,7 @@
 - 1.9 Chat, conferma, timbro e passaporto sul server.
 - 1.10 Mosse dei bot.
 - 1.11 Base dell'interfaccia e apertura.
+- 1.12 Discover.
 
 ## Problemi aperti
 

@@ -612,7 +612,7 @@ Si procede in ordine. Alla fine di ogni compito si spunta la casella **nello ste
 - [x] 1.9 Chat, conferma, timbro e passaporto sul server
 - [x] 1.10 Mosse dei bot
 - [x] 1.11 Base dell'interfaccia e apertura
-- [ ] 1.12 Discover
+- [x] 1.12 Discover
 - [ ] 1.13 Momento del match ed elenco dei match
 - [ ] 1.14 Swipe delle missioni
 - [ ] 1.15 Chat

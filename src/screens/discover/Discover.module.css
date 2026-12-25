@@ -1,0 +1,48 @@
+.discover {
+  overflow: hidden;
+}
+
+.empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s3);
+  text-align: center;
+}
+
+.actions {
+  display: grid;
+  flex: none;
+  grid-template-columns: 48px 1fr 1.3fr;
+  gap: var(--s2);
+}
+
+.actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s1);
+  min-height: var(--button);
+  padding: 0 var(--s1);
+  border: var(--border);
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.actions button:disabled {
+  opacity: 0.4;
+}
+
+.undo,
+.no {
+  background: var(--sheet);
+}
+
+.yes {
+  background: var(--violet);
+  color: var(--sheet);
+}
