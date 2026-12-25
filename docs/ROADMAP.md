@@ -602,7 +602,7 @@ Si procede in ordine. Alla fine di ogni compito si spunta la casella **nello ste
 ### Fase 1: percorso completo in demo, online (entro il 28 dicembre)
 
 - [x] 1.1 Progetto, comandi e test
-- [ ] 1.2 Testi, catalogo e limiti
+- [x] 1.2 Testi, catalogo e limiti
 - [ ] 1.3 Regole pure
 - [ ] 1.4 Schema, identità, errori
 - [ ] 1.5 ⏳ Prima pubblicazione (H1, H2, H3)

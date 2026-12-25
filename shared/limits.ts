@@ -1,0 +1,23 @@
+const HOUR = 60 * 60 * 1000;
+
+export const YES_PER_DAY = 15;
+export const MAX_OPEN_MISSIONS = 3;
+export const MATCH_TTL_MS = 72 * HOUR;
+export const EXPIRY_WARNING_MS = 24 * HOUR;
+export const MISSION_TTL_MS = 14 * 24 * HOUR;
+export const DECK_SIZE = 8;
+export const FEED_SIZE = 10;
+export const FEED_CANDIDATES = 200;
+export const DEMO_TTL_MS = 24 * HOUR;
+export const RECENT_DAYS = 3;
+export const REPORTS_TO_HIDE = 3;
+export const COMPLIMENT_MIN_PEOPLE = 3;
+export const MESSAGE_MAX = 500;
+export const MESSAGES_SHOWN = 100;
+export const NICKNAME_MIN = 2;
+export const NICKNAME_MAX = 20;
+export const PROMPT_MAX = 80;
+export const PHOTOS_MAX = 4;
+export const PHOTO_MAX_BYTES = 1_000_000;
+export const DEMO_MAX_HUMANS = 4;
+export const TOKEN_LENGTH = 64;
