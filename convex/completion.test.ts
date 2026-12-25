@@ -28,6 +28,8 @@ describe("completion", () => {
     expect(await passport(t, match.newcomer.token)).toMatchObject({ role: "new", cityId: "milan", cities: ["milan"] });
     const view = await getMatch(t, match.newcomer.token, match.matchId);
     expect(view).toMatchObject({ chatOpen: true, mission: null, doneCount: 1, lastDone: { missionId } });
+    // The stamp shows the day of the meeting, also to someone who opens the app a week later.
+    expect(Math.abs(view.lastDone!.at - Date.now())).toBeLessThan(60_000);
     expect(view.round).not.toBeNull();
     await expect(meet(t, match, missionId)).rejects.toThrow("MISSION_NOT_OPEN");
   });

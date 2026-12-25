@@ -29,6 +29,19 @@ describe("block", () => {
     }
   });
 
+  it("is never what \"Undo last no\" takes back", async () => {
+    const t = newTest();
+    const me = await addPerson(t);
+    const skipped = await addPerson(t, { stay: { role: "local" } });
+    const blocked = await addPerson(t, { stay: { role: "local" } });
+    await t.mutation(api.discover.swipe, { token: me.token, profileId: skipped.profileId, yes: false });
+    await block(t, me, blocked);
+    expect(await t.mutation(api.discover.undoNo, { token: me.token })).toEqual({ profileId: skipped.profileId });
+    expect(await t.mutation(api.discover.undoNo, { token: me.token })).toEqual({ profileId: null });
+    await t.mutation(api.safety.unblock, { token: me.token, profileId: blocked.profileId });
+    expect(await cardsOf(t, me)).toEqual([skipped.profileId]);
+  });
+
   it("works before any swipe, and an unblock does not bring the card back", async () => {
     const t = newTest();
     const me = await addPerson(t);

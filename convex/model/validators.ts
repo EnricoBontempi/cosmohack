@@ -176,6 +176,7 @@ export const matchDetailValidator = v.object({
     v.object({
       missionId: v.id("missions"),
       missionKey: v.string(),
+      at: v.number(),
       photo: matchPhotoValidator,
       compliment: v.union(v.string(), v.null()),
     }),

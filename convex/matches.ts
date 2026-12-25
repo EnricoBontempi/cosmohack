@@ -101,7 +101,7 @@ export const get = query({
             meeting: meetingView(mission, side),
           }
         : null,
-      lastDone: done ? { missionId: done._id, missionKey: done.missionKey, photo: await photoView(ctx, done, side), compliment: done.compliment ?? null } : null,
+      lastDone: done ? { missionId: done._id, missionKey: done.missionKey, at: done.completedAt ?? done.lockedAt, photo: await photoView(ctx, done, side), compliment: done.compliment ?? null } : null,
     };
   },
 });

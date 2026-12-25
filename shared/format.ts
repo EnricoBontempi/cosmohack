@@ -19,6 +19,12 @@ export function monthName(month: string): string {
   return new Date(`${month}-01T00:00:00Z`).toLocaleString("en-US", { month: "long", timeZone: "UTC" });
 }
 
+/** A level, not a currency: the same mission is shown in Milan, New York and Tokyo. */
+export function costLabel(cost: string): string {
+  if (cost === "Free") return cost;
+  return cost === "€" ? "Cheap" : "Mid-price";
+}
+
 export type HeadlineInput = {
   role: Role;
   cityId: string;

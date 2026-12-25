@@ -167,16 +167,22 @@ export const swipe = mutation({
   },
 });
 
+/** A block leaves a no behind too, but only an unblock can take that one back. */
+async function lastNo(ctx: QueryCtx, from: Id<"profiles">): Promise<Doc<"swipes"> | null> {
+  const newestFirst = ctx.db
+    .query("swipes")
+    .withIndex("by_from_yes", (q) => q.eq("from", from).eq("yes", false))
+    .order("desc");
+  for await (const swipe of newestFirst) if (!swipe.blocked) return swipe;
+  return null;
+}
+
 export const undoNo = mutation({
   args: { token: v.string() },
   returns: v.object({ profileId: v.union(v.id("profiles"), v.null()) }),
   handler: async (ctx, { token }) => {
     const me = await requireMe(ctx, token);
-    const last = await ctx.db
-      .query("swipes")
-      .withIndex("by_from_yes", (q) => q.eq("from", me._id).eq("yes", false))
-      .order("desc")
-      .first();
+    const last = await lastNo(ctx, me._id);
     if (!last) return { profileId: null };
 
     await ctx.db.delete("swipes", last._id);
