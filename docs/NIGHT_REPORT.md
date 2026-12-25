@@ -9,6 +9,7 @@
 - 1.7 Carte e swipe sul server.
 - 1.8 Match e scelta della missione sul server.
 - 1.9 Chat, conferma, timbro e passaporto sul server.
+- 1.10 Mosse dei bot.
 
 ## Problemi aperti
 

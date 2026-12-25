@@ -1,4 +1,5 @@
 import { MATCH_TTL_MS, MAX_OPEN_MISSIONS } from "../../shared/limits";
+import { internal } from "../_generated/api";
 import type { Doc, Id } from "../_generated/dataModel";
 import type { MutationCtx, QueryCtx } from "../_generated/server";
 import { createRound, tryLock } from "./rounds";
@@ -104,5 +105,30 @@ export type BotEvent =
   | { type: "message"; from: Id<"profiles">; text: string }
   | { type: "confirmed"; from: Id<"profiles"> };
 
+async function botIn(ctx: QueryCtx, match: Doc<"matches">): Promise<Id<"profiles"> | null> {
+  for (const id of [match.newId, match.localId]) {
+    if ((await ctx.db.get("profiles", id))?.kind === "bot") return id;
+  }
+  return null;
+}
+
 /** The only place that asks whether someone is a demo character. */
-export async function nudgeBot(_ctx: MutationCtx, _match: Doc<"matches">, _event: BotEvent) {}
+export async function nudgeBot(ctx: MutationCtx, match: Doc<"matches">, event: BotEvent) {
+  const botId = await botIn(ctx, match);
+  if (!botId || ("from" in event && event.from === botId)) return;
+  const args = { matchId: match._id, botId };
+  switch (event.type) {
+    case "round":
+    case "proposal":
+      await ctx.scheduler.runAfter(1200, internal.bots.vote, args);
+      return;
+    case "locked":
+      await ctx.scheduler.runAfter(1500, internal.bots.reply, args);
+      return;
+    case "message":
+      await ctx.scheduler.runAfter(1500, internal.bots.reply, { ...args, to: event.text });
+      return;
+    case "confirmed":
+      await ctx.scheduler.runAfter(1500, internal.bots.confirm, args);
+  }
+}

@@ -8,6 +8,7 @@
  * @module
  */
 
+import type * as bots from "../bots.js";
 import type * as demo from "../demo.js";
 import type * as discover from "../discover.js";
 import type * as matches from "../matches.js";
@@ -34,6 +35,7 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  bots: typeof bots;
   demo: typeof demo;
   discover: typeof discover;
   matches: typeof matches;
