@@ -35,6 +35,7 @@
 - 3.10 Errori, connessione assente, accessibilità (trovati e corretti 3 testi/foto che uscivano dallo schermo).
 - 4.1 Come funziona, spiegato.
 - 4.2 Crediti.
+- 4.4 Copione del video.
 
 ## Problemi aperti
 

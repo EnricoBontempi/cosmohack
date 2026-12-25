@@ -650,7 +650,7 @@ Si procede in ordine. Alla fine di ogni compito si spunta la casella **nello ste
 - [x] 4.1 Come funziona, spiegato
 - [x] 4.2 Crediti
 - [ ] 4.3 ⏳ README e uso dell'AI (H6)
-- [ ] 4.4 Copione del video
+- [x] 4.4 Copione del video
 - [ ] 4.5 ⏳ Controllo finale e blocco (H7, H8)
 
 ## 8. Compiti
