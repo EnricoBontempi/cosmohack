@@ -30,6 +30,8 @@ Prova: `convex/privacy.test.ts` confronta le risposte prima e dopo, e devono ess
 
 `canMeet` (`shared/rules.ts`) richiede: stesso mondo, stessa città, ruoli opposti, nessuno in pausa o nascosto, e che **ognuno dei due** passi i filtri dell'altro. Se non vedi qualcuno per un filtro, nemmeno lui vede te.
 
+**Fine delle carte.** Chi hai saltato non è perso: `seeSkipped` (`convex/discover.ts`) cancella i tuoi no e quelle persone tornano nel mazzo. Mai chi hai bloccato o chi ha chiuso un match con te.
+
 ## 5. L'ordine delle carte
 
 `scoreCandidate` (`shared/rules.ts`), usato da `rank` in `convex/discover.ts`:
@@ -46,7 +48,7 @@ Esempio: un New here che cerca *food* e *bureaucracy* guarda un Local che offre 
 
 ## 6. Demo e app vera
 
-È la stessa app. Ogni riga ha un campo `world`: `"real"` oppure l'id di una demo. `demo.start` (`convex/demo.ts`) crea un mondo con 30 personaggi. I personaggi agiscono con le stesse funzioni delle persone (`convex/bots.ts`); l'unico punto che controlla se qualcuno è un bot è `nudgeBot` in `convex/model/matching.ts`. I mondi vecchi di 24 ore vengono cancellati (`oldWorlds` in `convex/cleanup.ts`).
+È la stessa app. Ogni riga ha un campo `world`: `"real"` oppure l'id di una demo. `demo.start` (`convex/demo.ts`) crea un mondo con 132 personaggi (`shared/people/`), 22 per città. I personaggi agiscono con le stesse funzioni delle persone (`convex/bots.ts`); l'unico punto che controlla se qualcuno è un bot è `nudgeBot` in `convex/model/matching.ts`. I mondi vecchi di 24 ore vengono cancellati (`oldWorlds` in `convex/cleanup.ts`).
 
 ## 7. `args` e `returns`
 

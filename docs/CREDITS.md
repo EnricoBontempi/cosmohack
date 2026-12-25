@@ -2,55 +2,16 @@
 
 ## Pictures
 
-There are no photographs in this repository yet. Every file in `public/` is a placeholder drawn by our own script. When a real photo replaces one, its row gets the author, link, licence and date.
+**The people in the demo are invented and their photos are generated with AI.** They do not show real people, and any resemblance is accidental. Photos of missions and cities are generated with AI too. Until a photo is generated, the app shows a drawing made by our own script under the same file name.
 
-| File | Author | Link | Licence | Date |
-|---|---|---|---|---|
-| `public/cities/copenhagen.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/cities/madrid.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/cities/milan.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/copenhagen-local-1.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/copenhagen-local-2.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/copenhagen-local-3.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/copenhagen-local-4.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/copenhagen-new-1.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/copenhagen-new-2.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/copenhagen-new-3.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/madrid-local-1.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/madrid-local-2.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/madrid-local-3.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/madrid-local-4.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/madrid-new-1.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/madrid-new-2.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/madrid-new-3.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/milan-local-1-b.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/milan-local-1.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/milan-local-2-b.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/milan-local-2.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/milan-local-3-b.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/milan-local-3.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/milan-local-4-b.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/milan-local-4.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/milan-local-5-b.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/milan-local-5.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/milan-local-6.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/milan-local-7.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/milan-local-8.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/milan-new-1-b.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/milan-new-1.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/milan-new-2-b.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/milan-new-2.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/milan-new-3-b.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/milan-new-3.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/milan-new-4-b.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/milan-new-4.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/milan-new-5-b.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/milan-new-5.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/milan-new-6.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/milan-new-7.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/milan-new-8.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/you-local.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
-| `public/demo/people/you-new.svg` | Drawn by `scripts/make-placeholders.mjs` | — | Our own | 2026 |
+| Files | What they are | Made by |
+|---|---|---|
+| `public/demo/people/*.webp` | 134 portraits of invented people | Drawings by `scripts/make-placeholders.mjs`, replaced by AI photos from the prompts in `docs/IMAGES.json` |
+| `public/missions/*.webp` | One picture per mission | Same |
+| `public/cities/*.webp` | One poster per city | Same |
+| `public/icon.svg` | The app icon | Our own |
+
+The prompts are written by `scripts/images.mjs` and ask for fictional people who do not resemble anyone real or famous. Drawings of missions use [Lucide](https://lucide.dev) icons (ISC).
 
 ## Libraries in the app
 
@@ -58,7 +19,8 @@ Licences as declared in each package's `package.json`.
 
 | Package | Version | Licence |
 |---|---|---|
-| @fontsource-variable/archivo | 5.3.1 | OFL-1.1 |
+| @fontsource-variable/figtree | 5.3.1 | OFL-1.1 |
+| @fontsource-variable/gabarito | 5.3.1 | OFL-1.1 |
 | convex | 1.52.0 | Apache-2.0 |
 | lucide-react | 1.96.0 | ISC |
 | motion | 15.0.3 | MIT |
@@ -85,9 +47,9 @@ Licences as declared in each package's `package.json`.
 | vite | 8.4.6 | MIT |
 | vitest | 5.1.2 | MIT |
 
-## Font
+## Fonts
 
-[Archivo](https://github.com/Omnibus-Type/Archivo), SIL Open Font License 1.1, served from the app through `@fontsource-variable/archivo`.
+[Gabarito](https://github.com/naipefoundry/gabarito) for titles and [Figtree](https://github.com/erikdkennedy/figtree) for text, SIL Open Font License 1.1, served from the app through `@fontsource-variable`.
 
 ## Icons
 

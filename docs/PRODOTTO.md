@@ -50,8 +50,8 @@ L'interfaccia è in inglese, pensata per il telefono. In basso ci sono tre voci:
 
 ### 4.1 Apertura
 - **Vedi:** foto di città a tutto schermo e la frase *"New city. Pick your people."*
-- **Schiacci:** **Start**.
-- In piccolo: **Try the demo**, che salta la registrazione (sezione 7).
+- **Vedi anche:** le sei città che si alternano e i tre passi: *Swipe locals*, *Pick a mission together*, *Do it, get the stamp*.
+- **Schiacci:** **Try the demo** (principale), che salta la registrazione (sezione 7), oppure **Create my profile**.
 - Nessuna email e nessuna password: il profilo resta legato al dispositivo.
 
 ### 4.2 Profilo, 4 passi con una barra in alto
@@ -79,11 +79,12 @@ Nell'ultimo passo il **Local** tocca anche da 1 a 3 cose che offre, e il **New h
 - **Swipe a destra o ✓:** sì. **Swipe a sinistra o ✕:** no. **↶:** annulla l'ultimo no.
 - L'altra persona **non** riceve la notizia di un sì non ricambiato.
 - **15 sì al giorno**, no illimitati. Serve a far scegliere davvero e a non concentrare tutto su pochi profili.
-- **Carte finite:** *"That's everyone for today"*, con l'invito a cambiare filtri o a condividere il QR della città.
+- **Carte finite:** c'è sempre un passo successivo. *Show everyone* se i filtri nascondono qualcuno, *Look again* per rivedere chi hai saltato, *Try another city* nella demo. Se la città vera è ancora vuota: *Try the demo* e *Invite a friend*.
+- **Invite a friend:** il QR della città, con scritto cosa succede a chi lo scansiona. Sta anche nel profilo.
 
-**Filtri** (icona in alto a destra)
-- **Show me:** Everyone, Women, Men. Con Everyone si vedono tutti, comprese le persone non-binary e chi preferisce non dirlo.
-- **Show me to:** Everyone, Women, Men. Decide chi può vedere **te**.
+**Filtri**
+- **Who you see**, sempre sopra le carte, un tocco: Everyone, Women, Men, Non-binary. Con Everyone si vedono tutti, comprese le persone non-binary e chi preferisce non dirlo.
+- Il resto dietro l'icona in alto. **Who can see me:** Everyone, Women, Men, Non-binary. Decide chi può vedere **te**.
 - **Lingua** e **cosa offre o cerca**.
 
 Una carta appare solo se vanno bene i filtri di **entrambi**. Se i risultati sono pochi, l'app lo dice e propone di allargarli: non li ignora mai di nascosto.
@@ -94,7 +95,7 @@ Una carta appare solo se vanno bene i filtri di **entrambi**. Se i risultati son
 
 ### 4.5 Missioni in due
 - Ognuno riceve **le stesse 8 missioni**, in ordine diverso, e le swipa quando vuole.
-- La prima con due sì è **la vostra missione**: *"Mission locked."*
+- La prima con due sì è **la vostra missione**: *"It's a plan!"* La regola è scritta sopra le carte mentre si swipa, e dopo ogni sì l'app ricorda cosa succede.
 - Se finiscono senza accordo, l'app ne propone una con almeno un sì, da accettare o cambiare.
 - Le missioni partono da ciò che uno offre e l'altro cerca.
 - La prima missione è sempre in **luogo pubblico**.
@@ -102,26 +103,7 @@ Una carta appare solo se vanno bene i filtri di **entrambi**. Se i risultati son
 - **Massimo 3 missioni aperte insieme**, per ciascuno. Chi è al limite può ancora swipare e fare match, ma per fissarne una nuova deve finirne o annullarne una. Intanto la scadenza dei suoi match senza missione è in pausa.
 - Una missione si può annullare in ogni momento. Dopo **14 giorni** senza doppia conferma si chiude da sola, senza timbro.
 
-**Catalogo iniziale**
-
-| Missione | Tipo |
-|---|---|
-| Eat the sandwich locals argue about | Food |
-| Order coffee without looking like a tourist | Food |
-| Cook one dish from each other's country, in a shared kitchen | Food |
-| Get a SIM card without being ripped off | Bureaucracy |
-| Survive one public office together | Bureaucracy |
-| Buy the right transport pass | Bureaucracy |
-| Find the best view that's free | Hidden places |
-| Go somewhere with zero tourists | Hidden places |
-| Learn five words your professor wouldn't teach you | Language |
-| Get lost for one hour, no maps | Hidden places |
-| Find a study spot that isn't the library | Study spots |
-| Watch a match in the loudest bar | Nightlife |
-| Do the student night everyone talks about | Nightlife |
-| Play something badly together | Sport |
-
-La missione con la cucina condivisa non può essere la prima.
+**Catalogo:** `shared/missions.ts`. 25 missioni valgono ovunque, 7 esistono solo in ciascuna città: 32 per città. Ognuna dice cosa fare, quanto dura, quanto costa, e ha la sua foto e il suo timbro. Ogni coppia riceve un misto delle une e delle altre.
 
 ### 4.6 Matches e chat
 - **Vedi:** l'elenco dei match. Ogni riga mostra la missione o *"Pick a mission"*.
@@ -179,12 +161,12 @@ Regole scritte e spiegabili, **senza AI e senza punteggi di bellezza**.
 
 Un giudice apre l'app da solo, quindi deve vedere tutto senza aspettare nessuno.
 
-- **Try the demo** chiede solo **New here** o **Local**, poi crea un profilo pronto a Milano e circa 30 profili inventati, con scritta fissa **"Demo: simulated people"**.
+- **Try the demo** chiede solo la **città** (Milano già scelta) e **New here** o **Local**, poi crea un profilo pronto e 132 profili inventati, 22 per città, con scritta fissa **"Demo: simulated people"**.
 - Alcuni profili ricambiano sempre: il primo match arriva entro 5 swipe.
 - I profili simulati scelgono missioni, rispondono con frasi preparate e confermano la missione.
-- Altre due città mostrano che funziona ovunque.
+- Sei città, ognuna con le sue persone e le sue missioni. Si cambia dalla fascia in alto.
 - **Reset demo** riparte da zero.
-- Solo foto con licenza adatta o nostre, elencate in un file dei crediti.
+- Le persone sono inventate e le loro foto sono generate con l'AI (`docs/IMAGES.json`): mai volti di persone reali.
 - Funziona anche con **due telefoni veri**: è la scena principale del video.
 
 ## 8. Cosa resta fuori
@@ -215,7 +197,7 @@ Audio, videochiamate, pagamenti, app negli store, login universitario, gruppi, n
 | 0:05 | Arrivo in città, valigia, nessuno da chiamare |
 | 0:20 | Un modulo buddy noioso, poi: *"We let you choose each other"* |
 | 0:30 | Due telefoni affiancati: swipe, swipe, match |
-| 0:55 | Swipe delle missioni, *"Mission locked"* |
+| 0:55 | Swipe delle missioni, *"It's a plan!"* |
 | 1:15 | La missione vera, in giro per la città |
 | 1:35 | Timbro e passaporto |
 | 1:50 | Come è fatta: filtri reciproci, riequilibrio, match simultanei |
@@ -249,5 +231,4 @@ Decisioni già prese. Chi sviluppa non le riapre senza chiedere.
 ## 12. Da decidere
 
 1. Nome definitivo.
-2. Città della demo: proposta Milano, Madrid, Copenaghen.
-3. Chi compare nel video.
+2. Chi compare nel video.

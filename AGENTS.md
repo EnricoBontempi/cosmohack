@@ -3,7 +3,7 @@
 Progetto: **Meet Your Local**, sito web per il telefono, hackathon Cosmo Hacks 2026. La repo è **pubblica**.
 
 - Cosa costruire: [docs/PRODOTTO.md](docs/PRODOTTO.md). Le decisioni della sezione 11 sono chiuse.
-- Come e in che ordine: [docs/ROADMAP.md](docs/ROADMAP.md).
+- Come e in che ordine: [docs/ROADMAP.md](docs/ROADMAP.md). Dove [docs/NIGHT_2.md](docs/NIGHT_2.md) dice altro, vale NIGHT_2.
 - Sito pubblico: *da scrivere nel compito 1.5*.
 
 ## Un compito alla volta
@@ -35,6 +35,9 @@ Se manca un'informazione, cercala in: scheda, sezioni 3-6, allegati, PRODOTTO.md
 | `npx convex dev --once` | Aggiorna `convex/_generated` dopo aver cambiato `convex/`, poi termina |
 | `npm run check` | Tipi, lint e test veloci |
 | `npm run e2e` | Percorsi veri nel browser, con server locale azzerato. Prima ferma `npm run dev` |
+| `npm run photos` | Porta le foto da `photos-inbox/` nell'app, in WebP leggero |
+| `npm run photos:list` | Riscrive `docs/IMAGES.json`. Da lanciare se cambi una persona, una missione o una città |
+| `npm run photos:placeholders` | Disegna i segnaposto che mancano, senza toccare le foto |
 | `npx playwright install chromium` | Solo su un computer normale, una volta. Nelle sessioni cloud il browser c'è già |
 
 ## Prima di ogni commit

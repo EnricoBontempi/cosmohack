@@ -1,5 +1,7 @@
 # Diario della notte
 
+> Riguarda la prima notte. Per la seconda (stile, sei città, persone, missioni, foto) vale [NIGHT_2.md](NIGHT_2.md), che sostituisce anche il punto 5 sulle foto.
+
 ## In breve
 
 L'app è completa in locale: 158 test e 34 percorsi nel browser passano. **Non è online** e **nessuno l'ha ancora provata con un telefono vero**.
