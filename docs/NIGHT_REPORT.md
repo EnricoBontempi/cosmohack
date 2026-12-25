@@ -16,6 +16,7 @@
 - 1.14 Swipe delle missioni.
 - 1.15 Chat.
 - 1.16 Timbro e passaporto.
+- 2.1 Profilo vero sul server.
 
 ## Problemi aperti
 
@@ -24,6 +25,8 @@
 - 1.5 Prima pubblicazione: non fatta, mancano H1 (Convex), H2 (Cloudflare) e H3 (indirizzo pubblico).
 
 ## Scelte fatte
+
+- `setPhotos` rifiuta un file già usato da un altro profilo o da una missione. Senza nuove tabelle, per farlo legge tutti i profili del mondo a ogni nuova foto: va bene per l'hackathon, non per migliaia di persone.
 
 - I controlli schermata per schermata sono in `tests/e2e/demo-screens.spec.ts`; `demo.spec.ts` contiene solo i due percorsi interi chiesti da 1.17.
 

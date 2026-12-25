@@ -1,9 +1,97 @@
-import { v } from "convex/values";
+import { v, type Infer } from "convex/values";
+import type { CityId, Role } from "../shared/catalog";
+import { cityFromHomeCity } from "../shared/format";
+import { PHOTOS_MAX, TOKEN_LENGTH } from "../shared/limits";
 import { dayOf } from "../shared/rules";
-import { mutation, query } from "./_generated/server";
-import { photoUrl } from "./model/photos";
-import { getMe, loadPerson, requireMe } from "./model/session";
-import { meValidator } from "./model/validators";
+import { validateFilters, validateIdentity, validatePrompts, validateStay, type IdentityData, type StayData } from "../shared/validate";
+import type { Doc, Id } from "./_generated/dataModel";
+import { mutation, query, type MutationCtx } from "./_generated/server";
+import { fail } from "./model/errors";
+import { isNewImage, photoUrl } from "./model/photos";
+import { getMe, hashToken, loadPerson, requireMe } from "./model/session";
+import { filtersValidator, genderValidator, meValidator, photoValidator, promptValidator } from "./model/validators";
+
+/** "You know Milan": home is one of our cities and they are not a Local there yet. */
+function suggestLocalCity(homeCity: string, stays: Doc<"stays">[]): CityId | null {
+  const home = cityFromHomeCity(homeCity);
+  return home && !stays.some((s) => s.cityId === home && s.role === "local") ? home : null;
+}
+
+/** The fields people type about themselves, shared by create and update. */
+const identityArgs = {
+  nickname: v.string(),
+  gender: v.string(),
+  homeCountry: v.string(),
+  homeCity: v.string(),
+  homeUniversity: v.optional(v.string()),
+  languages: v.array(v.string()),
+  prompts: v.array(promptValidator),
+};
+
+const stayArgs = {
+  cityId: v.string(),
+  role: v.string(),
+  university: v.string(),
+  arriveMonth: v.optional(v.string()),
+  leaveMonth: v.optional(v.string()),
+  topics: v.array(v.string()),
+};
+
+type Identity = IdentityData & { prompts: { key: string; text: string }[] };
+
+/** Checks everything and returns the values as they are stored. */
+function checkedIdentity(data: Identity) {
+  const field = validateIdentity(data) ?? validatePrompts(data.prompts);
+  if (field) fail("INVALID_INPUT", field);
+  return {
+    nickname: data.nickname.trim(),
+    gender: data.gender as Infer<typeof genderValidator>,
+    homeCountry: data.homeCountry,
+    homeCity: data.homeCity.trim(),
+    homeUniversity: data.homeUniversity?.trim() || undefined,
+    languages: data.languages,
+    prompts: data.prompts.map((p) => ({ key: p.key, text: p.text.trim() })),
+  };
+}
+
+/** Creates or updates the row for one city and makes it the only active one. */
+async function saveStay(ctx: MutationCtx, profile: Doc<"profiles">, data: StayData) {
+  const field = validateStay(data);
+  if (field) fail("INVALID_INPUT", field);
+  const cityId = data.cityId as CityId;
+  const values = {
+    role: data.role as Role,
+    university: data.university,
+    arriveMonth: data.arriveMonth,
+    leaveMonth: data.leaveMonth,
+    topics: data.topics,
+    active: true,
+  };
+
+  const stays = await ctx.db
+    .query("stays")
+    .withIndex("by_profile_city", (q) => q.eq("profileId", profile._id))
+    .collect();
+  let stayId: Id<"stays"> | undefined;
+  for (const stay of stays) {
+    if (stay.cityId === cityId) {
+      stayId = stay._id;
+      await ctx.db.patch("stays", stay._id, values);
+    } else if (stay.active) {
+      await ctx.db.patch("stays", stay._id, { active: false });
+    }
+  }
+  stayId ??= await ctx.db.insert("stays", {
+    world: profile.world,
+    profileId: profile._id,
+    cityId,
+    ...values,
+    seenCount: 0,
+    guidedCount: 0,
+    compliments: {},
+  });
+  await ctx.db.patch("profiles", profile._id, { activeStayId: stayId });
+}
 
 export const me = query({
   args: { token: v.string() },
@@ -51,7 +139,7 @@ export const me = query({
       },
       stays: stays.map(({ cityId, role }) => ({ cityId, role })),
       openMissions: usage.openMissions,
-      suggestLocalCity: null,
+      suggestLocalCity: suggestLocalCity(profile.homeCity, stays),
     };
   },
 });
@@ -63,6 +151,118 @@ export const touch = mutation({
     const profile = await requireMe(ctx, token);
     const today = dayOf(Date.now());
     if (profile.lastActiveDay !== today) await ctx.db.patch("profiles", profile._id, { lastActiveDay: today });
+    return null;
+  },
+});
+
+/** A real profile. It starts without photos: until it has one it sees cards but is not shown. */
+export const create = mutation({
+  args: { token: v.string(), adult: v.boolean(), ...identityArgs, ...stayArgs },
+  returns: v.null(),
+  handler: async (ctx, { token, adult, cityId, role, university, arriveMonth, leaveMonth, topics, ...identity }) => {
+    if (token.length !== TOKEN_LENGTH || !/^[0-9a-f]+$/.test(token)) fail("INVALID_INPUT", "token");
+    if (await getMe(ctx, token)) fail("ALREADY_EXISTS");
+    if (!adult) fail("NOT_ADULT");
+
+    const profileId = await ctx.db.insert("profiles", {
+      world: "real",
+      kind: "human",
+      tokenHash: await hashToken(token),
+      adult: true,
+      ...checkedIdentity({ ...identity, adult }),
+      photos: [],
+      filters: { showMe: "everyone", showMeTo: "everyone", languages: [], topics: [] },
+      paused: false,
+      hidden: false,
+      lastActiveDay: dayOf(Date.now()),
+    });
+    await ctx.db.insert("usage", { world: "real", profileId, yesDay: "", yesCount: 0, openMissions: 0 });
+    const profile = (await ctx.db.get("profiles", profileId))!;
+    await saveStay(ctx, profile, { cityId, role, university, arriveMonth, leaveMonth, topics });
+    return null;
+  },
+});
+
+export const update = mutation({
+  args: {
+    token: v.string(),
+    nickname: v.optional(identityArgs.nickname),
+    gender: v.optional(identityArgs.gender),
+    homeCountry: v.optional(identityArgs.homeCountry),
+    homeCity: v.optional(identityArgs.homeCity),
+    homeUniversity: identityArgs.homeUniversity,
+    languages: v.optional(identityArgs.languages),
+    prompts: v.optional(identityArgs.prompts),
+  },
+  returns: v.null(),
+  handler: async (ctx, { token, ...changes }) => {
+    const me = await requireMe(ctx, token);
+    await ctx.db.patch("profiles", me._id, checkedIdentity({ ...me, ...changes }));
+    return null;
+  },
+});
+
+export const getUploadUrl = mutation({
+  args: { token: v.string() },
+  returns: v.string(),
+  handler: async (ctx, { token }) => {
+    await requireMe(ctx, token);
+    return await ctx.storage.generateUploadUrl();
+  },
+});
+
+export const setPhotos = mutation({
+  args: { token: v.string(), photos: v.array(photoValidator) },
+  returns: v.null(),
+  handler: async (ctx, { token, photos }) => {
+    const me = await requireMe(ctx, token);
+    if (photos.length < 1 || photos.length > PHOTOS_MAX) fail("INVALID_INPUT", "photos");
+
+    const mine = new Set(me.photos.map((p) => p.storageId ?? p.path));
+    for (const photo of photos) {
+      const value = photo.storageId ?? photo.path;
+      if (value === undefined || (photo.storageId && photo.path)) fail("INVALID_INPUT", "photos");
+      if (mine.has(value)) continue;
+      // A path is only ever one that was already there.
+      if (!photo.storageId || !(await isNewImage(ctx, me.world, photo.storageId))) fail("INVALID_INPUT", "photos");
+    }
+
+    const kept = new Set(photos.map((p) => p.storageId));
+    for (const old of me.photos) {
+      if (old.storageId && !kept.has(old.storageId)) await ctx.storage.delete(old.storageId);
+    }
+    await ctx.db.patch("profiles", me._id, { photos });
+    return null;
+  },
+});
+
+export const setStay = mutation({
+  args: { token: v.string(), ...stayArgs },
+  returns: v.null(),
+  handler: async (ctx, { token, ...stay }) => {
+    await saveStay(ctx, await requireMe(ctx, token), stay);
+    return null;
+  },
+});
+
+export const setFilters = mutation({
+  args: { token: v.string(), filters: filtersValidator },
+  returns: v.null(),
+  handler: async (ctx, { token, filters }) => {
+    const me = await requireMe(ctx, token);
+    const field = validateFilters(filters);
+    if (field) fail("INVALID_INPUT", field);
+    await ctx.db.patch("profiles", me._id, { filters });
+    return null;
+  },
+});
+
+export const setPaused = mutation({
+  args: { token: v.string(), paused: v.boolean() },
+  returns: v.null(),
+  handler: async (ctx, { token, paused }) => {
+    const me = await requireMe(ctx, token);
+    await ctx.db.patch("profiles", me._id, { paused });
     return null;
   },
 });
