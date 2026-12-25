@@ -120,3 +120,30 @@ test("a quick reply gets an answer, and the field stays visible with a keyboard 
   await expect(page.getByRole("textbox", { name: "Message" })).toBeInViewport();
   await expect(page.getByRole("button", { name: "Done!" })).toBeInViewport();
 });
+
+async function finishMission(page: Page, role: "New here" | "Local") {
+  await matchInDemo(page, role);
+  await lockMission(page);
+  await page.getByRole("button", { name: "Open chat" }).click();
+  await page.getByRole("button", { name: "Done!" }).click();
+  await expect(page.getByRole("heading", { name: "Stamped!" })).toBeVisible();
+  await page.waitForTimeout(900);
+  await shoot(page, `stamp-${role === "Local" ? "local" : "new"}`);
+}
+
+test("Done! gives a stamp and a passport with three", async ({ page }) => {
+  await finishMission(page, "New here");
+  await expect(page.getByRole("dialog")).not.toContainText("showed");
+  await page.getByRole("button", { name: "See passport" }).click();
+  await expect(page.getByText("3 of 14")).toBeVisible();
+  await expect(page.getByRole("main")).not.toContainText(/Guide|people/);
+  await shoot(page, "passport-new");
+});
+
+test("a Local reaches Go-to guide", async ({ page }) => {
+  await finishMission(page, "Local");
+  await expect(page.getByRole("dialog")).toContainText("You showed 5 people around");
+  await page.getByRole("button", { name: "See passport" }).click();
+  await expect(page.getByRole("main")).toContainText("Go-to guide");
+  await shoot(page, "passport-local");
+});

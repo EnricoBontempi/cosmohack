@@ -42,3 +42,8 @@ export function guideLine(guidedCount: number): string {
   const people = guidedCount === 1 ? "person" : "people";
   return `${level} · Showed ${guidedCount} ${people} around`;
 }
+
+export function passportLine(guidedCount: number): string {
+  if (guidedCount === 0) return "Be the first to show someone around.";
+  return `You showed ${guidedCount} ${guidedCount === 1 ? "person" : "people"} around`;
+}

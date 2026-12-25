@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { cityFromHomeCity, flag, guideLine, headline } from "./format";
+import { cityFromHomeCity, flag, guideLine, headline, passportLine } from "./format";
 
 test("flag", () => expect(flag("IT")).toBe("🇮🇹"));
 
@@ -20,4 +20,10 @@ test("guide line never shows a zero", () => {
   expect(guideLine(0)).toBe("First-timer · Be the first");
   expect(guideLine(1)).toBe("Guide · Showed 1 person around");
   expect(guideLine(10)).toBe("Local legend · Showed 10 people around");
+});
+
+test("passport line", () => {
+  expect(passportLine(0)).toBe("Be the first to show someone around.");
+  expect(passportLine(1)).toBe("You showed 1 person around");
+  expect(passportLine(4)).toBe("You showed 4 people around");
 });

@@ -15,6 +15,7 @@
 - 1.13 Momento del match ed elenco dei match.
 - 1.14 Swipe delle missioni.
 - 1.15 Chat.
+- 1.16 Timbro e passaporto.
 
 ## Problemi aperti
 

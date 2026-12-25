@@ -1,0 +1,20 @@
+.line {
+  font-size: 40px;
+  line-height: 1;
+}
+
+.level {
+  align-self: flex-start;
+  padding: var(--s2) var(--s3);
+  border: var(--border);
+  background: var(--sun);
+  font-weight: 800;
+}
+
+.flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  font-size: 32px;
+  list-style: none;
+}

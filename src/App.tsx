@@ -6,6 +6,7 @@ import { APP_NAME } from "../shared/brand";
 import { DemoBanner } from "./components/DemoBanner";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { MatchMoment } from "./components/MatchMoment";
+import { StampMoment } from "./components/StampMoment";
 import { TabBar } from "./components/TabBar";
 import { TopBar } from "./components/TopBar";
 import { useSession } from "./lib/session";
@@ -14,6 +15,7 @@ import { Discover } from "./screens/discover/Discover";
 import { Landing } from "./screens/landing/Landing";
 import { Matches } from "./screens/matches/Matches";
 import { Missions } from "./screens/missions/Missions";
+import { Passport } from "./screens/passport/Passport";
 
 /** Stands in for a screen that a later task builds. */
 function Placeholder({ title }: { title: string }) {
@@ -64,11 +66,12 @@ export function App() {
           <Route path="/matches" element={inside(<Matches />)} />
           <Route path="/matches/:matchId" element={inside(<Chat />)} />
           <Route path="/matches/:matchId/missions" element={inside(<Missions />)} />
-          <Route path="/passport" element={inside(<Placeholder title="Passport" />)} />
+          <Route path="/passport" element={inside(<Passport />)} />
           <Route path="/profile/*" element={inside(<Placeholder title="Profile" />)} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         <MatchMoment key={`match-${token}`} />
+        <StampMoment key={`stamp-${token}`} />
       </ErrorBoundary>
     </div>
   );

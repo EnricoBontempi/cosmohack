@@ -1,0 +1,45 @@
+.stamp {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 112px;
+  height: 112px;
+  padding: var(--s1);
+  border: 4px double currentColor;
+  font-stretch: 125%;
+  font-weight: 900;
+  line-height: 1;
+  text-align: center;
+  mix-blend-mode: multiply;
+}
+
+.milan {
+  height: 84px;
+  color: var(--red);
+}
+
+.madrid {
+  border-radius: 50%;
+  color: var(--violet);
+}
+
+.copenhagen {
+  border-radius: 24px;
+  color: var(--teal);
+}
+
+.missing {
+  border-style: dashed;
+  color: var(--muted);
+  opacity: 0.45;
+}
+
+.label {
+  font-size: 12px;
+}
+
+.place {
+  font-size: 12px;
+  font-stretch: 75%;
+}

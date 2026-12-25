@@ -1,0 +1,30 @@
+.moment {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--s6);
+  min-height: 100%;
+  text-align: center;
+}
+
+/* Twice the size of a stamp in the passport. */
+.stamp {
+  margin: var(--s6) 0;
+  zoom: 2;
+}
+
+.after {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  width: 100%;
+}
+
+.title {
+  font-size: 40px;
+}
+
+.line {
+  margin-bottom: var(--s2);
+}

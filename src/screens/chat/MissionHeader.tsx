@@ -52,6 +52,7 @@ export function MissionHeader({ token, match }: { token: string; match: Match })
           Cancel mission
         </Button>
       </div>
+      {mission.iConfirmed && <p role="status">{`Waiting for ${match.other.nickname} to confirm`}</p>}
       {error && <p className="error" role="alert">{error}</p>}
       {cancelling && (
         <ConfirmSheet
