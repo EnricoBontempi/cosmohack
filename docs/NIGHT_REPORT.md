@@ -19,14 +19,20 @@
 
 ## Problemi aperti
 
+- 1.17: il test è fatto (percorso intero per i due ruoli, 8 tocchi fino al timbro, circa 5 secondi per un robot). La casella resta vuota: manca la verifica sul sito pubblico (dipende da 1.5) e la vostra prova su iPhone e Android.
+
 - 1.5 Prima pubblicazione: non fatta, mancano H1 (Convex), H2 (Cloudflare) e H3 (indirizzo pubblico).
 
 ## Scelte fatte
+
+- I controlli schermata per schermata sono in `tests/e2e/demo-screens.spec.ts`; `demo.spec.ts` contiene solo i due percorsi interi chiesti da 1.17.
 
 - Nella chat la barra in basso non c'è: con la tastiera aperta servono spazio e la freccia indietro basta. Per la tastiera l'app usa l'altezza davvero visibile (`src/lib/useVisibleHeight.ts`).
 - Nello swipe delle missioni ci sono anche due pulsanti, `Nah` e `I'm in`, per chi non trascina.
 
 ## Verifiche da fare a mano
+
+- 1.17: fare la demo dal sito pubblico su un iPhone e un Android, cronometrata (meno di 2 minuti).
 
 - Su un iPhone e un Android veri: swipe col pollice, vibrazione, e nella chat campo e missione visibili con la tastiera aperta.
 
