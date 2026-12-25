@@ -21,6 +21,7 @@ for (const role of ["New here", "Local"] as const) {
     await sayYes(page, tap);
     await tap(button("Pick a mission"));
     await lockMission(page, tap);
+    await tap(button("Got it"));
     await tap(button("Open chat"));
     await tap(button("Done!"));
     await expect(page.getByRole("heading", { name: "Stamped!" })).toBeVisible();
@@ -81,4 +82,33 @@ test("becomes a Local at home, then comes back to the same two stamps", async ({
   await button("Save").click();
   await page.getByRole("link", { name: "Passport" }).click();
   await expect(page.getByText("2 of 14")).toBeVisible();
+});
+
+test("reminds about safety once, and a missing stamp leads to someone who offers it", async ({ page }) => {
+  const button = (name: string) => page.getByRole("button", { name, exact: true });
+  const tap = (target: Locator) => target.click();
+  const warning = page.getByRole("dialog", { name: "Meet in public. Tell a friend." });
+  await page.goto("/");
+  await button("Try the demo").click();
+  await button("New here").click();
+  await sayYes(page, tap);
+  await sayYes(page, tap);
+  await button("Pick a mission").click();
+  await lockMission(page, tap);
+  await expect(warning).toBeVisible();
+  await shoot(page, "safety");
+  await button("Got it").click();
+  await button("Open chat").click();
+  await expect(page.getByRole("main")).toContainText("Meet in public. Tell a friend.");
+  await expect(warning).toHaveCount(0);
+  await page.reload();
+  await expect(button("Done!")).toBeVisible();
+  await expect(warning).toHaveCount(0);
+
+  await page.goto("/passport");
+  await button("Watch a match in the loudest bar: missing").click();
+  await shoot(page, "missing-stamp");
+  await button("Find someone for this").click();
+  await expect(page.getByText("Showing Nightlife first")).toBeVisible();
+  await expect(page.locator("[data-top] article")).toContainText("Nightlife");
 });

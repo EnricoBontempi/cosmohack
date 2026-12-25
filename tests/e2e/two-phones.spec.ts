@@ -154,7 +154,10 @@ test("two people in the real Copenhagen go from nothing to a stamp", async ({ br
     }
     await expect(locked).toBeVisible({ timeout: 1000 });
   }).toPass();
-  for (const page of both) await page.getByRole("button", { name: "Open chat" }).click();
+  for (const page of both) {
+    await page.getByRole("button", { name: "Got it" }).click();
+    await page.getByRole("button", { name: "Open chat" }).click();
+  }
 
   await newcomer.getByRole("textbox", { name: "Message" }).fill("Saturday at ten?");
   await newcomer.getByRole("button", { name: "Send" }).click();
@@ -199,7 +202,10 @@ test("a block on one phone closes the open chat on the other", async ({ browser 
     }
     await expect(first.getByText("Mission locked.")).toBeVisible({ timeout: 1000 });
   }).toPass();
-  for (const page of both) await page.getByRole("button", { name: "Open chat" }).click();
+  for (const page of both) {
+    await page.getByRole("button", { name: "Got it" }).click();
+    await page.getByRole("button", { name: "Open chat" }).click();
+  }
   await expect(second.getByRole("textbox", { name: "Message" })).toBeVisible();
 
   await first.getByRole("button", { name: "More options" }).click();

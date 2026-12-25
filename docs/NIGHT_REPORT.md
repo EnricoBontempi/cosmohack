@@ -28,6 +28,7 @@
 - 3.3 Nessuna fuga di informazioni.
 - 3.4 Scadenze e pause.
 - 3.5 Elimina tutto e pulizia delle demo.
+- 3.6 Avviso di sicurezza e timbri mancanti.
 
 ## Problemi aperti
 

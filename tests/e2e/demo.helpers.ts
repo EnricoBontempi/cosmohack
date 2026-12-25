@@ -41,5 +41,6 @@ export async function lockMission(page: Page): Promise<number> {
     await expect(locked).toBeVisible({ timeout: 1000 });
   }).toPass();
   await shoot(page, "mission-locked");
+  await page.getByRole("button", { name: "Got it" }).click();
   return taps;
 }

@@ -6,6 +6,7 @@ import { api } from "../../../convex/_generated/api";
 import type { Id } from "../../../convex/_generated/dataModel";
 import { Button } from "../../components/Button";
 import { MissionCard } from "../../components/MissionCard";
+import { SafetyReminder } from "../../components/SafetyReminder";
 import { FADE_MS, STAMP } from "../../components/motion";
 import { SwipeStack, type SwipeHandle } from "../../components/SwipeStack";
 import { TabBar } from "../../components/TabBar";
@@ -68,6 +69,7 @@ export function Missions() {
             </MissionCard>
           </div>
           <Button onClick={() => navigate(`/matches/${matchId}`)}>Open chat</Button>
+          <SafetyReminder token={token!} />
         </>
       );
     }

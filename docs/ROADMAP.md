@@ -637,7 +637,7 @@ Si procede in ordine. Alla fine di ogni compito si spunta la casella **nello ste
 - [x] 3.3 Test: nessuna fuga di informazioni
 - [x] 3.4 Scadenze e pause
 - [x] 3.5 Elimina tutto e pulizia delle demo
-- [ ] 3.6 Avviso di sicurezza e timbri mancanti
+- [x] 3.6 Avviso di sicurezza e timbri mancanti
 - [ ] 3.7 Immagine da condividere
 - [ ] 3.8 Complimenti
 - [ ] 3.9 Foto della missione

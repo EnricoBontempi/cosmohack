@@ -1,5 +1,5 @@
-// Which matches and stamps this phone has already celebrated.
-export type SeenList = "mylocal.seenMatches" | "mylocal.seenStamps";
+// What this phone has already shown once.
+export type SeenList = "mylocal.seenMatches" | "mylocal.seenStamps" | "mylocal.safety";
 
 type Stored = { token: string; ids: string[] };
 

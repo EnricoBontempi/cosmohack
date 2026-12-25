@@ -6,6 +6,7 @@ import { api } from "../../../convex/_generated/api";
 import { missionByKey } from "../../../shared/catalog";
 import { Button } from "../../components/Button";
 import { ConfirmSheet } from "../../components/ConfirmSheet";
+import { SAFETY_LINE, SafetyReminder } from "../../components/SafetyReminder";
 import { MissionIcon } from "../../components/TopicIcon";
 import { errorText } from "../../lib/errors";
 import styles from "./MissionHeader.module.css";
@@ -52,6 +53,8 @@ export function MissionHeader({ token, match }: { token: string; match: Match })
           Cancel mission
         </Button>
       </div>
+      {match.doneCount === 0 && <p className="small">{SAFETY_LINE}</p>}
+      <SafetyReminder token={token} />
       {mission.iConfirmed && <p role="status">{`Waiting for ${match.other.nickname} to confirm`}</p>}
       {error && <p className="error" role="alert">{error}</p>}
       {cancelling && (
