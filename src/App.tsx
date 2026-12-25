@@ -5,11 +5,13 @@ import { api } from "../convex/_generated/api";
 import { APP_NAME } from "../shared/brand";
 import { DemoBanner } from "./components/DemoBanner";
 import { ErrorBoundary } from "./components/ErrorBoundary";
+import { MatchMoment } from "./components/MatchMoment";
 import { TabBar } from "./components/TabBar";
 import { TopBar } from "./components/TopBar";
 import { useSession } from "./lib/session";
 import { Discover } from "./screens/discover/Discover";
 import { Landing } from "./screens/landing/Landing";
+import { Matches } from "./screens/matches/Matches";
 
 /** Stands in for a screen that a later task builds. */
 function Placeholder({ title }: { title: string }) {
@@ -57,13 +59,14 @@ export function App() {
           <Route path="/" element={outside(<Landing />)} />
           <Route path="/join" element={outside(<Placeholder title="Join" />)} />
           <Route path="/discover" element={inside(<Discover />)} />
-          <Route path="/matches" element={inside(<Placeholder title="Matches" />)} />
+          <Route path="/matches" element={inside(<Matches />)} />
           <Route path="/matches/:matchId" element={inside(<Placeholder title="Chat" />)} />
           <Route path="/matches/:matchId/missions" element={inside(<Placeholder title="Missions" />)} />
           <Route path="/passport" element={inside(<Placeholder title="Passport" />)} />
           <Route path="/profile/*" element={inside(<Placeholder title="Profile" />)} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        <MatchMoment key={`match-${token}`} />
       </ErrorBoundary>
     </div>
   );

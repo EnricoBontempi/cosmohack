@@ -1,0 +1,53 @@
+.moment {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--s6);
+  min-height: 100%;
+  text-align: center;
+}
+
+.flash {
+  position: fixed;
+  inset: 0;
+  background: var(--sun);
+  pointer-events: none;
+}
+
+.ticket {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: var(--s2);
+  align-items: center;
+}
+
+.half {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border: var(--border);
+  border-radius: var(--radius);
+  object-fit: cover;
+}
+
+.perforation {
+  align-self: stretch;
+  border-left: 4px dashed var(--ink);
+}
+
+.title {
+  position: relative;
+  padding: var(--s3);
+  border: 4px double var(--violet);
+  background: var(--sheet);
+  color: var(--violet);
+  font-size: 40px;
+  line-height: 1;
+}
+
+.buttons {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}

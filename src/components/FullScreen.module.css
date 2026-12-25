@@ -1,0 +1,16 @@
+.screen {
+  width: 100%;
+  max-width: var(--width);
+  height: 100dvh;
+  max-height: none;
+  margin: 0 auto;
+  padding: var(--s5) var(--margin) calc(var(--s5) + env(safe-area-inset-bottom));
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+.screen::backdrop {
+  background: var(--ink);
+}

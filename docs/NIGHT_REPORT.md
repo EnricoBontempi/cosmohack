@@ -12,6 +12,7 @@
 - 1.10 Mosse dei bot.
 - 1.11 Base dell'interfaccia e apertura.
 - 1.12 Discover.
+- 1.13 Momento del match ed elenco dei match.
 
 ## Problemi aperti
 

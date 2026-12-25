@@ -50,3 +50,34 @@ test("swipes with buttons and by dragging, undoes a no and opens a profile", asy
   await expect(page.getByRole("dialog", { name: second })).toContainText("Speaks");
   await shoot(page, "person-sheet");
 });
+
+/** Says yes to the top card and waits for the next one. */
+async function sayYes(page: Page) {
+  const name = (await topName(page).getAttribute("aria-label"))!;
+  await page.getByRole("button", { name: "Yes, you" }).click();
+  await expect(topName(page)).not.toHaveAttribute("aria-label", name);
+}
+
+test("the second yes is a match, shown once and listed", async ({ page }) => {
+  await enterDemo(page, "New here");
+  await page.getByRole("link", { name: "Matches" }).click();
+  await expect(page.getByText("No matches yet.")).toBeVisible();
+  await shoot(page, "matches-empty");
+  await page.getByRole("link", { name: "Discover" }).click();
+
+  await sayYes(page);
+  const second = (await topName(page).getAttribute("aria-label"))!;
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await sayYes(page);
+  await expect(page.getByRole("heading", { name: "You picked each other." })).toBeVisible();
+  await page.waitForTimeout(1200);
+  await shoot(page, "match");
+  await page.getByRole("button", { name: "Keep swiping" }).click();
+
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Discover" })).toBeVisible();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.getByRole("link", { name: "Matches" }).click();
+  await expect(page.getByRole("link", { name: new RegExp(second) })).toBeVisible();
+  await shoot(page, "matches");
+});
