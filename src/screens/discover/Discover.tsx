@@ -1,7 +1,7 @@
 import { useMutation, useQuery } from "convex/react";
 import { Check, SlidersHorizontal, Undo2, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { useSearchParams } from "react-router";
+import { useLocation, useSearchParams } from "react-router";
 import { api } from "../../../convex/_generated/api";
 import type { Id } from "../../../convex/_generated/dataModel";
 import { topicLabel } from "../../../shared/catalog";
@@ -23,13 +23,14 @@ import { PersonSheet } from "./PersonSheet";
 export function Discover() {
   const { token, me } = useSession();
   const [params, setParams] = useSearchParams();
+  const visit = useLocation().key;
   const boost = params.get("for") ?? undefined;
   const feed = useQuery(api.discover.feed, token ? { token, today: dayOf(Date.now()), boost } : "skip");
   const setPaused = useMutation(api.profiles.setPaused);
   const [filtering, setFiltering] = useState(false);
   const swipe = useMutation(api.discover.swipe);
   const undoNo = useMutation(api.discover.undoNo);
-  const deck = useDeck<Card>(feed?.cards ?? [], (card) => card.profileId, `${boost}${JSON.stringify(me?.filters)}`);
+  const deck = useDeck<Card>(feed?.cards ?? [], (card) => card.profileId, `${visit}${boost}${JSON.stringify(me?.filters)}`);
   const stack = useRef<SwipeHandle>(null);
   const [canUndo, setCanUndo] = useState(false);
   const [open, setOpen] = useState<Card | null>(null);
@@ -104,7 +105,7 @@ export function Discover() {
             onDragChange={deck.setFrozen}
           />
         ) : (
-          feed && me ? <NoMoreCards hidden={feed.hiddenByMyFilters} demo={me.demo} suggestLocal={me.suggestLocalCity} onFilters={() => setFiltering(true)} /> : <div className={styles.paused} />
+          feed && me ? <NoMoreCards me={me} hidden={feed.hiddenByMyFilters} onFilters={() => setFiltering(true)} /> : <div className={styles.paused} />
         )}
         {error && <p className="error" role="alert">{error}</p>}
         <div className={styles.actions}>

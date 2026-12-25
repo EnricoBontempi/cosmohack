@@ -1,13 +1,13 @@
 import { useMutation } from "convex/react";
 import { useEffect, useRef, type ReactNode } from "react";
-import { Navigate, Route, Routes } from "react-router";
+import { Navigate, Route, Routes, useSearchParams } from "react-router";
 import { api } from "../convex/_generated/api";
 import { APP_NAME } from "../shared/brand";
 import { DemoBanner } from "./components/DemoBanner";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { MatchMoment } from "./components/MatchMoment";
 import { StampMoment } from "./components/StampMoment";
-import { useSession } from "./lib/session";
+import { setMode, useSession } from "./lib/session";
 import { Chat } from "./screens/chat/Chat";
 import { Discover } from "./screens/discover/Discover";
 import { Join } from "./screens/join/Join";
@@ -28,6 +28,22 @@ function useTouch(token: string | null, ready: boolean) {
     touched.current = token;
     void touch({ token });
   }, [token, ready, touch]);
+}
+
+/** The first page. The address of a QR link wins over everything else. */
+function Entry() {
+  const { mode, me } = useSession();
+  const [params] = useSearchParams();
+  const invited = params.has("demo") && params.has("role");
+  // A city link means the real app, even on a phone that was trying the demo.
+  const leaveDemo = !invited && params.has("city") && mode === "demo";
+
+  useEffect(() => {
+    if (leaveDemo) setMode("real");
+  }, [leaveDemo]);
+
+  if (leaveDemo) return null;
+  return me && !invited ? <Navigate to="/discover" replace /> : <Landing />;
 }
 
 export function App() {
@@ -51,7 +67,7 @@ export function App() {
       <ErrorBoundary>
         {/* A new key means a new person: every screen starts over. */}
         <Routes key={token}>
-          <Route path="/" element={outside(<Landing />)} />
+          <Route path="/" element={<Entry />} />
           <Route path="/join" element={outside(<Join />)} />
           <Route path="/discover" element={inside(<Discover />)} />
           <Route path="/matches" element={inside(<Matches />)} />

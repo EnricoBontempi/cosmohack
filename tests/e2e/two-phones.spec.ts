@@ -82,3 +82,54 @@ test("a prepared photo is a smaller JPEG without any metadata", async ({ page })
   expect(prepared.text).not.toContain("Exif");
   expect(prepared.text).not.toContain("secret-location");
 });
+
+test("a second phone joins the demo from the QR and they match", async ({ browser }) => {
+  const newPhone = () => browser.newContext({ permissions: ["clipboard-read", "clipboard-write"] });
+  const first = await (await newPhone()).newPage();
+  await first.goto("/");
+  await first.getByRole("button", { name: "Try the demo" }).click();
+  await first.getByRole("button", { name: "New here", exact: true }).click();
+
+  await first.getByRole("button", { name: "Demo: simulated people" }).click();
+  await first.getByRole("button", { name: "Bring a second phone" }).click();
+  await expect(first.getByRole("img", { name: "QR code of the city link" })).toBeVisible();
+  await shoot(first, "qr");
+  await first.getByRole("button", { name: "Share link" }).click();
+  await expect(first.getByRole("status")).toHaveText("Link copied");
+  const link = await first.evaluate(() => navigator.clipboard.readText());
+
+  const second = await (await newPhone()).newPage();
+  await second.goto(link);
+  await shoot(second, "invite");
+  await second.getByRole("button", { name: "Join the demo as a Local" }).click();
+  await expect(second.locator("[data-top] article")).toHaveAttribute("aria-label", "Alex");
+  await first.getByRole("button", { name: "Close" }).click();
+  await expect(first.locator("[data-top] article")).toHaveAttribute("aria-label", "Sam");
+
+  await first.getByRole("button", { name: "Yes, you" }).click();
+  await second.getByRole("button", { name: "Yes, you" }).click();
+  for (const page of [first, second]) await expect(page.getByRole("heading", { name: "You picked each other." })).toBeVisible();
+
+  // The link also works on a phone that already has a demo profile.
+  await second.goto(link);
+  await expect(second.getByRole("button", { name: "Join the demo as a Local" })).toBeVisible();
+
+  await first.context().close();
+  await second.context().close();
+});
+
+test("an old invitation falls back to the normal way in", async ({ page }) => {
+  await page.goto("/?city=madrid&demo=nothing&role=local");
+  await page.getByRole("button", { name: "Join the demo as a Local" }).click();
+  await expect(page.getByRole("alert")).toHaveText("This demo has ended. Start your own.");
+  await expect(page.getByRole("button", { name: "Start" })).toBeVisible();
+});
+
+test("a city link leaves the demo for the real app", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Try the demo" }).click();
+  await page.getByRole("button", { name: "New here", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Discover" })).toBeVisible();
+  await page.goto("/?city=copenhagen");
+  await expect(page.getByRole("button", { name: "Start" })).toBeVisible();
+});

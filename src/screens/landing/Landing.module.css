@@ -32,3 +32,11 @@
   gap: var(--s2);
   width: 100%;
 }
+
+.problem {
+  padding: var(--s2) var(--s3);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--sheet);
+  font-weight: 800;
+}

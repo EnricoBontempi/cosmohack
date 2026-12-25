@@ -626,7 +626,7 @@ Si procede in ordine. Alla fine di ogni compito si spunta la casella **nello ste
 - [x] 2.3 Profilo: passi 3 e 4
 - [x] 2.4 Filtri e carte finite
 - [x] 2.5 Pagina del profilo e cambio di città
-- [ ] 2.6 QR della città e demo a due telefoni
+- [x] 2.6 QR della città e demo a due telefoni
 - [ ] 2.7 Test con due telefoni simulati e richieste simultanee
 - [ ] 2.8 ⏳ Prova con due telefoni veri e versione 0.1 (H5)
 

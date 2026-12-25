@@ -21,6 +21,7 @@
 - 2.3 Profilo: passi 3 e 4.
 - 2.4 Filtri e carte finite.
 - 2.5 Pagina del profilo e cambio di città.
+- 2.6 QR della città e demo a due telefoni.
 
 ## Problemi aperti
 
@@ -29,6 +30,8 @@
 - 1.5 Prima pubblicazione: non fatta, mancano H1 (Convex), H2 (Cloudflare) e H3 (indirizzo pubblico).
 
 ## Scelte fatte
+
+- 2.6: chiudendo il QR nella demo si torna a Discover con carte ridistribuite, così il primo telefono vede per primo chi è appena entrato (le carte già caricate non vengono riordinate).
 
 - 2.5: per ripartire dai valori salvati di una città già usata, `profiles.me` restituisce in `stays` anche università, date e temi (la roadmap prevedeva solo città e ruolo).
 - 2.5: il pulsante che salva profilo e città si chiama `Save` (la roadmap non dava il testo).
@@ -41,6 +44,8 @@
 - Nello swipe delle missioni ci sono anche due pulsanti, `Nah` e `I'm in`, per chi non trascina.
 
 ## Verifiche da fare a mano
+
+- 2.6: scansionare il QR con la fotocamera di un telefono vero e provare `Share link` su iPhone e Android.
 
 - Creare un profilo da telefono con una foto vera presa dalla galleria e cronometrare da `Start` alla prima carta (meno di 60 secondi). Provare anche i campi mese su iPhone.
 
