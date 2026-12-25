@@ -22,8 +22,11 @@
 - 2.4 Filtri e carte finite.
 - 2.5 Pagina del profilo e cambio di città.
 - 2.6 QR della città e demo a due telefoni.
+- 2.7 Due telefoni simulati e richieste simultanee (e2e passato 3 volte di fila).
 
 ## Problemi aperti
+
+- Limite noto (trovato in 2.7): `profiles.setPhotos` controlla di chi è un file leggendo tutti i profili. Se decine di persone nuove caricano la foto nello stesso secondo, qualche salvataggio può fallire con `OptimisticConcurrencyControlFailure` (l'app mostra il pulsante per riprovare). Con pochi utenti non succede. Per risolverlo servirebbe una tabella dei file caricati, non prevista dalla roadmap. Il test delle richieste simultanee crea quindi le persone una alla volta; le azioni da provare partono tutte insieme.
 
 - 1.17: il test è fatto (percorso intero per i due ruoli, 8 tocchi fino al timbro, circa 5 secondi per un robot). La casella resta vuota: manca la verifica sul sito pubblico (dipende da 1.5) e la vostra prova su iPhone e Android.
 

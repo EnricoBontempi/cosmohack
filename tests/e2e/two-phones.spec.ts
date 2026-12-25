@@ -133,3 +133,40 @@ test("a city link leaves the demo for the real app", async ({ page }) => {
   await page.goto("/?city=copenhagen");
   await expect(page.getByRole("button", { name: "Start" })).toBeVisible();
 });
+
+test("two people in the real Copenhagen go from nothing to a stamp", async ({ browser }) => {
+  const newcomer = await (await browser.newContext()).newPage();
+  const local = await (await browser.newContext()).newPage();
+  await createProfile(local, { city: "Copenhagen", role: "I know this place", nickname: "Freja" });
+  await createProfile(newcomer, { city: "Copenhagen", role: "I just got here", nickname: "Marco" });
+  const both = [newcomer, local];
+
+  await newcomer.getByRole("button", { name: "Yes, you" }).click();
+  await local.getByRole("button", { name: "Yes, you" }).click();
+  for (const page of both) await page.getByRole("button", { name: "Pick a mission" }).click();
+
+  // Whoever votes, the other sees it happen. Yes to everything until one locks.
+  const locked = newcomer.getByText("Mission locked.");
+  await expect(async () => {
+    for (const page of both) {
+      const yes = page.getByRole("button", { name: "I'm in" });
+      if (await yes.isVisible()) await yes.click({ timeout: 1000 });
+    }
+    await expect(locked).toBeVisible({ timeout: 1000 });
+  }).toPass();
+  for (const page of both) await page.getByRole("button", { name: "Open chat" }).click();
+
+  await newcomer.getByRole("textbox", { name: "Message" }).fill("Saturday at ten?");
+  await newcomer.getByRole("button", { name: "Send" }).click();
+  await expect(local.getByRole("log")).toContainText("Saturday at ten?");
+
+  await newcomer.getByRole("button", { name: "Done!" }).click();
+  await local.getByRole("button", { name: "Done!" }).click();
+  for (const page of both) await expect(page.getByRole("heading", { name: "Stamped!" })).toBeVisible();
+  await expect(local.getByRole("dialog")).toContainText("You showed 1 person around");
+  await newcomer.getByRole("button", { name: "See passport" }).click();
+  await expect(newcomer.getByText("1 of 14")).toBeVisible();
+
+  await newcomer.context().close();
+  await local.context().close();
+});
