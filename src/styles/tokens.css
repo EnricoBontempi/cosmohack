@@ -1,0 +1,24 @@
+:root {
+  --ink: #17153B;
+  --paper: #DFEEE6;
+  --sheet: #FBFDFB;
+  --violet: #5B2BD9;
+  --sun: #FFC53D;
+  --red: #C8232C;
+  --teal: #006D77;
+  --muted: #4B4A6B;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+
+  --radius: 6px;
+  --border: 2px solid var(--ink);
+  --margin: var(--s3);
+  --width: 440px;
+  --touch: 44px;
+  --button: 56px;
+}

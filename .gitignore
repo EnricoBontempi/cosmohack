@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.convex/
+.env
+.env.*
+test-results/
+playwright-report/
+photos-inbox/
+.DS_Store
+*.log
