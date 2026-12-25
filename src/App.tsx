@@ -12,6 +12,7 @@ import { useSession } from "./lib/session";
 import { Discover } from "./screens/discover/Discover";
 import { Landing } from "./screens/landing/Landing";
 import { Matches } from "./screens/matches/Matches";
+import { Missions } from "./screens/missions/Missions";
 
 /** Stands in for a screen that a later task builds. */
 function Placeholder({ title }: { title: string }) {
@@ -61,7 +62,7 @@ export function App() {
           <Route path="/discover" element={inside(<Discover />)} />
           <Route path="/matches" element={inside(<Matches />)} />
           <Route path="/matches/:matchId" element={inside(<Placeholder title="Chat" />)} />
-          <Route path="/matches/:matchId/missions" element={inside(<Placeholder title="Missions" />)} />
+          <Route path="/matches/:matchId/missions" element={inside(<Missions />)} />
           <Route path="/passport" element={inside(<Placeholder title="Passport" />)} />
           <Route path="/profile/*" element={inside(<Placeholder title="Profile" />)} />
           <Route path="*" element={<Navigate to="/" replace />} />

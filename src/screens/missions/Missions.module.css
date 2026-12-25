@@ -1,0 +1,47 @@
+.missions {
+  overflow-x: hidden;
+}
+
+.count {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.still {
+  position: relative;
+  flex: 1;
+  min-height: 320px;
+}
+
+.actions {
+  display: grid;
+  flex: none;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: var(--s2);
+}
+
+.note {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--s3);
+  text-align: center;
+}
+
+.locked {
+  position: absolute;
+  right: var(--s4);
+  bottom: var(--s4);
+  padding: var(--s2) var(--s3);
+  border: 4px double var(--violet);
+  background: var(--sheet);
+  color: var(--violet);
+  font-size: 24px;
+  font-stretch: 125%;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}

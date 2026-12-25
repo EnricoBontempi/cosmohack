@@ -81,3 +81,29 @@ test("the second yes is a match, shown once and listed", async ({ page }) => {
   await expect(page.getByRole("link", { name: new RegExp(second) })).toBeVisible();
   await shoot(page, "matches");
 });
+
+/** Demo, two yeses, then "Pick a mission" from the match moment. */
+async function matchInDemo(page: Page, role: "New here" | "Local") {
+  await enterDemo(page, role);
+  await sayYes(page);
+  await sayYes(page);
+  await page.getByRole("button", { name: "Pick a mission" }).click();
+}
+
+/** Says yes to missions until one locks. */
+async function lockMission(page: Page) {
+  const locked = page.getByText("Mission locked.");
+  await shoot(page, "missions");
+  await expect(async () => {
+    if (!(await locked.isVisible())) await page.getByRole("button", { name: "I'm in" }).click({ timeout: 1000 });
+    await expect(locked).toBeVisible({ timeout: 1000 });
+  }).toPass();
+  await shoot(page, "mission-locked");
+}
+
+test("two people swipe missions until one locks", async ({ page }) => {
+  await matchInDemo(page, "New here");
+  await lockMission(page);
+  await page.getByRole("button", { name: "Open chat" }).click();
+  await expect(page).toHaveURL(/\/matches\/[^/]+$/);
+});
