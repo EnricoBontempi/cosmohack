@@ -11,6 +11,7 @@ import { markSeen, readSeen } from "../lib/seen";
 import { useSession } from "../lib/session";
 import { Button } from "./Button";
 import { Chip } from "./Chip";
+import { MissionPhoto } from "./MissionPhoto";
 import { FullScreen } from "./FullScreen";
 import { FADE_MS, STAMP } from "./motion";
 import { Stamp, stampTilt } from "./Stamp";
@@ -45,6 +46,7 @@ function Celebration({ token, matchId, onClose }: { token: string; matchId: Id<"
     <FullScreen label="Stamped!" onClose={onClose}>
       <Stamped cityId={match.cityId} missionKey={missionKey} matchId={matchId} onClose={onClose}>
         {match.myRole === "new" && !match.lastDone.compliment && <Compliment token={token} missionId={match.lastDone.missionId} />}
+        <MissionPhoto token={token} missionId={match.lastDone.missionId} photo={match.lastDone.photo} />
         {passport?.role === "local" && (
           <p className={styles.line}>
             {passportLine(passport.guidedCount)}

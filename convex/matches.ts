@@ -23,6 +23,19 @@ async function lastDone(ctx: QueryCtx, match: Doc<"matches">) {
   return match.lastDoneMissionId ? await ctx.db.get("missions", match.lastDoneMissionId) : null;
 }
 
+/** Only the two of the match ever get the address of the picture. */
+async function photoView(ctx: QueryCtx, mission: Doc<"missions">, side: Side) {
+  if (!mission.photo) return null;
+  const url = await ctx.storage.getUrl(mission.photo.storageId);
+  if (!url) return null;
+  return {
+    url,
+    mine: mission.photo.by === (side === "new" ? mission.newId : mission.localId),
+    myOk: side === "new" ? mission.newShareOk : mission.localShareOk,
+    bothOk: mission.newShareOk && mission.localShareOk,
+  };
+}
+
 async function toRow(ctx: QueryCtx, match: Doc<"matches">, me: Id<"profiles">) {
   const mission = match.missionId && (await ctx.db.get("missions", match.missionId));
   const done = await lastDone(ctx, match);
@@ -81,10 +94,10 @@ export const get = query({
             missionKey: mission.missionKey,
             iConfirmed: (side === "new" ? mission.newDoneAt : mission.localDoneAt) !== undefined,
             otherConfirmed: (side === "new" ? mission.localDoneAt : mission.newDoneAt) !== undefined,
-            photo: null,
+            photo: await photoView(ctx, mission, side),
           }
         : null,
-      lastDone: done ? { missionId: done._id, missionKey: done.missionKey, photo: null, compliment: done.compliment ?? null } : null,
+      lastDone: done ? { missionId: done._id, missionKey: done.missionKey, photo: await photoView(ctx, done, side), compliment: done.compliment ?? null } : null,
     };
   },
 });

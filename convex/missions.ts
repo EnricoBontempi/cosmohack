@@ -5,6 +5,7 @@ import { mutation, type QueryCtx } from "./_generated/server";
 import { requireMyMatch } from "./model/access";
 import { fail } from "./model/errors";
 import { confirmDone as confirm, endMission } from "./model/missions";
+import { isNewImage } from "./model/photos";
 import { requireMe } from "./model/session";
 
 /** An open mission of an active match that I am part of. */
@@ -15,6 +16,48 @@ async function requireOpenMission(ctx: QueryCtx, token: string, missionId: Id<"m
   if (mission.status !== "open") fail("MISSION_NOT_OPEN");
   return { me, match, mission, side };
 }
+
+/** A mission of an active match that happened, or that one of the two says happened. */
+async function requireHappened(ctx: QueryCtx, token: string, missionId: Id<"missions">) {
+  const me = await requireMe(ctx, token);
+  const mission = (await ctx.db.get("missions", missionId)) ?? fail("NOT_FOUND");
+  const { side } = await requireMyMatch(ctx, me._id, mission.matchId);
+  const confirmed = mission.newDoneAt !== undefined || mission.localDoneAt !== undefined;
+  if (mission.status !== "done" && !(mission.status === "open" && confirmed)) fail("MISSION_NOT_OPEN");
+  return { me, mission, side };
+}
+
+export const setPhoto = mutation({
+  args: { token: v.string(), missionId: v.id("missions"), storageId: v.union(v.id("_storage"), v.null()) },
+  returns: v.null(),
+  handler: async (ctx, { token, missionId, storageId }) => {
+    const { me, mission } = await requireHappened(ctx, token, missionId);
+    const old = mission.photo;
+    // Only whoever added the picture may replace it or take it away.
+    if (old && old.by !== me._id) fail("NOT_FOUND");
+    if (old?.storageId === storageId) return null;
+    if (storageId && !(await isNewImage(ctx, me.world, storageId))) fail("INVALID_INPUT", "photo");
+
+    if (old) await ctx.storage.delete(old.storageId);
+    await ctx.db.patch("missions", missionId, {
+      photo: storageId ? { storageId, by: me._id } : undefined,
+      newShareOk: false,
+      localShareOk: false,
+    });
+    return null;
+  },
+});
+
+export const setShareOk = mutation({
+  args: { token: v.string(), missionId: v.id("missions"), ok: v.boolean() },
+  returns: v.null(),
+  handler: async (ctx, { token, missionId, ok }) => {
+    const { mission, side } = await requireHappened(ctx, token, missionId);
+    if (!mission.photo) fail("NOT_FOUND");
+    await ctx.db.patch("missions", missionId, side === "new" ? { newShareOk: ok } : { localShareOk: ok });
+    return null;
+  },
+});
 
 export const cancel = mutation({
   args: { token: v.string(), missionId: v.id("missions") },

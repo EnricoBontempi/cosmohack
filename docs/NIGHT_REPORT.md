@@ -31,6 +31,7 @@
 - 3.6 Avviso di sicurezza e timbri mancanti.
 - 3.7 Immagine da condividere (i timbri nell'immagine hanno testo e colore, senza icona).
 - 3.8 Complimenti.
+- 3.9 Foto della missione.
 
 ## Problemi aperti
 
@@ -41,6 +42,8 @@
 - 1.5 Prima pubblicazione: non fatta, mancano H1 (Convex), H2 (Cloudflare) e H3 (indirizzo pubblico).
 
 ## Scelte fatte
+
+- 3.9: testo non previsto: `Remove photo` (solo per chi l'ha caricata). La casella `OK to share` si spunta quando il server ha risposto.
 
 - 3.1: testi non previsti dalla roadmap: `Block or report` (nel profilo aperto), `Block {nome}?` con `Cancel`, `Report {nome}`, `You haven't blocked anyone.`
 - 3.1: chi blocca una persona mai swipata la segna come già vista, così dopo lo sblocco non torna tra le carte (D10).
@@ -58,6 +61,8 @@
 - Nello swipe delle missioni ci sono anche due pulsanti, `Nah` e `I'm in`, per chi non trascina.
 
 ## Verifiche da fare a mano
+
+- 3.9: scattare una foto dal telefono vero e provare `Share photo`.
 
 - 3.4: l'etichetta `Expires soon` e il pallino su Matches sono coperti dai test del server ma non visti a schermo (serve un match vecchio di due giorni).
 

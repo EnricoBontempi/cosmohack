@@ -7,6 +7,7 @@ import type { Id } from "../../../convex/_generated/dataModel";
 import { QUICK_REPLIES } from "../../../shared/catalog";
 import { MESSAGE_MAX } from "../../../shared/limits";
 import { Button } from "../../components/Button";
+import { MissionPhoto } from "../../components/MissionPhoto";
 import { SafetySheet } from "../../components/SafetySheet";
 import { TopBar } from "../../components/TopBar";
 import { errorText } from "../../lib/errors";
@@ -31,7 +32,7 @@ export function Chat() {
   // Braces matter: newer browsers return a promise here, and React would take it for a cleanup.
   useEffect(() => {
     bottom.current?.scrollIntoView({ block: "end" });
-  }, [messages?.length]);
+  }, [messages?.length, match?.mission?.photo?.url]);
 
   if (match === undefined) return <TopBar title="Chat" back="/matches" profile={false} />;
   if (match === null) {
@@ -66,6 +67,10 @@ export function Chat() {
   }
 
   const name = match.other.nickname;
+  const { mission, lastDone } = match;
+  // While one of us waits for the other, the photo is of this mission; after that, of the last one done.
+  const waiting = mission && (mission.iConfirmed || mission.photo) ? mission : null;
+  const memory = waiting ?? (lastDone?.photo ? lastDone : null);
   const more = (
     <button type="button" className={styles.more} aria-label="More options" onClick={() => setMenu(true)}>
       <Ellipsis aria-hidden />
@@ -94,6 +99,7 @@ export function Chat() {
               {message.text}
             </p>
           ))}
+          {memory && <MissionPhoto token={token!} missionId={memory.missionId} photo={memory.photo} />}
           <div ref={bottom} />
         </div>
         {error && <p className={`error ${styles.error}`} role="alert">{error}</p>}

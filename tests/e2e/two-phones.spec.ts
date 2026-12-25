@@ -174,9 +174,8 @@ test("two people in the real Copenhagen go from nothing to a stamp", async ({ br
   await local.context().close();
 });
 
-test("a block on one phone closes the open chat on the other", async ({ browser }) => {
-  const first = await (await browser.newContext({ permissions: ["clipboard-read", "clipboard-write"] })).newPage();
-  const second = await (await browser.newContext()).newPage();
+/** Two phones in one demo, matched, mission locked, both in the chat. */
+async function matchTwoPhones(first: Page, second: Page) {
   await first.goto("/");
   await first.getByRole("button", { name: "Try the demo" }).click();
   await first.getByRole("button", { name: "New here", exact: true }).click();
@@ -207,6 +206,12 @@ test("a block on one phone closes the open chat on the other", async ({ browser 
     await page.getByRole("button", { name: "Open chat" }).click();
   }
   await expect(second.getByRole("textbox", { name: "Message" })).toBeVisible();
+}
+
+test("a block on one phone closes the open chat on the other", async ({ browser }) => {
+  const first = await (await browser.newContext({ permissions: ["clipboard-read", "clipboard-write"] })).newPage();
+  const second = await (await browser.newContext()).newPage();
+  await matchTwoPhones(first, second);
 
   await first.getByRole("button", { name: "More options" }).click();
   await shoot(first, "safety-menu");
@@ -251,4 +256,32 @@ test("reset demo starts over", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Discover" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Undo last no" })).toBeDisabled();
   await expect(page.locator("[data-top] article")).toBeVisible();
+});
+
+test("a mission photo can be shared only after both say yes", async ({ browser }) => {
+  const first = await (await browser.newContext({ permissions: ["clipboard-read", "clipboard-write"] })).newPage();
+  const second = await (await browser.newContext()).newPage();
+  const both = [first, second];
+  await matchTwoPhones(first, second);
+  for (const page of both) await page.getByRole("button", { name: "Done!" }).click();
+  for (const page of both) await expect(page.getByRole("heading", { name: "Stamped!" })).toBeVisible();
+
+  // The chat behind the stamp shows the same picture, so look inside the moment.
+  const [mine, theirs] = both.map((page) => page.getByRole("dialog", { name: "Stamped!" }));
+  await mine.getByLabel("Add a photo (optional)").setInputFiles({ name: "us.jpg", mimeType: "image/jpeg", buffer: await testPhoto() });
+  for (const moment of [mine, theirs]) await expect(moment.getByRole("img", { name: "Mission photo" })).toBeVisible();
+  await shoot(first, "mission-photo");
+  // The box ticks once the server has stored the yes.
+  await mine.getByLabel("OK to share").click();
+  await expect(mine.getByLabel("OK to share")).toBeChecked();
+  await expect(mine.getByRole("button", { name: "Share photo" })).toHaveCount(0);
+  // The box ticks once the server has stored the yes.
+  await theirs.getByLabel("OK to share").click();
+  await expect(theirs.getByLabel("OK to share")).toBeChecked();
+  for (const moment of [mine, theirs]) await expect(moment.getByRole("button", { name: "Share photo" })).toBeVisible();
+  const [download] = await Promise.all([first.waitForEvent("download"), mine.getByRole("button", { name: "Share photo" }).click()]);
+  expect(download.suggestedFilename()).toBe("mission.jpg");
+
+  await first.context().close();
+  await second.context().close();
 });

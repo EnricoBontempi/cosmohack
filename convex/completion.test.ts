@@ -115,3 +115,55 @@ describe("compliments", () => {
     expect(rows.map((row) => row.kind)).toEqual(["taste"]);
   });
 });
+
+describe("mission photo", () => {
+  async function confirmedByOne() {
+    const t = newTest();
+    const match = await addMatch(t);
+    await agree(t, match);
+    const missionId = await openMission(t, match);
+    return { t, match, missionId };
+  }
+  const store = (t: Test) => t.run((ctx) => ctx.storage.store(new Blob(["photo"], { type: "image/jpeg" })));
+  const setPhoto = (t: Test, token: string, missionId: Id<"missions">, storageId: Id<"_storage"> | null) =>
+    t.mutation(api.missions.setPhoto, { token, missionId, storageId });
+  const share = (t: Test, token: string, missionId: Id<"missions">) => t.mutation(api.missions.setShareOk, { token, missionId, ok: true });
+  const photoOf = async (t: Test, token: string, match: Match) => (await getMatch(t, token, match.matchId)).mission!.photo;
+
+  test("needs one confirmation, and is shared only when both agree", async () => {
+    const { t, match, missionId } = await confirmedByOne();
+    const storageId = await store(t);
+    await expect(setPhoto(t, match.newcomer.token, missionId, storageId)).rejects.toThrow("MISSION_NOT_OPEN");
+    await confirm(t, match.newcomer.token, missionId);
+    await setPhoto(t, match.newcomer.token, missionId, storageId);
+
+    await share(t, match.newcomer.token, missionId);
+    expect(await photoOf(t, match.newcomer.token, match)).toMatchObject({ mine: true, myOk: true, bothOk: false });
+    expect(await photoOf(t, match.local.token, match)).toMatchObject({ mine: false, myOk: false, bothOk: false });
+    await share(t, match.local.token, missionId);
+    expect(await photoOf(t, match.local.token, match)).toMatchObject({ bothOk: true });
+  });
+
+  test("replacing it clears both yeses, and only its author may touch it", async () => {
+    const { t, match, missionId } = await confirmedByOne();
+    await confirm(t, match.local.token, missionId);
+    await setPhoto(t, match.newcomer.token, missionId, await store(t));
+    for (const { token } of [match.newcomer, match.local]) await share(t, token, missionId);
+
+    await expect(setPhoto(t, match.local.token, missionId, null)).rejects.toThrow("NOT_FOUND");
+    await expect(setPhoto(t, match.local.token, missionId, await store(t))).rejects.toThrow("NOT_FOUND");
+    await setPhoto(t, match.newcomer.token, missionId, await store(t));
+    expect(await photoOf(t, match.newcomer.token, match)).toMatchObject({ myOk: false, bothOk: false });
+    await setPhoto(t, match.newcomer.token, missionId, null);
+    expect(await photoOf(t, match.newcomer.token, match)).toBeNull();
+  });
+
+  test("never reaches anyone else", async () => {
+    const { t, match, missionId } = await confirmedByOne();
+    await confirm(t, match.local.token, missionId);
+    await setPhoto(t, match.local.token, missionId, await store(t));
+    const stranger = await addPerson(t);
+    expect(await t.query(api.matches.get, { token: stranger.token, matchId: match.matchId })).toBeNull();
+    expect(await t.query(api.matches.list, { token: stranger.token })).toEqual([]);
+  });
+});

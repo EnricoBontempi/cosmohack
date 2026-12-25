@@ -1,0 +1,47 @@
+.box {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s1);
+}
+
+.photo {
+  width: 160px;
+  height: 160px;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--sheet);
+  object-fit: cover;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: var(--touch);
+  font-weight: 800;
+}
+
+.check input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--violet);
+}
+
+.add {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: var(--touch);
+  padding: 0 var(--s3);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--sheet);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.add:focus-within {
+  outline: 3px solid var(--violet);
+}
