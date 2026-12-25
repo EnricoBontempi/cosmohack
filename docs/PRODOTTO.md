@@ -1,0 +1,196 @@
+# Meet Your Local: definizione del prodotto
+
+*Nome provvisorio. Versione 1, 25 dicembre 2026. Cosmo Hacks 2026, divisione College+.*
+
+> **Universities assign you a buddy. We let you choose each other.**
+
+## 1. In breve
+
+Arrivi in una città nuova per studiare e non conosci nessuno. Scorri le persone del posto, loro scorrono te. Se vi scegliete a vicenda, scegliete anche una **missione** da fare insieme: il miglior panino della città, la SIM, il posto segreto. Ogni missione fatta è un timbro sul passaporto della città.
+
+**Il problema:** i programmi buddy ti assegnano una persona a caso e passano da un modulo. Pochi si offrono, e molti abbinamenti finiscono al primo "ciao". *(Ipotesi nostra: da sostenere con una fonte prima di dirlo nel video.)*
+
+**Principi, in ordine di importanza**
+
+1. **Leggera.** Dall'apertura alla prima carta in meno di 60 secondi.
+2. **Prima le persone.** Foto a tutto schermo, poco testo, zero moduli.
+3. **Scelta reciproca.** Nessuno può scriverti se non hai detto sì anche tu.
+4. **Si finisce fuori dall'app.** Il match serve a fare qualcosa insieme, non a chattare.
+5. **Chiara.** Serve a conoscere gente del posto. Non si presenta come app di incontri e non promette incontri.
+
+## 2. Chi la usa
+
+| | **New here** | **Local** |
+|---|---|---|
+| Chi è | Studente in arrivo o arrivato da poco | Studente che conosce già la città |
+| Cosa cerca | Qualcuno che gliela faccia vivere | Gente nuova, scelta da sé |
+| Chi vede | I Local della sua città | I New here della sua città |
+
+Local non vuol dire "nato qui": anche chi ci vive da un anno può esserlo. L'app è per maggiorenni (18+).
+
+## 3. Il giro completo
+
+```
+Apri → New here / Local → profilo (4 passi) → SWIPE PERSONE
+     → match → SWIPE MISSIONI in due → missione scelta → chat
+     → "Fatta!" → foto e timbro → passaporto → si ricomincia
+```
+
+**L'idea chiave: si swipa due volte.** Prima le persone, poi, con chi hai fatto match, le missioni. Quella che piace a entrambi diventa il piano. Così nessuno deve inventarsi il primo messaggio.
+
+## 4. Schermate
+
+L'interfaccia è in inglese, pensata per il telefono. In basso ci sono tre voci: **Discover**, **Matches**, **Passport**. Il profilo si apre dall'icona in alto.
+
+### 4.1 Apertura
+- **Vedi:** foto di città a tutto schermo e la frase *"New city. Pick your people."*
+- **Schiacci:** **I'm new here** oppure **I'm a local**.
+- In piccolo: **Try the demo**, che salta la registrazione (sezione 7).
+- Nessuna email e nessuna password: il profilo resta legato al dispositivo.
+
+### 4.2 Profilo, 4 passi con una barra in alto
+1. **Chi sei:** nickname, conferma 18+, genere (Woman, Man, Non-binary, Prefer not to say).
+2. **Dove:** città e università, scelte da un elenco. New here indica anche mese di arrivo e di partenza.
+3. **Foto:** da 1 a 4. La prima è la carta.
+4. **Due frasi da completare**, scelte fra sei, massimo 80 caratteri:
+   - *You can spot a tourist here because…*
+   - *I'll take you to the place where…*
+   - *The only thing I learned on exchange is…*
+   - *My most useless talent is…*
+   - *We'll get along if…*
+   - *Don't ask me about…*
+
+Nell'ultimo passo il **Local** tocca anche da 1 a 3 cose che offre, e il **New here** da 1 a 3 cose che gli servono: Food, Nightlife, Bureaucracy, Housing, Study spots, Sport, Hidden places, Language. È obbligatorio: è ciò che rende il profilo utile.
+
+### 4.3 Discover, la schermata principale
+- **Vedi:** una carta a tutto schermo con foto, nickname, università, **una** frase e le icone di ciò che offre o cerca.
+- **Tocchi i lati della foto:** foto successiva o precedente.
+- **Tocchi il nome:** si apre il resto del profilo, con seconda frase, lingue e date.
+- **Swipe a destra o ✓:** sì. **Swipe a sinistra o ✕:** no. **↶:** annulla l'ultimo no.
+- L'altra persona **non** riceve la notizia di un sì non ricambiato.
+- **15 sì al giorno**, no illimitati. Serve a far scegliere davvero e a non concentrare tutto su pochi profili.
+- **Carte finite:** *"That's everyone for today"*, con l'invito a cambiare filtri o a condividere il QR della città.
+
+**Filtri** (icona in alto a destra)
+- **Show me:** Everyone, Women, Men. Con Everyone si vedono tutti, comprese le persone non-binary e chi preferisce non dirlo.
+- **Show me to:** Everyone, Women, Men. Decide chi può vedere **te**.
+- **Lingua** e **cosa offre o cerca**.
+
+Una carta appare solo se vanno bene i filtri di **entrambi**. Se i risultati sono pochi, l'app lo dice e propone di allargarli: non li ignora mai di nascosto.
+
+### 4.4 Match
+- Le due foto si scontrano e appare *"You picked each other."*
+- **Schiacci:** **Pick a mission** (principale) oppure **Keep swiping**.
+
+### 4.5 Missioni in due
+- Ognuno riceve **le stesse 8 missioni**, in ordine diverso, e le swipa quando vuole.
+- La prima con due sì è **la vostra missione**: *"Mission locked."*
+- Se finiscono senza accordo, l'app ne propone una con almeno un sì, da accettare o cambiare.
+- Le missioni partono da ciò che uno offre e l'altro cerca.
+- La prima missione è sempre in **luogo pubblico**.
+
+**Catalogo iniziale**
+
+| Missione | Tipo |
+|---|---|
+| Eat the sandwich locals argue about | Food |
+| Order coffee without looking like a tourist | Food |
+| Cook one dish from each other's country, in a shared kitchen | Food |
+| Get a SIM card without being ripped off | Bureaucracy |
+| Survive one public office together | Bureaucracy |
+| Buy the right transport pass | Bureaucracy |
+| Find the best view that's free | Hidden places |
+| Go somewhere with zero tourists | Hidden places |
+| Learn five words your professor wouldn't teach you | Language |
+| Get lost for one hour, no maps | Hidden places |
+| Find a study spot that isn't the library | Study spots |
+| Watch a match in the loudest bar | Nightlife |
+| Do the student night everyone talks about | Nightlife |
+| Play something badly together | Sport |
+
+La missione con la cucina condivisa non può essere la prima.
+
+### 4.6 Matches e chat
+- **Vedi:** l'elenco dei match. Ogni riga mostra la missione o *"Pick a mission"*.
+- La chat si apre dopo la scelta della missione, che resta **fissata in alto**.
+- Sotto la missione, tre risposte rapide: **Today?**, **This week?**, **You choose the place**.
+- Un match senza missione scade dopo **72 ore**. L'app avvisa prima.
+- In alto, sempre visibili: **Unmatch**, **Block**, **Report**.
+
+### 4.7 Missione fatta
+- Entrambi schiacciano **Done!**. Conta solo con due conferme.
+- Foto facoltativa, privata tra i due, salvo che **entrambi** accettino di condividerla.
+- Appare il timbro, poi **Another one?** e si torna alle missioni.
+
+### 4.8 Passport
+- **Vedi:** il passaporto della città con i timbri delle missioni.
+- Livelli: **Tourist** (0), **Regular** (3), **Almost local** (6), **Local legend** (10).
+- **Share** crea un'immagine con timbri e livello, senza nomi né foto di altri.
+- Nessuna classifica e nessun voto alle persone.
+
+### 4.9 Profilo e impostazioni
+Modifica profilo, filtri, pausa (non appari a nessuno), persone bloccate, elimina tutto.
+
+## 5. Ordine delle carte
+
+Regole scritte e spiegabili, **senza AI e senza punteggi di bellezza**.
+
+1. **Esclude:** altra città, stesso ruolo, filtri non reciproci, bloccati, già visti, profili in pausa.
+2. **Ordina** per: offerta e bisogno che coincidono, lingua in comune, date compatibili, attività recente.
+3. **Riequilibra:** chi è apparso poco sale. Nessuno deve restare invisibile perché pochi altri prendono tutto.
+
+## 6. Sicurezza
+
+- Niente messaggi senza match reciproco.
+- Block è immediato e vale per entrambi, senza avvisare l'altro.
+- Report ha quattro motivi. Un profilo segnalato da 3 persone diverse esce dal feed in attesa di controllo.
+- Mai mostrata la posizione precisa: solo città e università.
+- Prima della prima missione: *"Meet in public. Tell a friend."*
+- **Limite dichiarato:** l'hackathon non include la verifica dello stato di studente, dell'età o dell'identità. Prima di un lancio vero servono una verifica (email **o** documento di iscrizione) e una moderazione umana.
+
+## 7. Modalità demo
+
+Un giudice apre l'app da solo, quindi deve vedere tutto senza aspettare nessuno.
+
+- **Try the demo** crea un profilo pronto a Milano e circa 30 profili inventati, con scritta fissa **"Demo: simulated people"**.
+- Alcuni profili ricambiano sempre: il primo match arriva entro 5 swipe.
+- I profili simulati scelgono missioni, rispondono con frasi preparate e confermano la missione.
+- Altre due città mostrano che funziona ovunque.
+- **Reset demo** riparte da zero.
+- Solo foto con licenza adatta o nostre, elencate in un file dei crediti.
+- Funziona anche con **due telefoni veri**: è la scena principale del video.
+
+## 8. Cosa resta fuori
+
+Audio, videochiamate, pagamenti, app negli store, login universitario, gruppi, notifiche push, traduzione automatica, mappe, AI dentro il prodotto.
+
+## 9. Quando è finita
+
+- [ ] Dall'apertura alla prima carta in meno di 60 secondi.
+- [ ] Due telefoni diversi completano swipe, match, missione, chat e timbro.
+- [ ] Lo stesso percorso funziona in demo, da soli, in meno di 2 minuti.
+- [ ] I filtri sono reciproci e coperti da test.
+- [ ] Chi non ha un match non può scrivere, nemmeno chiamando direttamente il server.
+- [ ] Block fa sparire subito entrambi.
+- [ ] Due sì contemporanei creano un solo match.
+- [ ] Il README spiega avvio, funzioni, limiti e uso dell'AI.
+
+## 10. Video (2:30)
+
+| Tempo | Scena |
+|---|---|
+| 0:00 | "**College+**." Subito, perché senza la divisione niente premi |
+| 0:05 | Arrivo in città, valigia, nessuno da chiamare |
+| 0:20 | Un modulo buddy noioso, poi: *"We let you choose each other"* |
+| 0:30 | Due telefoni affiancati: swipe, swipe, match |
+| 0:55 | Swipe delle missioni, *"Mission locked"* |
+| 1:15 | La missione vera, in giro per la città |
+| 1:35 | Timbro e passaporto |
+| 1:50 | Come è fatta: filtri reciproci, riequilibrio, match simultanei |
+| 2:15 | Limiti, uso dell'AI, prossimi passi |
+
+## 11. Da decidere
+
+1. Nome definitivo.
+2. Città della demo: proposta Milano, Madrid, Copenaghen.
+3. Chi compare nel video.
