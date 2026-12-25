@@ -137,7 +137,14 @@ export const me = query({
         leaveMonth: stay.leaveMonth ?? null,
         topics: stay.topics,
       },
-      stays: stays.map(({ cityId, role }) => ({ cityId, role })),
+      stays: stays.map(({ cityId, role, university, arriveMonth, leaveMonth, topics }) => ({
+        cityId,
+        role,
+        university,
+        arriveMonth: arriveMonth ?? null,
+        leaveMonth: leaveMonth ?? null,
+        topics,
+      })),
       openMissions: usage.openMissions,
       suggestLocalCity: suggestLocalCity(profile.homeCity, stays),
     };

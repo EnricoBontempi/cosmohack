@@ -7,8 +7,6 @@ import { DemoBanner } from "./components/DemoBanner";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { MatchMoment } from "./components/MatchMoment";
 import { StampMoment } from "./components/StampMoment";
-import { TabBar } from "./components/TabBar";
-import { TopBar } from "./components/TopBar";
 import { useSession } from "./lib/session";
 import { Chat } from "./screens/chat/Chat";
 import { Discover } from "./screens/discover/Discover";
@@ -17,17 +15,9 @@ import { Landing } from "./screens/landing/Landing";
 import { Matches } from "./screens/matches/Matches";
 import { Missions } from "./screens/missions/Missions";
 import { Passport } from "./screens/passport/Passport";
-
-/** Stands in for a screen that a later task builds. */
-function Placeholder({ title }: { title: string }) {
-  return (
-    <>
-      <TopBar title={title} />
-      <main className="screen" />
-      <TabBar />
-    </>
-  );
-}
+import { ChangeCity } from "./screens/profile/ChangeCity";
+import { EditProfile } from "./screens/profile/EditProfile";
+import { Profile } from "./screens/profile/Profile";
 
 /** Updates "last active" once per visit. */
 function useTouch(token: string | null, ready: boolean) {
@@ -68,7 +58,9 @@ export function App() {
           <Route path="/matches/:matchId" element={inside(<Chat />)} />
           <Route path="/matches/:matchId/missions" element={inside(<Missions />)} />
           <Route path="/passport" element={inside(<Passport />)} />
-          <Route path="/profile/*" element={inside(<Placeholder title="Profile" />)} />
+          <Route path="/profile" element={inside(<Profile />)} />
+          <Route path="/profile/edit" element={inside(<EditProfile />)} />
+          <Route path="/profile/city" element={inside(<ChangeCity />)} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         <MatchMoment key={`match-${token}`} />

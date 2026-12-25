@@ -1,0 +1,12 @@
+.card {
+  flex: none;
+  height: min(520px, 70vh);
+}
+
+.footer {
+  padding: var(--s2) var(--margin) var(--s3);
+}
+
+.footer button {
+  width: 100%;
+}

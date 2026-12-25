@@ -104,7 +104,7 @@ export function Discover() {
             onDragChange={deck.setFrozen}
           />
         ) : (
-          feed && me ? <NoMoreCards hidden={feed.hiddenByMyFilters} demo={me.demo} onFilters={() => setFiltering(true)} /> : <div className={styles.paused} />
+          feed && me ? <NoMoreCards hidden={feed.hiddenByMyFilters} demo={me.demo} suggestLocal={me.suggestLocalCity} onFilters={() => setFiltering(true)} /> : <div className={styles.paused} />
         )}
         {error && <p className="error" role="alert">{error}</p>}
         <div className={styles.actions}>

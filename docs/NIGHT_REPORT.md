@@ -20,6 +20,7 @@
 - 2.2 Profilo: passi 1 e 2.
 - 2.3 Profilo: passi 3 e 4.
 - 2.4 Filtri e carte finite.
+- 2.5 Pagina del profilo e cambio di città.
 
 ## Problemi aperti
 
@@ -28,6 +29,9 @@
 - 1.5 Prima pubblicazione: non fatta, mancano H1 (Convex), H2 (Cloudflare) e H3 (indirizzo pubblico).
 
 ## Scelte fatte
+
+- 2.5: per ripartire dai valori salvati di una città già usata, `profiles.me` restituisce in `stays` anche università, date e temi (la roadmap prevedeva solo città e ruolo).
+- 2.5: il pulsante che salva profilo e città si chiama `Save` (la roadmap non dava il testo).
 
 - `setPhotos` rifiuta un file già usato da un altro profilo o da una missione. Senza nuove tabelle, per farlo legge tutti i profili del mondo a ogni nuova foto: va bene per l'hackathon, non per migliaia di persone.
 

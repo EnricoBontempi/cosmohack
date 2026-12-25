@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { shoot } from "./screens";
 
 // The whole journey a judge takes alone, once per role: counted in taps and in seconds.
 const MAX_TAPS = 20;
@@ -48,3 +49,36 @@ async function lockMission(page: Page, tap: Tap) {
     await expect(locked).toBeVisible({ timeout: 1000 });
   }).toPass();
 }
+
+test("becomes a Local at home, then comes back to the same two stamps", async ({ page }) => {
+  const button = (name: string) => page.getByRole("button", { name, exact: true });
+  await page.goto("/");
+  await button("Try the demo").click();
+  await button("New here").click();
+  await page.getByRole("link", { name: "Your profile" }).click();
+  await shoot(page, "profile");
+
+  await button("Edit profile").click();
+  await expect(page.getByRole("textbox", { name: "Nickname" })).not.toHaveValue("");
+  await shoot(page, "edit-profile");
+  await button("Save").click();
+
+  await button("Be a Local in Madrid").click();
+  await page.getByLabel("Your university there").selectOption({ index: 1 });
+  await page.getByRole("group", { name: "What can you offer?" }).getByRole("button", { name: "Food" }).click();
+  await shoot(page, "change-city");
+  await button("Save").click();
+  await expect(page.locator("[data-top] article")).toContainText("Madrid");
+
+  await page.getByRole("link", { name: "Passport" }).click();
+  await button("Madrid").click();
+  await expect(page.getByRole("main")).toContainText("Be the first to show someone around.");
+
+  await page.getByRole("link", { name: "Discover" }).click();
+  await page.getByRole("link", { name: "Your profile" }).click();
+  await button("Change city").click();
+  await page.getByRole("group", { name: "City", exact: true }).getByRole("button", { name: "Milan" }).click();
+  await button("Save").click();
+  await page.getByRole("link", { name: "Passport" }).click();
+  await expect(page.getByText("2 of 14")).toBeVisible();
+});

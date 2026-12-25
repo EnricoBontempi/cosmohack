@@ -43,7 +43,16 @@ export const meValidator = v.object({
     leaveMonth: v.union(v.string(), v.null()),
     topics: v.array(v.string()),
   }),
-  stays: v.array(v.object({ cityId: cityValidator, role: roleValidator })),
+  stays: v.array(
+    v.object({
+      cityId: cityValidator,
+      role: roleValidator,
+      university: v.string(),
+      arriveMonth: v.union(v.string(), v.null()),
+      leaveMonth: v.union(v.string(), v.null()),
+      topics: v.array(v.string()),
+    }),
+  ),
   openMissions: v.number(),
   suggestLocalCity: v.union(cityValidator, v.null()),
 });
