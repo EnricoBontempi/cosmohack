@@ -135,7 +135,7 @@ function Stamped({ cityId, missionKey, matchId, onClose, children }: StampedProp
         animate={{ opacity: 1 }}
         transition={{ delay: reduced ? 0 : STAMP.textDelayMs / 1000, duration: FADE_MS / 1000 }}
       >
-        <h2 className={styles.title}>Stamped!</h2>
+        <h2 className={styles.title} aria-live="polite">Stamped!</h2>
         {children}
         <Button onClick={go(`/matches/${matchId}/missions`)}>Another one?</Button>
         <Button variant="light" onClick={go("/passport")}>

@@ -1,6 +1,6 @@
 .grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--s2);
   list-style: none;
 }
@@ -18,7 +18,10 @@
   border-radius: var(--radius);
 }
 
+/* Out of the flow, so a very wide picture cannot stretch its cell. */
 .photo {
+  position: absolute;
+  inset: 0;
   object-fit: cover;
 }
 

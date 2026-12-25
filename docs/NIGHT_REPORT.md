@@ -32,6 +32,7 @@
 - 3.7 Immagine da condividere (i timbri nell'immagine hanno testo e colore, senza icona).
 - 3.8 Complimenti.
 - 3.9 Foto della missione.
+- 3.10 Errori, connessione assente, accessibilità (trovati e corretti 3 testi/foto che uscivano dallo schermo).
 
 ## Problemi aperti
 
@@ -61,6 +62,8 @@
 - Nello swipe delle missioni ci sono anche due pulsanti, `Nah` e `I'm in`, per chi non trascina.
 
 ## Verifiche da fare a mano
+
+- 3.10: la fascia offline è provata nel browser di test; verificarla con la modalità aereo su un telefono vero. Provare anche un lettore di schermo (VoiceOver o TalkBack).
 
 - 3.9: scattare una foto dal telefono vero e provare `Share photo`.
 

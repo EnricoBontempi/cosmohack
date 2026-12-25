@@ -85,6 +85,7 @@ function Celebration({ matchId, mine, theirs, onClose }: Props) {
           <motion.img className={styles.half} src={theirs ?? undefined} alt="" {...half(1)} />
         </div>
         <motion.h2
+          aria-live="polite"
           className={styles.title}
           {...(reduced
             ? fade(0)

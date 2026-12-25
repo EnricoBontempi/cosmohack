@@ -6,6 +6,7 @@ import { APP_NAME } from "../shared/brand";
 import { DemoBanner } from "./components/DemoBanner";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { MatchMoment } from "./components/MatchMoment";
+import { OfflineBanner } from "./components/OfflineBanner";
 import { StampMoment } from "./components/StampMoment";
 import { setMode, useSession } from "./lib/session";
 import { Chat } from "./screens/chat/Chat";
@@ -54,6 +55,7 @@ export function App() {
   if (me === undefined) {
     return (
       <main className="app" aria-busy="true">
+        <OfflineBanner />
         <h1 className="visuallyHidden">{APP_NAME}</h1>
       </main>
     );
@@ -64,6 +66,7 @@ export function App() {
 
   return (
     <div className="app">
+      <OfflineBanner />
       {me?.demo && <DemoBanner />}
       <ErrorBoundary>
         {/* A new key means a new person: every screen starts over. */}

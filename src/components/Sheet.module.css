@@ -50,3 +50,9 @@
     animation: none;
   }
 }
+
+/* A long name wraps instead of pushing the panel sideways. */
+.header h2 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

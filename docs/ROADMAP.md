@@ -641,7 +641,7 @@ Si procede in ordine. Alla fine di ogni compito si spunta la casella **nello ste
 - [x] 3.7 Immagine da condividere
 - [x] 3.8 Complimenti
 - [x] 3.9 Foto della missione
-- [ ] 3.10 Errori, connessione assente, accessibilità
+- [x] 3.10 Errori, connessione assente, accessibilità
 - [ ] 3.11 Velocità e consumi
 - [ ] 3.12 ⏳ Foto vere (H4)
 

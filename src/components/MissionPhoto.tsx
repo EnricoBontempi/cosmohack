@@ -19,6 +19,7 @@ export function MissionPhoto({ token, missionId, photo }: Props) {
   const setPhoto = useMutation(api.missions.setPhoto);
   const setShareOk = useMutation(api.missions.setShareOk);
   const [error, setError] = useState("");
+  const [uploading, setUploading] = useState(false);
 
   async function attempt(action: () => Promise<unknown>) {
     setError("");
@@ -33,10 +34,12 @@ export function MissionPhoto({ token, missionId, photo }: Props) {
     const file = event.target.files?.[0];
     event.target.value = "";
     if (!file) return;
+    setUploading(true);
     await attempt(async () => {
       const storageId = await uploadFile(client, token, await prepareImage(file));
       await setPhoto({ token, missionId, storageId });
     });
+    setUploading(false);
   }
 
   const share = () => attempt(async () => shareImage(await (await fetch(photo!.url)).blob(), "mission.jpg"));
@@ -65,7 +68,7 @@ export function MissionPhoto({ token, missionId, photo }: Props) {
         <label className={styles.add}>
           <Camera size={20} aria-hidden />
           Add a photo (optional)
-          <input className="visuallyHidden" type="file" accept="image/*" onChange={add} />
+          <input className="visuallyHidden" type="file" accept="image/*" disabled={uploading} onChange={add} />
         </label>
       )}
       <p className="small muted">Only you two can see it.</p>
