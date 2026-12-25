@@ -8,13 +8,25 @@
  * @module
  */
 
+import type * as model_errors from "../model/errors.js";
+import type * as model_photos from "../model/photos.js";
+import type * as model_session from "../model/session.js";
+import type * as model_validators from "../model/validators.js";
+import type * as profiles from "../profiles.js";
+
 import type {
   ApiFromModules,
   FilterApi,
   FunctionReference,
 } from "convex/server";
 
-declare const fullApi: ApiFromModules<{}>;
+declare const fullApi: ApiFromModules<{
+  "model/errors": typeof model_errors;
+  "model/photos": typeof model_photos;
+  "model/session": typeof model_session;
+  "model/validators": typeof model_validators;
+  profiles: typeof profiles;
+}>;
 
 /**
  * A utility for referencing Convex functions in your app's public API.

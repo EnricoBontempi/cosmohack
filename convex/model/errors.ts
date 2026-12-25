@@ -1,0 +1,20 @@
+import { ConvexError } from "convex/values";
+
+export type ErrorCode =
+  | "NO_PROFILE"
+  | "ALREADY_EXISTS"
+  | "NOT_ADULT"
+  | "INVALID_INPUT"
+  | "PROFILE_INCOMPLETE"
+  | "YES_LIMIT"
+  | "NOT_AVAILABLE"
+  | "NOT_FOUND"
+  | "CHAT_LOCKED"
+  | "MISSION_NOT_OPEN"
+  | "STALE"
+  | "WORLD_NOT_FOUND"
+  | "WORLD_FULL";
+
+export function fail(code: ErrorCode, field?: string): never {
+  throw new ConvexError(field === undefined ? { code } : { code, field });
+}

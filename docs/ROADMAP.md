@@ -604,7 +604,7 @@ Si procede in ordine. Alla fine di ogni compito si spunta la casella **nello ste
 - [x] 1.1 Progetto, comandi e test
 - [x] 1.2 Testi, catalogo e limiti
 - [x] 1.3 Regole pure
-- [ ] 1.4 Schema, identità, errori
+- [x] 1.4 Schema, identità, errori
 - [ ] 1.5 ⏳ Prima pubblicazione (H1, H2, H3)
 - [ ] 1.6 Mondo demo
 - [ ] 1.7 Carte e swipe sul server

@@ -87,7 +87,8 @@ test("score adds up each rule and ignores the guide level", () => {
   expect(scoreCandidate({ ...input, myRole: "new" })).toBe(12);
   expect(scoreCandidate({ ...input, theirSeenCount: 2 })).toBe(11);
   expect(scoreCandidate({ ...input, theirLastActiveDay: "2027-01-01" })).toBe(13);
-  expect(scoreCandidate({ ...input, ...{ guidedCount: 50 } })).toBe(14);
+  const famous = { ...input, guidedCount: 50 };
+  expect(scoreCandidate(famous)).toBe(14);
 });
 
 describe("deck", () => {

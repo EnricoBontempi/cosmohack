@@ -1,0 +1,35 @@
+import type { Doc, Id } from "../_generated/dataModel";
+import type { QueryCtx } from "../_generated/server";
+import { fail } from "./errors";
+
+/** Only this hash is stored; the key itself never leaves the phone's requests. */
+export async function hashToken(token: string): Promise<string> {
+  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token));
+  return [...new Uint8Array(bytes)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+export async function getMe(ctx: QueryCtx, token: string): Promise<Doc<"profiles"> | null> {
+  const tokenHash = await hashToken(token);
+  return await ctx.db
+    .query("profiles")
+    .withIndex("by_tokenHash", (q) => q.eq("tokenHash", tokenHash))
+    .unique();
+}
+
+export async function requireMe(ctx: QueryCtx, token: string): Promise<Doc<"profiles">> {
+  return (await getMe(ctx, token)) ?? fail("NO_PROFILE");
+}
+
+export type Person = { profile: Doc<"profiles">; stay: Doc<"stays">; usage: Doc<"usage"> };
+
+/** A profile with its active city and counters, or null if it no longer exists. */
+export async function loadPerson(ctx: QueryCtx, profileId: Id<"profiles">): Promise<Person | null> {
+  const profile = await ctx.db.get("profiles", profileId);
+  if (!profile?.activeStayId) return null;
+  const stay = await ctx.db.get("stays", profile.activeStayId);
+  const usage = await ctx.db
+    .query("usage")
+    .withIndex("by_profile", (q) => q.eq("profileId", profileId))
+    .unique();
+  return stay && usage ? { profile, stay, usage } : null;
+}
