@@ -21,3 +21,4 @@ export const PHOTOS_MAX = 4;
 export const PHOTO_MAX_BYTES = 1_000_000;
 export const DEMO_MAX_HUMANS = 4;
 export const TOKEN_LENGTH = 64;
+export const SWEEP_BATCH = 100;

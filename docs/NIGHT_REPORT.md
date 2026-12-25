@@ -26,6 +26,7 @@
 - 3.1 Block, Report, Unmatch.
 - 3.2 Test da malintenzionato (il caso del complimento si aggiunge con 3.8).
 - 3.3 Nessuna fuga di informazioni.
+- 3.4 Scadenze e pause.
 
 ## Problemi aperti
 
@@ -53,6 +54,8 @@
 - Nello swipe delle missioni ci sono anche due pulsanti, `Nah` e `I'm in`, per chi non trascina.
 
 ## Verifiche da fare a mano
+
+- 3.4: l'etichetta `Expires soon` e il pallino su Matches sono coperti dai test del server ma non visti a schermo (serve un match vecchio di due giorni).
 
 - 2.6: scansionare il QR con la fotocamera di un telefono vero e provare `Share link` su iPhone e Android.
 

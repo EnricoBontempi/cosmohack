@@ -9,6 +9,8 @@
  */
 
 import type * as bots from "../bots.js";
+import type * as cleanup from "../cleanup.js";
+import type * as crons from "../crons.js";
 import type * as demo from "../demo.js";
 import type * as discover from "../discover.js";
 import type * as matches from "../matches.js";
@@ -37,6 +39,8 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   bots: typeof bots;
+  cleanup: typeof cleanup;
+  crons: typeof crons;
   demo: typeof demo;
   discover: typeof discover;
   matches: typeof matches;

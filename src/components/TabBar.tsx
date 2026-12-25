@@ -1,5 +1,8 @@
+import { useQuery } from "convex/react";
 import { BookMarked, Layers, MessagesSquare } from "lucide-react";
 import { NavLink } from "react-router";
+import { api } from "../../convex/_generated/api";
+import { useSession } from "../lib/session";
 import styles from "./TabBar.module.css";
 
 const TABS = [
@@ -8,7 +11,11 @@ const TABS = [
   { to: "/passport", label: "Passport", Icon: BookMarked },
 ];
 
-export function TabBar({ matchesDot = false }: { matchesDot?: boolean }) {
+export function TabBar() {
+  const { token } = useSession();
+  const matches = useQuery(api.matches.list, token ? { token } : "skip");
+  const matchesDot = matches?.some((match) => match.expiresSoon);
+
   return (
     <nav className={styles.bar} aria-label="Main">
       {TABS.map(({ to, label, Icon }) => (
