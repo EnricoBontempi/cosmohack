@@ -1,0 +1,110 @@
+import { v } from "convex/values";
+import type { Doc, Id } from "./_generated/dataModel";
+import { mutation, query, type QueryCtx } from "./_generated/server";
+import { findMyMatch, requireMyMatch } from "./model/access";
+import { activeMatches, isAtLimit } from "./model/matching";
+import { closeMatch } from "./model/missions";
+import { photoUrl } from "./model/photos";
+import { answerProposal as answer, castVote, roundView, type Side } from "./model/rounds";
+import { getMe, requireMe } from "./model/session";
+import { matchDetailValidator, matchRowValidator, resultValidator } from "./model/validators";
+
+async function otherPerson(ctx: QueryCtx, match: Doc<"matches">, side: Side) {
+  const profile = (await ctx.db.get("profiles", side === "new" ? match.localId : match.newId))!;
+  return {
+    profileId: profile._id,
+    nickname: profile.nickname,
+    photoUrl: profile.photos[0] ? await photoUrl(ctx, profile.photos[0]) : null,
+    role: side === "new" ? ("local" as const) : ("new" as const),
+  };
+}
+
+async function lastDone(ctx: QueryCtx, match: Doc<"matches">) {
+  return match.lastDoneMissionId ? await ctx.db.get("missions", match.lastDoneMissionId) : null;
+}
+
+async function toRow(ctx: QueryCtx, match: Doc<"matches">, me: Id<"profiles">) {
+  const mission = match.missionId && (await ctx.db.get("missions", match.missionId));
+  const done = await lastDone(ctx, match);
+  return {
+    matchId: match._id,
+    other: await otherPerson(ctx, match, match.newId === me ? "new" : "local"),
+    missionKey: mission?.missionKey ?? null,
+    chatOpen: match.chatOpen,
+    expiresSoon: match.expiresSoon,
+    lastMessage: null,
+    lastDone: done ? { missionId: done._id, missionKey: done.missionKey } : null,
+  };
+}
+
+export const list = query({
+  args: { token: v.string() },
+  returns: v.union(v.array(matchRowValidator), v.null()),
+  handler: async (ctx, { token }) => {
+    const me = await getMe(ctx, token);
+    if (!me) return null;
+    const matches = await activeMatches(ctx, me._id);
+    matches.sort((a, b) => b.lastActivityAt - a.lastActivityAt);
+    return await Promise.all(matches.map((match) => toRow(ctx, match, me._id)));
+  },
+});
+
+export const get = query({
+  args: { token: v.string(), matchId: v.id("matches") },
+  returns: v.union(matchDetailValidator, v.null()),
+  handler: async (ctx, { token, matchId }) => {
+    const me = await getMe(ctx, token);
+    const mine = me && (await findMyMatch(ctx, me._id, matchId));
+    if (!me || !mine) return null;
+    const { match, side } = mine;
+
+    const round = match.roundId && (await ctx.db.get("rounds", match.roundId));
+    const mission = match.missionId && (await ctx.db.get("missions", match.missionId));
+    const done = await lastDone(ctx, match);
+    return {
+      matchId,
+      cityId: match.cityId,
+      myRole: side,
+      other: await otherPerson(ctx, match, side),
+      chatOpen: match.chatOpen,
+      expiresSoon: match.expiresSoon,
+      doneCount: match.doneCount,
+      round: round ? roundView(round, side, await isAtLimit(ctx, me._id)) : null,
+      mission: mission
+        ? { missionId: mission._id, missionKey: mission.missionKey, iConfirmed: false, otherConfirmed: false, photo: null }
+        : null,
+      lastDone: done ? { missionId: done._id, missionKey: done.missionKey, photo: null, compliment: done.compliment ?? null } : null,
+    };
+  },
+});
+
+export const vote = mutation({
+  args: { token: v.string(), matchId: v.id("matches"), missionKey: v.string(), yes: v.boolean() },
+  returns: v.object({ result: resultValidator }),
+  handler: async (ctx, { token, matchId, missionKey, yes }) => {
+    const me = await requireMe(ctx, token);
+    const { match, side } = await requireMyMatch(ctx, me._id, matchId);
+    return { result: await castVote(ctx, match, side, missionKey, yes) };
+  },
+});
+
+export const answerProposal = mutation({
+  args: { token: v.string(), matchId: v.id("matches"), missionKey: v.string(), accept: v.boolean() },
+  returns: v.object({ result: resultValidator }),
+  handler: async (ctx, { token, matchId, missionKey, accept }) => {
+    const me = await requireMe(ctx, token);
+    const { match, side } = await requireMyMatch(ctx, me._id, matchId);
+    return { result: await answer(ctx, match, side, missionKey, accept) };
+  },
+});
+
+export const unmatch = mutation({
+  args: { token: v.string(), matchId: v.id("matches") },
+  returns: v.null(),
+  handler: async (ctx, { token, matchId }) => {
+    const me = await requireMe(ctx, token);
+    const { match } = await requireMyMatch(ctx, me._id, matchId);
+    await closeMatch(ctx, match, "unmatch");
+    return null;
+  },
+});

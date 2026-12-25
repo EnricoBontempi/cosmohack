@@ -10,10 +10,15 @@
 
 import type * as demo from "../demo.js";
 import type * as discover from "../discover.js";
+import type * as matches from "../matches.js";
+import type * as missions from "../missions.js";
+import type * as model_access from "../model/access.js";
 import type * as model_errors from "../model/errors.js";
 import type * as model_matching from "../model/matching.js";
 import type * as model_meeting from "../model/meeting.js";
+import type * as model_missions from "../model/missions.js";
 import type * as model_photos from "../model/photos.js";
+import type * as model_rounds from "../model/rounds.js";
 import type * as model_session from "../model/session.js";
 import type * as model_validators from "../model/validators.js";
 import type * as model_views from "../model/views.js";
@@ -28,10 +33,15 @@ import type {
 declare const fullApi: ApiFromModules<{
   demo: typeof demo;
   discover: typeof discover;
+  matches: typeof matches;
+  missions: typeof missions;
+  "model/access": typeof model_access;
   "model/errors": typeof model_errors;
   "model/matching": typeof model_matching;
   "model/meeting": typeof model_meeting;
+  "model/missions": typeof model_missions;
   "model/photos": typeof model_photos;
+  "model/rounds": typeof model_rounds;
   "model/session": typeof model_session;
   "model/validators": typeof model_validators;
   "model/views": typeof model_views;

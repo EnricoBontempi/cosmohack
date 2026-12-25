@@ -72,3 +72,67 @@ export const detailValidator = v.object({
   arriveMonth: v.union(v.string(), v.null()),
   topCompliments: v.array(v.string()),
 });
+
+export const resultValidator = v.union(v.literal("saved"), v.literal("locked"), v.literal("yourLimit"));
+
+const otherValidator = v.object({
+  profileId: v.id("profiles"),
+  nickname: v.string(),
+  photoUrl: v.union(v.string(), v.null()),
+  role: roleValidator,
+});
+
+export const matchPhotoValidator = v.union(
+  v.object({ url: v.string(), mine: v.boolean(), myOk: v.boolean(), bothOk: v.boolean() }),
+  v.null(),
+);
+
+export const matchRowValidator = v.object({
+  matchId: v.id("matches"),
+  other: otherValidator,
+  missionKey: v.union(v.string(), v.null()),
+  chatOpen: v.boolean(),
+  expiresSoon: v.boolean(),
+  lastMessage: v.union(v.object({ text: v.string(), mine: v.boolean() }), v.null()),
+  lastDone: v.union(v.object({ missionId: v.id("missions"), missionKey: v.string() }), v.null()),
+});
+
+export const matchDetailValidator = v.object({
+  matchId: v.id("matches"),
+  cityId: cityValidator,
+  myRole: roleValidator,
+  other: otherValidator,
+  chatOpen: v.boolean(),
+  expiresSoon: v.boolean(),
+  doneCount: v.number(),
+  round: v.union(
+    v.object({
+      total: v.number(),
+      voted: v.number(),
+      phase: v.union(v.literal("empty"), v.literal("yourLimit"), v.literal("proposal"), v.literal("voting"), v.literal("waiting")),
+      cards: v.array(v.string()),
+      key: v.union(v.string(), v.null()),
+      iAccepted: v.boolean(),
+    }),
+    v.null(),
+  ),
+  mission: v.union(
+    v.object({
+      missionId: v.id("missions"),
+      missionKey: v.string(),
+      iConfirmed: v.boolean(),
+      otherConfirmed: v.boolean(),
+      photo: matchPhotoValidator,
+    }),
+    v.null(),
+  ),
+  lastDone: v.union(
+    v.object({
+      missionId: v.id("missions"),
+      missionKey: v.string(),
+      photo: matchPhotoValidator,
+      compliment: v.union(v.string(), v.null()),
+    }),
+    v.null(),
+  ),
+});

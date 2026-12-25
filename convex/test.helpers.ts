@@ -1,5 +1,6 @@
 import { convexTest } from "convex-test";
-import type { Doc } from "./_generated/dataModel";
+import { api } from "./_generated/api";
+import type { Doc, Id } from "./_generated/dataModel";
 import { hashToken } from "./model/session";
 import schema from "./schema";
 
@@ -65,4 +66,29 @@ export async function addPerson(t: Test, overrides: PersonOverrides = {}) {
     await ctx.db.insert("usage", { world, profileId, yesDay: "", yesCount: 0, openMissions: 0, ...overrides.usage });
     return { token, profileId, stayId };
   });
+}
+
+type Ready = Awaited<ReturnType<typeof addPerson>>;
+
+/** Two people who have said yes to each other, ready to pick a mission. */
+export async function addMatch(t: Test, newcomer?: Ready, local?: Ready) {
+  const a = newcomer ?? (await addPerson(t));
+  const b = local ?? (await addPerson(t, { stay: { role: "local" } }));
+  await t.mutation(api.discover.swipe, { token: a.token, profileId: b.profileId, yes: true });
+  const { matchId } = await t.mutation(api.discover.swipe, { token: b.token, profileId: a.profileId, yes: true });
+  return { newcomer: a, local: b, matchId: matchId! };
+}
+
+export const getMatch = async (t: Test, token: string, matchId: Id<"matches">) =>
+  (await t.query(api.matches.get, { token, matchId }))!;
+
+export const vote = (t: Test, token: string, matchId: Id<"matches">, missionKey: string, yes: boolean) =>
+  t.mutation(api.matches.vote, { token, matchId, missionKey, yes });
+
+/** Both say yes to the first card, which locks it (or leaves it waiting). */
+export async function agree(t: Test, match: { newcomer: Ready; local: Ready; matchId: Id<"matches"> }) {
+  const key = (await getMatch(t, match.newcomer.token, match.matchId)).round!.cards[0];
+  await vote(t, match.newcomer.token, match.matchId, key, true);
+  await vote(t, match.local.token, match.matchId, key, true);
+  return key;
 }

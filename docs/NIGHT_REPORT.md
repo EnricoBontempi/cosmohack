@@ -7,6 +7,7 @@
 - 1.4 Schema, identità, errori.
 - 1.6 Mondo demo.
 - 1.7 Carte e swipe sul server.
+- 1.8 Match e scelta della missione sul server.
 
 ## Problemi aperti
 
