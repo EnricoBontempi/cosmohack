@@ -1,0 +1,91 @@
+// The one list of every picture in the app: what it is called, where it goes and how to generate it.
+import { CITIES } from "../shared/catalog.ts";
+import { PORTRAITS, demoPhoto } from "../shared/demoPeople.ts";
+import { MISSIONS, missionPhoto } from "../shared/missions.ts";
+import { CITY_SCENES, MISSION_SCENES } from "./scenes.mjs";
+
+const country = new Intl.DisplayNames(["en"], { type: "region" });
+
+const SKIN = { fair: "fair skin", light: "light skin", olive: "olive skin", tan: "tan skin", brown: "brown skin", dark: "dark brown skin" };
+const GENDER = {
+  woman: { noun: "woman", they: "She is" },
+  man: { noun: "man", they: "He is" },
+  nonbinary: { noun: "non-binary person with an androgynous look", they: "They are" },
+  undisclosed: { noun: "person with a gender-neutral look", they: "They are" },
+};
+const EXTRA = {
+  glasses: "everyday glasses", beard: "a short beard", stubble: "light stubble", moustache: "a moustache", freckles: "freckles",
+  earring: "a small earring", "nose ring": "a small nose ring", beanie: "a beanie", cap: "a cap without logos",
+};
+
+function hair({ hair: colour, style, skin }, gender) {
+  switch (style) {
+    case "hijab": return "a simple hijab covering the hair";
+    case "buzz": return `a ${colour} buzz cut`;
+    case "afro": return `a natural ${colour} afro`;
+    case "locs": return `shoulder-length ${colour} locs`;
+    case "bob": return `${colour} hair in a chin-length bob`;
+    case "long": return `long straight ${colour} hair`;
+    case "wavy": return gender === "man" ? `medium-length wavy ${colour} hair` : `shoulder-length wavy ${colour} hair`;
+    case "ponytail": return `${colour} hair in a loose ponytail`;
+    case "bun": return `${colour} hair in a messy bun`;
+    case "braids": return skin === "dark" ? `long ${colour} box braids` : `${colour} hair in two loose braids`;
+    default: return `${style} ${colour} hair`;
+  }
+}
+
+function personPrompt({ gender, age, homeCity, homeCountry, roots, look, scene }, cityName) {
+  const { noun, they } = GENDER[gender];
+  const origin = `from ${homeCity}, ${country.of(homeCountry)}${roots ? `, of ${roots} family origin` : ""}`;
+  const features = [SKIN[look.skin], hair(look, gender), ...(look.more ?? []).map((extra) => EXTRA[extra])].join(", ");
+  return [
+    `Candid, unposed smartphone snapshot of a ${age}-year-old ${noun} ${origin}, a university student living in ${cityName}. Clearly an adult.`,
+    `Appearance: ${features}. Facial features typical of someone ${roots ? `of ${roots} origin` : `from ${country.of(homeCountry)}`}.`,
+    `${they} ${scene}.`,
+    "Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed.",
+    "Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression.",
+    "Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third.",
+    "A completely fictional person who does not resemble anyone real or famous.",
+    "No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces.",
+  ].join(" ");
+}
+
+const scenePrompt = (scene, format) =>
+  [
+    `Candid smartphone photo: ${scene}.`,
+    "Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging.",
+    `${format}, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit.`,
+    "No recognisable faces, no readable text, no logos, no watermark, not an advert.",
+  ].join(" ");
+
+const PORTRAIT = { format: "3:4", width: 900, height: 1200 };
+const TALL = { format: "9:16", width: 1080, height: 1920 };
+
+const people = PORTRAITS.map((person) => {
+  const city = CITIES.find((c) => person.demoId.startsWith(`${c.key}-`)) ?? CITIES[0];
+  return {
+    id: person.demoId,
+    kind: "person",
+    ...PORTRAIT,
+    target: `public${demoPhoto(person.demoId)}`,
+    prompt: personPrompt(person, city.name),
+  };
+});
+
+const missions = MISSIONS.map((mission) => ({
+  id: `mission-${mission.key}`,
+  kind: "mission",
+  ...PORTRAIT,
+  target: `public${missionPhoto(mission.key)}`,
+  prompt: scenePrompt(MISSION_SCENES[mission.key], "Vertical 3:4 photo"),
+}));
+
+const cities = CITIES.map((city) => ({
+  id: `city-${city.key}`,
+  kind: "city",
+  ...TALL,
+  target: `public/cities/${city.key}.webp`,
+  prompt: scenePrompt(CITY_SCENES[city.key], "Vertical 9:16 photo"),
+}));
+
+export const IMAGES = [...cities, ...missions, ...people];

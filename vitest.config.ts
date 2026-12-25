@@ -4,7 +4,7 @@ export default defineConfig({
   test: {
     passWithNoTests: true,
     projects: [
-      { test: { name: "unit", include: ["shared/**/*.test.ts"], environment: "node" } },
+      { test: { name: "unit", include: ["shared/**/*.test.ts", "scripts/**/*.test.mjs"], environment: "node" } },
       {
         test: {
           name: "server",
