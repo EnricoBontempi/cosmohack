@@ -25,6 +25,7 @@
 - 2.7 Due telefoni simulati e richieste simultanee (e2e passato 3 volte di fila).
 - 3.1 Block, Report, Unmatch.
 - 3.2 Test da malintenzionato (il caso del complimento si aggiunge con 3.8).
+- 3.3 Nessuna fuga di informazioni.
 
 ## Problemi aperti
 

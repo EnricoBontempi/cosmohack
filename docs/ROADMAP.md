@@ -634,7 +634,7 @@ Si procede in ordine. Alla fine di ogni compito si spunta la casella **nello ste
 
 - [x] 3.1 Block, Report, Unmatch
 - [x] 3.2 Test da malintenzionato
-- [ ] 3.3 Test: nessuna fuga di informazioni
+- [x] 3.3 Test: nessuna fuga di informazioni
 - [ ] 3.4 Scadenze e pause
 - [ ] 3.5 Elimina tutto e pulizia delle demo
 - [ ] 3.6 Avviso di sicurezza e timbri mancanti
