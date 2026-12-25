@@ -107,3 +107,16 @@ test("two people swipe missions until one locks", async ({ page }) => {
   await page.getByRole("button", { name: "Open chat" }).click();
   await expect(page).toHaveURL(/\/matches\/[^/]+$/);
 });
+
+test("a quick reply gets an answer, and the field stays visible with a keyboard up", async ({ page }) => {
+  await matchInDemo(page, "New here");
+  await lockMission(page);
+  await page.getByRole("button", { name: "Open chat" }).click();
+  await page.getByRole("button", { name: "Today?" }).click();
+  await expect(page.getByRole("log")).toContainText("Today works. 6pm, by the tram stop?");
+  await shoot(page, "chat");
+
+  await page.setViewportSize({ width: 360, height: 360 });
+  await expect(page.getByRole("textbox", { name: "Message" })).toBeInViewport();
+  await expect(page.getByRole("button", { name: "Done!" })).toBeInViewport();
+});

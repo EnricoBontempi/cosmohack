@@ -14,6 +14,7 @@
 - 1.12 Discover.
 - 1.13 Momento del match ed elenco dei match.
 - 1.14 Swipe delle missioni.
+- 1.15 Chat.
 
 ## Problemi aperti
 
@@ -21,6 +22,11 @@
 
 ## Scelte fatte
 
+- Nella chat la barra in basso non c'è: con la tastiera aperta servono spazio e la freccia indietro basta. Per la tastiera l'app usa l'altezza davvero visibile (`src/lib/useVisibleHeight.ts`).
+- Nello swipe delle missioni ci sono anche due pulsanti, `Nah` e `I'm in`, per chi non trascina.
+
 ## Verifiche da fare a mano
+
+- Su un iPhone e un Android veri: swipe col pollice, vibrazione, e nella chat campo e missione visibili con la tastiera aperta.
 
 - H1, H2, H3, poi il compito 1.5.

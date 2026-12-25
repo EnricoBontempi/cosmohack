@@ -76,7 +76,7 @@ a {
   flex-direction: column;
   width: 100%;
   max-width: var(--width);
-  height: 100dvh;
+  height: var(--app-height, 100dvh);
   margin: 0 auto;
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   overflow: hidden;

@@ -1,0 +1,28 @@
+.header {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: var(--s2) var(--margin);
+  border-top: var(--border);
+  border-bottom: var(--border);
+  background: var(--sheet);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  font-size: 20px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+
+.actions button {
+  min-height: var(--touch);
+}

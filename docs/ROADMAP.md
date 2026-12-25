@@ -615,7 +615,7 @@ Si procede in ordine. Alla fine di ogni compito si spunta la casella **nello ste
 - [x] 1.12 Discover
 - [x] 1.13 Momento del match ed elenco dei match
 - [x] 1.14 Swipe delle missioni
-- [ ] 1.15 Chat
+- [x] 1.15 Chat
 - [ ] 1.16 Timbro e passaporto
 - [ ] 1.17 Test del percorso demo e verifica online
 
