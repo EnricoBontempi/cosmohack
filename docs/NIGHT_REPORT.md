@@ -23,6 +23,7 @@
 - 2.5 Pagina del profilo e cambio di città.
 - 2.6 QR della città e demo a due telefoni.
 - 2.7 Due telefoni simulati e richieste simultanee (e2e passato 3 volte di fila).
+- 3.1 Block, Report, Unmatch.
 
 ## Problemi aperti
 
@@ -33,6 +34,9 @@
 - 1.5 Prima pubblicazione: non fatta, mancano H1 (Convex), H2 (Cloudflare) e H3 (indirizzo pubblico).
 
 ## Scelte fatte
+
+- 3.1: testi non previsti dalla roadmap: `Block or report` (nel profilo aperto), `Block {nome}?` con `Cancel`, `Report {nome}`, `You haven't blocked anyone.`
+- 3.1: chi blocca una persona mai swipata la segna come già vista, così dopo lo sblocco non torna tra le carte (D10).
 
 - 2.6: chiudendo il QR nella demo si torna a Discover con carte ridistribuite, così il primo telefono vede per primo chi è appena entrato (le carte già caricate non vengono riordinate).
 

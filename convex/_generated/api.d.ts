@@ -27,6 +27,7 @@ import type * as model_validators from "../model/validators.js";
 import type * as model_views from "../model/views.js";
 import type * as passport from "../passport.js";
 import type * as profiles from "../profiles.js";
+import type * as safety from "../safety.js";
 
 import type {
   ApiFromModules,
@@ -54,6 +55,7 @@ declare const fullApi: ApiFromModules<{
   "model/views": typeof model_views;
   passport: typeof passport;
   profiles: typeof profiles;
+  safety: typeof safety;
 }>;
 
 /**

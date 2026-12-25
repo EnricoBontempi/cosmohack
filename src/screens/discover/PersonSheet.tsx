@@ -1,9 +1,12 @@
 import { useQuery } from "convex/react";
+import { useState } from "react";
 import type { Id } from "../../../convex/_generated/dataModel";
 import { api } from "../../../convex/_generated/api";
 import { COMPLIMENTS, cityById, topicLabel } from "../../../shared/catalog";
 import { guideLine, headline, monthName } from "../../../shared/format";
+import { Button } from "../../components/Button";
 import { promptStart } from "../../components/PersonCard";
+import { SafetySheet } from "../../components/SafetySheet";
 import { Sheet } from "../../components/Sheet";
 import { TopicIcon } from "../../components/TopicIcon";
 import { countryName, languageName } from "../../lib/names";
@@ -13,6 +16,10 @@ type Props = { token: string; profileId: Id<"profiles">; name: string; onClose: 
 
 export function PersonSheet({ token, profileId, name, onClose }: Props) {
   const person = useQuery(api.discover.profile, { token, profileId });
+
+  const [safety, setSafety] = useState(false);
+
+  if (safety) return <SafetySheet token={token} profileId={profileId} name={name} onDone={onClose} onClose={onClose} />;
 
   return (
     <Sheet title={name} onClose={onClose}>
@@ -66,6 +73,9 @@ export function PersonSheet({ token, profileId, name, onClose }: Props) {
           {person.photoUrls.map((url, index) => (
             <img key={url} className={styles.photo} src={url} alt={`Photo ${index + 1} of ${person.nickname}`} />
           ))}
+          <Button variant="link" onClick={() => setSafety(true)}>
+            Block or report
+          </Button>
         </>
       )}
     </Sheet>

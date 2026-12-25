@@ -65,6 +65,9 @@ export function Profile() {
         <Button variant="light" onClick={togglePause}>
           {me.paused ? "Resume" : "Pause"}
         </Button>
+        <Button variant="light" onClick={() => navigate("/profile/blocked")}>
+          Blocked people
+        </Button>
         {error && <p className="error" role="alert">{error}</p>}
       </main>
       <TabBar />

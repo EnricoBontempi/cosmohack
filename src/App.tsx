@@ -15,6 +15,7 @@ import { Landing } from "./screens/landing/Landing";
 import { Matches } from "./screens/matches/Matches";
 import { Missions } from "./screens/missions/Missions";
 import { Passport } from "./screens/passport/Passport";
+import { Blocked } from "./screens/profile/Blocked";
 import { ChangeCity } from "./screens/profile/ChangeCity";
 import { EditProfile } from "./screens/profile/EditProfile";
 import { Profile } from "./screens/profile/Profile";
@@ -77,6 +78,7 @@ export function App() {
           <Route path="/profile" element={inside(<Profile />)} />
           <Route path="/profile/edit" element={inside(<EditProfile />)} />
           <Route path="/profile/city" element={inside(<ChangeCity />)} />
+          <Route path="/profile/blocked" element={inside(<Blocked />)} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         <MatchMoment key={`match-${token}`} />

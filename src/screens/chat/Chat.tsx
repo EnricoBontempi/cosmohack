@@ -7,8 +7,7 @@ import type { Id } from "../../../convex/_generated/dataModel";
 import { QUICK_REPLIES } from "../../../shared/catalog";
 import { MESSAGE_MAX } from "../../../shared/limits";
 import { Button } from "../../components/Button";
-import { ConfirmSheet } from "../../components/ConfirmSheet";
-import { Sheet } from "../../components/Sheet";
+import { SafetySheet } from "../../components/SafetySheet";
 import { TopBar } from "../../components/TopBar";
 import { errorText } from "../../lib/errors";
 import { useSession } from "../../lib/session";
@@ -23,10 +22,9 @@ export function Chat() {
   const match = useQuery(api.matches.get, token ? { token, matchId } : "skip");
   const messages = useQuery(api.messages.list, token ? { token, matchId } : "skip");
   const send = useMutation(api.messages.send);
-  const unmatch = useMutation(api.matches.unmatch);
   const [text, setText] = useState("");
   const [error, setError] = useState("");
-  const [menu, setMenu] = useState<"closed" | "open" | "unmatch">("closed");
+  const [menu, setMenu] = useState(false);
   const bottom = useRef<HTMLDivElement>(null);
   useVisibleHeight();
 
@@ -69,7 +67,7 @@ export function Chat() {
 
   const name = match.other.nickname;
   const more = (
-    <button type="button" className={styles.more} aria-label="More options" onClick={() => setMenu("open")}>
+    <button type="button" className={styles.more} aria-label="More options" onClick={() => setMenu(true)}>
       <Ellipsis aria-hidden />
     </button>
   );
@@ -115,24 +113,14 @@ export function Chat() {
           </form>
         )}
       </main>
-      {menu === "open" && (
-        <Sheet title={name} onClose={() => setMenu("closed")}>
-          <Button variant="danger" onClick={() => setMenu("unmatch")}>
-            Unmatch
-          </Button>
-        </Sheet>
-      )}
-      {menu === "unmatch" && (
-        <ConfirmSheet
-          title={`Unmatch ${name}?`}
-          body="The chat closes for both of you."
-          confirm="Unmatch"
-          keep="Stay"
-          onConfirm={async () => {
-            await unmatch({ token: token!, matchId });
-            navigate("/matches");
-          }}
-          onClose={() => setMenu("closed")}
+      {menu && (
+        <SafetySheet
+          token={token!}
+          profileId={match.other.profileId}
+          name={name}
+          matchId={matchId}
+          onDone={() => navigate("/matches")}
+          onClose={() => setMenu(false)}
         />
       )}
     </>

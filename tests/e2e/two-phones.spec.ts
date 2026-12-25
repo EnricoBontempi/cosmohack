@@ -170,3 +170,54 @@ test("two people in the real Copenhagen go from nothing to a stamp", async ({ br
   await newcomer.context().close();
   await local.context().close();
 });
+
+test("a block on one phone closes the open chat on the other", async ({ browser }) => {
+  const first = await (await browser.newContext({ permissions: ["clipboard-read", "clipboard-write"] })).newPage();
+  const second = await (await browser.newContext()).newPage();
+  await first.goto("/");
+  await first.getByRole("button", { name: "Try the demo" }).click();
+  await first.getByRole("button", { name: "New here", exact: true }).click();
+  await first.getByRole("button", { name: "Demo: simulated people" }).click();
+  await first.getByRole("button", { name: "Bring a second phone" }).click();
+  await first.getByRole("button", { name: "Share link" }).click();
+  await expect(first.getByRole("status")).toHaveText("Link copied");
+  await second.goto(await first.evaluate(() => navigator.clipboard.readText()));
+  await second.getByRole("button", { name: "Join the demo as a Local" }).click();
+  // Only once the second phone is in: the first deals again when the panel closes.
+  await expect(second.locator("[data-top] article")).toHaveAttribute("aria-label", "Alex");
+  await first.getByRole("button", { name: "Close" }).click();
+  await expect(first.locator("[data-top] article")).toHaveAttribute("aria-label", "Sam");
+  await first.getByRole("button", { name: "Yes, you" }).click();
+  await second.getByRole("button", { name: "Yes, you" }).click();
+
+  const both = [first, second];
+  for (const page of both) await page.getByRole("button", { name: "Pick a mission" }).click();
+  await expect(async () => {
+    for (const page of both) {
+      const yes = page.getByRole("button", { name: "I'm in" });
+      if (await yes.isVisible()) await yes.click({ timeout: 1000 });
+    }
+    await expect(first.getByText("Mission locked.")).toBeVisible({ timeout: 1000 });
+  }).toPass();
+  for (const page of both) await page.getByRole("button", { name: "Open chat" }).click();
+  await expect(second.getByRole("textbox", { name: "Message" })).toBeVisible();
+
+  await first.getByRole("button", { name: "More options" }).click();
+  await shoot(first, "safety-menu");
+  await first.getByRole("button", { name: "Report", exact: true }).click();
+  await first.getByRole("button", { name: "Rude or creepy" }).click();
+  await shoot(first, "safety-report");
+  await first.getByRole("button", { name: "Report", exact: true }).click();
+  await expect(first.getByText("No matches yet.")).toBeVisible();
+  await expect(second.getByRole("heading", { name: "This chat is closed." })).toBeVisible();
+
+  await first.getByRole("link", { name: "Discover" }).click();
+  await first.getByRole("link", { name: "Your profile" }).click();
+  await first.getByRole("button", { name: "Blocked people" }).click();
+  await shoot(first, "blocked");
+  await first.getByRole("button", { name: "Unblock Sam" }).click();
+  await expect(first.getByText("You haven't blocked anyone.")).toBeVisible();
+
+  await first.context().close();
+  await second.context().close();
+});
