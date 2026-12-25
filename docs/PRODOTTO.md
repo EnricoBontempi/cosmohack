@@ -110,7 +110,7 @@ Una carta appare solo se vanno bene i filtri di **entrambi**. Se i risultati son
 ### 4.6 Matches e chat
 - **Vedi:** l'elenco dei match. Ogni riga mostra la missione o *"Pick a mission"*.
 - La chat si apre dopo la scelta della missione, che resta **fissata in alto**.
-- Sotto la missione, tre risposte rapide: **Today?**, **This week?**, **You choose the place**.
+- Sotto la missione, tre risposte rapide: **Today?**, **This week?**, **You choose the place**. Restano finché non vi siete accordati su ora e posto.
 - Un match senza missione scade dopo **72 ore**. L'app avvisa prima.
 - Nessuno vede quanti altri match o missioni aperte hai.
 - In alto, sempre visibili: **Unmatch**, **Block**, **Report**.
