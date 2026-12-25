@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import { api } from "../../../convex/_generated/api";
 import { Button } from "../../components/Button";
+import { ConfirmSheet } from "../../components/ConfirmSheet";
 import { LocalSuggestion } from "../../components/LocalSuggestion";
 import { PersonCard, type Card } from "../../components/PersonCard";
 import { TabBar } from "../../components/TabBar";
@@ -30,11 +31,12 @@ function ownCard(me: Me, guidedCount: number | null): Card {
 }
 
 export function Profile() {
-  const { token, me } = useSession();
+  const { token, me, deleteEverything } = useSession();
   const navigate = useNavigate();
   const passport = useQuery(api.passport.get, token ? { token } : "skip");
   const setPaused = useMutation(api.profiles.setPaused);
   const [filtering, setFiltering] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState("");
   if (!me) return null;
 
@@ -68,9 +70,25 @@ export function Profile() {
         <Button variant="light" onClick={() => navigate("/profile/blocked")}>
           Blocked people
         </Button>
+        <Button variant="danger" onClick={() => setDeleting(true)}>
+          Delete everything
+        </Button>
         {error && <p className="error" role="alert">{error}</p>}
       </main>
       <TabBar />
+      {deleting && (
+        <ConfirmSheet
+          title="Delete everything"
+          body="This removes your profile, photos, chats and stamps. No undo."
+          confirm="Delete everything"
+          keep="Cancel"
+          onConfirm={async () => {
+            await deleteEverything();
+            navigate("/");
+          }}
+          onClose={() => setDeleting(false)}
+        />
+      )}
       {filtering && <Filters token={token!} role={me.stay.role} value={me.filters} onClose={() => setFiltering(false)} />}
     </>
   );

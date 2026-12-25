@@ -27,6 +27,7 @@
 - 3.2 Test da malintenzionato (il caso del complimento si aggiunge con 3.8).
 - 3.3 Nessuna fuga di informazioni.
 - 3.4 Scadenze e pause.
+- 3.5 Elimina tutto e pulizia delle demo.
 
 ## Problemi aperti
 

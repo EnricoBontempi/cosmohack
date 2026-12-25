@@ -221,3 +221,28 @@ test("a block on one phone closes the open chat on the other", async ({ browser 
   await first.context().close();
   await second.context().close();
 });
+
+test("delete everything goes back to the first page", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Try the demo" }).click();
+  await page.getByRole("button", { name: "New here", exact: true }).click();
+  await page.getByRole("link", { name: "Your profile" }).click();
+  await page.getByRole("button", { name: "Delete everything" }).click();
+  await shoot(page, "delete-everything");
+  await page.getByRole("dialog").getByRole("button", { name: "Delete everything" }).click();
+  await expect(page.getByRole("button", { name: "Start" })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Start" })).toBeVisible();
+});
+
+test("reset demo starts over", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Try the demo" }).click();
+  await page.getByRole("button", { name: "New here", exact: true }).click();
+  await page.getByRole("button", { name: "Yes, you" }).click();
+  await page.getByRole("button", { name: "Demo: simulated people" }).click();
+  await page.getByRole("button", { name: "Reset demo" }).click();
+  await expect(page.getByRole("heading", { name: "Discover" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Undo last no" })).toBeDisabled();
+  await expect(page.locator("[data-top] article")).toBeVisible();
+});

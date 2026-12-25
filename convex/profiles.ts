@@ -4,9 +4,12 @@ import { cityFromHomeCity } from "../shared/format";
 import { PHOTOS_MAX, TOKEN_LENGTH } from "../shared/limits";
 import { dayOf } from "../shared/rules";
 import { validateFilters, validateIdentity, validatePrompts, validateStay, type IdentityData, type StayData } from "../shared/validate";
+import { internal } from "./_generated/api";
 import type { Doc, Id } from "./_generated/dataModel";
 import { mutation, query, type MutationCtx } from "./_generated/server";
 import { fail } from "./model/errors";
+import { activeMatches } from "./model/matching";
+import { closeMatch } from "./model/missions";
 import { isNewImage, photoUrl } from "./model/photos";
 import { getMe, hashToken, loadPerson, requireMe } from "./model/session";
 import { filtersValidator, genderValidator, meValidator, photoValidator, promptValidator } from "./model/validators";
@@ -270,6 +273,34 @@ export const setPaused = mutation({
   handler: async (ctx, { token, paused }) => {
     const me = await requireMe(ctx, token);
     await ctx.db.patch("profiles", me._id, { paused });
+    return null;
+  },
+});
+
+/** Removes the person at once; the rest of what names them is purged in batches. */
+export const deleteMe = mutation({
+  args: { token: v.string() },
+  returns: v.null(),
+  handler: async (ctx, { token }) => {
+    const me = await requireMe(ctx, token);
+    for (const { _id } of await activeMatches(ctx, me._id)) {
+      // Read again: closing one can lock a mission that was waiting on another.
+      await closeMatch(ctx, (await ctx.db.get("matches", _id))!, "deleted");
+    }
+
+    for (const photo of me.photos) if (photo.storageId) await ctx.storage.delete(photo.storageId);
+    const stays = await ctx.db
+      .query("stays")
+      .withIndex("by_profile_city", (q) => q.eq("profileId", me._id))
+      .collect();
+    for (const stay of stays) await ctx.db.delete("stays", stay._id);
+    const usage = await ctx.db
+      .query("usage")
+      .withIndex("by_profile", (q) => q.eq("profileId", me._id))
+      .unique();
+    if (usage) await ctx.db.delete("usage", usage._id);
+    await ctx.db.delete("profiles", me._id);
+    await ctx.scheduler.runAfter(0, internal.cleanup.purgeProfile, { profileId: me._id });
     return null;
   },
 });

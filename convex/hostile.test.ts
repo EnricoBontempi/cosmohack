@@ -60,6 +60,7 @@ const mutations: Record<string, { call: Call; error?: string }> = {
   "profiles.setStay": { call: (w, token) => w.t.mutation(api.profiles.setStay, { token, ...stay }) },
   "profiles.setFilters": { call: (w, token) => w.t.mutation(api.profiles.setFilters, { token, filters: { ...filters, languages: [], topics: [] } }) },
   "profiles.setPaused": { call: (w, token) => w.t.mutation(api.profiles.setPaused, { token, paused: true }) },
+  "profiles.deleteMe": { call: (w, token) => w.t.mutation(api.profiles.deleteMe, { token }) },
   "profiles.touch": { call: (w, token) => w.t.mutation(api.profiles.touch, { token }) },
   "discover.swipe": {
     call: (w, token) => w.t.mutation(api.discover.swipe, { token, profileId: w.newcomer.profileId, yes: true }),

@@ -53,6 +53,7 @@ export function useSession() {
   const mode = useSyncExternalStore(subscribe, getMode);
   const found = useQuery(api.profiles.me, token ? { token } : "skip");
   const startOnServer = useMutation(api.demo.start);
+  const deleteMe = useMutation(api.profiles.deleteMe);
   // undefined means "still loading": nobody should be redirected yet.
   const me = token ? found : null;
 
@@ -69,8 +70,16 @@ export function useSession() {
   }
 
   async function resetDemo() {
-    if (me) await startDemo(me.stay.role);
+    if (!me) return;
+    await deleteMe({ token: token! });
+    await startDemo(me.stay.role);
   }
 
-  return { token, mode, me, startDemo, exitDemo, resetDemo };
+  async function deleteEverything() {
+    await deleteMe({ token: token! });
+    if (mode === "demo") exitDemo();
+    else forgetToken();
+  }
+
+  return { token, mode, me, startDemo, exitDemo, resetDemo, deleteEverything };
 }
