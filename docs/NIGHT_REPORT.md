@@ -1,5 +1,35 @@
 # Diario della notte
 
+## In breve
+
+L'app è completa in locale: 158 test e 34 percorsi nel browser passano. **Non è online** e **nessuno l'ha ancora provata con un telefono vero**.
+
+## Cosa dovete fare voi, in ordine di importanza
+
+1. **Pubblicare il sito** (H1 Convex, H2 Cloudflare, H3 indirizzo), poi il compito 1.5. Senza, i giudici non possono provarlo.
+2. **Provarlo con un iPhone e un Android** (H5, compiti 1.17 e 2.8): tutto il percorso fino al timbro; demo da soli e a due telefoni con il QR; cronometro da `Start` alla prima carta (meno di 60 secondi) e della demo (meno di 2 minuti). Guardate: swipe col pollice, vibrazione, chat con la tastiera aperta, campi mese su iPhone, foto dalla galleria, `Share`, `Share link`, `Share photo`, modalità aereo, VoiceOver o TalkBack. Scrivete i risultati in `docs/TEST_NOTES.md`, poi `git tag v0.1`.
+3. **README** (H6): nomi con cui comparire, strumenti di AI usati prima della repo, indirizzo pubblico. Se avete una fonte sui programmi buddy, datecela.
+4. **Video** (H7) seguendo `docs/VIDEO.md`; **Devpost** (H8).
+5. **Foto vere** (H4): in `photos-inbox/`, poi `node scripts/prepare-photos.mjs`, aggiungere i nomi a `READY_PHOTOS` e le righe in `docs/CREDITS.md`, guardare ogni carta. Le foto delle città richiedono anche di cambiare il percorso nella pagina iniziale.
+6. **Consumo di Convex** (3.11): 5 demo complete, leggendo *Usage* prima e dopo.
+7. **Controllo finale** (4.5): finestra anonima per sito, repo e video, poi `git tag v1.0`.
+
+## Problemi aperti
+
+Caselle non spuntate, con il motivo:
+
+- **1.5** Prima pubblicazione: mancano H1, H2, H3.
+- **1.17** Il test è fatto; mancano il sito pubblico e la prova su telefoni.
+- **2.8** Serve la prova con telefoni veri (H5). Nessun tag creato.
+- **3.11** Il peso è a posto (181,8 KB su 200); manca la misura del consumo e le foto demo in WebP.
+- **3.12** Mancano le foto (H4). Pronti lo script e il test su file e crediti.
+- **4.3** README scritto e provato da una copia nuova; mancano indirizzo, team e H6.
+- **4.5** Fatta la parte automatica (vedi `docs/TEST_NOTES.md`); mancano sito, video e tag v1.0.
+
+Limite noto: `profiles.setPhotos` rifiuta un file già usato da altri e, senza nuove tabelle, per farlo legge tutti i profili. Se decine di persone caricano una foto nello stesso secondo, qualche salvataggio può fallire con `OptimisticConcurrencyControlFailure` (compare il pulsante per riprovare). Va bene per l'hackathon, non per migliaia di persone.
+
+Non visto a schermo: l'etichetta `Expires soon` e il pallino su Matches (coperti dai test del server; serve un match di due giorni).
+
 ## Compiti fatti
 - 1.1 Progetto, comandi e test.
 - 1.2 Testi, catalogo e limiti.
@@ -24,7 +54,7 @@
 - 2.6 QR della città e demo a due telefoni.
 - 2.7 Due telefoni simulati e richieste simultanee (e2e passato 3 volte di fila).
 - 3.1 Block, Report, Unmatch.
-- 3.2 Test da malintenzionato (il caso del complimento si aggiunge con 3.8).
+- 3.2 Test da malintenzionato.
 - 3.3 Nessuna fuga di informazioni.
 - 3.4 Scadenze e pause.
 - 3.5 Elimina tutto e pulizia delle demo.
@@ -37,55 +67,15 @@
 - 4.2 Crediti.
 - 4.4 Copione del video.
 
-## Problemi aperti
-
-- 4.3 non spuntato: il README è scritto e una copia nuova della repo si avvia seguendolo, ma mancano indirizzo pubblico (1.5) e nomi del team e strumenti di AI usati prima della repo (H6).
-
-- 3.11 non spuntato: il peso è a posto (181,8 KB su 200), ma manca la misura del consumo di Convex (serve l'account) e le foto demo vere in WebP (H4).
-- 3.12 non spuntato: mancano le foto (H4). Pronti lo script `scripts/prepare-photos.mjs` e il test su file e crediti. Per le foto delle città va cambiato anche il percorso usato dalla pagina iniziale (`/cities/<città>.svg`).
-
-- Limite noto (trovato in 2.7): `profiles.setPhotos` controlla di chi è un file leggendo tutti i profili. Se decine di persone nuove caricano la foto nello stesso secondo, qualche salvataggio può fallire con `OptimisticConcurrencyControlFailure` (l'app mostra il pulsante per riprovare). Con pochi utenti non succede. Per risolverlo servirebbe una tabella dei file caricati, non prevista dalla roadmap. Il test delle richieste simultanee crea quindi le persone una alla volta; le azioni da provare partono tutte insieme.
-
-- 1.17: il test è fatto (percorso intero per i due ruoli, 8 tocchi fino al timbro, circa 5 secondi per un robot). La casella resta vuota: manca la verifica sul sito pubblico (dipende da 1.5) e la vostra prova su iPhone e Android.
-
-- 1.5 Prima pubblicazione: non fatta, mancano H1 (Convex), H2 (Cloudflare) e H3 (indirizzo pubblico).
-
 ## Scelte fatte
 
 - 3.9: testo non previsto: `Remove photo` (solo per chi l'ha caricata). La casella `OK to share` si spunta quando il server ha risposto.
-
 - 3.1: testi non previsti dalla roadmap: `Block or report` (nel profilo aperto), `Block {nome}?` con `Cancel`, `Report {nome}`, `You haven't blocked anyone.`
 - 3.1: chi blocca una persona mai swipata la segna come già vista, così dopo lo sblocco non torna tra le carte (D10).
-
 - 2.6: chiudendo il QR nella demo si torna a Discover con carte ridistribuite, così il primo telefono vede per primo chi è appena entrato (le carte già caricate non vengono riordinate).
-
 - 2.5: per ripartire dai valori salvati di una città già usata, `profiles.me` restituisce in `stays` anche università, date e temi (la roadmap prevedeva solo città e ruolo).
 - 2.5: il pulsante che salva profilo e città si chiama `Save` (la roadmap non dava il testo).
-
-- `setPhotos` rifiuta un file già usato da un altro profilo o da una missione. Senza nuove tabelle, per farlo legge tutti i profili del mondo a ogni nuova foto: va bene per l'hackathon, non per migliaia di persone.
-
 - I controlli schermata per schermata sono in `tests/e2e/demo-screens.spec.ts`; `demo.spec.ts` contiene solo i due percorsi interi chiesti da 1.17.
-
 - Nella chat la barra in basso non c'è: con la tastiera aperta servono spazio e la freccia indietro basta. Per la tastiera l'app usa l'altezza davvero visibile (`src/lib/useVisibleHeight.ts`).
 - Nello swipe delle missioni ci sono anche due pulsanti, `Nah` e `I'm in`, per chi non trascina.
-
-## Verifiche da fare a mano
-
-- 3.11: fare 5 demo complete e leggere *Usage* nella dashboard di Convex prima e dopo; scrivere il risultato in `docs/TEST_NOTES.md`.
-- 3.12: mettere le foto in `photos-inbox/`, lanciare `node scripts/prepare-photos.mjs`, poi aggiungere i nomi a `READY_PHOTOS` e i crediti; guardare ogni carta.
-
-- 3.10: la fascia offline è provata nel browser di test; verificarla con la modalità aereo su un telefono vero. Provare anche un lettore di schermo (VoiceOver o TalkBack).
-
-- 3.9: scattare una foto dal telefono vero e provare `Share photo`.
-
-- 3.4: l'etichetta `Expires soon` e il pallino su Matches sono coperti dai test del server ma non visti a schermo (serve un match vecchio di due giorni).
-
-- 2.6: scansionare il QR con la fotocamera di un telefono vero e provare `Share link` su iPhone e Android.
-
-- Creare un profilo da telefono con una foto vera presa dalla galleria e cronometrare da `Start` alla prima carta (meno di 60 secondi). Provare anche i campi mese su iPhone.
-
-- 1.17: fare la demo dal sito pubblico su un iPhone e un Android, cronometrata (meno di 2 minuti).
-
-- Su un iPhone e un Android veri: swipe col pollice, vibrazione, e nella chat campo e missione visibili con la tastiera aperta.
-
-- H1, H2, H3, poi il compito 1.5.
+- 3.6: l'avviso di sicurezza aggiunge un tocco: ora sono 9 fino al timbro.
