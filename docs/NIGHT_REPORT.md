@@ -5,9 +5,14 @@
 - 1.2 Testi, catalogo e limiti.
 - 1.3 Regole pure.
 - 1.4 Schema, identità, errori.
+- 1.6 Mondo demo.
 
 ## Problemi aperti
+
+- 1.5 Prima pubblicazione: non fatta, mancano H1 (Convex), H2 (Cloudflare) e H3 (indirizzo pubblico).
 
 ## Scelte fatte
 
 ## Verifiche da fare a mano
+
+- H1, H2, H3, poi il compito 1.5.
