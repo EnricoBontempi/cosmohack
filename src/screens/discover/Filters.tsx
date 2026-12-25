@@ -7,7 +7,7 @@ import { Button } from "../../components/Button";
 import { Chip } from "../../components/Chip";
 import { Choice } from "../../components/Choice";
 import { Combo } from "../../components/Combo";
-import { Sheet } from "../../components/Sheet";
+import { Sheet, SheetEnd } from "../../components/Sheet";
 import { TopicIcon } from "../../components/TopicIcon";
 import { errorText } from "../../lib/errors";
 import { languageName } from "../../lib/names";
@@ -48,7 +48,7 @@ export function Filters({ token, role, value, onClose }: Props) {
       <Choice label="Who can see me" options={SHOW_OPTIONS} value={filters.showMeTo} columns={2} onChange={(showMeTo) => set({ showMeTo: showMeTo as FilterValues["showMeTo"] })} />
       <p className="small muted">Filters work both ways. If you can't see them, they can't see you.</p>
       <h3>Languages</h3>
-      <div className={styles.chips}>
+      <div className={`${styles.chips} ${styles.picked}`}>
         {filters.languages.map((code) => (
           <Chip key={code} selected onClick={() => set({ languages: filters.languages.filter((other) => other !== code) })}>
             {languageName(code)}
@@ -77,8 +77,10 @@ export function Filters({ token, role, value, onClose }: Props) {
           );
         })}
       </div>
-      <Button onClick={apply}>Apply</Button>
-      {error && <p className="error" role="alert">{error}</p>}
+      <SheetEnd>
+        {error && <p className="error" role="alert">{error}</p>}
+        <Button onClick={apply}>Apply</Button>
+      </SheetEnd>
     </Sheet>
   );
 }

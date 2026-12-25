@@ -10,13 +10,21 @@
   min-height: 0;
 }
 
+/* The credit of the map stays above the panel. */
+.map :global(.leaflet-bottom) {
+  bottom: 24px;
+}
+
 .panel {
+  position: relative;
   display: flex;
   flex: 1 1 48%;
   flex-direction: column;
   gap: var(--s3);
   min-height: 0;
-  padding: var(--s4) var(--margin);
+  /* Its round corners lie on the map, not on an empty strip. */
+  margin-top: -24px;
+  padding: 20px var(--margin) var(--s4);
   overflow-y: auto;
   border-radius: var(--round-l) var(--round-l) 0 0;
   background: var(--sheet);

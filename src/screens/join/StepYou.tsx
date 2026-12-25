@@ -14,7 +14,9 @@ import styles from "./StepYou.module.css";
 const countries = COUNTRIES.map((code) => ({ key: code, label: `${countryName(code)} ${flag(code)}` })).sort((a, b) => a.label.localeCompare(b.label));
 const languages = LANGUAGES.map((code) => ({ key: code, label: languageName(code) })).sort((a, b) => a.label.localeCompare(b.label));
 
-export function StepYou({ value, onChange }: { value: YouDraft; onChange: (value: YouDraft) => void }) {
+type Props = { value: YouDraft; onChange: (value: YouDraft) => void; askAge?: boolean };
+
+export function StepYou({ value, onChange, askAge = true }: Props) {
   const set = (changes: Partial<YouDraft>) => onChange({ ...value, ...changes });
   const wrong = youError(value);
 
@@ -24,10 +26,13 @@ export function StepYou({ value, onChange }: { value: YouDraft; onChange: (value
       <Field label="Nickname" error={value.nickname !== "" && wrong === "nickname"}>
         <input value={value.nickname} maxLength={NICKNAME_MAX} autoComplete="nickname" onChange={(event) => set({ nickname: event.target.value })} />
       </Field>
-      <label className={styles.check}>
-        <input type="checkbox" checked={value.adult} onChange={(event) => set({ adult: event.target.checked })} />
-        I'm 18 or older
-      </label>
+      {askAge && (
+        <label className={styles.check}>
+          <input type="checkbox" checked={value.adult} onChange={(event) => set({ adult: event.target.checked })} />
+          I'm 18 or older
+        </label>
+      )}
+      <h3>Gender</h3>
       <Choice label="Gender" options={GENDERS} value={value.gender} onChange={(gender) => set({ gender })} columns={2} />
       <h2>Where are you from?</h2>
       <Combo label="Country" options={countries} selected={value.homeCountry} onPick={(homeCountry) => set({ homeCountry })} />
@@ -37,6 +42,7 @@ export function StepYou({ value, onChange }: { value: YouDraft; onChange: (value
       <Field label="Home university (optional)">
         <input value={value.homeUniversity} maxLength={80} onChange={(event) => set({ homeUniversity: event.target.value })} />
       </Field>
+      <h2>What do you speak?</h2>
       <div className={styles.languages} role="group" aria-label="Languages you speak">
         {value.languages.map((code) => (
           <Chip key={code} selected onClick={() => set({ languages: value.languages.filter((other) => other !== code) })}>

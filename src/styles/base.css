@@ -19,6 +19,7 @@ figure {
 }
 
 body {
+  overscroll-behavior: none;
   background: var(--ground);
   color: var(--ink);
   font-family: var(--text);
@@ -98,21 +99,70 @@ img {
   flex-direction: column;
   width: 100%;
   max-width: var(--width);
-  height: var(--app-height, 100dvh);
-  margin: 0 auto;
+  height: min(var(--app-height, 100dvh), var(--frame));
+  margin: var(--gap) auto;
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   overflow: hidden;
   background: var(--ground);
 }
 
-/* On a computer it stays a phone-sized app on a quiet background. */
+/* On a computer it stays a phone-sized app, on a quiet background in the colour of the city. */
 @media (min-width: 600px) {
-  body {
-    background: #E9E5EE;
+  .app {
+    border-radius: var(--corner);
+    box-shadow: 0 0 0 1px var(--line), var(--float);
   }
 
-  .app {
-    box-shadow: var(--float);
+  .app::before {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    background: color-mix(in srgb, var(--city) 8%, #EFECF2);
+    content: "";
+    transition: background 900ms;
+  }
+
+  /* The shade of a panel stays inside the frame too. */
+  dialog::backdrop {
+    inset: var(--gap) calc(50% - var(--width) / 2);
+    border-radius: var(--corner);
+  }
+}
+
+/* While the answer is on its way. It waits a moment, so a fast one never flickers. */
+.skeleton {
+  border-radius: var(--round);
+  background: var(--line);
+  animation: appear 200ms 200ms backwards, breathe 1400ms 400ms ease-in-out infinite alternate;
+}
+
+.splash {
+  align-items: center;
+  justify-content: center;
+  animation: appear 200ms 400ms backwards;
+}
+
+main {
+  animation: appear 180ms ease-out;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes breathe {
+  to {
+    opacity: .5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main,
+  .skeleton,
+  .splash {
+    animation: none;
   }
 }
 

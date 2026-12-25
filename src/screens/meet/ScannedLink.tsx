@@ -36,6 +36,7 @@ export function ScannedLink({ token }: { token: string }) {
     <>
       <TopBar title="Your stamp" back="/matches" profile={false} />
       <main className="screen" aria-busy={!error}>
+        {!error && <p role="status">Checking the code…</p>}
         {error && <p className="error" role="alert">{error}</p>}
         {error && <Button onClick={() => navigate("/matches")}>Go to your matches</Button>}
       </main>

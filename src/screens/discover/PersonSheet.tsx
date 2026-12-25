@@ -24,15 +24,18 @@ export function PersonSheet({ token, profileId, name, onClose }: Props) {
 
   return (
     <Sheet title={name} onClose={onClose}>
+      {person === undefined && <div className={`skeleton ${styles.photo}`} aria-busy="true" />}
       {person === null && <p>This isn't here anymore.</p>}
       {person && (
         <>
+          <p className={styles.from}>{headline(person)}</p>
+          <div className={styles.tags}>
+            {person.guidedCount !== null && <p className={styles.level}>{guideLine(person.guidedCount)}</p>}
+            {person.studentBadge && <StudentBadge />}
+          </div>
           {person.photoUrls.map((url, index) => (
             <img key={url} className={styles.photo} src={url} alt={`Photo ${index + 1} of ${person.nickname}`} />
           ))}
-          <p>{headline(person)}</p>
-          {person.guidedCount !== null && <p className={styles.level}>{guideLine(person.guidedCount)}</p>}
-          {person.studentBadge && <StudentBadge />}
           {person.topCompliments.length > 0 && (
             <ul className={styles.tags} aria-label="Compliments">
               {person.topCompliments.map((kind) => (

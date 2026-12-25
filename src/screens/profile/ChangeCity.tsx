@@ -7,7 +7,8 @@ import { Button } from "../../components/Button";
 import { TopBar } from "../../components/TopBar";
 import { errorText } from "../../lib/errors";
 import { useSession, type Me } from "../../lib/session";
-import { cityError, emptyCity, stayData, type CityDraft } from "../join/draft";
+import { cityError, emptyCity, missingText, stayData, type CityDraft } from "../join/draft";
+import { cityTheme } from "../../lib/theme";
 import { StepCity } from "../join/StepCity";
 import { TopicPicker } from "../join/StepPrompts";
 import styles from "./Profile.module.css";
@@ -35,7 +36,7 @@ function Editor({ token, me }: { token: string; me: Me }) {
   const [params] = useSearchParams();
   const asLocal = cityById(params.get("local") ?? "")?.key;
   const [draft, setDraft] = useState(() => {
-    const saved = savedCity(me, asLocal ?? me.stay.cityId);
+    const saved = savedCity(me, asLocal ?? cityById(params.get("to") ?? "")?.key ?? me.stay.cityId);
     return asLocal ? { ...saved, city: { ...saved.city, role: "local" } } : saved;
   });
   const [error, setError] = useState("");
@@ -54,8 +55,10 @@ function Editor({ token, me }: { token: string; me: Me }) {
     }
   }
 
+  const missing = cityError(draft.city) ?? (draft.topics.length > 0 ? null : "topics");
+
   return (
-    <>
+    <div className={styles.page} style={cityTheme(draft.city.cityId)}>
       <TopBar title="Change city" back="/profile" profile={false} />
       <main className="screen">
         <StepCity value={draft.city} onChange={changeCity} />
@@ -63,10 +66,11 @@ function Editor({ token, me }: { token: string; me: Me }) {
         {error && <p className="error" role="alert">{error}</p>}
       </main>
       <footer className={styles.footer}>
-        <Button disabled={cityError(draft.city) !== null || draft.topics.length === 0} onClick={save}>
+        {missing && <p className={styles.missing} role="status">{missingText(missing)}</p>}
+        <Button disabled={missing !== null} onClick={save}>
           Save
         </Button>
       </footer>
-    </>
+    </div>
   );
 }

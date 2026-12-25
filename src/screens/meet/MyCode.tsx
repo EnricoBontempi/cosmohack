@@ -26,9 +26,14 @@ export function MyCode({ token, missionId, name, simulated }: Props) {
         const { code } = await showCode({ token, missionId });
         const { toDataURL } = await import("qrcode");
         const image = await toDataURL(stampLink(window.location.origin, missionId, code), { width: SIZE * 2, color: COLORS });
-        if (open) setShown({ code, image });
+        if (!open) return;
+        setShown({ code, image });
+        setError("");
       } catch (failure) {
-        if (open) setError(errorText(failure));
+        if (!open) return;
+        // The old code is about to stop working: better none than one that fails.
+        setShown(null);
+        setError(errorText(failure));
       }
     }
     void renew();

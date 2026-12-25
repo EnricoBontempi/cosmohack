@@ -44,7 +44,7 @@ function Celebration({ token, matchId, onClose }: { token: string; matchId: Id<"
 
   return (
     <FullScreen label="Stamped!" onClose={onClose}>
-      <Stamped cityId={match.cityId} missionKey={missionKey} matchId={matchId} onClose={onClose}>
+      <Stamped cityId={match.cityId} missionKey={missionKey} at={match.lastDone.at} matchId={matchId} onClose={onClose}>
         {match.myRole === "new" && !match.lastDone.compliment && <Compliment token={token} missionId={match.lastDone.missionId} />}
         <MissionPhoto token={token} missionId={match.lastDone.missionId} photo={match.lastDone.photo} />
         {passport?.role === "local" && (
@@ -76,7 +76,12 @@ function Compliment({ token, missionId }: { token: string; missionId: Id<"missio
 
   return (
     <div className={styles.compliment} role="group" aria-label="Leave one compliment?">
-      <p>Leave one compliment?</p>
+      <p className={styles.question}>
+        Leave one compliment?
+        <Button variant="link" onClick={() => setSkipped(true)}>
+          Skip
+        </Button>
+      </p>
       <div className={styles.kinds}>
         {COMPLIMENTS.map((compliment) => (
           <Chip key={compliment.key} selected={false} onClick={() => choose(compliment.key)}>
@@ -84,17 +89,14 @@ function Compliment({ token, missionId }: { token: string; missionId: Id<"missio
           </Chip>
         ))}
       </div>
-      <Button variant="link" onClick={() => setSkipped(true)}>
-        Skip
-      </Button>
       {error && <p className="error" role="alert">{error}</p>}
     </div>
   );
 }
 
-type StampedProps = { cityId: string; missionKey: string; matchId: string; onClose: () => void; children: ReactNode };
+type StampedProps = { cityId: string; missionKey: string; at: number; matchId: string; onClose: () => void; children: ReactNode };
 
-function Stamped({ cityId, missionKey, matchId, onClose, children }: StampedProps) {
+function Stamped({ cityId, missionKey, at, matchId, onClose, children }: StampedProps) {
   const reduced = useReducedMotion();
   const navigate = useNavigate();
   const [page, animate] = useAnimate<HTMLDivElement>();
@@ -127,7 +129,7 @@ function Stamped({ cityId, missionKey, matchId, onClose, children }: StampedProp
             : { duration: hit / 1000, ease: "easeIn", scale: { duration: hit / 1000, times: [0, STAMP.inMs / hit, 0.6, 1] } }
         }
       >
-        <Stamp cityId={cityId} missionKey={missionKey} at={Date.now()} tilted={false} />
+        <Stamp cityId={cityId} missionKey={missionKey} at={at} tilted={false} />
       </motion.div>
       <motion.div
         className={styles.after}

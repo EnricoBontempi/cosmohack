@@ -1,12 +1,15 @@
 .screen {
   width: 100%;
   max-width: var(--width);
-  height: 100dvh;
+  height: var(--frame);
   max-height: none;
-  margin: 0 auto;
+  margin: var(--gap) auto;
   padding: var(--s5) 20px calc(var(--s5) + env(safe-area-inset-bottom));
   border: 0;
-  background: var(--city);
+  border-radius: var(--corner);
+  outline: 0;
+  /* A light behind the picture, so the colour is not a flat wall. */
+  background: radial-gradient(120% 70% at 50% 28%, color-mix(in srgb, var(--city) 78%, #FFFFFF) 0%, var(--city) 62%, color-mix(in srgb, var(--city) 86%, #1A1523) 100%);
   color: var(--sheet);
   overflow-x: hidden;
 }

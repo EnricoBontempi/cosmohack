@@ -3,3 +3,8 @@
   flex-wrap: wrap;
   gap: var(--s2);
 }
+
+/* No empty gap before the first language. */
+.picked:empty {
+  display: none;
+}

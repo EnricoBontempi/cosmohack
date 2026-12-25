@@ -35,6 +35,7 @@ export function Passport() {
     <>
       <TopBar title="Passport" />
       <main className="screen" style={cityTheme(passport?.cityId)}>
+        {passport === undefined && <div className={`skeleton ${styles.loading}`} aria-busy="true" />}
         {passport && passport.cities.length > 1 && (
           <div className={styles.cities}>
             {passport.cities.map((city) => (

@@ -1,3 +1,11 @@
+.city {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
 .feed {
   flex: 1;
   min-height: 0;
@@ -12,11 +20,20 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  height: 100%;
+  /* A strip of the next one shows below, so it is clear that there is more. */
+  height: calc(100% - 22px);
   overflow: hidden;
   color: var(--sheet);
   scroll-snap-align: start;
   scroll-snap-stop: always;
+}
+
+.post + .post {
+  border-radius: var(--round-l) var(--round-l) 0 0;
+}
+
+.post:last-child {
+  height: 100%;
 }
 
 .post > img {
@@ -33,7 +50,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 90px 18px 16px;
+  padding: 90px 18px 14px;
   background: linear-gradient(to top, rgb(26 21 35 / .96) 0%, rgb(26 21 35 / .84) 65%, rgb(26 21 35 / 0) 100%);
 }
 
@@ -99,11 +116,24 @@
   margin-top: 1px;
 }
 
-.toMap {
+/* It floats over the pictures. Only the link takes taps: the rest lets the finger scroll. */
+.top {
   position: absolute;
   z-index: 1;
-  top: 50px;
-  right: 14px;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  padding: 12px 14px 40px 18px;
+  background: linear-gradient(to bottom, rgb(26 21 35 / .62), rgb(26 21 35 / 0));
+  color: var(--sheet);
+  pointer-events: none;
+}
+
+.toMap {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -112,6 +142,8 @@
   border-radius: var(--pill);
   background: var(--sheet);
   box-shadow: var(--float);
+  color: var(--ink);
   font-weight: 600;
+  pointer-events: auto;
   text-decoration: none;
 }

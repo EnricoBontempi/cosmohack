@@ -44,13 +44,13 @@ export function PersonCard({ card, onOpen }: { card: Card; onOpen?: () => void }
             {guideLine(card.guidedCount)}
           </p>
         )}
-        {card.studentBadge && <StudentBadge />}
       </div>
       <div className={styles.info}>
         <button type="button" className={styles.label} onClick={onOpen} disabled={!onOpen}>
           <span>
             <span className={styles.name}>{card.nickname}</span>
             <span className={styles.from}>{headline(card)}</span>
+            {card.studentBadge && <StudentBadge onPhoto />}
           </span>
           {onOpen && (
             <span className={styles.more}>

@@ -1,9 +1,10 @@
 .stamps {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-  gap: var(--s4) var(--s1);
-  place-items: center;
-  padding: var(--s4) var(--s2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s4) var(--s2);
+  padding: 20px var(--s2);
   border-radius: var(--round-l);
   background: var(--sheet);
   box-shadow: var(--lift);

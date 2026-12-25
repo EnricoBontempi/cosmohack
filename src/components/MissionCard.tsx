@@ -1,6 +1,7 @@
 import { Clock, Wallet } from "lucide-react";
 import type { ReactNode } from "react";
 import { cityById, topicLabel } from "../../shared/catalog";
+import { costLabel } from "../../shared/format";
 import { missionByKey, missionPhoto } from "../../shared/missions";
 import styles from "./MissionCard.module.css";
 import { TopicIcon } from "./TopicIcon";
@@ -35,7 +36,7 @@ export function MissionFacts({ time, cost }: { time: string; cost: string }) {
       <Clock size={16} aria-hidden />
       <span>{`About ${time}`}</span>
       <Wallet size={16} aria-hidden />
-      <span>{cost}</span>
+      <span>{costLabel(cost)}</span>
     </p>
   );
 }

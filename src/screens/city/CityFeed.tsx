@@ -1,36 +1,44 @@
-import { BadgeCheck, Map as MapIcon } from "lucide-react";
-import type { ReactNode } from "react";
-import { Link } from "react-router";
-import { cityById, type Role } from "../../../shared/catalog";
+import { BadgeCheck, Map as MapIcon, MapPin } from "lucide-react";
+import { useEffect, type ReactNode } from "react";
+import { Link, useLocation } from "react-router";
+import { cityById, type CityId } from "../../../shared/catalog";
 import { CHECKED_ON, placeByKey, postPhoto, POSTS, SPONSORED, SPONSORED_AFTER } from "../../../shared/feed";
 import { POST_KINDS, type PostData } from "../../../shared/feed/types";
 import { missionByKey } from "../../../shared/missions";
-import { Button } from "../../components/Button";
+import { FindSomeone } from "../../components/FindSomeone";
 import { TabBar } from "../../components/TabBar";
 import type { Me } from "../../lib/session";
 import { useWish } from "../../lib/useWish";
 import styles from "./CityFeed.module.css";
 
-const DO_IT: Record<Role, string> = { new: "Do this with a Local", local: "Show this to someone new" };
-
 /** What people do in this city, one thing per screen. Every post ends in a mission. */
 export function CityFeed({ token, me }: { token: string; me: Me }) {
-  const { cityId, role } = me.stay;
+  const { cityId } = me.stay;
   const posts = POSTS[cityId];
-  const action = (mission: string) => <Mission token={token} mission={mission} role={role} saved={me.wishes.includes(mission)} />;
+  const cameFrom = useLocation().hash.slice(1);
+  const action = (mission: string) => <Mission token={token} mission={mission} cityId={cityId} saved={me.wishes.includes(mission)} />;
+
+  // Back from the map: the same post again, not the first one.
+  useEffect(() => {
+    if (cameFrom) document.getElementById(cameFrom)?.scrollIntoView();
+  }, [cameFrom]);
 
   return (
     <>
-      <main className={styles.feed} tabIndex={0} aria-label={`What people do in ${cityById(cityId)?.name}`}>
-        <h1 className="visuallyHidden">{cityById(cityId)?.name}</h1>
-        {posts.slice(0, SPONSORED_AFTER).map((post) => <Post key={post.key} post={post} me={me} action={action(post.mission)} />)}
-        <Advert action={action(SPONSORED.mission)} />
-        {posts.slice(SPONSORED_AFTER).map((post) => <Post key={post.key} post={post} me={me} action={action(post.mission)} />)}
-      </main>
-      <Link to="/map" className={styles.toMap}>
-        <MapIcon size={18} aria-hidden />
-        Map
-      </Link>
+      <div className={styles.city}>
+        <main className={styles.feed} tabIndex={0} aria-label={`What people do in ${cityById(cityId)?.name}`}>
+          {posts.slice(0, SPONSORED_AFTER).map((post) => <Post key={post.key} post={post} me={me} action={action(post.mission)} />)}
+          <Advert action={action(SPONSORED.mission)} />
+          {posts.slice(SPONSORED_AFTER).map((post) => <Post key={post.key} post={post} me={me} action={action(post.mission)} />)}
+        </main>
+        <header className={styles.top}>
+          <h1>{`In ${cityById(cityId)?.name}`}</h1>
+          <Link to="/map" state={{ back: "/city" }} className={styles.toMap}>
+            <MapIcon size={18} aria-hidden />
+            Map
+          </Link>
+        </header>
+      </div>
       <TabBar />
     </>
   );
@@ -39,15 +47,15 @@ export function CityFeed({ token, me }: { token: string; me: Me }) {
 function Post({ post, me, action }: { post: PostData; me: Me; action: ReactNode }) {
   const place = placeByKey(me.stay.cityId, post.place);
   return (
-    <article className={styles.post} aria-label={post.title}>
+    <article id={post.key} className={styles.post} aria-label={post.title}>
       <img src={postPhoto(post.image)} alt="" loading="lazy" />
       <div className={styles.text}>
         <p className={styles.kind}>{POST_KINDS[post.kind]}</p>
         <h2>{post.title}</h2>
         <p>{post.text}</p>
         {place && (
-          <Link className={styles.place} to={`/map?place=${place.key}`}>
-            <MapIcon size={16} aria-hidden />
+          <Link className={styles.place} to={`/map?place=${place.key}`} state={{ back: `/city#${post.key}` }}>
+            <MapPin size={16} aria-hidden />
             {place.name}
           </Link>
         )}
@@ -79,12 +87,12 @@ function Advert({ action }: { action: ReactNode }) {
   );
 }
 
-function Mission({ token, mission, role, saved }: { token: string; mission: string; role: Role; saved: boolean }) {
-  const { find, forget } = useWish(token);
+function Mission({ token, mission, cityId, saved }: { token: string; mission: string; cityId: CityId; saved: boolean }) {
+  const { forget } = useWish(token);
   return (
     <div className={styles.mission}>
       <p className={styles.title}>{`Mission: ${missionByKey(mission)?.title}`}</p>
-      <Button onClick={() => find(mission)}>{DO_IT[role]}</Button>
+      <FindSomeone token={token} mission={mission} cityId={cityId} />
       {saved && (
         <button type="button" className={styles.saved} onClick={() => forget(mission)}>
           Saved for your next deck. Remove

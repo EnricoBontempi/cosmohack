@@ -10,7 +10,7 @@ import { errorText } from "../../lib/errors";
 import { ensureRealToken } from "../../lib/session";
 import { cityTheme } from "../../lib/theme";
 import { uploadInBackground, type PhotoItem } from "../../lib/upload";
-import { cityError, emptyDraft, stayData, youError, type Draft } from "./draft";
+import { cityError, emptyDraft, missingText, stayData, youError, type Draft } from "./draft";
 import styles from "./Join.module.css";
 import { StepCity } from "./StepCity";
 import { StepPhotos } from "./StepPhotos";
@@ -39,12 +39,13 @@ export function Join() {
   // After a reload the photos are gone, so go back to them.
   const step = draft.step > 2 && photos.length === 0 ? 2 : draft.step;
   const set = (changes: Partial<Draft>) => setDraft((old) => ({ ...old, ...changes }));
-  const ready = [
-    cityError(draft.city) === null,
-    youError(draft.you) === null,
-    photos.length > 0,
-    validatePrompts(draft.prompts) === null && draft.topics.length > 0,
+  const missing = [
+    cityError(draft.city),
+    youError(draft.you),
+    photos.length > 0 ? null : "photos",
+    validatePrompts(draft.prompts) ?? (draft.topics.length > 0 ? null : "topics"),
   ][step];
+  const ready = missing === null;
 
   async function finish() {
     setError("");
@@ -87,6 +88,7 @@ export function Join() {
         {error && <p className="error" role="alert">{error}</p>}
       </main>
       <footer className={styles.footer}>
+        {!ready && <p className={styles.missing} role="status">{missingText(missing)}</p>}
         {step < 3 ? (
           <Button disabled={!ready} onClick={() => set({ step: step + 1 })}>
             Continue

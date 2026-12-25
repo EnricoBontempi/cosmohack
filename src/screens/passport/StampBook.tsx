@@ -1,18 +1,16 @@
 import { useState } from "react";
 import { cityById, type CityId } from "../../../shared/catalog";
 import { missionByKey, missionPhoto, missionsIn, type Mission } from "../../../shared/missions";
-import { Button } from "../../components/Button";
+import { FindSomeone } from "../../components/FindSomeone";
 import { MissionFacts } from "../../components/MissionCard";
 import { Sheet } from "../../components/Sheet";
 import { Stamp } from "../../components/Stamp";
-import { useWish } from "../../lib/useWish";
 import styles from "./StampBook.module.css";
 
 type Props = { token: string; cityId: CityId; stamps: { missionKey: string; at: number }[] };
 
 /** The stamps you have, then what is still to do: first what only exists in this city. */
 export function StampBook({ token, cityId, stamps }: Props) {
-  const { find } = useWish(token);
   const [openKey, setOpenKey] = useState("");
   const open = missionByKey(openKey);
   const city = cityById(cityId)!.name;
@@ -38,7 +36,7 @@ export function StampBook({ token, cityId, stamps }: Props) {
           <img className={styles.big} src={missionPhoto(open.key)} alt="" />
           <p>{open.how}</p>
           <MissionFacts time={open.time} cost={open.cost} />
-          <Button onClick={() => find(open.key)}>Find someone for this</Button>
+          <FindSomeone token={token} mission={open.key} cityId={cityId} label="Find someone for this" />
         </Sheet>
       )}
     </>

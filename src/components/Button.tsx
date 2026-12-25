@@ -22,6 +22,6 @@ export function Button({ variant = "primary", className = "", disabled, onClick,
   }
 
   return (
-    <button {...props} type={type} className={`${styles.button} ${styles[variant]} ${className}`} disabled={disabled || busy} onClick={handleClick} />
+    <button {...props} type={type} className={`${styles.button} ${styles[variant]} ${className}`} disabled={disabled || busy} aria-busy={busy || undefined} onClick={handleClick} />
   );
 }

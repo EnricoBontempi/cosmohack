@@ -108,7 +108,7 @@
 .promptStart {
   display: block;
   color: rgb(255 255 255 / .8);
-  font-size: 13.5px;
+  font-size: 14px;
 }
 
 .answer {
@@ -137,7 +137,7 @@
 
 .badges {
   position: absolute;
-  top: 24px;
+  top: 22px;
   right: 14px;
   left: 14px;
   display: flex;

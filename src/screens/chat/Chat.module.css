@@ -37,8 +37,18 @@
   text-align: center;
 }
 
+.air {
+  flex: 1;
+}
+
+/* Two in a row from the same person belong together. */
+.messages .same {
+  margin-top: -4px;
+}
+
 .mine,
 .theirs {
+  flex: none;
   max-width: 80%;
   padding: 9px 15px;
   border-radius: 20px;
@@ -66,15 +76,16 @@
   gap: 6px;
   padding: 2px var(--margin) 0;
   overflow-x: auto;
+  scroll-padding: var(--margin);
   scrollbar-width: none;
 }
 
 .quick button {
   flex: 1 0 auto;
   min-height: 40px;
-  padding: 0 14px;
+  padding: 0 clamp(6px, 2.6vw, 14px);
   font-family: var(--text);
-  font-size: 14.5px;
+  font-size: 14px;
   white-space: nowrap;
 }
 
@@ -112,5 +123,6 @@
 }
 
 .send:disabled {
-  opacity: .4;
+  background: var(--line);
+  color: var(--muted);
 }

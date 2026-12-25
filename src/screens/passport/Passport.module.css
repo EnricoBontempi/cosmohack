@@ -5,6 +5,12 @@
   gap: var(--s2);
 }
 
+.loading {
+  flex: none;
+  height: 190px;
+  border-radius: var(--round-l);
+}
+
 /* The cover, in the colour of the city. */
 .cover {
   position: relative;
@@ -24,7 +30,7 @@
   height: 100%;
   mask: linear-gradient(to right, transparent, #000 65%);
   object-fit: cover;
-  object-position: 50% 62%;
+  object-position: 50% 42%;
 }
 
 .text {

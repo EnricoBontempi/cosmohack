@@ -26,13 +26,22 @@ export function Chat() {
   const [text, setText] = useState("");
   const [error, setError] = useState("");
   const [menu, setMenu] = useState(false);
-  const bottom = useRef<HTMLDivElement>(null);
+  const log = useRef<HTMLDivElement>(null);
+  const open = Boolean(match);
+  // Not how many there are: the server only sends the last hundred.
+  const newest = messages?.at(-1)?.id;
   useVisibleHeight();
 
-  // Braces matter: newer browsers return a promise here, and React would take it for a cleanup.
+  // The newest message stays in sight: when it arrives, and when the keyboard or the plan above takes room.
   useEffect(() => {
-    bottom.current?.scrollIntoView({ block: "end" });
-  }, [messages?.length, match?.lastDone?.photo?.url]);
+    const box = log.current;
+    if (!box) return;
+    const toBottom = () => (box.scrollTop = box.scrollHeight);
+    toBottom();
+    const watcher = new ResizeObserver(toBottom);
+    watcher.observe(box);
+    return () => watcher.disconnect();
+  }, [open, newest, match?.lastDone?.photo?.url]);
 
   if (match === undefined) return <TopBar title="Chat" back="/matches" profile={false} />;
   if (match === null) {
@@ -80,18 +89,22 @@ export function Chat() {
       <TopBar title={name} back="/matches" profile={false} action={more} />
       <main className={styles.chat}>
         <MissionHeader token={token!} match={match} />
-        <div className={styles.messages} role="log" aria-label="Messages">
+        <div ref={log} className={styles.messages} role="log" aria-label="Messages">
           {match.chatOpen && messages?.length === 0 && <p className={styles.hint}>{`Say hi to ${name} and set a time up there.`}</p>}
-          {messages?.map((message) => (
-            <p key={message.id} className={message.mine ? styles.mine : styles.theirs}>
+          {/* Few messages sit next to the field, where the next one is written. */}
+          <span className={styles.air} />
+          {messages?.map((message, index) => (
+            <p
+              key={message.id}
+              className={`${message.mine ? styles.mine : styles.theirs} ${messages[index - 1]?.mine === message.mine ? styles.same : ""}`}
+            >
               <span className="visuallyHidden">{message.mine ? "You: " : `${name}: `}</span>
               {message.text}
             </p>
           ))}
           {memory && <MissionPhoto token={token!} missionId={memory.missionId} photo={memory.photo} />}
-          <div ref={bottom} />
         </div>
-        {match.chatOpen && mission && (
+        {match.chatOpen && mission && !mission.meeting?.accepted && (
           <div className={styles.quick}>
             {QUICK_REPLIES.map((reply) => (
               <Button key={reply.key} variant="light" onClick={() => post(reply.text)}>

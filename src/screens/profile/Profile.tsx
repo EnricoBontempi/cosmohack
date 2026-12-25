@@ -57,7 +57,6 @@ export function Profile() {
     <>
       <TopBar title="Profile" back="/discover" profile={false} />
       <main className="screen">
-        {me.suggestLocalCity && <LocalSuggestion cityId={me.suggestLocalCity} />}
         <div className={styles.card}>
           <PersonCard card={ownCard(me, passport?.role === "local" ? passport.guidedCount : null)} />
         </div>
@@ -69,6 +68,7 @@ export function Profile() {
           <Row Icon={SlidersHorizontal} label="Filters" onClick={() => setFiltering(true)} />
           {!me.demo && <Row Icon={UserPlus} label="Invite a friend" onClick={() => setInviting(true)} />}
         </ul>
+        {me.suggestLocalCity && <LocalSuggestion cityId={me.suggestLocalCity} />}
         <ul className={styles.rows}>
           <Row Icon={me.paused ? Play : Pause} label={me.paused ? "Resume" : "Pause"} onClick={togglePause} />
           <Row Icon={Ban} label="Blocked people" onClick={() => navigate("/profile/blocked")} />

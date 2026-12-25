@@ -174,6 +174,10 @@ test("without a camera the code can still be typed, and a wrong one says so", as
   await page.getByRole("button", { name: "Stamp it" }).click();
   await expect(page.getByRole("alert")).toBeVisible();
   await shoot(page, "no-camera");
+  // The complaint is about their code: it does not follow you to your own.
+  await page.getByRole("button", { name: "Show my code" }).click();
+  await expect(page.getByRole("img", { name: "QR code of your stamp" })).toBeVisible();
+  await expect(page.getByRole("alert")).toHaveCount(0);
   for (const phone of [first, page]) await phone.context().close();
 });
 

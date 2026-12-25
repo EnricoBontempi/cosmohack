@@ -1,0 +1,51 @@
+.beside {
+  position: fixed;
+  top: 50%;
+  right: calc(50% + var(--width) / 2 + 56px);
+  display: none;
+  flex-direction: column;
+  gap: 20px;
+  width: 300px;
+  transform: translateY(-50%);
+}
+
+@media (min-width: 1120px) and (min-height: 480px) {
+  .beside {
+    display: flex;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  font-family: var(--title);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.tagline {
+  font-family: var(--title);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.keys {
+  color: var(--muted);
+}
+
+.keys kbd {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 26px;
+  margin-left: 6px;
+  border-radius: 7px;
+  background: var(--sheet);
+  box-shadow: 0 0 0 1px var(--line), 0 2px 0 var(--line);
+  color: var(--ink);
+  vertical-align: middle;
+}

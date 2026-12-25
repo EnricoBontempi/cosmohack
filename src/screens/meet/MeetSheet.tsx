@@ -27,6 +27,11 @@ export function MeetSheet({ token, missionId, name, simulated, onClose }: Props)
   const [side, setSide] = useState("show");
   const [error, setError] = useState("");
 
+  function turn(next: string) {
+    setSide(next);
+    setError("");
+  }
+
   async function enter(code: string) {
     setError("");
     try {
@@ -39,7 +44,7 @@ export function MeetSheet({ token, missionId, name, simulated, onClose }: Props)
 
   return (
     <Sheet title={`You and ${name}, together`} onClose={onClose}>
-      {!simulated && <Choice label="Who scans" options={SIDES} value={side} onChange={setSide} />}
+      {!simulated && <Choice label="Who scans" options={SIDES} value={side} onChange={turn} />}
       {side === "show" ? <MyCode token={token} missionId={missionId} name={name} simulated={simulated} /> : <TheirCode missionId={missionId} name={name} onCode={enter} />}
       {error && <p className="error" role="alert">{error}</p>}
     </Sheet>

@@ -35,6 +35,27 @@ export function stayData(city: CityDraft, topics: string[]): StayData {
   return role === "new" ? { cityId, university, role, arriveMonth, leaveMonth: leaveMonth || undefined, topics } : { cityId, university, role, topics };
 }
 
-/** The topics come in the last step, so any valid one stands in for them here. */
-export const cityError = (city: CityDraft) => validateStay(stayData(city, ["food"]));
+/** The first thing missing, from top to bottom. The topics come in the last step, so any valid one stands in for them here. */
+export const cityError = (city: CityDraft) => (city.cityId && !city.university ? "university" : validateStay(stayData(city, ["food"])));
+
+const MISSING: Record<string, string> = {
+  cityId: "Pick a city to go on.",
+  university: "Pick your university to go on.",
+  role: "New here, or do you know this place?",
+  arriveMonth: "Add the month you arrive.",
+  leaveMonth: "You can't leave before you arrive.",
+  nickname: "Add a nickname to go on.",
+  adult: "Confirm that you're 18 or older.",
+  gender: "Pick a gender, or \"Prefer not to say\".",
+  homeCountry: "Pick your country from the list.",
+  homeCity: "Add the city you come from.",
+  languages: "Add at least one language.",
+  photos: "Add a photo to go on.",
+  prompts: "Finish both sentences.",
+  topics: "Pick at least one thing.",
+};
+
+/** Why the button is still grey, in words. Without a field, nothing is missing. */
+export const missingText = (field: string | null): string => (field === null ? "" : (MISSING[field] ?? "Something is still missing."));
+
 export const youError = (you: YouDraft) => validateIdentity(you);

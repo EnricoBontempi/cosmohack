@@ -33,4 +33,17 @@
   --width: 440px;
   --touch: 44px;
   --button: 52px;
+
+  /* The app fills a phone. On a computer it is a rounded frame in the middle: every panel and moment uses these. */
+  --gap: 0px;
+  --corner: 0px;
+  --frame: 100dvh;
+}
+
+@media (min-width: 600px) {
+  :root {
+    --gap: max(20px, (100dvh - 900px) / 2);
+    --corner: 34px;
+    --frame: calc(100dvh - 2 * var(--gap));
+  }
 }

@@ -102,7 +102,7 @@ function Deck({ token, me }: { token: string; me: Me }) {
         />
       );
     }
-    if (!feed) return <div className={styles.paused} aria-busy="true" />;
+    if (!feed) return <div className={`skeleton ${styles.loading}`} aria-busy="true" />;
     return (
       <NoMoreCards
         token={token}

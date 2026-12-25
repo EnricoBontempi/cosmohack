@@ -43,6 +43,13 @@
   background: var(--city);
 }
 
+.missing {
+  margin-bottom: var(--s2);
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
 .footer {
   display: flex;
   flex: none;

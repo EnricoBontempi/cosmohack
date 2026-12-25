@@ -10,7 +10,8 @@
 .pin {
   display: grid;
   place-items: center;
-  border: 3px solid var(--sheet);
+  border: 2.5px solid var(--sheet);
+  box-shadow: 0 1px 4px rgb(26 21 35 / .35);
   border-radius: 50%;
   background: var(--city);
   color: var(--sheet);
@@ -38,6 +39,7 @@
 }
 
 .selected {
+  z-index: 1000 !important;
   outline: 4px solid var(--ink);
 }
 
@@ -50,7 +52,7 @@
 .me span,
 .them span {
   position: absolute;
-  bottom: 28px;
+  bottom: 25px;
   padding: 3px 10px;
   border-radius: var(--pill);
   background: var(--ink);

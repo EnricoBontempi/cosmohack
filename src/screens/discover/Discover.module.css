@@ -40,6 +40,11 @@
   text-align: center;
 }
 
+.loading {
+  flex: 1;
+  border-radius: var(--round-l);
+}
+
 .filters {
   position: relative;
   display: grid;
@@ -118,4 +123,26 @@
 .actions .yes {
   background: var(--city);
   color: var(--sheet);
+}
+
+@media (hover: hover) {
+  .actions button:hover:not(:disabled) {
+    filter: brightness(.95);
+  }
+}
+
+/* Short phones: a little less of everything around the card, for a bigger face. */
+@media (max-height: 700px) {
+  .discover {
+    gap: var(--s2);
+    padding-bottom: var(--s2);
+  }
+
+  .option {
+    min-height: 34px;
+  }
+
+  .actions button {
+    min-height: 50px;
+  }
 }

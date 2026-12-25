@@ -22,7 +22,7 @@
   margin-bottom: var(--s1);
   border-radius: var(--round);
   object-fit: cover;
-  object-position: 50% 65%;
+  object-position: 50% 42%;
 }
 
 /* Short phones: only the buttons. */

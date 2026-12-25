@@ -3,6 +3,7 @@ import { lazy, Suspense, useEffect, useRef, type ReactNode } from "react";
 import { Navigate, Route, Routes, useSearchParams } from "react-router";
 import { api } from "../convex/_generated/api";
 import { APP_NAME } from "../shared/brand";
+import { BesideApp } from "./components/BesideApp";
 import { DemoBanner } from "./components/DemoBanner";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { MatchMoment } from "./components/MatchMoment";
@@ -60,10 +61,13 @@ export function App() {
 
   if (me === undefined) {
     return (
-      <main className="app" aria-busy="true">
+      <div className="app">
         <OfflineBanner />
-        <h1 className="visuallyHidden">{APP_NAME}</h1>
-      </main>
+        <main className="screen splash" aria-busy="true">
+          <h1 className="visuallyHidden">{APP_NAME}</h1>
+          <img src="/icon.svg" width={72} height={72} alt="" />
+        </main>
+      </div>
     );
   }
 
@@ -72,6 +76,7 @@ export function App() {
 
   return (
     <div className="app" style={cityTheme(me?.stay.cityId)}>
+      <BesideApp />
       <OfflineBanner />
       {me?.demo && <DemoBanner />}
       <ErrorBoundary>

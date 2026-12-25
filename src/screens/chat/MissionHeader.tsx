@@ -58,18 +58,20 @@ export function MissionHeader({ token, match }: { token: string; match: Match })
       {meeting ? (
         <Meeting token={token} match={match} mission={mission} meeting={meeting} onOpen={setPanel} />
       ) : (
-        <ol className={styles.steps}>
-          <li>Pick a time</li>
-          <li>Do it</li>
-          <li>Scan the code</li>
-        </ol>
+        <>
+          <ol className={styles.steps}>
+            <li>Pick a time</li>
+            <li>Do it</li>
+            <li>Scan the code</li>
+          </ol>
+          <div className={styles.actions}>
+            <Button onClick={() => setPanel("plan")}>Pick a time</Button>
+            <Button variant="light" onClick={() => setPanel("meet")}>
+              We're together
+            </Button>
+          </div>
+        </>
       )}
-      <div className={styles.actions}>
-        {!meeting && <Button onClick={() => setPanel("plan")}>Pick a time</Button>}
-        <Button variant={meeting?.accepted ? "primary" : "light"} onClick={() => setPanel("meet")}>
-          We're together
-        </Button>
-      </div>
       <p className={`small muted ${styles.foot}`}>
         {match.doneCount === 0 && <span>{SAFETY_LINE}</span>}
         <button type="button" onClick={() => setPanel("cancel")}>
@@ -120,33 +122,43 @@ function Meeting({ token, match, mission, meeting, onOpen }: MeetingProps) {
     }
   }
 
+  const toAnswer = !accepted && !mine;
+  const canSkip = accepted && !live && simulated && place.point !== null;
+
   return (
-    <div className={styles.meeting}>
-      <p className={styles.when} role="status">
-        <CalendarClock size={18} aria-hidden />
-        <span>
-          <strong>{meetingTime(at, now, city.timeZone)}</strong>
-          {!accepted && ` · ${mine ? `waiting for ${name}` : `${name} suggests`}`}
-        </span>
-      </p>
-      <a className={styles.when} href={mapsLink({ name: place.name, address: place.address ?? undefined }, city.name)} target="_blank" rel="noreferrer">
-        <MapPin size={18} aria-hidden />
-        <span>{place.name}</span>
-      </a>
-      <div className={styles.choices}>
-        {!accepted && !mine && <Button onClick={() => attempt(() => accept({ token, missionId, version }))}>Works for me</Button>}
+    <>
+      <div className={styles.meeting}>
+        <div className={styles.what}>
+          <p className={styles.when} role="status">
+            <CalendarClock size={18} aria-hidden />
+            <span>
+              <strong>{meetingTime(at, now, city.timeZone)}</strong>
+              {!accepted && ` · ${mine ? `waiting for ${name}` : `${name} suggests`}`}
+            </span>
+          </p>
+          <a className={styles.when} href={mapsLink({ name: place.name, address: place.address ?? undefined }, city.name)} target="_blank" rel="noreferrer">
+            <MapPin size={18} aria-hidden />
+            <span>{place.name}</span>
+          </a>
+        </div>
+        <Button variant="light" className={styles.change} onClick={() => onOpen("plan")}>
+          Change
+        </Button>
+      </div>
+      <div className={styles.actions}>
+        {toAnswer && <Button onClick={() => attempt(() => accept({ token, missionId, version }))}>Works for me</Button>}
         {live && <Button onClick={() => onOpen("live")}>{`See ${name} arrive`}</Button>}
-        {accepted && !live && simulated && place.point && (
+        {canSkip && (
           <Button variant="light" onClick={() => attempt(() => jump({ token, missionId }))}>
             Demo: skip to 10 min before
           </Button>
         )}
-        <Button variant="light" onClick={() => onOpen("plan")}>
-          Change
+        <Button variant={toAnswer || live ? "light" : "primary"} onClick={() => onOpen("meet")}>
+          We're together
         </Button>
       </div>
       {accepted && !live && at > now && !simulated && <p className="small muted">{`15 minutes before, you can see each other on the map.`}</p>}
       {error && <p className="error" role="alert">{error}</p>}
-    </div>
+    </>
   );
 }

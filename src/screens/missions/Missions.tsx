@@ -69,7 +69,7 @@ export function Missions() {
   const faces = <Faces mine={me?.photos[0]?.url} theirs={match?.other.photoUrl ?? undefined} />;
 
   function content() {
-    if (match === undefined) return null;
+    if (match === undefined) return <div className={`skeleton ${styles.still}`} aria-busy="true" />;
     if (match === null) {
       return (
         <Note title="This isn't here anymore.">

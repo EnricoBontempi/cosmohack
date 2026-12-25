@@ -8,7 +8,7 @@ import { TopBar } from "../../components/TopBar";
 import { errorText } from "../../lib/errors";
 import { useSession, type Me } from "../../lib/session";
 import { savePhotos, type PhotoItem } from "../../lib/upload";
-import { youError, type YouDraft } from "../join/draft";
+import { missingText, youError, type YouDraft } from "../join/draft";
 import { StepPhotos } from "../join/StepPhotos";
 import { StepPrompts, TopicPicker } from "../join/StepPrompts";
 import { StepYou } from "../join/StepYou";
@@ -44,7 +44,8 @@ function Editor({ token, me }: { token: string; me: Me }) {
   const [error, setError] = useState("");
 
   const photosChanged = photos.map((p) => p.url).join() !== me.photos.map((p) => p.url).join();
-  const ready = youError(you) === null && validatePrompts(prompts) === null && topics.length > 0 && !(photosChanged && photos.length === 0);
+  const missing =
+    youError(you) ?? (photosChanged && photos.length === 0 ? "photos" : null) ?? validatePrompts(prompts) ?? (topics.length > 0 ? null : "topics");
 
   async function save() {
     setError("");
@@ -64,14 +65,15 @@ function Editor({ token, me }: { token: string; me: Me }) {
     <>
       <TopBar title="Edit profile" back="/profile" profile={false} />
       <main className="screen">
-        <StepYou value={you} onChange={setYou} />
+        <StepYou value={you} onChange={setYou} askAge={false} />
         <StepPhotos value={photos} onChange={setPhotos} />
         <StepPrompts value={prompts} onChange={setPrompts} />
         <TopicPicker role={me.stay.role} value={topics} onChange={setTopics} />
         {error && <p className="error" role="alert">{error}</p>}
       </main>
       <footer className={styles.footer}>
-        <Button disabled={!ready} onClick={save}>
+        {missing && <p className={styles.missing} role="status">{missingText(missing)}</p>}
+        <Button disabled={missing !== null} onClick={save}>
           Save
         </Button>
       </footer>

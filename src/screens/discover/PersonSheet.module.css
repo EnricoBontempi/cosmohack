@@ -1,10 +1,15 @@
 .photo {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1;
   border-radius: var(--round);
   background: var(--ground);
   object-fit: cover;
   object-position: 50% 15%;
+}
+
+.from {
+  margin-top: calc(-1 * var(--s3));
+  color: var(--muted);
 }
 
 .level {

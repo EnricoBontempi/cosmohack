@@ -12,12 +12,11 @@ export function StepPhotos({ value, onChange }: { value: PhotoItem[]; onChange: 
     const files = [...(event.target.files ?? [])].slice(0, PHOTOS_MAX - value.length);
     event.target.value = "";
     setError("");
-    try {
-      const added = await Promise.all(files.map(async (file) => newPhoto(await prepareImage(file))));
-      onChange([...value, ...added]);
-    } catch {
-      setError(UNREADABLE);
-    }
+    // One picture we can't read does not take the good ones away.
+    const results = await Promise.allSettled(files.map(async (file) => newPhoto(await prepareImage(file))));
+    const added = results.flatMap((result) => (result.status === "fulfilled" ? [result.value] : []));
+    if (added.length > 0) onChange([...value, ...added]);
+    if (added.length < files.length) setError(UNREADABLE);
   }
 
   return (

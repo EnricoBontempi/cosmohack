@@ -1,13 +1,14 @@
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(12, 1fr);
   gap: var(--s2);
 }
 
 .city {
   position: relative;
+  grid-column: span 4;
   min-width: 0;
-  height: 60px;
+  height: 68px;
   padding: 0;
   overflow: hidden;
   border: 0;
@@ -15,16 +16,16 @@
   background: var(--city);
 }
 
-/* Never one poster alone on half a row. */
-.city:last-child:nth-child(3n + 1) {
-  grid-column: 1 / -1;
+/* Ten cities: two rows of three, then the four short names together. */
+.city:nth-child(n + 7) {
+  grid-column: span 3;
 }
 
 .city img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 68%;
+  object-position: 50% 42%;
 }
 
 .name {
@@ -32,8 +33,8 @@
   right: 0;
   bottom: 0;
   left: 0;
-  padding: 16px 4px 4px;
-  background: linear-gradient(to top, rgb(26 21 35 / .85), rgb(26 21 35 / 0));
+  padding: 20px 4px 5px;
+  background: linear-gradient(to top, rgb(26 21 35 / .9), rgb(26 21 35 / .55) 45%, rgb(26 21 35 / 0));
   color: var(--sheet);
   font-family: var(--title);
   font-size: 15px;
@@ -47,5 +48,5 @@
 
 .city[aria-pressed="true"] .name {
   background: var(--city);
-  padding-top: 4px;
+  padding-top: 5px;
 }

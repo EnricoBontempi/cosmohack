@@ -23,7 +23,7 @@
 }
 
 .button:disabled {
-  opacity: .45;
+  opacity: .5;
 }
 
 .primary {
@@ -40,6 +40,20 @@
 .danger {
   background: var(--red);
   color: var(--sheet);
+}
+
+/* Not ready yet: grey, not a faded version of "go". A button that is working keeps its colour. */
+.primary:disabled:not([aria-busy]),
+.danger:disabled:not([aria-busy]) {
+  opacity: 1;
+  background: var(--line);
+  color: var(--muted);
+}
+
+@media (hover: hover) {
+  .button:hover:not(:disabled) {
+    filter: brightness(.95);
+  }
 }
 
 .link {

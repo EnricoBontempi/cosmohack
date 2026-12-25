@@ -5,6 +5,7 @@
 }
 
 .role {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -16,9 +17,31 @@
   text-align: left;
 }
 
-.role:first-child {
+.icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--s1);
+  border-radius: 50%;
   background: var(--city);
   color: var(--sheet);
+}
+
+/* Both are buttons that start right away, not a choice to confirm. */
+.go {
+  position: absolute;
+  top: 26px;
+  right: 14px;
+  color: var(--city);
+}
+
+.role:active:not(:disabled) {
+  transform: scale(.97);
+}
+
+.role {
+  transition: transform 120ms;
 }
 
 .role:disabled {

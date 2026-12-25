@@ -8,12 +8,15 @@ export function FullScreen({ label, onClose, children }: { label: string; onClos
   useEffect(() => {
     const dialog = ref.current!;
     if (!dialog.open) dialog.showModal();
+    // Otherwise the browser puts a ring around the first thing inside, as if it were already chosen.
+    dialog.focus();
     return () => dialog.close();
   }, []);
 
   return (
     <dialog
       ref={ref}
+      tabIndex={-1}
       className={styles.screen}
       aria-label={label}
       onCancel={(event) => {

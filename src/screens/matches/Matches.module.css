@@ -12,7 +12,11 @@
   height: min(240px, 32dvh);
   border-radius: var(--round-l);
   object-fit: cover;
-  object-position: 50% 65%;
+  object-position: 50% 42%;
+}
+
+.loading {
+  height: 100px;
 }
 
 .list {

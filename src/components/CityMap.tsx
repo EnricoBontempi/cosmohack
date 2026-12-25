@@ -17,7 +17,7 @@ function icon({ kind, label }: Pin, selected: boolean): L.DivIcon {
   // As text, never as HTML: a label can be somebody's name.
   inside.textContent = label;
   const named = kind === "me" || kind === "them";
-  return L.divIcon({ className: `${styles.pin} ${styles[kind]} ${selected ? styles.selected : ""}`, html: named ? inside : false, iconSize: [30, 30] });
+  return L.divIcon({ className: `${styles.pin} ${styles[kind]} ${selected ? styles.selected : ""}`, html: named ? inside : false, iconSize: [26, 26] });
 }
 
 /** People glide only when they walk, not when the map itself moves under them. */
@@ -28,7 +28,7 @@ function frame(map: L.Map, pins: Pin[], selected?: string) {
   still(map);
   const chosen = pins.find((pin) => pin.key === selected);
   if (chosen) map.setView(chosen.point, Math.max(map.getZoom(), 15), { animate: false });
-  else if (pins.length > 0) map.fitBounds(L.latLngBounds(pins.map((pin) => pin.point)), { paddingTopLeft: [44, 64], paddingBottomRight: [44, 48], maxZoom: 16, animate: false });
+  else if (pins.length > 0) map.fitBounds(L.latLngBounds(pins.map((pin) => pin.point)), { paddingTopLeft: [44, 64], paddingBottomRight: [44, 60], maxZoom: 16, animate: false });
 }
 
 /** OpenStreetMap, no key and no account. */

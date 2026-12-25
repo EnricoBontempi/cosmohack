@@ -4,6 +4,9 @@ import styles from "./Sheet.module.css";
 
 type Props = { title: string; onClose: () => void; children: ReactNode };
 
+/** Holds the main button of a panel that scrolls. */
+export const SheetEnd = ({ children }: { children: ReactNode }) => <div className={styles.end}>{children}</div>;
+
 /** A panel that rises from the bottom. The native dialog traps focus and handles Esc. */
 export function Sheet({ title, onClose, children }: Props) {
   const ref = useRef<HTMLDialogElement>(null);

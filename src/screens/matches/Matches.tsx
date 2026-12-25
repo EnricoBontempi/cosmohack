@@ -21,6 +21,7 @@ export function Matches() {
     <>
       <TopBar title="Matches" />
       <main className="screen">
+        {matches === undefined && <div className={`skeleton ${styles.loading}`} aria-busy="true" />}
         {matches?.length === 0 && (
           <div className={styles.empty}>
             <img src={`/cities/${me?.stay.cityId}.webp`} alt="" />
