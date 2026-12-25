@@ -31,7 +31,8 @@ Il match **non è esclusivo**: nessuno conosce tutto di una città, quindi si es
 **Per essere Local non serve aver fatto l'Erasmus**, né essere iscritti a un programma di mentoring. Basta conoscere la città e avere voglia di farla vedere. È il gruppo più grande e quello che fa funzionare l'app: l'ingresso deve essere facile e non deve mai chiedere esperienze all'estero. Non serve neanche essere nati lì: chi ci vive da un anno va benissimo.
 
 **Il ruolo vale per una città, non per la persona.** Chi è di Milano ed è in Erasmus a Madrid è *New here* a Madrid. Quando torna, l'app gli propone di essere *Local* a Milano con lo stesso profilo: *"You know Milan. Want to show someone around?"* È un ingresso in più, non un requisito. È attiva una sola città alla volta.
- L'app è per maggiorenni (18+).
+
+L'app è per maggiorenni (18+).
 
 ## 3. Il giro completo
 
@@ -55,12 +56,12 @@ L'interfaccia è in inglese, pensata per il telefono. In basso ci sono tre voci:
 
 ### 4.2 Profilo, 4 passi con una barra in alto
 1. **Dove sei adesso:** *"Which city are you in?"*, scelta da un elenco, con l'università che frequenti lì. Subito sotto: **I just got here** oppure **I know this place**. Chi è appena arrivato indica anche mese di arrivo e di partenza. Si può scegliere la città prima di partire.
-2. **Chi sei e da dove vieni:** nickname, conferma 18+, genere (Woman, Man, Non-binary, Prefer not to say). Poi *"Where are you from?"*: Paese, città e, se diversa, università di casa.
+2. **Chi sei e da dove vieni:** nickname, conferma 18+, genere (Woman, Man, Non-binary, Prefer not to say). Poi *"Where are you from?"*: Paese, città e, se diversa, università di casa. Infine le lingue che parla, almeno una.
 3. **Foto:** da 1 a 4. La prima è la carta.
 4. **Due frasi da completare**, scelte fra sei, massimo 80 caratteri:
    - *You can spot a tourist here because…*
    - *I'll take you to the place where…*
-   - *The only thing I learned on exchange is…*
+   - *My most controversial food opinion is…*
    - *My most useless talent is…*
    - *We'll get along if…*
    - *Don't ask me about…*
@@ -178,7 +179,7 @@ Regole scritte e spiegabili, **senza AI e senza punteggi di bellezza**.
 
 Un giudice apre l'app da solo, quindi deve vedere tutto senza aspettare nessuno.
 
-- **Try the demo** crea un profilo pronto a Milano e circa 30 profili inventati, con scritta fissa **"Demo: simulated people"**.
+- **Try the demo** chiede solo **New here** o **Local**, poi crea un profilo pronto a Milano e circa 30 profili inventati, con scritta fissa **"Demo: simulated people"**.
 - Alcuni profili ricambiano sempre: il primo match arriva entro 5 swipe.
 - I profili simulati scelgono missioni, rispondono con frasi preparate e confermano la missione.
 - Altre due città mostrano che funziona ovunque.
