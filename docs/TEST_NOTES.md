@@ -6,10 +6,10 @@ Misurato con `npm run build` il 25 dicembre 2026.
 
 | File | Compresso |
 |---|---|
-| JavaScript iniziale | 181,8 KB (limite: 200 KB) |
-| CSS | 4,9 KB |
+| JavaScript iniziale | 195,5 KB (limite: 200 KB; prima della terza estensione 181,8) |
+| CSS iniziale | 8,0 KB |
 
-Non è stato necessario caricare le schermate a pezzi.
+Si caricano solo quando servono: feed e posti (19 KB), mappa (44 KB), lettore del QR (50 KB).
 
 ## Consumo di Convex
 
@@ -19,7 +19,21 @@ Da misurare (compito 3.11): 5 demo complete, leggendo *Usage* nella dashboard pr
 
 Da fare (compiti 1.17 e 2.8).
 
-## Controllo finale (parte automatica, 25 dicembre 2026)
+In più, con la terza estensione, servono telefoni veri e HTTPS per: fotocamera che legge il QR, permesso e precisione della posizione, mappa con rete lenta.
+
+## Terza estensione (25 dicembre 2026)
+
+`npm run check`: 327 test passati. `npm run e2e`: 48 passati. Screenshot guardati a 390×844 e 360×640.
+
+| Novità | Prova automatica |
+|---|---|
+| QR: letto da una fotocamera finta, digitato, aperto dal link, usato due volte, scaduto | `tests/e2e/meeting.spec.ts`, `convex/meeting.test.ts` |
+| Appuntamento: proposta, cambio, accettazione, versione vecchia | gli stessi |
+| Posizione: finestra, consenso, cancellazione, estranei | `convex/meeting.test.ts`, `convex/deletion.test.ts` |
+| Bollino: nessuna richiesta parte quando si sceglie l'immagine | `tests/e2e/meeting.spec.ts` |
+| Feed e mappa in dieci città; ogni posto ha fonte https e missione vera | `tests/e2e/meeting.spec.ts`, `shared/feed.test.ts` |
+
+## Seconda notte: controllo finale (parte automatica, 25 dicembre 2026)
 
 `npm run check`: 158 test passati. `npm run e2e`: 34 passati.
 

@@ -48,15 +48,32 @@ Esempio: un New here che cerca *food* e *bureaucracy* guarda un Local che offre 
 
 ## 6. Demo e app vera
 
-È la stessa app. Ogni riga ha un campo `world`: `"real"` oppure l'id di una demo. `demo.start` (`convex/demo.ts`) crea un mondo con 132 personaggi (`shared/people/`), 22 per città. I personaggi agiscono con le stesse funzioni delle persone (`convex/bots.ts`); l'unico punto che controlla se qualcuno è un bot è `nudgeBot` in `convex/model/matching.ts`. I mondi vecchi di 24 ore vengono cancellati (`oldWorlds` in `convex/cleanup.ts`).
+È la stessa app. Ogni riga ha un campo `world`: `"real"` oppure l'id di una demo. `demo.start` (`convex/demo.ts`) crea un mondo con 220 personaggi (`shared/people/`), 22 per città. I personaggi agiscono con le stesse funzioni delle persone (`convex/bots.ts`); l'unico punto che controlla se qualcuno è un bot è `nudgeBot` in `convex/model/matching.ts`. I mondi vecchi di 24 ore vengono cancellati (`oldWorlds` in `convex/cleanup.ts`).
 
 ## 7. `args` e `returns`
 
 Ogni funzione pubblica dichiara cosa accetta (`args`) e cosa restituisce (`returns`). Convex rifiuta una chiamata con campi in più o di tipo sbagliato, e rifiuta anche una **risposta** con un campo non dichiarato: un dato privato non può uscire per distrazione. Prove: `convex/hostile.test.ts` chiama ogni funzione con chiavi e id altrui.
 
-## 10 domande probabili
+## 8. Dal match all'incontro
 
-1. **Come sapete che sono uno studente?** Non lo sappiamo. È un limite dichiarato.
+**Appuntamento** (`convex/model/plans.ts`). Uno per missione, scritto nella riga della missione. `proposeMeeting` lo mette o lo cambia, e chi propone è già d'accordo; `acceptMeeting` vale solo per l'ultima versione (`version`): non si può accettare un orario cambiato un attimo prima. Gli orari sono nel fuso della città (`shared/meeting.ts`).
+
+**Timbro** (`convex/model/codes.ts`).
+1. `showCode` crea 6 caratteri casuali per quella missione e quella persona. Il QR contiene un link con il codice dopo `#`, che il browser non manda al server della pagina.
+2. L'altro telefono legge il QR (`src/screens/meet/Scanner.tsx`), oppure si digitano i caratteri, e chiama `redeemCode`.
+3. Il server controlla: è dell'altra persona, ha meno di 60 secondi, non è stato usato, non ci sono stati 5 errori. Poi chiama `completeMission`, l'unico punto che dà i timbri.
+
+**Posizione** (`convex/model/live.ts`). Una riga per persona in `positions`, sovrascritta a ogni passo. `live.share` la accetta solo a missione aperta, appuntamento accettato e tra 15 minuti prima e 15 dopo. Si cancella quando si smette, si chiude la mappa, finisce la missione o la finestra, e con `Delete everything`. Se il telefono si spegne, la toglie la pulizia programmata, e intanto non la vede più nessuno fuori dalla finestra.
+
+**Feed** (`shared/feed/`). È un elenco nel codice, non nel database. *Do this with a Local* chiama `wishes.add`; `buildDeck` mette fino a 2 missioni salvate per persona in cima al mazzo. L'altra persona vede la missione, non chi l'ha salvata.
+
+**Studente** (`src/screens/profile/StudentSheet.tsx`). Simulato: l'immagine resta nel telefono, il server riceve solo `setStudentBadge(true)`. La prova in `tests/e2e/meeting.spec.ts` controlla che non parta nessuna richiesta.
+
+**Simulato nella demo** (`convex/bots.ts`): il personaggio accetta l'orario, cammina (`walk`) e legge il codice (`scan`) chiamando le stesse funzioni delle persone.
+
+## 13 domande probabili
+
+1. **Come sapete che sono uno studente?** Non lo sappiamo. Il bollino è simulato e lo dice: nessuno guarda l'immagine.
 2. **Non c'è il login: chi sono?** Il telefono crea una chiave casuale di 32 byte; il server ne conserva solo l'impronta SHA-256. Se cancelli i dati del browser perdi il profilo.
 3. **Posso imbrogliare chiamando il server?** Le regole sono sul server; `hostile.test.ts` prova a farlo.
 4. **Cosa succede se blocco qualcuno?** Sparite l'uno per l'altro e la chat si chiude. L'altra persona non viene avvisata.
@@ -65,4 +82,7 @@ Ogni funzione pubblica dichiara cosa accetta (`args`) e cosa restituisce (`retur
 7. **La demo è finta?** Le persone sì, e c'è scritto. Il codice è quello vero.
 8. **Regge tanti utenti?** Ci sono limiti: 200 candidati per città, e molti caricamenti di foto nello stesso secondo possono dover essere ripetuti.
 9. **Che dati conservate?** Quelli del profilo. `Delete everything` cancella tutto; resta solo, per chi ti ha fatto da guida, il conteggio.
-10. **I livelli garantiscono sicurezza?** No. Contano le missioni confermate da due persone, e l'app dice: incontratevi in un luogo pubblico e avvisate un amico.
+10. **I livelli garantiscono sicurezza?** No. Contano gli incontri con timbro, e l'app dice: incontratevi in un luogo pubblico e avvisate un amico.
+11. **Si può barare col QR?** Sì, mandando in fretta uno screenshot all'altra persona: dura un minuto. Serve comunque che collaborino in due, e un timbro falso non dà niente a nessuno. Non lo presentiamo come prova certa.
+12. **Seguite le persone?** No. Si vede una posizione sola, l'ultima, solo se la condividi, solo con quella persona, al massimo per mezz'ora.
+13. **Come guadagnerebbe?** Con post *Sponsored* di locali, sempre etichettati e mai tra le persone. L'esempio nell'app è inventato.

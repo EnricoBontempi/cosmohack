@@ -2,16 +2,26 @@
 
 ## Pictures
 
-**The people in the demo are invented and their photos are generated with AI.** They do not show real people, and any resemblance is accidental. Photos of missions and cities are generated with AI too. Until a photo is generated, the app shows a drawing made by our own script under the same file name.
+**The people in the demo are invented and their photos are generated with AI.** They do not show real people, and any resemblance is accidental. Photos of missions, cities and feed themes are generated with AI too. **A feed picture illustrates a theme, never the place in the post.** Until a photo is generated, the app shows a drawing made by our own script under the same file name.
 
 | Files | What they are | Made by |
 |---|---|---|
-| `public/demo/people/*.webp` | 134 portraits of invented people | Drawings by `scripts/make-placeholders.mjs`, replaced by AI photos from the prompts in `docs/IMAGES.json` |
+| `public/demo/people/*.webp` | 222 portraits of invented people | Drawings by `scripts/make-placeholders.mjs`, replaced by AI photos from the prompts in `docs/IMAGES.json` |
 | `public/missions/*.webp` | One picture per mission | Same |
 | `public/cities/*.webp` | One poster per city | Same |
+| `public/feed/*.webp` | 16 themes for the feed | Same |
+| `public/sample-portal.svg` | The sample "university portal" of the simulated student check: an invented university | Our own |
 | `public/icon.svg` | The app icon | Our own |
 
 The prompts are written by `scripts/images.mjs` and ask for fictional people who do not resemble anyone real or famous. Drawings of missions use [Lucide](https://lucide.dev) icons (ISC).
+
+## Maps
+
+Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL 1.0. Tiles from `tile.openstreetmap.org`, under its [usage policy](https://operations.osmfoundation.org/policies/tiles/). The credit is on every map. *Open in Google Maps* is a plain link: no Google code or key is in the app.
+
+## Places
+
+The feed names real places and businesses, with no affiliation and no endorsement. Each entry in `shared/feed/` links the page it was checked on. The café in the *Sponsored* post is invented.
 
 ## Libraries in the app
 
@@ -22,6 +32,8 @@ Licences as declared in each package's `package.json`.
 | @fontsource-variable/figtree | 5.3.1 | OFL-1.1 |
 | @fontsource-variable/gabarito | 5.3.1 | OFL-1.1 |
 | convex | 1.52.0 | Apache-2.0 |
+| jsqr | 1.4.0 | Apache-2.0 |
+| leaflet | 1.9.4 | BSD-2-Clause |
 | lucide-react | 1.96.0 | ISC |
 | motion | 15.0.3 | MIT |
 | qrcode | 1.5.4 | MIT |
@@ -35,6 +47,7 @@ Licences as declared in each package's `package.json`.
 |---|---|---|
 | @edge-runtime/vm | 5.0.0 | MIT |
 | @playwright/test | 1.66.1 | Apache-2.0 |
+| @types/leaflet | 1.9.23 | MIT |
 | @types/node | 22.20.8 | MIT |
 | @types/qrcode | 1.5.6 | MIT |
 | @types/react | 19.3.4 | MIT |

@@ -1,5 +1,7 @@
 # Meet Your Local: definizione del prodotto
 
+> Aggiornato con la terza estensione ([NIGHT_3.md](NIGHT_3.md)): feed della città, appuntamento, mappa dal vivo, timbro col QR, bollino studente simulato, dieci città.
+
 *Nome provvisorio. Versione 3, 25 dicembre 2026. Cosmo Hacks 2026, divisione College+.*
 
 > **Universities assign you a buddy. We let you choose each other.**
@@ -24,13 +26,13 @@ Il match **non è esclusivo**: nessuno conosce tutto di una città, quindi si es
 
 | | **New here** | **Local** |
 |---|---|---|
-| Chi è | Studente in arrivo o arrivato da poco | Qualsiasi studente che conosce la città |
+| Chi è | Chiunque si trasferisca in una città per studiare, per un semestre o per sempre | Qualsiasi studente che conosce la città |
 | Cosa cerca | Qualcuno che gliela faccia vivere | Gente nuova, scelta da sé |
 | Chi vede | I Local della sua città | I New here della sua città |
 
-**Per essere Local non serve aver fatto l'Erasmus**, né essere iscritti a un programma di mentoring. Basta conoscere la città e avere voglia di farla vedere. È il gruppo più grande e quello che fa funzionare l'app: l'ingresso deve essere facile e non deve mai chiedere esperienze all'estero. Non serve neanche essere nati lì: chi ci vive da un anno va benissimo.
+**Per essere Local non serve aver studiato all'estero**, né essere iscritti a un programma di mentoring. Basta conoscere la città e avere voglia di farla vedere. È il gruppo più grande e quello che fa funzionare l'app: l'ingresso deve essere facile e non deve mai chiedere esperienze all'estero. Non serve neanche essere nati lì: chi ci vive da un anno va benissimo.
 
-**Il ruolo vale per una città, non per la persona.** Chi è di Milano ed è in Erasmus a Madrid è *New here* a Madrid. Quando torna, l'app gli propone di essere *Local* a Milano con lo stesso profilo: *"You know Milan. Want to show someone around?"* È un ingresso in più, non un requisito. È attiva una sola città alla volta.
+**Il ruolo vale per una città, non per la persona.** Chi è di Milano e studia a Madrid è *New here* a Madrid. Se torna, l'app gli propone di essere *Local* a Milano con lo stesso profilo: *"You know Milan. Want to show someone around?"* È un ingresso in più, non un requisito. È attiva una sola città alla volta.
 
 L'app è per maggiorenni (18+).
 
@@ -39,23 +41,23 @@ L'app è per maggiorenni (18+).
 ```
 Apri → città → New here / Local → profilo (4 passi) → SWIPE PERSONE
      → match → SWIPE MISSIONI in due → missione scelta → chat
-     → "Fatta!" → foto e timbro → passaporto → si ricomincia
+     → giorno, ora, posto → vi vedete arrivare → QR → foto e timbro → passaporto → si ricomincia
 ```
 
 **L'idea chiave: si swipa due volte.** Prima le persone, poi, con chi hai fatto match, le missioni. Quella che piace a entrambi diventa il piano. Così nessuno deve inventarsi il primo messaggio.
 
 ## 4. Schermate
 
-L'interfaccia è in inglese, pensata per il telefono. In basso ci sono tre voci: **Discover**, **Matches**, **Passport**. Il profilo si apre dall'icona in alto.
+L'interfaccia è in inglese, pensata per il telefono. In basso ci sono quattro voci: **Discover**, **City**, **Matches**, **Passport**. Il profilo si apre dall'icona in alto.
 
 ### 4.1 Apertura
 - **Vedi:** foto di città a tutto schermo e la frase *"New city. Pick your people."*
-- **Vedi anche:** le sei città che si alternano e i tre passi: *Swipe locals*, *Pick a mission together*, *Do it, get the stamp*.
+- **Vedi anche:** le dieci città che si alternano e i tre passi: *Swipe locals*, *Pick a mission together*, *Do it, get the stamp*.
 - **Schiacci:** **Try the demo** (principale), che salta la registrazione (sezione 7), oppure **Create my profile**.
 - Nessuna email e nessuna password: il profilo resta legato al dispositivo.
 
 ### 4.2 Profilo, 4 passi con una barra in alto
-1. **Dove sei adesso:** *"Which city are you in?"*, scelta da un elenco, con l'università che frequenti lì. Subito sotto: **I just got here** oppure **I know this place**. Chi è appena arrivato indica anche mese di arrivo e di partenza. Si può scegliere la città prima di partire.
+1. **Dove sei adesso:** *"Which city are you in?"*, scelta da un elenco, con l'università che frequenti lì. Subito sotto: **I just got here** oppure **I know this place**. Chi è appena arrivato indica il mese di arrivo e, se vuole, quello di partenza. Si può scegliere la città prima di partire.
 2. **Chi sei e da dove vieni:** nickname, conferma 18+, genere (Woman, Man, Non-binary, Prefer not to say). Poi *"Where are you from?"*: Paese, città e, se diversa, università di casa. Infine le lingue che parla, almeno una.
 3. **Foto:** da 1 a 4. La prima è la carta.
 4. **Due frasi da completare**, scelte fra sei, massimo 80 caratteri:
@@ -101,7 +103,7 @@ Una carta appare solo se vanno bene i filtri di **entrambi**. Se i risultati son
 - La prima missione è sempre in **luogo pubblico**.
 - Finita una missione, la stessa coppia può sceglierne un'altra.
 - **Massimo 3 missioni aperte insieme**, per ciascuno. Chi è al limite può ancora swipare e fare match, ma per fissarne una nuova deve finirne o annullarne una. Intanto la scadenza dei suoi match senza missione è in pausa.
-- Una missione si può annullare in ogni momento. Dopo **14 giorni** senza doppia conferma si chiude da sola, senza timbro.
+- Una missione si può annullare in ogni momento. Dopo **14 giorni** senza incontro si chiude da sola, senza timbro.
 
 **Catalogo:** `shared/missions.ts`. 25 missioni valgono ovunque, 7 esistono solo in ciascuna città: 32 per città. Ognuna dice cosa fare, quanto dura, quanto costa, e ha la sua foto e il suo timbro. Ogni coppia riceve un misto delle une e delle altre.
 
@@ -114,9 +116,16 @@ Una carta appare solo se vanno bene i filtri di **entrambi**. Se i risultati son
 - In alto, sempre visibili: **Unmatch**, **Block**, **Report**.
 
 ### 4.7 Missione fatta
-- Entrambi schiacciano **Done!**. Conta solo con due conferme.
+- Quando sono insieme, uno mostra un **QR** (60 secondi, un solo uso) e l'altro lo inquadra: il timbro arriva a entrambi. Senza fotocamera si dettano i 6 caratteri.
 - Foto facoltativa, privata tra i due, salvo che **entrambi** accettino di condividerla.
 - Appare il timbro, poi **Another one?** e si torna alle missioni.
+
+### 4.7 bis Appuntamento, mappa e feed
+- **Appuntamento**, sotto la missione: giorno, ora e posto. Uno propone, l'altro accetta o cambia. Gli orari sono quelli della città.
+- **Mappa dal vivo:** da 15 minuti prima a 15 dopo. Ognuno decide se farsi vedere.
+- **City:** i posti veri della città, uno per schermata, con la fonte. *Do this with a Local* salva la missione e porta alle persone. Un post *Sponsored* inventato mostra come l'app potrebbe guadagnare.
+- **Mappa della città:** i posti delle missioni, i timbri presi, *Open in Google Maps*.
+- **Bollino studente:** simulato, e c'è scritto. L'immagine non lascia il telefono.
 
 ### 4.8 Passport
 **Per chi è New here**
@@ -128,7 +137,7 @@ Una carta appare solo se vanno bene i filtri di **entrambi**. Se i risultati son
 **Per chi è Local**
 - **Vedi:** *"You showed 10 people around"* e i Paesi da cui venivano.
 - Livelli per **persone diverse** accompagnate: **First-timer** (0), **Guide** (1), **Go-to guide** (5), **Local legend** (10).
-- Una persona conta quando entrambi confermano almeno una missione. Dieci missioni con la stessa persona valgono uno.
+- Una persona conta quando i due hanno almeno un timbro insieme. Dieci missioni con la stessa persona valgono uno.
 - Numero e livello appaiono sulla carta. Con zero si legge *"Be the first"*, mai uno zero.
 - Dopo la missione, chi è New here può lasciare **un** complimento già pronto: *Great food taste*, *Knows every shortcut*, *Made me laugh*, *Saved me from paperwork*. Sul profilo appaiono i due più ricevuti, da almeno 3 persone.
 
@@ -153,25 +162,25 @@ Regole scritte e spiegabili, **senza AI e senza punteggi di bellezza**.
 - Niente messaggi senza match reciproco.
 - Block è immediato e vale per entrambi, senza avvisare l'altro.
 - Report ha quattro motivi. Un profilo segnalato da 3 persone diverse esce dal feed in attesa di controllo.
-- Mai mostrata la posizione precisa: solo città e università.
+- Sul profilo mai la posizione precisa: solo città e università. Sulla mappa dal vivo solo se la si condivide, solo con quella persona, da 15 minuti prima a 15 dopo l'appuntamento, e poi si cancella.
 - Prima della prima missione: *"Meet in public. Tell a friend."*
-- **Limite dichiarato:** l'hackathon non include la verifica dello stato di studente, dell'età o dell'identità. Prima di un lancio vero servono una verifica (email **o** documento di iscrizione) e una moderazione umana.
+- **Limite dichiarato:** la verifica studente è **simulata**; età e identità non sono verificate. Prima di un lancio vero servono una verifica (email **o** documento di iscrizione) e una moderazione umana.
 
 ## 7. Modalità demo
 
 Un giudice apre l'app da solo, quindi deve vedere tutto senza aspettare nessuno.
 
-- **Try the demo** chiede solo la **città** (Milano già scelta) e **New here** o **Local**, poi crea un profilo pronto e 132 profili inventati, 22 per città, con scritta fissa **"Demo: simulated people"**.
+- **Try the demo** chiede solo la **città** (Milano già scelta) e **New here** o **Local**, poi crea un profilo pronto e 220 profili inventati, 22 per città, con scritta fissa **"Demo: simulated people"**.
 - Alcuni profili ricambiano sempre: il primo match arriva entro 5 swipe.
-- I profili simulati scelgono missioni, rispondono con frasi preparate e confermano la missione.
-- Sei città, ognuna con le sue persone e le sue missioni. Si cambia dalla fascia in alto.
+- I profili simulati scelgono missioni, accettano l'appuntamento, camminano sulla mappa e leggono il QR.
+- Dieci città, ognuna con le sue persone e le sue missioni. Si cambia dalla fascia in alto.
 - **Reset demo** riparte da zero.
 - Le persone sono inventate e le loro foto sono generate con l'AI (`docs/IMAGES.json`): mai volti di persone reali.
 - Funziona anche con **due telefoni veri**: è la scena principale del video.
 
 ## 8. Cosa resta fuori
 
-Audio, videochiamate, pagamenti, app negli store, login universitario, gruppi, notifiche push, traduzione automatica, mappe, AI dentro il prodotto.
+Audio, videochiamate, pagamenti, app negli store, login universitario, gruppi, notifiche push, traduzione automatica, AI dentro il prodotto.
 
 ## 9. Quando è finita
 
@@ -179,7 +188,7 @@ Audio, videochiamate, pagamenti, app negli store, login universitario, gruppi, n
 - [ ] Due telefoni diversi completano swipe, match, missione, chat e timbro.
 - [ ] Lo stesso percorso funziona in demo, da soli, in meno di 2 minuti.
 - [ ] La stessa persona può essere New here a Madrid e Local a Milano, una città attiva alla volta.
-- [ ] Il numero di persone accompagnate conta solo persone diverse con doppia conferma.
+- [ ] Il numero di persone accompagnate conta solo persone diverse con cui c'è un timbro.
 - [ ] Una persona può avere più match, ma mai più di 3 missioni aperte, anche con richieste simultanee.
 - [ ] Nessuna risposta del server rivela match o missioni di una persona con altri.
 - [ ] Un Local entra senza alcuna domanda su esperienze all'estero.
@@ -197,11 +206,11 @@ Audio, videochiamate, pagamenti, app negli store, login universitario, gruppi, n
 | 0:05 | Arrivo in città, valigia, nessuno da chiamare |
 | 0:20 | Un modulo buddy noioso, poi: *"We let you choose each other"* |
 | 0:30 | Due telefoni affiancati: swipe, swipe, match |
-| 0:55 | Swipe delle missioni, *"It's a plan!"* |
-| 1:15 | La missione vera, in giro per la città |
-| 1:35 | Timbro e passaporto |
-| 1:50 | Come è fatta: filtri reciproci, riequilibrio, match simultanei |
-| 2:15 | Limiti, uso dell'AI, prossimi passi |
+| 0:55 | Il feed, poi swipe delle missioni, *"It's a plan!"* |
+| 1:15 | Appuntamento e mappa dal vivo |
+| 1:35 | QR, timbro e passaporto |
+| 1:50 | Come è fatta: filtri reciproci, match simultanei |
+| 2:10 | Cosa è simulato, limiti, uso dell'AI, prossimi passi |
 
 ## 11. Perché è fatta così
 
@@ -214,7 +223,7 @@ Decisioni già prese. Chi sviluppa non le riapre senza chiedere.
 | Non è un'app di incontri | Iscriversi per conoscere gente del posto è più leggero. Se poi nasce altro, riguarda le due persone |
 | L'aiuto è vero e obbligatorio nel profilo | Chi arriva cerca aiuto e deve trovarlo, altrimenti se ne va |
 | Doppio swipe, persone e missioni | Toglie il "ciao, come va?" e porta a vedersi |
-| Tutti possono essere Local | Servono molti più Local di quanti abbiano fatto l'Erasmus |
+| Tutti possono essere Local | Servono molti Local, e chi conosce la città è già pronto |
 | Più match, non esclusivi | Con uno solo l'app finirebbe dopo una settimana |
 | Livelli solo per i Local | Dicono a chi sceglie che quella persona ha già accompagnato altri |
 | Niente stelle o recensioni | È un favore, non un servizio pagato |
