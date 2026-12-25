@@ -1,0 +1,23 @@
+import { expect, test } from "vitest";
+import { cityFromHomeCity, flag, guideLine, headline } from "./format";
+
+test("flag", () => expect(flag("IT")).toBe("🇮🇹"));
+
+test("home city matching ignores case and accents", () => {
+  expect(cityFromHomeCity(" MILÁNO ")).toBe("milan");
+  expect(cityFromHomeCity("København")).toBe("copenhagen");
+  expect(cityFromHomeCity("Bari")).toBeNull();
+});
+
+test("headline", () => {
+  const base = { cityId: "madrid", homeCountry: "IT", leaveMonth: null };
+  expect(headline({ ...base, role: "new", homeCity: "Milan", leaveMonth: "2027-06" })).toBe("from Milan 🇮🇹, in Madrid until June");
+  expect(headline({ ...base, role: "local", homeCity: "Madrid" })).toBe("Madrid local");
+  expect(headline({ ...base, role: "local", homeCity: "Seville" })).toBe("Madrid local, from Seville");
+});
+
+test("guide line never shows a zero", () => {
+  expect(guideLine(0)).toBe("First-timer · Be the first");
+  expect(guideLine(1)).toBe("Guide · Showed 1 person around");
+  expect(guideLine(10)).toBe("Local legend · Showed 10 people around");
+});
