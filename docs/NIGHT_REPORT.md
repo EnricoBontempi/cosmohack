@@ -38,6 +38,8 @@
 
 ## Problemi aperti
 
+- 4.3 non spuntato: il README è scritto e una copia nuova della repo si avvia seguendolo, ma mancano indirizzo pubblico (1.5) e nomi del team e strumenti di AI usati prima della repo (H6).
+
 - 3.11 non spuntato: il peso è a posto (181,8 KB su 200), ma manca la misura del consumo di Convex (serve l'account) e le foto demo vere in WebP (H4).
 - 3.12 non spuntato: mancano le foto (H4). Pronti lo script `scripts/prepare-photos.mjs` e il test su file e crediti. Per le foto delle città va cambiato anche il percorso usato dalla pagina iniziale (`/cities/<città>.svg`).
 
