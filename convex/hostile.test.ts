@@ -1,0 +1,225 @@
+/// <reference types="vite/client" />
+import { describe, expect, it } from "vitest";
+import { api } from "./_generated/api";
+import type { Id } from "./_generated/dataModel";
+import { addMatch, addPerson, agree, getMatch, newTest, newToken, type Test } from "./test.helpers";
+
+// A client that calls the server directly, with keys and ids it should not have.
+
+const today = new Date().toISOString().slice(0, 10);
+
+/** One match with an open mission and a message, plus two people who have nothing to do with it. */
+async function world() {
+  const t = newTest();
+  const match = await addMatch(t);
+  await agree(t, match);
+  await t.mutation(api.messages.send, { token: match.newcomer.token, matchId: match.matchId, text: "private words" });
+  const { mission } = await getMatch(t, match.newcomer.token, match.matchId);
+  const stranger = await addPerson(t);
+  const outsider = await addPerson(t, { profile: { world: "elsewhere" } });
+  return { t, ...match, missionId: mission!.missionId, stranger, outsider };
+}
+type World = Awaited<ReturnType<typeof world>>;
+
+const identity = {
+  nickname: "Intruder",
+  gender: "man",
+  homeCountry: "IT",
+  homeCity: "Bari",
+  languages: ["en"],
+  prompts: [
+    { key: "place", text: "x" },
+    { key: "along", text: "y" },
+  ],
+};
+const stay = { cityId: "milan", role: "local", university: "Other", topics: ["food"] };
+const filters = { showMe: "everyone", showMeTo: "everyone", languages: [], topics: [] } as const;
+
+type Call = (w: World, token: string) => Promise<unknown>;
+
+/**
+ * Every public function, with arguments that aim at someone else's data.
+ * `reaches` marks the ones that must refuse a real person who is not part of it.
+ */
+const queries: Record<string, { call: Call; reaches?: boolean }> = {
+  "profiles.me": { call: (w, token) => w.t.query(api.profiles.me, { token }) },
+  "discover.feed": { call: (w, token) => w.t.query(api.discover.feed, { token, today }) },
+  "discover.profile": { call: (w, token) => w.t.query(api.discover.profile, { token, profileId: w.newcomer.profileId }), reaches: true },
+  "matches.list": { call: (w, token) => w.t.query(api.matches.list, { token }) },
+  "matches.get": { call: (w, token) => w.t.query(api.matches.get, { token, matchId: w.matchId }), reaches: true },
+  "messages.list": { call: (w, token) => w.t.query(api.messages.list, { token, matchId: w.matchId }), reaches: true },
+  "passport.get": { call: (w, token) => w.t.query(api.passport.get, { token }) },
+  "safety.blocked": { call: (w, token) => w.t.query(api.safety.blocked, { token }) },
+};
+
+// `error` is what a real stranger gets; without it the call only ever touches their own data.
+const mutations: Record<string, { call: Call; error?: string }> = {
+  "profiles.update": { call: (w, token) => w.t.mutation(api.profiles.update, { token, nickname: "Changed" }) },
+  "profiles.getUploadUrl": { call: (w, token) => w.t.mutation(api.profiles.getUploadUrl, { token }) },
+  "profiles.setPhotos": { call: (w, token) => w.t.mutation(api.profiles.setPhotos, { token, photos: [{ path: "/demo/people/you-new.svg" }] }) },
+  "profiles.setStay": { call: (w, token) => w.t.mutation(api.profiles.setStay, { token, ...stay }) },
+  "profiles.setFilters": { call: (w, token) => w.t.mutation(api.profiles.setFilters, { token, filters: { ...filters, languages: [], topics: [] } }) },
+  "profiles.setPaused": { call: (w, token) => w.t.mutation(api.profiles.setPaused, { token, paused: true }) },
+  "profiles.touch": { call: (w, token) => w.t.mutation(api.profiles.touch, { token }) },
+  "discover.swipe": {
+    call: (w, token) => w.t.mutation(api.discover.swipe, { token, profileId: w.newcomer.profileId, yes: true }),
+    error: "NOT_AVAILABLE",
+  },
+  "discover.undoNo": { call: (w, token) => w.t.mutation(api.discover.undoNo, { token }) },
+  "matches.vote": {
+    call: (w, token) => w.t.mutation(api.matches.vote, { token, matchId: w.matchId, missionKey: "study-spot", yes: true }),
+    error: "NOT_FOUND",
+  },
+  "matches.answerProposal": {
+    call: (w, token) => w.t.mutation(api.matches.answerProposal, { token, matchId: w.matchId, missionKey: "study-spot", accept: true }),
+    error: "NOT_FOUND",
+  },
+  "matches.unmatch": { call: (w, token) => w.t.mutation(api.matches.unmatch, { token, matchId: w.matchId }), error: "NOT_FOUND" },
+  "missions.cancel": { call: (w, token) => w.t.mutation(api.missions.cancel, { token, missionId: w.missionId }), error: "NOT_FOUND" },
+  "missions.confirmDone": { call: (w, token) => w.t.mutation(api.missions.confirmDone, { token, missionId: w.missionId }), error: "NOT_FOUND" },
+  "messages.send": { call: (w, token) => w.t.mutation(api.messages.send, { token, matchId: w.matchId, text: "hi" }), error: "NOT_FOUND" },
+  // Anyone in the same world may block or report; people elsewhere are covered below.
+  "safety.block": { call: (w, token) => w.t.mutation(api.safety.block, { token, profileId: w.newcomer.profileId }) },
+  "safety.unblock": { call: (w, token) => w.t.mutation(api.safety.unblock, { token, profileId: w.newcomer.profileId }) },
+  "safety.report": { call: (w, token) => w.t.mutation(api.safety.report, { token, profileId: w.newcomer.profileId, reason: "rude" }) },
+};
+
+/** These two make a new person, so an unknown key is welcome if it is well formed. */
+const entrances: Record<string, (w: World, token: string) => Promise<unknown>> = {
+  "profiles.create": (w, token) => w.t.mutation(api.profiles.create, { token, adult: true, ...identity, ...stay }),
+  "demo.start": (w, token) => w.t.mutation(api.demo.start, { token, role: "new" }),
+};
+
+it("covers every public function", async () => {
+  const modules = import.meta.glob<Record<string, { isPublic?: boolean }>>(["./*.ts", "!./*.test.ts", "!./test.helpers.ts"], { eager: true });
+  const exported = Object.entries(modules).flatMap(([path, module]) =>
+    Object.entries(module)
+      .filter(([, value]) => value?.isPublic)
+      .map(([name]) => `${path.slice(2, -3)}.${name}`),
+  );
+  expect(exported.sort()).toEqual([...Object.keys(queries), ...Object.keys(mutations), ...Object.keys(entrances)].sort());
+});
+
+describe("without a real key", () => {
+  it.each(["", "not-a-key", newToken()])("queries answer null and mutations refuse (%#)", async (token) => {
+    const w = await world();
+    for (const { call } of Object.values(queries)) expect(await call(w, token)).toBeNull();
+    for (const [name, { call }] of Object.entries(mutations)) await expect(call(w, token), name).rejects.toThrow("NO_PROFILE");
+  });
+
+  it("does not let an empty or made up key become a person", async () => {
+    const w = await world();
+    for (const call of Object.values(entrances)) {
+      await expect(call(w, "")).rejects.toThrow("INVALID_INPUT");
+      await expect(call(w, "x".repeat(64))).rejects.toThrow("INVALID_INPUT");
+      await expect(call(w, w.newcomer.token)).rejects.toThrow("ALREADY_EXISTS");
+    }
+  });
+});
+
+describe("as somebody else", () => {
+  it.each(["stranger", "outsider"] as const)("a %s reads nothing that is not theirs", async (who) => {
+    const w = await world();
+    for (const [name, { call, reaches }] of Object.entries(queries)) {
+      const answer = await call(w, w[who].token);
+      if (reaches) expect(answer, name).toBeNull();
+      expect(JSON.stringify(answer), name).not.toContain("private words");
+    }
+  });
+
+  it.each(["stranger", "outsider"] as const)("a %s changes nothing that is not theirs", async (who) => {
+    const w = await world();
+    const before = await theirs(w);
+    for (const [name, { call, error }] of Object.entries(mutations)) {
+      if (error) await expect(call(w, w[who].token), name).rejects.toThrow(error);
+    }
+    expect(await theirs(w)).toEqual(before);
+  });
+
+  it("cannot block or report someone from another world", async () => {
+    const w = await world();
+    await expect(mutations["safety.block"].call(w, w.outsider.token)).rejects.toThrow("NOT_FOUND");
+    await expect(mutations["safety.report"].call(w, w.outsider.token)).rejects.toThrow("NOT_FOUND");
+  });
+});
+
+/** Everything the two people of the match can see. */
+const theirs = async (w: World) =>
+  Promise.all(
+    [w.newcomer.token, w.local.token].map(async (token) => [
+      await w.t.query(api.profiles.me, { token }),
+      await getMatch(w.t, token, w.matchId),
+      await w.t.query(api.messages.list, { token, matchId: w.matchId }),
+    ]),
+  );
+
+const send = (t: Test, token: string, matchId: Id<"matches">) => t.mutation(api.messages.send, { token, matchId, text: "hi" });
+
+describe("writing when it is not allowed", () => {
+  it("needs a mission first", async () => {
+    const t = newTest();
+    const match = await addMatch(t);
+    await expect(send(t, match.newcomer.token, match.matchId)).rejects.toThrow("CHAT_LOCKED");
+  });
+
+  it("stops after an unmatch and after a block", async () => {
+    const w = await world();
+    await w.t.mutation(api.matches.unmatch, { token: w.local.token, matchId: w.matchId });
+    await expect(send(w.t, w.newcomer.token, w.matchId)).rejects.toThrow("NOT_FOUND");
+
+    const other = await world();
+    await other.t.mutation(api.safety.block, { token: other.local.token, profileId: other.newcomer.profileId });
+    await expect(send(other.t, other.newcomer.token, other.matchId)).rejects.toThrow("NOT_FOUND");
+  });
+});
+
+describe("bending the game", () => {
+  it("refuses a mission that is not in the deck", async () => {
+    const t = newTest();
+    const match = await addMatch(t);
+    const vote = t.mutation(api.matches.vote, { token: match.newcomer.token, matchId: match.matchId, missionKey: "made-up", yes: true });
+    await expect(vote).rejects.toThrow("INVALID_INPUT");
+  });
+
+  it("cannot confirm for the other person", async () => {
+    const w = await world();
+    const confirm = () => w.t.mutation(api.missions.confirmDone, { token: w.newcomer.token, missionId: w.missionId });
+    expect(await confirm()).toEqual({ completed: false });
+    expect(await confirm()).toEqual({ completed: false });
+  });
+
+  it("cannot swipe itself or anyone it could not see", async () => {
+    const t = newTest();
+    const me = await addPerson(t);
+    const local = { role: "local" } as const;
+    const targets = {
+      myself: me,
+      sameRole: await addPerson(t),
+      otherCity: await addPerson(t, { stay: { ...local, cityId: "madrid" } }),
+      otherWorld: await addPerson(t, { profile: { world: "elsewhere" }, stay: local }),
+      paused: await addPerson(t, { profile: { paused: true }, stay: local }),
+      hidden: await addPerson(t, { profile: { hidden: true }, stay: local }),
+      noPhotos: await addPerson(t, { profile: { photos: [] }, stay: local }),
+    };
+    for (const [name, target] of Object.entries(targets)) {
+      const swipe = t.mutation(api.discover.swipe, { token: me.token, profileId: target.profileId, yes: true });
+      await expect(swipe, name).rejects.toThrow("NOT_AVAILABLE");
+    }
+  });
+
+  it("gets no more yeses by claiming it is tomorrow", async () => {
+    const t = newTest();
+    const me = await addPerson(t, { usage: { yesDay: today, yesCount: 15 } });
+    const local = await addPerson(t, { stay: { role: "local" } });
+    await t.query(api.discover.feed, { token: me.token, today: "2099-01-01" });
+    await expect(t.mutation(api.discover.swipe, { token: me.token, profileId: local.profileId, yes: true })).rejects.toThrow("YES_LIMIT");
+  });
+
+  it("cannot attach someone else's photo", async () => {
+    const t = newTest();
+    const [owner, thief] = [await addPerson(t), await addPerson(t)];
+    const storageId = await t.run((ctx) => ctx.storage.store(new Blob(["photo"], { type: "image/jpeg" })));
+    await t.mutation(api.profiles.setPhotos, { token: owner.token, photos: [{ storageId }] });
+    await expect(t.mutation(api.profiles.setPhotos, { token: thief.token, photos: [{ storageId }] })).rejects.toThrow("INVALID_INPUT");
+  });
+});
