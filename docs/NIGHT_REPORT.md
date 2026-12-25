@@ -36,6 +36,9 @@
 
 ## Problemi aperti
 
+- 3.11 non spuntato: il peso è a posto (181,8 KB su 200), ma manca la misura del consumo di Convex (serve l'account) e le foto demo vere in WebP (H4).
+- 3.12 non spuntato: mancano le foto (H4). Pronti lo script `scripts/prepare-photos.mjs` e il test su file e crediti. Per le foto delle città va cambiato anche il percorso usato dalla pagina iniziale (`/cities/<città>.svg`).
+
 - Limite noto (trovato in 2.7): `profiles.setPhotos` controlla di chi è un file leggendo tutti i profili. Se decine di persone nuove caricano la foto nello stesso secondo, qualche salvataggio può fallire con `OptimisticConcurrencyControlFailure` (l'app mostra il pulsante per riprovare). Con pochi utenti non succede. Per risolverlo servirebbe una tabella dei file caricati, non prevista dalla roadmap. Il test delle richieste simultanee crea quindi le persone una alla volta; le azioni da provare partono tutte insieme.
 
 - 1.17: il test è fatto (percorso intero per i due ruoli, 8 tocchi fino al timbro, circa 5 secondi per un robot). La casella resta vuota: manca la verifica sul sito pubblico (dipende da 1.5) e la vostra prova su iPhone e Android.
@@ -62,6 +65,9 @@
 - Nello swipe delle missioni ci sono anche due pulsanti, `Nah` e `I'm in`, per chi non trascina.
 
 ## Verifiche da fare a mano
+
+- 3.11: fare 5 demo complete e leggere *Usage* nella dashboard di Convex prima e dopo; scrivere il risultato in `docs/TEST_NOTES.md`.
+- 3.12: mettere le foto in `photos-inbox/`, lanciare `node scripts/prepare-photos.mjs`, poi aggiungere i nomi a `READY_PHOTOS` e i crediti; guardare ogni carta.
 
 - 3.10: la fascia offline è provata nel browser di test; verificarla con la modalità aereo su un telefono vero. Provare anche un lettore di schermo (VoiceOver o TalkBack).
 
