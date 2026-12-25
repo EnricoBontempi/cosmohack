@@ -11,11 +11,12 @@ import { TopBar } from "../../components/TopBar";
 import { errorCode, errorText } from "../../lib/errors";
 import { useSession } from "../../lib/session";
 import { useDeck } from "../../lib/useDeck";
+import { AddPhoto } from "./AddPhoto";
 import styles from "./Discover.module.css";
 import { PersonSheet } from "./PersonSheet";
 
 export function Discover() {
-  const { token } = useSession();
+  const { token, me } = useSession();
   const feed = useQuery(api.discover.feed, token ? { token, today: dayOf(Date.now()) } : "skip");
   const swipe = useMutation(api.discover.swipe);
   const undoNo = useMutation(api.discover.undoNo);
@@ -63,6 +64,7 @@ export function Discover() {
     <>
       <TopBar title="Discover" />
       <main className={`screen ${styles.discover}`}>
+        {me && <AddPhoto token={token!} hasPhoto={me.photos.length > 0} />}
         {top ? (
           <SwipeStack
             ref={stack}

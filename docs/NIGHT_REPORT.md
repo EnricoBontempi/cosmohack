@@ -18,6 +18,7 @@
 - 1.16 Timbro e passaporto.
 - 2.1 Profilo vero sul server.
 - 2.2 Profilo: passi 1 e 2.
+- 2.3 Profilo: passi 3 e 4.
 
 ## Problemi aperti
 
@@ -35,6 +36,8 @@
 - Nello swipe delle missioni ci sono anche due pulsanti, `Nah` e `I'm in`, per chi non trascina.
 
 ## Verifiche da fare a mano
+
+- Creare un profilo da telefono con una foto vera presa dalla galleria e cronometrare da `Start` alla prima carta (meno di 60 secondi). Provare anche i campi mese su iPhone.
 
 - 1.17: fare la demo dal sito pubblico su un iPhone e un Android, cronometrata (meno di 2 minuti).
 
