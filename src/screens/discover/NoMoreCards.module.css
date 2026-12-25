@@ -1,0 +1,10 @@
+.box {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--s3);
+  min-height: 0;
+  overflow-y: auto;
+  text-align: center;
+}

@@ -624,7 +624,7 @@ Si procede in ordine. Alla fine di ogni compito si spunta la casella **nello ste
 - [x] 2.1 Profilo vero sul server
 - [x] 2.2 Profilo: passi 1 e 2
 - [x] 2.3 Profilo: passi 3 e 4
-- [ ] 2.4 Filtri e carte finite
+- [x] 2.4 Filtri e carte finite
 - [ ] 2.5 Pagina del profilo e cambio di città
 - [ ] 2.6 QR della città e demo a due telefoni
 - [ ] 2.7 Test con due telefoni simulati e richieste simultanee

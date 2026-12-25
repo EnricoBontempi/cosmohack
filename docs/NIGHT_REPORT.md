@@ -19,6 +19,7 @@
 - 2.1 Profilo vero sul server.
 - 2.2 Profilo: passi 1 e 2.
 - 2.3 Profilo: passi 3 e 4.
+- 2.4 Filtri e carte finite.
 
 ## Problemi aperti
 

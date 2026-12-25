@@ -110,3 +110,25 @@ test("a Local reaches Go-to guide", async ({ page }) => {
   await expect(page.getByRole("main")).toContainText("Go-to guide");
   await shoot(page, "passport-local");
 });
+
+test("filters: only women, then nobody and a count of who is hidden", async ({ page }) => {
+  await enterDemo(page, "New here");
+  await page.getByRole("button", { name: "Filters" }).click();
+  await page.getByRole("group", { name: "Show me", exact: true }).getByRole("button", { name: "Women" }).click();
+  await shoot(page, "filters");
+  await page.getByRole("button", { name: "Apply" }).click();
+  await expect(page.getByRole("img", { name: "Filters are on" })).toBeVisible();
+
+  const women = ["Giulia", "Chiara", "Ilaria"];
+  for (let seen = 0; seen < women.length; seen++) {
+    const name = (await topName(page).getAttribute("aria-label"))!;
+    expect(women).toContain(name);
+    await page.getByRole("button", { name: "Not today" }).click();
+    await expect(page.locator(`[data-top] article[aria-label="${name}"]`)).toHaveCount(0);
+  }
+  await expect(page.getByRole("heading", { name: "That's everyone for today" })).toBeVisible();
+  await expect(page.getByText("5 more if you widen your filters.")).toBeVisible();
+  await shoot(page, "no-more-cards");
+  await page.getByRole("button", { name: "Open filters" }).click();
+  await expect(page.getByRole("dialog", { name: "Filters" })).toBeVisible();
+});
