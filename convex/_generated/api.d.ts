@@ -11,8 +11,10 @@
 import type * as demo from "../demo.js";
 import type * as discover from "../discover.js";
 import type * as matches from "../matches.js";
+import type * as messages from "../messages.js";
 import type * as missions from "../missions.js";
 import type * as model_access from "../model/access.js";
+import type * as model_chat from "../model/chat.js";
 import type * as model_errors from "../model/errors.js";
 import type * as model_matching from "../model/matching.js";
 import type * as model_meeting from "../model/meeting.js";
@@ -22,6 +24,7 @@ import type * as model_rounds from "../model/rounds.js";
 import type * as model_session from "../model/session.js";
 import type * as model_validators from "../model/validators.js";
 import type * as model_views from "../model/views.js";
+import type * as passport from "../passport.js";
 import type * as profiles from "../profiles.js";
 
 import type {
@@ -34,8 +37,10 @@ declare const fullApi: ApiFromModules<{
   demo: typeof demo;
   discover: typeof discover;
   matches: typeof matches;
+  messages: typeof messages;
   missions: typeof missions;
   "model/access": typeof model_access;
+  "model/chat": typeof model_chat;
   "model/errors": typeof model_errors;
   "model/matching": typeof model_matching;
   "model/meeting": typeof model_meeting;
@@ -45,6 +50,7 @@ declare const fullApi: ApiFromModules<{
   "model/session": typeof model_session;
   "model/validators": typeof model_validators;
   "model/views": typeof model_views;
+  passport: typeof passport;
   profiles: typeof profiles;
 }>;
 

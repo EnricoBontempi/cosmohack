@@ -609,7 +609,7 @@ Si procede in ordine. Alla fine di ogni compito si spunta la casella **nello ste
 - [x] 1.6 Mondo demo
 - [x] 1.7 Carte e swipe sul server
 - [x] 1.8 Match e scelta della missione sul server
-- [ ] 1.9 Chat, conferma, timbro e passaporto sul server
+- [x] 1.9 Chat, conferma, timbro e passaporto sul server
 - [ ] 1.10 Mosse dei bot
 - [ ] 1.11 Base dell'interfaccia e apertura
 - [ ] 1.12 Discover

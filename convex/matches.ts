@@ -26,13 +26,18 @@ async function lastDone(ctx: QueryCtx, match: Doc<"matches">) {
 async function toRow(ctx: QueryCtx, match: Doc<"matches">, me: Id<"profiles">) {
   const mission = match.missionId && (await ctx.db.get("missions", match.missionId));
   const done = await lastDone(ctx, match);
+  const message = await ctx.db
+    .query("messages")
+    .withIndex("by_match", (q) => q.eq("matchId", match._id))
+    .order("desc")
+    .first();
   return {
     matchId: match._id,
     other: await otherPerson(ctx, match, match.newId === me ? "new" : "local"),
     missionKey: mission?.missionKey ?? null,
     chatOpen: match.chatOpen,
     expiresSoon: match.expiresSoon,
-    lastMessage: null,
+    lastMessage: message ? { text: message.text, mine: message.from === me } : null,
     lastDone: done ? { missionId: done._id, missionKey: done.missionKey } : null,
   };
 }
@@ -71,7 +76,13 @@ export const get = query({
       doneCount: match.doneCount,
       round: round ? roundView(round, side, await isAtLimit(ctx, me._id)) : null,
       mission: mission
-        ? { missionId: mission._id, missionKey: mission.missionKey, iConfirmed: false, otherConfirmed: false, photo: null }
+        ? {
+            missionId: mission._id,
+            missionKey: mission.missionKey,
+            iConfirmed: (side === "new" ? mission.newDoneAt : mission.localDoneAt) !== undefined,
+            otherConfirmed: (side === "new" ? mission.localDoneAt : mission.newDoneAt) !== undefined,
+            photo: null,
+          }
         : null,
       lastDone: done ? { missionId: done._id, missionKey: done.missionKey, photo: null, compliment: done.compliment ?? null } : null,
     };
