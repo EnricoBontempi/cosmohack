@@ -1,12 +1,14 @@
 # Meet Your Local: definizione del prodotto
 
-*Nome provvisorio. Versione 2, 25 dicembre 2026. Cosmo Hacks 2026, divisione College+.*
+*Nome provvisorio. Versione 3, 25 dicembre 2026. Cosmo Hacks 2026, divisione College+.*
 
 > **Universities assign you a buddy. We let you choose each other.**
 
 ## 1. In breve
 
 Arrivi in una città nuova per studiare e non conosci nessuno. Scorri le persone del posto, loro scorrono te. Se vi scegliete a vicenda, scegliete anche una **missione** da fare insieme: il miglior panino della città, la SIM, il posto segreto. Ogni missione fatta è un timbro sul passaporto della città.
+
+Il match **non è esclusivo**: nessuno conosce tutto di una città, quindi si esce con più persone, per tutto il periodo e non solo la prima settimana.
 
 **Il problema:** i programmi buddy ti assegnano una persona a caso e passano da un modulo. Pochi si offrono, e molti abbinamenti finiscono al primo "ciao". *(Ipotesi nostra: da sostenere con una fonte prima di dirlo nel video.)*
 
@@ -22,13 +24,13 @@ Arrivi in una città nuova per studiare e non conosci nessuno. Scorri le persone
 
 | | **New here** | **Local** |
 |---|---|---|
-| Chi è | Studente in arrivo o arrivato da poco | Studente che conosce già la città |
+| Chi è | Studente in arrivo o arrivato da poco | Qualsiasi studente che conosce la città |
 | Cosa cerca | Qualcuno che gliela faccia vivere | Gente nuova, scelta da sé |
 | Chi vede | I Local della sua città | I New here della sua città |
 
-Local non vuol dire "nato qui": anche chi ci vive da un anno può esserlo.
+**Per essere Local non serve aver fatto l'Erasmus**, né essere iscritti a un programma di mentoring. Basta conoscere la città e avere voglia di farla vedere. È il gruppo più grande e quello che fa funzionare l'app: l'ingresso deve essere facile e non deve mai chiedere esperienze all'estero. Non serve neanche essere nati lì: chi ci vive da un anno va benissimo.
 
-**Il ruolo vale per una città, non per la persona.** Chi è di Milano ed è in Erasmus a Madrid è *New here* a Madrid. Quando torna, può essere *Local* a Milano con lo stesso profilo. È attiva una sola città alla volta.
+**Il ruolo vale per una città, non per la persona.** Chi è di Milano ed è in Erasmus a Madrid è *New here* a Madrid. Quando torna, l'app gli propone di essere *Local* a Milano con lo stesso profilo: *"You know Milan. Want to show someone around?"* È un ingresso in più, non un requisito. È attiva una sola città alla volta.
  L'app è per maggiorenni (18+).
 
 ## 3. Il giro completo
@@ -95,6 +97,9 @@ Una carta appare solo se vanno bene i filtri di **entrambi**. Se i risultati son
 - Se finiscono senza accordo, l'app ne propone una con almeno un sì, da accettare o cambiare.
 - Le missioni partono da ciò che uno offre e l'altro cerca.
 - La prima missione è sempre in **luogo pubblico**.
+- Finita una missione, la stessa coppia può sceglierne un'altra.
+- **Massimo 3 missioni aperte insieme**, per ciascuno. Chi è al limite può ancora swipare e fare match, ma per fissarne una nuova deve finirne o annullarne una. Intanto la scadenza dei suoi match senza missione è in pausa.
+- Una missione si può annullare in ogni momento. Dopo **14 giorni** senza doppia conferma si chiude da sola, senza timbro.
 
 **Catalogo iniziale**
 
@@ -122,6 +127,7 @@ La missione con la cucina condivisa non può essere la prima.
 - La chat si apre dopo la scelta della missione, che resta **fissata in alto**.
 - Sotto la missione, tre risposte rapide: **Today?**, **This week?**, **You choose the place**.
 - Un match senza missione scade dopo **72 ore**. L'app avvisa prima.
+- Nessuno vede quanti altri match o missioni aperte hai.
 - In alto, sempre visibili: **Unmatch**, **Block**, **Report**.
 
 ### 4.7 Missione fatta
@@ -131,8 +137,10 @@ La missione con la cucina condivisa non può essere la prima.
 
 ### 4.8 Passport
 **Per chi è New here**
-- **Vedi:** il passaporto della città con i timbri delle missioni. Ogni città ha il suo.
-- Livelli per missioni fatte: **Tourist** (0), **Regular** (3), **Almost local** (6), **Honorary local** (10).
+- **Vedi:** il passaporto della città, con i timbri presi e, in grigio, quelli che mancano. Ogni missione ha il suo timbro e ogni città il suo passaporto.
+- **Tocchi un timbro mancante:** *"Find someone for this"* apre Discover con prima i Local che offrono quel tipo di cosa. È il motivo per tornare dopo mesi.
+- **Nessun livello e nessun conteggio di persone incontrate.** Il passaporto è una collezione, non un grado.
+- È privato: gli altri lo vedono solo se lo condividi.
 
 **Per chi è Local**
 - **Vedi:** *"You showed 10 people around"* e i Paesi da cui venivano.
@@ -142,7 +150,7 @@ La missione con la cucina condivisa non può essere la prima.
 - Dopo la missione, chi è New here può lasciare **un** complimento già pronto: *Great food taste*, *Knows every shortcut*, *Made me laugh*, *Saved me from paperwork*. Sul profilo appaiono i due più ricevuti, da almeno 3 persone.
 
 **Per tutti**
-- **Share** crea un'immagine con timbri e livello, senza nomi né foto di altri.
+- **Share** crea un'immagine senza nomi né foto di altri: *"My Madrid: 9 stamps"* per chi è New here, livello e persone accompagnate per il Local.
 - **Nessuna stella, recensione scritta o classifica.** È un favore, non un servizio pagato. Se qualcosa va male si usa Report, che resta privato.
 - Il livello dice quanto uno è attivo. **Non** è una garanzia di sicurezza, e l'app non lo presenta così.
 
@@ -189,6 +197,9 @@ Audio, videochiamate, pagamenti, app negli store, login universitario, gruppi, n
 - [ ] Lo stesso percorso funziona in demo, da soli, in meno di 2 minuti.
 - [ ] La stessa persona può essere New here a Madrid e Local a Milano, una città attiva alla volta.
 - [ ] Il numero di persone accompagnate conta solo persone diverse con doppia conferma.
+- [ ] Una persona può avere più match, ma mai più di 3 missioni aperte, anche con richieste simultanee.
+- [ ] Nessuna risposta del server rivela match o missioni di una persona con altri.
+- [ ] Un Local entra senza alcuna domanda su esperienze all'estero.
 - [ ] I filtri sono reciproci e coperti da test.
 - [ ] Chi non ha un match non può scrivere, nemmeno chiamando direttamente il server.
 - [ ] Block fa sparire subito entrambi.
@@ -209,7 +220,32 @@ Audio, videochiamate, pagamenti, app negli store, login universitario, gruppi, n
 | 1:50 | Come è fatta: filtri reciproci, riequilibrio, match simultanei |
 | 2:15 | Limiti, uso dell'AI, prossimi passi |
 
-## 11. Da decidere
+## 11. Perché è fatta così
+
+Decisioni già prese. Chi sviluppa non le riapre senza chiedere.
+
+| Decisione | Motivo |
+|---|---|
+| Foto grandi e swipe | Un modulo di interessi non si apre per noia, un feed di persone sì |
+| Scelta reciproca | Un abbinamento a caso è una lotteria, e scoraggia chi dovrebbe offrirsi |
+| Non è un'app di incontri | Iscriversi per conoscere gente del posto è più leggero. Se poi nasce altro, riguarda le due persone |
+| L'aiuto è vero e obbligatorio nel profilo | Chi arriva cerca aiuto e deve trovarlo, altrimenti se ne va |
+| Doppio swipe, persone e missioni | Toglie il "ciao, come va?" e porta a vedersi |
+| Tutti possono essere Local | Servono molti più Local di quanti abbiano fatto l'Erasmus |
+| Più match, non esclusivi | Con uno solo l'app finirebbe dopo una settimana |
+| Livelli solo per i Local | Dicono a chi sceglie che quella persona ha già accompagnato altri |
+| Niente stelle o recensioni | È un favore, non un servizio pagato |
+| Filtro di genere nei due sensi | Ognuno decide chi vede e da chi è visto |
+| Nessun filtro per nazionalità | La provenienza è sulla carta, ma non serve a escludere gruppi di persone |
+| Solo maggiorenni | È un'app per incontrarsi di persona |
+| Niente audio | Mette in imbarazzo e appesantisce |
+| Niente AI nel prodotto | Le regole di abbinamento devono essere spiegabili |
+
+**Tono:** ironico, breve, da amico del posto. Mai istituzionale, mai ammiccante. Se una frase starebbe bene sul sito di un ateneo, va riscritta.
+
+**Sensazione da cercare:** si usa con un pollice, risponde subito, le carte hanno peso quando si trascinano, il match è un piccolo momento di festa.
+
+## 12. Da decidere
 
 1. Nome definitivo.
 2. Città della demo: proposta Milano, Madrid, Copenaghen.
