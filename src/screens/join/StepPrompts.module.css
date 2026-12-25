@@ -1,0 +1,17 @@
+.prompt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.counter {
+  align-self: flex-end;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}

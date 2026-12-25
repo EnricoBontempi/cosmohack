@@ -622,7 +622,7 @@ Si procede in ordine. Alla fine di ogni compito si spunta la casella **nello ste
 ### Fase 2: due telefoni veri in tempo reale (entro il 31 dicembre)
 
 - [x] 2.1 Profilo vero sul server
-- [ ] 2.2 Profilo: passi 1 e 2
+- [x] 2.2 Profilo: passi 1 e 2
 - [ ] 2.3 Profilo: passi 3 e 4
 - [ ] 2.4 Filtri e carte finite
 - [ ] 2.5 Pagina del profilo e cambio di città

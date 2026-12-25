@@ -1,0 +1,20 @@
+.group {
+  display: grid;
+  gap: var(--s2);
+}
+
+.option {
+  min-width: 0;
+  min-height: var(--touch);
+  padding: var(--s1) var(--s2);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--sheet);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.option[aria-pressed="true"] {
+  background: var(--violet);
+  color: var(--sheet);
+}

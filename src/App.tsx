@@ -12,6 +12,7 @@ import { TopBar } from "./components/TopBar";
 import { useSession } from "./lib/session";
 import { Chat } from "./screens/chat/Chat";
 import { Discover } from "./screens/discover/Discover";
+import { Join } from "./screens/join/Join";
 import { Landing } from "./screens/landing/Landing";
 import { Matches } from "./screens/matches/Matches";
 import { Missions } from "./screens/missions/Missions";
@@ -61,7 +62,7 @@ export function App() {
         {/* A new key means a new person: every screen starts over. */}
         <Routes key={token}>
           <Route path="/" element={outside(<Landing />)} />
-          <Route path="/join" element={outside(<Placeholder title="Join" />)} />
+          <Route path="/join" element={outside(<Join />)} />
           <Route path="/discover" element={inside(<Discover />)} />
           <Route path="/matches" element={inside(<Matches />)} />
           <Route path="/matches/:matchId" element={inside(<Chat />)} />

@@ -1,0 +1,32 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.label input,
+.label select {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--touch);
+  padding: var(--s1) var(--s3);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--sheet);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.error {
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 800;
+}

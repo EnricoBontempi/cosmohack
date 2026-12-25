@@ -17,6 +17,7 @@
 - 1.15 Chat.
 - 1.16 Timbro e passaporto.
 - 2.1 Profilo vero sul server.
+- 2.2 Profilo: passi 1 e 2.
 
 ## Problemi aperti
 

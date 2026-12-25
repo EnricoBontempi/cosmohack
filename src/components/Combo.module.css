@@ -1,0 +1,17 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--sheet);
+  list-style: none;
+}
+
+.option {
+  width: 100%;
+  min-height: var(--touch);
+  padding: var(--s1) var(--s3);
+  border: 0;
+  background: none;
+  text-align: left;
+}
