@@ -90,3 +90,28 @@ a {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+.screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--s3);
+  min-height: 0;
+  padding: var(--s2) var(--margin) var(--s3);
+  overflow-y: auto;
+}
+
+.error {
+  color: var(--red);
+  font-weight: 800;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}

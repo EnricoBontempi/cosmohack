@@ -1,0 +1,39 @@
+.bar {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--sheet);
+  border-top: var(--border);
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: var(--button);
+  padding: var(--s1) 0 var(--s2);
+  border-top: 4px solid transparent;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.tab[aria-current="page"] {
+  border-top-color: var(--ink);
+}
+
+.icon {
+  position: relative;
+  display: flex;
+}
+
+.dot {
+  position: absolute;
+  top: -3px;
+  right: -7px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--red);
+}

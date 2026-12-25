@@ -1,0 +1,52 @@
+.sheet {
+  width: 100%;
+  max-width: var(--width);
+  max-height: 92dvh;
+  margin: auto auto 0;
+  padding: 0;
+  border: var(--border);
+  border-bottom: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--sheet);
+  color: var(--ink);
+  overflow-y: auto;
+  animation: rise 200ms ease-out;
+}
+
+.sheet::backdrop {
+  background: rgb(23 21 59 / .6);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  padding: var(--s3) var(--margin) calc(var(--s4) + env(safe-area-inset-bottom));
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+
+.close {
+  flex: none;
+  width: var(--touch);
+  height: var(--touch);
+  border: 0;
+  background: none;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet {
+    animation: none;
+  }
+}

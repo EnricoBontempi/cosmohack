@@ -1,0 +1,7 @@
+.label {
+  padding: var(--s2) var(--s3);
+  border: var(--border);
+  background: var(--sheet);
+  color: var(--ink);
+  transform: rotate(-1.5deg);
+}

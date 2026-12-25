@@ -1,0 +1,9 @@
+.box {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--s4);
+  padding: var(--margin);
+  text-align: center;
+}

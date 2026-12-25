@@ -1,0 +1,20 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  min-height: var(--touch);
+  padding: var(--s1) var(--s3);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--sheet);
+  font-weight: 600;
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--sheet);
+}
+
+.chip:disabled {
+  opacity: 0.45;
+}

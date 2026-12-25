@@ -1,0 +1,9 @@
+.banner {
+  flex: none;
+  min-height: var(--touch);
+  border: 0;
+  border-bottom: var(--border);
+  background: var(--sun);
+  font-size: 13px;
+  font-weight: 800;
+}
