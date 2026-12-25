@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { readFile } from "node:fs/promises";
 import { shoot } from "./screens";
 
 // The whole journey a judge takes alone, once per role: counted in taps and in seconds.
@@ -112,3 +113,17 @@ test("reminds about safety once, and a missing stamp leads to someone who offers
   await expect(page.getByText("Showing Nightlife first")).toBeVisible();
   await expect(page.locator("[data-top] article")).toContainText("Nightlife");
 });
+
+for (const role of ["New here", "Local"]) {
+  test(`${role}: the passport can be shared as a picture`, async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Try the demo" }).click();
+    await page.getByRole("button", { name: role, exact: true }).click();
+    await page.getByRole("link", { name: "Passport" }).click();
+    const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Share", exact: true }).click()]);
+    const image = await readFile(await download.path());
+    expect(image.subarray(1, 4).toString()).toBe("PNG");
+    expect(image.length).toBeGreaterThan(20_000);
+    if (process.env.SHOTS_DIR) await download.saveAs(`${process.env.SHOTS_DIR}/share-${role === "Local" ? "local" : "new"}.png`);
+  });
+}

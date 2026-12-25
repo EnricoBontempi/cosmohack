@@ -29,6 +29,7 @@
 - 3.4 Scadenze e pause.
 - 3.5 Elimina tutto e pulizia delle demo.
 - 3.6 Avviso di sicurezza e timbri mancanti.
+- 3.7 Immagine da condividere (i timbri nell'immagine hanno testo e colore, senza icona).
 
 ## Problemi aperti
 

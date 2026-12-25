@@ -25,3 +25,21 @@ export async function shareLink(url: string): Promise<"shared" | "copied"> {
   }
   return "shared";
 }
+
+/** The phone's share panel if it takes files, otherwise a download. */
+export async function shareImage(image: Blob, name: string): Promise<void> {
+  const file = new File([image], name, { type: image.type });
+  if (navigator.canShare?.({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file] });
+    } catch (failure) {
+      if ((failure as Error).name !== "AbortError") throw failure;
+    }
+    return;
+  }
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(file);
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
