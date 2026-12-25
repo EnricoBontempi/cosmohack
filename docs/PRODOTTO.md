@@ -1,6 +1,6 @@
 # Meet Your Local: definizione del prodotto
 
-*Nome provvisorio. Versione 1, 25 dicembre 2026. Cosmo Hacks 2026, divisione College+.*
+*Nome provvisorio. Versione 2, 25 dicembre 2026. Cosmo Hacks 2026, divisione College+.*
 
 > **Universities assign you a buddy. We let you choose each other.**
 
@@ -26,12 +26,15 @@ Arrivi in una città nuova per studiare e non conosci nessuno. Scorri le persone
 | Cosa cerca | Qualcuno che gliela faccia vivere | Gente nuova, scelta da sé |
 | Chi vede | I Local della sua città | I New here della sua città |
 
-Local non vuol dire "nato qui": anche chi ci vive da un anno può esserlo. L'app è per maggiorenni (18+).
+Local non vuol dire "nato qui": anche chi ci vive da un anno può esserlo.
+
+**Il ruolo vale per una città, non per la persona.** Chi è di Milano ed è in Erasmus a Madrid è *New here* a Madrid. Quando torna, può essere *Local* a Milano con lo stesso profilo. È attiva una sola città alla volta.
+ L'app è per maggiorenni (18+).
 
 ## 3. Il giro completo
 
 ```
-Apri → New here / Local → profilo (4 passi) → SWIPE PERSONE
+Apri → città → New here / Local → profilo (4 passi) → SWIPE PERSONE
      → match → SWIPE MISSIONI in due → missione scelta → chat
      → "Fatta!" → foto e timbro → passaporto → si ricomincia
 ```
@@ -44,13 +47,13 @@ L'interfaccia è in inglese, pensata per il telefono. In basso ci sono tre voci:
 
 ### 4.1 Apertura
 - **Vedi:** foto di città a tutto schermo e la frase *"New city. Pick your people."*
-- **Schiacci:** **I'm new here** oppure **I'm a local**.
+- **Schiacci:** **Start**.
 - In piccolo: **Try the demo**, che salta la registrazione (sezione 7).
 - Nessuna email e nessuna password: il profilo resta legato al dispositivo.
 
 ### 4.2 Profilo, 4 passi con una barra in alto
-1. **Chi sei:** nickname, conferma 18+, genere (Woman, Man, Non-binary, Prefer not to say).
-2. **Dove:** città e università, scelte da un elenco. New here indica anche mese di arrivo e di partenza.
+1. **Dove sei adesso:** *"Which city are you in?"*, scelta da un elenco, con l'università che frequenti lì. Subito sotto: **I just got here** oppure **I know this place**. Chi è appena arrivato indica anche mese di arrivo e di partenza. Si può scegliere la città prima di partire.
+2. **Chi sei e da dove vieni:** nickname, conferma 18+, genere (Woman, Man, Non-binary, Prefer not to say). Poi *"Where are you from?"*: Paese, città e, se diversa, università di casa.
 3. **Foto:** da 1 a 4. La prima è la carta.
 4. **Due frasi da completare**, scelte fra sei, massimo 80 caratteri:
    - *You can spot a tourist here because…*
@@ -60,12 +63,16 @@ L'interfaccia è in inglese, pensata per il telefono. In basso ci sono tre voci:
    - *We'll get along if…*
    - *Don't ask me about…*
 
+**Dove sei** decide con chi fai match. **Da dove vieni** si vede soltanto sul profilo e non limita chi incontri.
+
 Nell'ultimo passo il **Local** tocca anche da 1 a 3 cose che offre, e il **New here** da 1 a 3 cose che gli servono: Food, Nightlife, Bureaucracy, Housing, Study spots, Sport, Hidden places, Language. È obbligatorio: è ciò che rende il profilo utile.
 
 ### 4.3 Discover, la schermata principale
-- **Vedi:** una carta a tutto schermo con foto, nickname, università, **una** frase e le icone di ciò che offre o cerca.
+- **Vedi:** una carta a tutto schermo con foto, nickname, provenienza, **una** frase e le icone di ciò che offre o cerca.
+  - New here: *"Enrico, from Milan 🇮🇹, in Madrid until June"*.
+  - Local: *"Lucía, Madrid local"* e sotto *"Showed 10 people around"*. Se viene da altrove: *"Madrid local, from Seville"*.
 - **Tocchi i lati della foto:** foto successiva o precedente.
-- **Tocchi il nome:** si apre il resto del profilo, con seconda frase, lingue e date.
+- **Tocchi il nome:** si apre il resto del profilo, con seconda frase, università di casa e attuale, lingue e date.
 - **Swipe a destra o ✓:** sì. **Swipe a sinistra o ✕:** no. **↶:** annulla l'ultimo no.
 - L'altra persona **non** riceve la notizia di un sì non ricambiato.
 - **15 sì al giorno**, no illimitati. Serve a far scegliere davvero e a non concentrare tutto su pochi profili.
@@ -123,10 +130,21 @@ La missione con la cucina condivisa non può essere la prima.
 - Appare il timbro, poi **Another one?** e si torna alle missioni.
 
 ### 4.8 Passport
-- **Vedi:** il passaporto della città con i timbri delle missioni.
-- Livelli: **Tourist** (0), **Regular** (3), **Almost local** (6), **Local legend** (10).
+**Per chi è New here**
+- **Vedi:** il passaporto della città con i timbri delle missioni. Ogni città ha il suo.
+- Livelli per missioni fatte: **Tourist** (0), **Regular** (3), **Almost local** (6), **Honorary local** (10).
+
+**Per chi è Local**
+- **Vedi:** *"You showed 10 people around"* e i Paesi da cui venivano.
+- Livelli per **persone diverse** accompagnate: **First-timer** (0), **Guide** (1), **Go-to guide** (5), **Local legend** (10).
+- Una persona conta quando entrambi confermano almeno una missione. Dieci missioni con la stessa persona valgono uno.
+- Numero e livello appaiono sulla carta. Con zero si legge *"Be the first"*, mai uno zero.
+- Dopo la missione, chi è New here può lasciare **un** complimento già pronto: *Great food taste*, *Knows every shortcut*, *Made me laugh*, *Saved me from paperwork*. Sul profilo appaiono i due più ricevuti, da almeno 3 persone.
+
+**Per tutti**
 - **Share** crea un'immagine con timbri e livello, senza nomi né foto di altri.
-- Nessuna classifica e nessun voto alle persone.
+- **Nessuna stella, recensione scritta o classifica.** È un favore, non un servizio pagato. Se qualcosa va male si usa Report, che resta privato.
+- Il livello dice quanto uno è attivo. **Non** è una garanzia di sicurezza, e l'app non lo presenta così.
 
 ### 4.9 Profilo e impostazioni
 Modifica profilo, filtri, pausa (non appari a nessuno), persone bloccate, elimina tutto.
@@ -137,7 +155,7 @@ Regole scritte e spiegabili, **senza AI e senza punteggi di bellezza**.
 
 1. **Esclude:** altra città, stesso ruolo, filtri non reciproci, bloccati, già visti, profili in pausa.
 2. **Ordina** per: offerta e bisogno che coincidono, lingua in comune, date compatibili, attività recente.
-3. **Riequilibra:** chi è apparso poco sale. Nessuno deve restare invisibile perché pochi altri prendono tutto.
+3. **Riequilibra:** chi è apparso poco sale. Il livello della guida **non** influisce sull'ordine, altrimenti i nuovi Local non partirebbero mai. Nessuno deve restare invisibile perché pochi altri prendono tutto.
 
 ## 6. Sicurezza
 
@@ -169,6 +187,8 @@ Audio, videochiamate, pagamenti, app negli store, login universitario, gruppi, n
 - [ ] Dall'apertura alla prima carta in meno di 60 secondi.
 - [ ] Due telefoni diversi completano swipe, match, missione, chat e timbro.
 - [ ] Lo stesso percorso funziona in demo, da soli, in meno di 2 minuti.
+- [ ] La stessa persona può essere New here a Madrid e Local a Milano, una città attiva alla volta.
+- [ ] Il numero di persone accompagnate conta solo persone diverse con doppia conferma.
 - [ ] I filtri sono reciproci e coperti da test.
 - [ ] Chi non ha un match non può scrivere, nemmeno chiamando direttamente il server.
 - [ ] Block fa sparire subito entrambi.
