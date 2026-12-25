@@ -6,6 +6,7 @@
 - 1.3 Regole pure.
 - 1.4 Schema, identità, errori.
 - 1.6 Mondo demo.
+- 1.7 Carte e swipe sul server.
 
 ## Problemi aperti
 

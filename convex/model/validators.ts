@@ -47,3 +47,28 @@ export const meValidator = v.object({
   openMissions: v.number(),
   suggestLocalCity: v.union(cityValidator, v.null()),
 });
+
+const cardFields = {
+  profileId: v.id("profiles"),
+  nickname: v.string(),
+  photoUrls: v.array(v.string()),
+  cityId: cityValidator,
+  role: roleValidator,
+  homeCountry: v.string(),
+  homeCity: v.string(),
+  leaveMonth: v.union(v.string(), v.null()),
+  prompt: promptValidator,
+  topics: v.array(v.string()),
+  guidedCount: v.union(v.number(), v.null()),
+};
+
+export const cardValidator = v.object(cardFields);
+export const detailValidator = v.object({
+  ...cardFields,
+  secondPrompt: promptValidator,
+  homeUniversity: v.union(v.string(), v.null()),
+  university: v.string(),
+  languages: v.array(v.string()),
+  arriveMonth: v.union(v.string(), v.null()),
+  topCompliments: v.array(v.string()),
+});
