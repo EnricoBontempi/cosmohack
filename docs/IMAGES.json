@@ -5,7 +5,7 @@
     "Run `npm run photos`. It crops, compresses to WebP and replaces the placeholders. No code changes.",
     "Some images missing? Their placeholders stay. Run it again whenever you add more."
   ],
-  "count": 343,
+  "count": 389,
   "images": [
     {
       "file": "city-milan.png",
@@ -1058,164 +1058,624 @@
       "prompt": "Candid smartphone photo: heaps of orange and yellow marigolds at a Mumbai flower market at sunrise, a seller's hands weighing a bunch on a scale. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 3:4 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
     },
     {
-      "file": "feed-arcade.png",
+      "file": "post-milan-hangarbicocca.png",
       "half": "B",
       "kind": "feed",
       "format": "9:16",
       "width": 1080,
       "height": 1920,
-      "target": "public/feed/arcade.webp",
-      "prompt": "Candid smartphone photo: a row of old arcade cabinets in a dim room, two pairs of hands on the buttons, coloured screen glow, screens out of focus. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+      "target": "public/feed/posts/milan-hangarbicocca.webp",
+      "prompt": "Candid smartphone photo: two friends seen from behind in a white gallery room, heads tilted at a huge invented abstract sculpture, somewhere in Milan. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
     },
     {
-      "file": "feed-bakery.png",
+      "file": "post-milan-santeria.png",
       "half": "A",
       "kind": "feed",
       "format": "9:16",
       "width": 1080,
       "height": 1920,
-      "target": "public/feed/bakery.webp",
-      "prompt": "Candid smartphone photo: a tray of golden pastries just out of the oven behind the glass of a small bakery, a hand pointing at one, flour on the counter. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+      "target": "public/feed/posts/milan-santeria.webp",
+      "prompt": "Candid smartphone photo: a tiny stage in a basement venue, a guitarist's hands and guitar lit by one warm lamp, the audience as silhouettes, somewhere in Milan. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
     },
     {
-      "file": "feed-bookshop.png",
+      "file": "post-milan-papiniano.png",
       "half": "B",
       "kind": "feed",
       "format": "9:16",
       "width": 1080,
       "height": 1920,
-      "target": "public/feed/bookshop.webp",
-      "prompt": "Candid smartphone photo: crooked piles of second-hand books in a narrow bookshop, a hand pulling one out, titles not readable. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+      "target": "public/feed/posts/milan-papiniano.webp",
+      "prompt": "Candid smartphone photo: two hands holding a messy piece of street food in paper, a sizzling hot plate and a busy pavement stall blurred behind, somewhere in Milan. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
     },
     {
-      "file": "feed-brunch.png",
+      "file": "post-milan-montestella.png",
       "half": "A",
       "kind": "feed",
       "format": "9:16",
       "width": 1080,
       "height": 1920,
-      "target": "public/feed/brunch.webp",
-      "prompt": "Candid smartphone photo: a small wooden table by a window with eggs on toast, two coffees and crumbs, two forks reaching for the same plate. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+      "target": "public/feed/posts/milan-montestella.webp",
+      "prompt": "Candid smartphone photo: two friends seen from behind at a railing high above a big city at dusk, the first windows lighting up, no famous building, somewhere in Milan. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
     },
     {
-      "file": "feed-cinema.png",
+      "file": "post-milan-quadronno.png",
       "half": "B",
       "kind": "feed",
       "format": "9:16",
       "width": 1080,
       "height": 1920,
-      "target": "public/feed/cinema.webp",
-      "prompt": "Candid smartphone photo: the worn red seats of a tiny old cinema seen from the last row, a few heads in silhouette, a beam of light from the projector. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+      "target": "public/feed/posts/milan-quadronno.webp",
+      "prompt": "Candid smartphone photo: two hands holding a huge, messy grilled sandwich with melting cheese, cut in half, outside a tiny sandwich shop, somewhere in Milan. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
     },
     {
-      "file": "feed-comedy.png",
+      "file": "post-milan-lavandai.png",
       "half": "A",
       "kind": "feed",
       "format": "9:16",
       "width": 1080,
       "height": 1920,
-      "target": "public/feed/comedy.webp",
-      "prompt": "Candid smartphone photo: a small basement stage with a microphone stand, a stool and a brick wall, the audience as silhouettes laughing. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+      "target": "public/feed/posts/milan-lavandai.webp",
+      "prompt": "Candid smartphone photo: friends seen from behind sitting on the edge of a canal in the evening, feet over the water, lights reflecting, a bag of snacks between them, somewhere in Milan. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
     },
     {
-      "file": "feed-dancefloor.png",
+      "file": "post-madrid-bigmama.png",
       "half": "B",
       "kind": "feed",
       "format": "9:16",
       "width": 1080,
       "height": 1920,
-      "target": "public/feed/dancefloor.webp",
-      "prompt": "Candid smartphone photo: couples dancing in an old ballroom with a wooden floor, seen from behind, warm string lights, motion blur. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+      "target": "public/feed/posts/madrid-bigmama.webp",
+      "prompt": "Candid smartphone photo: a double bass and a saxophone on a tiny cellar stage, a musician's hands lit by one warm lamp, small round tables in the dark, somewhere in Madrid. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
     },
     {
-      "file": "feed-gallery.png",
+      "file": "post-madrid-campana.png",
       "half": "A",
       "kind": "feed",
       "format": "9:16",
       "width": 1080,
       "height": 1920,
-      "target": "public/feed/gallery.webp",
-      "prompt": "Candid smartphone photo: two friends seen from behind in a white gallery room, heads tilted at a huge invented abstract sculpture. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+      "target": "public/feed/posts/madrid-campana.webp",
+      "prompt": "Candid smartphone photo: a crusty roll full of fried calamari rings on a metal bar counter with a small glass of beer, arches of Plaza Mayor behind, somewhere in Madrid. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
     },
     {
-      "file": "feed-jazz.png",
+      "file": "post-madrid-tiopio.png",
       "half": "B",
       "kind": "feed",
       "format": "9:16",
       "width": 1080,
       "height": 1920,
-      "target": "public/feed/jazz.webp",
-      "prompt": "Candid smartphone photo: a double bass and a saxophone on a tiny cellar stage, a musician's hands lit by one warm lamp, small round tables in the dark. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+      "target": "public/feed/posts/madrid-tiopio.webp",
+      "prompt": "Candid smartphone photo: two friends seen from behind at a railing high above a big city at dusk, the first windows lighting up, no famous building, somewhere in Madrid. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
     },
     {
-      "file": "feed-karaoke.png",
+      "file": "post-madrid-sangines.png",
       "half": "A",
       "kind": "feed",
       "format": "9:16",
       "width": 1080,
       "height": 1920,
-      "target": "public/feed/karaoke.webp",
-      "prompt": "Candid smartphone photo: a hand holding up a microphone in an open-air stone amphitheatre, a cheerful crowd seen from behind, late sunlight. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+      "target": "public/feed/posts/madrid-sangines.webp",
+      "prompt": "Candid smartphone photo: a plate of churros and a cup of very thick hot chocolate on a marble table at night, a churro standing up in the cup, somewhere in Madrid. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
     },
     {
-      "file": "feed-nightmarket.png",
+      "file": "post-madrid-rastro.png",
       "half": "B",
       "kind": "feed",
       "format": "9:16",
       "width": 1080,
       "height": 1920,
-      "target": "public/feed/nightmarket.webp",
-      "prompt": "Candid smartphone photo: a street of food stalls at night, steam rising under warm bulbs, people seen from behind sharing a plate, signs not readable. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+      "target": "public/feed/posts/madrid-rastro.webp",
+      "prompt": "Candid smartphone photo: a busy street flea market in Madrid on a sunny Sunday, a table with old frames, lamps and records, a hand holding a brass lamp, somewhere in Madrid. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
     },
     {
-      "file": "feed-park.png",
+      "file": "post-madrid-prado.png",
       "half": "A",
       "kind": "feed",
       "format": "9:16",
       "width": 1080,
       "height": 1920,
-      "target": "public/feed/park.webp",
-      "prompt": "Candid smartphone photo: friends seen from behind on a big lawn in a city park late in the afternoon, a ball in the air, long shadows, bikes on the grass. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+      "target": "public/feed/posts/madrid-prado.webp",
+      "prompt": "Candid smartphone photo: two friends seen from behind in a white gallery room, heads tilted at a huge invented abstract sculpture, somewhere in Madrid. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
     },
     {
-      "file": "feed-ramen.png",
+      "file": "post-madrid-cavabaja.png",
       "half": "B",
       "kind": "feed",
       "format": "9:16",
       "width": 1080,
       "height": 1920,
-      "target": "public/feed/ramen.webp",
-      "prompt": "Candid smartphone photo: a steaming bowl of ramen on a narrow wooden counter, a hand lifting noodles with chopsticks, the cook's back in the steam. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+      "target": "public/feed/posts/madrid-cavabaja.webp",
+      "prompt": "Candid smartphone photo: a crowded tapas bar counter in Madrid: tortilla, croquettes, olives and small glasses, hands reaching in, somewhere in Madrid. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
     },
     {
-      "file": "feed-river.png",
+      "file": "post-copenhagen-brygge.png",
       "half": "A",
       "kind": "feed",
       "format": "9:16",
       "width": 1080,
       "height": 1920,
-      "target": "public/feed/river.webp",
-      "prompt": "Candid smartphone photo: friends seen from behind sitting on the edge of a canal in the evening, feet over the water, lights reflecting, a bag of snacks between them. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+      "target": "public/feed/posts/copenhagen-brygge.webp",
+      "prompt": "Candid smartphone photo: a person in a swimsuit seen from behind, mid-jump from a wooden harbour bath into dark water in Copenhagen, big splash, wide shot, somewhere in Copenhagen. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
     },
     {
-      "file": "feed-skyline.png",
+      "file": "post-copenhagen-lafontaine.png",
       "half": "B",
       "kind": "feed",
       "format": "9:16",
       "width": 1080,
       "height": 1920,
-      "target": "public/feed/skyline.webp",
-      "prompt": "Candid smartphone photo: two friends seen from behind at a railing high above a big city at dusk, the first windows lighting up, no famous building. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+      "target": "public/feed/posts/copenhagen-lafontaine.webp",
+      "prompt": "Candid smartphone photo: a double bass and a saxophone on a tiny cellar stage, a musician's hands lit by one warm lamp, small round tables in the dark, somewhere in Copenhagen. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
     },
     {
-      "file": "feed-streetfood.png",
+      "file": "post-copenhagen-schonnemann.png",
       "half": "A",
       "kind": "feed",
       "format": "9:16",
       "width": 1080,
       "height": 1920,
-      "target": "public/feed/streetfood.webp",
-      "prompt": "Candid smartphone photo: two hands holding a messy piece of street food in paper, a sizzling hot plate and a busy pavement stall blurred behind. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+      "target": "public/feed/posts/copenhagen-schonnemann.webp",
+      "prompt": "Candid smartphone photo: three open-faced Danish rye sandwiches on a plate: herring with onion, egg with shrimp, roast beef with crispy onions, somewhere in Copenhagen. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-copenhagen-grod.png",
+      "half": "B",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/copenhagen-grod.webp",
+      "prompt": "Candid smartphone photo: a small wooden table by a window with eggs on toast, two coffees and crumbs, two forks reaching for the same plate, somewhere in Copenhagen. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-copenhagen-tower.png",
+      "half": "A",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/copenhagen-tower.webp",
+      "prompt": "Candid smartphone photo: two friends seen from behind at a railing high above a big city at dusk, the first windows lighting up, no famous building, somewhere in Copenhagen. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-copenhagen-bastard.png",
+      "half": "B",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/copenhagen-bastard.webp",
+      "prompt": "Candid smartphone photo: a café table covered in a chaotic board game with wooden pieces, two hot chocolates, a hand throwing dice, somewhere in Copenhagen. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-copenhagen-torvehallerne.png",
+      "half": "A",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/copenhagen-torvehallerne.webp",
+      "prompt": "Candid smartphone photo: two hands holding a messy piece of street food in paper, a sizzling hot plate and a busy pavement stall blurred behind, somewhere in Copenhagen. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-paris-fournil-didot.png",
+      "half": "B",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/paris-fournil-didot.webp",
+      "prompt": "Candid smartphone photo: a tray of golden pastries just out of the oven behind the glass of a small bakery, a hand pointing at one, flour on the counter, somewhere in Paris. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-paris-miam-miam.png",
+      "half": "A",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/paris-miam-miam.webp",
+      "prompt": "Candid smartphone photo: two hands holding a huge, messy grilled sandwich with melting cheese, cut in half, outside a tiny sandwich shop, somewhere in Paris. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-paris-aligre.png",
+      "half": "B",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/paris-aligre.webp",
+      "prompt": "Candid smartphone photo: a paper bag full of strange fruit and vegetables, bread and cheese on a park bench, street-market stalls blurred behind, somewhere in Paris. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-paris-huchette.png",
+      "half": "A",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/paris-huchette.webp",
+      "prompt": "Candid smartphone photo: a double bass and a saxophone on a tiny cellar stage, a musician's hands lit by one warm lamp, small round tables in the dark, somewhere in Paris. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-paris-supersonic.png",
+      "half": "B",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/paris-supersonic.webp",
+      "prompt": "Candid smartphone photo: couples dancing in an old ballroom with a wooden floor, seen from behind, warm string lights, motion blur, somewhere in Paris. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-paris-vanves.png",
+      "half": "A",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/paris-vanves.webp",
+      "prompt": "Candid smartphone photo: a second-hand shop shelf with old lamps, cups and a retro chair, someone seen from behind holding up a lamp, somewhere in Paris. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-paris-champo.png",
+      "half": "B",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/paris-champo.webp",
+      "prompt": "Candid smartphone photo: the worn red seats of a tiny old cinema seen from the last row, a few heads in silhouette, a beam of light from the projector, somewhere in Paris. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-berlin-markthalle.png",
+      "half": "A",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/berlin-markthalle.webp",
+      "prompt": "Candid smartphone photo: two hands holding a messy piece of street food in paper, a sizzling hot plate and a busy pavement stall blurred behind, somewhere in Berlin. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-berlin-claerchens.png",
+      "half": "B",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/berlin-claerchens.webp",
+      "prompt": "Candid smartphone photo: couples dancing in an old ballroom with a wooden floor, seen from behind, warm string lights, motion blur, somewhere in Berlin. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-berlin-atrane.png",
+      "half": "A",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/berlin-atrane.webp",
+      "prompt": "Candid smartphone photo: a double bass and a saxophone on a tiny cellar stage, a musician's hands lit by one warm lamp, small round tables in the dark, somewhere in Berlin. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-berlin-tempelhof.png",
+      "half": "B",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/berlin-tempelhof.webp",
+      "prompt": "Candid smartphone photo: friends seen from behind on a big lawn in a city park late in the afternoon, a ball in the air, long shadows, bikes on the grass, somewhere in Berlin. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-berlin-mauerpark.png",
+      "half": "A",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/berlin-mauerpark.webp",
+      "prompt": "Candid smartphone photo: a hand holding up a microphone in an open-air stone amphitheatre, a cheerful crowd seen from behind, late sunlight, somewhere in Berlin. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-lisbon-belem.png",
+      "half": "B",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/lisbon-belem.webp",
+      "prompt": "Candid smartphone photo: a tray of golden pastries just out of the oven behind the glass of a small bakery, a hand pointing at one, flour on the counter, somewhere in Lisbon. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-lisbon-principe-real.png",
+      "half": "A",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/lisbon-principe-real.webp",
+      "prompt": "Candid smartphone photo: friends seen from behind on a big lawn in a city park late in the afternoon, a ball in the air, long shadows, bikes on the grass, somewhere in Lisbon. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-lisbon-tasca-chico.png",
+      "half": "B",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/lisbon-tasca-chico.webp",
+      "prompt": "Candid smartphone photo: a tiny Lisbon tavern in candlelight, the hands of a Portuguese guitar player, a singer's shawl from behind, somewhere in Lisbon. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-lisbon-zdb.png",
+      "half": "A",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/lisbon-zdb.webp",
+      "prompt": "Candid smartphone photo: two friends seen from behind in a white gallery room, heads tilted at a huge invented abstract sculpture, somewhere in Lisbon. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-lisbon-ladra.png",
+      "half": "B",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/lisbon-ladra.webp",
+      "prompt": "Candid smartphone photo: blankets on the ground covered in old tiles, cameras, plates and toys at Lisbon's Feira da Ladra, a hand picking up a tile, somewhere in Lisbon. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-lisbon-cais-sodre.png",
+      "half": "A",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/lisbon-cais-sodre.webp",
+      "prompt": "Candid smartphone photo: friends seen from behind sitting on the edge of a canal in the evening, feet over the water, lights reflecting, a bag of snacks between them, somewhere in Lisbon. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-lisbon-ler-devagar.png",
+      "half": "B",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/lisbon-ler-devagar.webp",
+      "prompt": "Candid smartphone photo: crooked piles of second-hand books in a narrow bookshop, a hand pulling one out, titles not readable, somewhere in Lisbon. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-newyork-bagels.png",
+      "half": "A",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/newyork-bagels.webp",
+      "prompt": "Candid smartphone photo: a tray of golden pastries just out of the oven behind the glass of a small bakery, a hand pointing at one, flour on the counter, somewhere in New York. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-newyork-katz.png",
+      "half": "B",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/newyork-katz.webp",
+      "prompt": "Candid smartphone photo: two hands holding a huge, messy grilled sandwich with melting cheese, cut in half, outside a tiny sandwich shop, somewhere in New York. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-newyork-diversity-plaza.png",
+      "half": "A",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/newyork-diversity-plaza.webp",
+      "prompt": "Candid smartphone photo: two hands holding a messy piece of street food in paper, a sizzling hot plate and a busy pavement stall blurred behind, somewhere in New York. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-newyork-jalopy.png",
+      "half": "B",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/newyork-jalopy.webp",
+      "prompt": "Candid smartphone photo: a tiny stage in a basement venue, a guitarist's hands and guitar lit by one warm lamp, the audience as silhouettes, somewhere in New York. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-newyork-ferry-terminal.png",
+      "half": "A",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/newyork-ferry-terminal.webp",
+      "prompt": "Candid smartphone photo: friends seen from behind sitting on the edge of a canal in the evening, feet over the water, lights reflecting, a bag of snacks between them, somewhere in New York. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-newyork-bronx-museum.png",
+      "half": "B",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/newyork-bronx-museum.webp",
+      "prompt": "Candid smartphone photo: two friends seen from behind in a white gallery room, heads tilted at a huge invented abstract sculpture, somewhere in New York. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-tokyo-yoshida-pan.png",
+      "half": "A",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/tokyo-yoshida-pan.webp",
+      "prompt": "Candid smartphone photo: a tray of golden pastries just out of the oven behind the glass of a small bakery, a hand pointing at one, flour on the counter, somewhere in Tokyo. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-tokyo-farmers-market.png",
+      "half": "B",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/tokyo-farmers-market.webp",
+      "prompt": "Candid smartphone photo: a paper bag full of strange fruit and vegetables, bread and cheese on a park bench, street-market stalls blurred behind, somewhere in Tokyo. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-tokyo-mikado.png",
+      "half": "A",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/tokyo-mikado.webp",
+      "prompt": "Candid smartphone photo: a row of old arcade cabinets in a dim room, two pairs of hands on the buttons, coloured screen glow, screens out of focus, somewhere in Tokyo. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-tokyo-parasites.png",
+      "half": "B",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/tokyo-parasites.webp",
+      "prompt": "Candid smartphone photo: two friends seen from behind in a white gallery room, heads tilted at a huge invented abstract sculpture, somewhere in Tokyo. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-bangkok-boatnoodles.png",
+      "half": "A",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/bangkok-boatnoodles.webp",
+      "prompt": "Candid smartphone photo: a leaning tower of small empty noodle bowls on a metal table by a canal in Bangkok, one full bowl of dark broth noodles, a hand adding a bowl to the stack, somewhere in Bangkok. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-bangkok-wanglang.png",
+      "half": "B",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/bangkok-wanglang.webp",
+      "prompt": "Candid smartphone photo: two hands holding a messy piece of street food in paper, a sizzling hot plate and a busy pavement stall blurred behind, somewhere in Bangkok. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-bangkok-yaowarat.png",
+      "half": "A",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/bangkok-yaowarat.webp",
+      "prompt": "Candid smartphone photo: a street of food stalls at night, steam rising under warm bulbs, people seen from behind sharing a plate, signs not readable, somewhere in Bangkok. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-bangkok-lido.png",
+      "half": "B",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/bangkok-lido.webp",
+      "prompt": "Candid smartphone photo: a tiny stage in a basement venue, a guitarist's hands and guitar lit by one warm lamp, the audience as silhouettes, somewhere in Bangkok. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-bangkok-phanfa.png",
+      "half": "A",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/bangkok-phanfa.webp",
+      "prompt": "Candid smartphone photo: a hand gripping a rope on the side of a crowded canal boat in Bangkok, brown water splashing against a plastic sheet, houses sliding by, somewhere in Bangkok. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-bangkok-dasa.png",
+      "half": "B",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/bangkok-dasa.webp",
+      "prompt": "Candid smartphone photo: crooked piles of second-hand books in a narrow bookshop, a hand pulling one out, titles not readable, somewhere in Bangkok. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-mumbai-ashok.png",
+      "half": "A",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/mumbai-ashok.webp",
+      "prompt": "Candid smartphone photo: a hand holding a vada pav with a golden potato fritter, green and red chutney and crispy crumbs falling out, a busy Mumbai pavement stall blurred behind, somewhere in Mumbai. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-mumbai-kyani.png",
+      "half": "B",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/mumbai-kyani.webp",
+      "prompt": "Candid smartphone photo: a tray of golden pastries just out of the oven behind the glass of a small bakery, a hand pointing at one, flour on the counter, somewhere in Mumbai. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-mumbai-cafemadras.png",
+      "half": "A",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/mumbai-cafemadras.webp",
+      "prompt": "Candid smartphone photo: a small wooden table by a window with eggs on toast, two coffees and crumbs, two forks reaching for the same plate, somewhere in Mumbai. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-mumbai-marinedrive.png",
+      "half": "B",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/mumbai-marinedrive.webp",
+      "prompt": "Candid smartphone photo: two friends seen from behind at a railing high above a big city at dusk, the first windows lighting up, no famous building, somewhere in Mumbai. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-mumbai-g5a.png",
+      "half": "A",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/mumbai-g5a.webp",
+      "prompt": "Candid smartphone photo: a double bass and a saxophone on a tiny cellar stage, a musician's hands lit by one warm lamp, small round tables in the dark, somewhere in Mumbai. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-mumbai-flowers.png",
+      "half": "B",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/mumbai-flowers.webp",
+      "prompt": "Candid smartphone photo: heaps of orange and yellow marigolds at a Mumbai flower market at sunrise, a seller's hands weighing a bunch on a scale, somewhere in Mumbai. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
+    },
+    {
+      "file": "post-mumbai-jehangir.png",
+      "half": "A",
+      "kind": "feed",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/feed/posts/mumbai-jehangir.webp",
+      "prompt": "Candid smartphone photo: two friends seen from behind in a white gallery room, heads tilted at a huge invented abstract sculpture, somewhere in Mumbai. Not any particular real business, no signs. Looks like a student took it on the spot: natural light, real textures, slightly imperfect framing, no staging. Vertical 9:16 photo, the subject in the upper two thirds, a calmer and darker bottom third where white text will sit. No recognisable faces, no readable text, no logos, no watermark, not an advert."
     },
     {
       "file": "milan-giulia.png",

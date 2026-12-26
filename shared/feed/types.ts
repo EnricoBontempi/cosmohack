@@ -28,7 +28,7 @@ export type PostData = {
   kind: PostKind;
   title: string;
   text: string;
-  /** A picture of the theme, never sold as the place: "mission/<mission key>" or "feed/<theme>". */
+  /** The theme of the illustration when there is no real photo: "mission/<mission key>" or "feed/<theme>". */
   image: string;
   source: { name: string; url: string };
 };

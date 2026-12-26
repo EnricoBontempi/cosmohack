@@ -45,4 +45,5 @@ export function placesFor(cityId: CityId, missionKey: string): Place[] {
   return [...PLACES[cityId].filter(fits), ...PLACES[cityId].filter((place) => !fits(place))];
 }
 
-export const postPhoto = (image: string) => (image.startsWith("mission/") ? `/missions/${image.slice(8)}.webp` : `/${image}.webp`);
+/** Each post has its own file; the advert borrows the picture of its mission. */
+export const postPhoto = (key: string) => `/feed/posts/${key}.webp`;

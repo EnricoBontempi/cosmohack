@@ -2,18 +2,43 @@
 
 ## Pictures
 
-**The people in the demo are invented and their photos are generated with AI.** They do not show real people, and any resemblance is accidental. Photos of missions, cities and feed themes are generated with AI too. **A feed picture illustrates a theme, never the place in the post.** Until a photo is generated, the app shows a drawing made by our own script under the same file name.
+**The people in the demo are invented and their photos are generated with AI.** They do not show real people, and any resemblance is accidental. Photos of missions and cities are generated with AI too, and so are the feed illustrations. **An illustration shows a theme, never the place in the post**; where the feed shows the real place, it is a photo from Wikimedia Commons, credited under the post and below. Until a photo is generated, the app shows a drawing made by our own script under the same file name.
 
 | Files | What they are | Made by |
 |---|---|---|
 | `public/demo/people/*.webp` | 222 portraits of invented people | Drawings by `scripts/make-placeholders.mjs`, replaced by AI photos from the prompts in `docs/IMAGES.json` |
 | `public/missions/*.webp` | One picture per mission | Same |
 | `public/cities/*.webp` | One poster per city | Same |
-| `public/feed/*.webp` | 16 themes for the feed | Same |
+| `public/feed/posts/*.webp` | One picture per post of the feed: 18 real photos (below) and 62 illustrations | Wikimedia Commons, or the same as above |
 | `public/sample-portal.svg` | The sample "university portal" of the simulated student check: an invented university | Our own |
 | `public/icon.svg` | The app icon | Our own |
 
 The prompts are written by `scripts/images.mjs` and ask for fictional people who do not resemble anyone real or famous. Drawings of missions use [Lucide](https://lucide.dev) icons (ISC).
+
+### Real photos in the feed
+
+Cropped and compressed from the originals.
+
+| Post | Author | Licence |
+|---|---|---|
+| [bangkok-lumphini](https://commons.wikimedia.org/wiki/File:Parque_Lumphini,_Bangkok,_Tailandia,_2013-08-22,_DD_01.jpg) | Diego Delso | CC BY-SA 3.0 |
+| [bangkok-onlokyun](https://commons.wikimedia.org/wiki/File:%E0%B8%AD%E0%B8%AD%E0%B8%99_%E0%B8%A5%E0%B9%8A%E0%B8%AD%E0%B8%81_%E0%B8%AB%E0%B8%A2%E0%B8%B8%E0%B9%88%E0%B8%99_ON_LOK_YUN_-_front_facade_(Cropped).jpg) | Chainwit. | CC BY-SA 4.0 |
+| [berlin-drachenberg](https://commons.wikimedia.org/wiki/File:Drachenberg-Kuppe_Berlin_2011.jpg) | Chrischerf | CC BY-SA 3.0 |
+| [berlin-maybachufer](https://commons.wikimedia.org/wiki/File:Berlin_Wochenmarkt_Maybachufer-20241206-RM-151828.jpg) | Reinhold Möller Ermell | CC BY-SA 4.0 |
+| [berlin-mustafas](https://commons.wikimedia.org/wiki/File:Warteschlange_an_Mustafa%27s_Gem%C3%BCse_Kebap_(Berlin,_2018).jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [copenhagen-thorvaldsens](https://commons.wikimedia.org/wiki/File:Thorvaldsens_Museum_back_01.jpg) | Leif Jørgensen | CC BY-SA 4.0 |
+| [lisbon-afonso](https://commons.wikimedia.org/wiki/File:Delicious_Bifana_Sandwich,_As_Bifana_do_Afonso_(49652989992).jpg) | Sonse | CC BY 2.0 |
+| [madrid-sanfernando](https://commons.wikimedia.org/wiki/File:Mercado_de_San_Fernando_(Madrid)_02.jpg) | Luis García (Zaqarbal) | CC BY-SA 3.0 |
+| [milan-luini](https://commons.wikimedia.org/wiki/File:Panzerotti_Luini_Milano,_Italy_-_Shop_sign.jpg) | Rodrigo Pereira da S… | CC BY-SA 3.0 |
+| [milan-monumentale](https://commons.wikimedia.org/wiki/File:Cimitero_Monumentale_(Milan)_-_Tomba_Campari_(1).jpg) | Pierre André Leclercq | CC BY-SA 4.0 |
+| [mumbai-oval](https://commons.wikimedia.org/wiki/File:Oval_Maidan,_Mumbai_(16845311116).jpg) | Jean-Pierre Dalbéra from Paris, France | CC BY 2.0 |
+| [newyork-sunset-park](https://commons.wikimedia.org/wiki/File:Sunset_Park_(16471p).jpg) | Rhododendrites | CC BY-SA 4.0 |
+| [newyork-ucb](https://commons.wikimedia.org/wiki/File:11.4.10UprightCitizensBrigadeTheatreByLuigiNovi1.jpg) | Nightscream | CC BY 3.0 |
+| [paris-ceinture](https://commons.wikimedia.org/wiki/File:Paris_15e_Petite_Ceinture_promenade.jpg) | Myrabella | CC BY-SA 3.0 |
+| [tokyo-fuunji](https://commons.wikimedia.org/wiki/File:Chicken_Gyokai_Tsukemen_@_Fuunji_@_Shinjuku_(11324125335).jpg) | Guilhem Vellut from Annecy, France | CC BY 2.0 |
+| [tokyo-metropolitan-view](https://commons.wikimedia.org/wiki/File:Tokyo_Metropolitan_Government_Building_No.1_-_Shinjuku,_Tokyo_-_DSC05442.jpg) | Daderot | CC0 |
+| [tokyo-minowabashi](https://commons.wikimedia.org/wiki/File:Minowabashi_Station_-01.jpg) | Aimaimyi | CC BY-SA 3.0 |
+| [tokyo-suehirotei](https://commons.wikimedia.org/wiki/File:Shinjuku_Suehirotei-1.jpg) | 江戸村のとくぞう | CC BY-SA 4.0 |
 
 ## Maps
 

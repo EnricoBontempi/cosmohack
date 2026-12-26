@@ -1,6 +1,8 @@
 // The one list of every picture in the app: what it is called, where it goes and how to generate it.
 import { CITIES } from "../shared/catalog.ts";
 import { PORTRAITS, demoPhoto } from "../shared/demoPeople.ts";
+import { PHOTO_CREDITS } from "../shared/feed/credits.ts";
+import { POSTS, postPhoto } from "../shared/feed/index.ts";
 import { MISSIONS, missionPhoto } from "../shared/missions.ts";
 import { CITY_SCENES, FEED_SCENES, MISSION_SCENES } from "./scenes.mjs";
 
@@ -88,13 +90,23 @@ const cities = CITIES.map((city) => ({
   prompt: scenePrompt(CITY_SCENES[city.key], "Vertical 9:16 photo"),
 }));
 
-const feed = Object.entries(FEED_SCENES).map(([theme, scene]) => ({
-  id: `feed-${theme}`,
-  kind: "feed",
-  ...TALL,
-  target: `public/feed/${theme}.webp`,
-  prompt: scenePrompt(scene, "Vertical 9:16 photo"),
-}));
+// One illustration for every post that has no real photo. The prompt never names the place: it must not pose as it.
+const feed = CITIES.flatMap((city) =>
+  POSTS[city.key]
+    .filter((post) => !PHOTO_CREDITS[post.key])
+    .map((post) => {
+      const [group, name] = post.image.split("/");
+      const scene = group === "mission" ? MISSION_SCENES[name] : FEED_SCENES[name];
+      return {
+        id: `post-${post.key}`,
+        kind: "feed",
+        theme: post.image,
+        ...TALL,
+        target: `public${postPhoto(post.key)}`,
+        prompt: scenePrompt(`${scene}, somewhere in ${city.name}. Not any particular real business, no signs`, "Vertical 9:16 photo"),
+      };
+    }),
+);
 
 export const IMAGES = [...cities, ...missions, ...feed, ...people];
 

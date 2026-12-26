@@ -1,3 +1,4 @@
+import { PHOTO_CREDITS } from "../../shared/feed/credits";
 import { expect, test, type Page } from "@playwright/test";
 import sharp from "sharp";
 import { CITIES } from "../../shared/catalog";
@@ -212,7 +213,10 @@ test("from a post of the city to the first card with a Local", async ({ page }) 
   await page.getByRole("link", { name: "City" }).click();
   const post = page.getByRole("article").first();
   await expect(post).toContainText(POSTS.milan[0].title);
-  await expect(post).toContainText("The picture is an illustration, not this place.");
+  // Luini has a real photo, so it is credited; a post without one says it is an illustration.
+  await expect(post).toContainText(`Photo: ${PHOTO_CREDITS["milan-luini"].author}`);
+  const illustrated = POSTS.milan.find((p) => !PHOTO_CREDITS[p.key])!;
+  await expect(page.getByRole("article", { name: illustrated.title })).toContainText("The picture is an illustration, not this place.");
   await shoot(page, "feed");
   await page.getByRole("article").nth(1).scrollIntoViewIfNeeded();
   await shoot(page, "feed-second");

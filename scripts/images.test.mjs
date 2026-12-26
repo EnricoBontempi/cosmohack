@@ -4,7 +4,8 @@ import { describe, expect, test } from "vitest";
 import { CITIES } from "../shared/catalog.ts";
 import { DEMO_BOTS } from "../shared/demoPeople.ts";
 import { MISSIONS } from "../shared/missions.ts";
-import { POSTS, SPONSORED, postPhoto } from "../shared/feed/index.ts";
+import { PHOTO_CREDITS } from "../shared/feed/credits.ts";
+import { POSTS, postPhoto } from "../shared/feed/index.ts";
 import { IMAGES, shareOut } from "./images.mjs";
 
 const MAX_BYTES = { person: 160_000, mission: 160_000, city: 280_000, feed: 230_000 };
@@ -32,9 +33,13 @@ describe("pictures", () => {
     );
   });
 
-  test("every post of the feed has its picture", () => {
+  test("every post of the feed has its own picture: a credited photo or an illustration to generate", () => {
     const targets = new Set(IMAGES.map((image) => image.target));
-    for (const { image } of [...Object.values(POSTS).flat(), SPONSORED]) expect(targets).toContain(`public${postPhoto(image)}`);
+    for (const { key } of Object.values(POSTS).flat()) {
+      const file = `public${postPhoto(key)}`;
+      if (PHOTO_CREDITS[key]) expect(statSync(file).size, file).toBeLessThan(MAX_BYTES.feed);
+      else expect(targets).toContain(file);
+    }
   });
 
   test("the two halves are even, and adding pictures moves none of the old ones", () => {

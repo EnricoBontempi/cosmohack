@@ -4,7 +4,8 @@ import { Link, useLocation } from "react-router";
 import { cityById, type CityId } from "../../../shared/catalog";
 import { CHECKED_ON, placeByKey, postPhoto, POSTS, SPONSORED, SPONSORED_AFTER } from "../../../shared/feed";
 import { POST_KINDS, type PostData } from "../../../shared/feed/types";
-import { missionByKey } from "../../../shared/missions";
+import { PHOTO_CREDITS } from "../../../shared/feed/credits";
+import { missionByKey, missionPhoto } from "../../../shared/missions";
 import { FindSomeone } from "../../components/FindSomeone";
 import { TabBar } from "../../components/TabBar";
 import type { Me } from "../../lib/session";
@@ -46,9 +47,10 @@ export function CityFeed({ token, me }: { token: string; me: Me }) {
 
 function Post({ post, me, action }: { post: PostData; me: Me; action: ReactNode }) {
   const place = placeByKey(me.stay.cityId, post.place);
+  const credit = PHOTO_CREDITS[post.key];
   return (
     <article id={post.key} className={styles.post} aria-label={post.title}>
-      <img src={postPhoto(post.image)} alt="" loading="lazy" />
+      <img src={postPhoto(post.key)} alt="" loading="lazy" />
       <div className={styles.text}>
         <p className={styles.kind}>{POST_KINDS[post.kind]}</p>
         <h2>{post.title}</h2>
@@ -65,7 +67,16 @@ function Post({ post, me, action }: { post: PostData; me: Me; action: ReactNode 
           <span>
             {"Source: "}
             <a href={post.source.url} target="_blank" rel="noreferrer">{post.source.name}</a>
-            {`, checked ${CHECKED_ON}. The picture is an illustration, not this place.`}
+            {`, checked ${CHECKED_ON}. `}
+            {credit ? (
+              <>
+                {"Photo: "}
+                <a href={credit.url} target="_blank" rel="noreferrer">{`${credit.author}, ${credit.license}`}</a>
+                {", cropped."}
+              </>
+            ) : (
+              "The picture is an illustration, not this place."
+            )}
           </span>
         </p>
       </div>
@@ -76,7 +87,7 @@ function Post({ post, me, action }: { post: PostData; me: Me; action: ReactNode 
 function Advert({ action }: { action: ReactNode }) {
   return (
     <article className={styles.post} aria-label={SPONSORED.title}>
-      <img src={postPhoto(SPONSORED.image)} alt="" loading="lazy" />
+      <img src={missionPhoto(SPONSORED.mission)} alt="" loading="lazy" />
       <div className={styles.text}>
         <p className={`${styles.kind} ${styles.sponsored}`}>Sponsored · invented example</p>
         <h2>{SPONSORED.title}</h2>

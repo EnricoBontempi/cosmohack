@@ -21,11 +21,12 @@ const fingerprint = (target) => createHash("sha256").update(readFileSync(target)
 const isDrawing = (target) => prints[target] === fingerprint(target);
 const cityOf = (key) => CITIES.find((city) => city.key === key);
 
-function draw({ id, kind }) {
+function draw({ id, kind, theme }) {
   if (kind === "city") return drawCity(id.slice("city-".length));
-  if (kind === "feed") return drawFeed(id.slice("feed-".length));
-  if (kind === "mission") {
-    const mission = MISSIONS.find((m) => `mission-${m.key}` === id);
+  const [group, name] = theme?.split("/") ?? [];
+  if (group === "feed") return drawFeed(name);
+  if (kind === "mission" || group === "mission") {
+    const mission = MISSIONS.find((m) => (name ? m.key === name : `mission-${m.key}` === id));
     return drawMission(mission, cityOf(mission.city));
   }
   const person = PORTRAITS.find((p) => p.demoId === id);
