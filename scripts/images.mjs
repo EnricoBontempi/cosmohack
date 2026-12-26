@@ -20,6 +20,17 @@ const EXTRA = {
   earring: "a small earring", "nose ring": "a small nose ring", beanie: "a beanie", cap: "a cap without logos",
 };
 
+// A real city has all sorts: the looks take turns, so the deck is never all of one kind.
+const LOOKS = [
+  "Strikingly good-looking, the kind of face people notice, with a warm easy smile. Casual student clothes.",
+  "Average, everyday looks, nothing remarkable. Everyday student clothes.",
+  "Very attractive and confident, a playful direct look at the camera, dressed up for a night out in a stylish, slightly daring but tasteful outfit.",
+  "A plus-size body and a round face, relaxed and happy. Everyday student clothes.",
+  "Attractive in an understated, modest way, a shy smile, simple covered-up clothes.",
+  "Not conventionally attractive: awkward, a bit nerdy, uneven features, messy hair, an unflattering angle.",
+  "Good-looking and sporty, fit and fresh-faced, in sportswear or a simple summer top.",
+];
+
 function hair({ hair: colour, style, skin }, gender) {
   switch (style) {
     case "hijab": return "a simple hijab covering the hair";
@@ -36,7 +47,7 @@ function hair({ hair: colour, style, skin }, gender) {
   }
 }
 
-function personPrompt({ gender, age, homeCity, homeCountry, roots, look, scene }, cityName) {
+function personPrompt({ gender, age, homeCity, homeCountry, roots, look, scene }, cityName, variety) {
   const { noun, they } = GENDER[gender];
   const origin = `from ${homeCity}, ${country.of(homeCountry)}${roots ? `, of ${roots} family origin` : ""}`;
   const features = [SKIN[look.skin], hair(look, gender), ...(look.more ?? []).map((extra) => EXTRA[extra])].join(", ");
@@ -44,7 +55,8 @@ function personPrompt({ gender, age, homeCity, homeCountry, roots, look, scene }
     `Candid, unposed smartphone snapshot of a ${age}-year-old ${noun} ${origin}, a university student living in ${cityName}. Clearly an adult.`,
     `Appearance: ${features}. Facial features typical of someone ${roots ? `of ${roots} origin` : `from ${country.of(homeCountry)}`}.`,
     `${they} ${scene}.`,
-    "Ordinary, believable face with natural skin texture and small imperfections, not a model. Everyday student clothes, fully dressed.",
+    LOOKS[variety % LOOKS.length],
+    "Natural skin texture, a real person and not a retouched model. Fully dressed.",
     "Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression.",
     "Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third.",
     "A completely fictional person who does not resemble anyone real or famous.",
@@ -63,14 +75,14 @@ const scenePrompt = (scene, format) =>
 const PORTRAIT = { format: "3:4", width: 900, height: 1200 };
 const TALL = { format: "9:16", width: 1080, height: 1920 };
 
-const people = PORTRAITS.map((person) => {
+const people = PORTRAITS.map((person, index) => {
   const city = CITIES.find((c) => person.demoId.startsWith(`${c.key}-`)) ?? CITIES[0];
   return {
     id: person.demoId,
     kind: "person",
     ...PORTRAIT,
     target: `public${demoPhoto(person.demoId)}`,
-    prompt: personPrompt(person, city.name),
+    prompt: personPrompt(person, city.name, index),
   };
 });
 
