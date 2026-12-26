@@ -22,10 +22,10 @@ export function Saved({ token }: { token: string }) {
         </div>
       );
     }
-    return items.map(({ groupKey, offers }) => (
+    return items.map(({ groupKey, offers }, index) => (
       <div key={groupKey} className={styles.item}>
         {offers[0] ? (
-          <HousingCard offer={offers[0]} saved onSave={() => saves.set(groupKey, false)} error={saves.errorFor(groupKey)} />
+          <HousingCard offer={offers[0]} eager={index === 0} saved onSave={() => saves.set(groupKey, false)} error={saves.errorFor(groupKey)} />
         ) : (
           <article className={styles.gone} aria-label="No longer available">
             <p>No longer available</p>

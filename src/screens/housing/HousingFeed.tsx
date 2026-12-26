@@ -51,10 +51,11 @@ export function HousingFeed({ token, store }: { token: string; store: HousingSto
             </Button>
           </div>
         )}
-        {results.slice(0, state.shown).map(({ group, offer }) => (
+        {results.slice(0, state.shown).map(({ group, offer }, index) => (
           <div key={group.groupKey} data-group={group.groupKey} className={styles.item}>
             <HousingCard
               offer={offer}
+              eager={index === 0}
               saved={saves.keys.has(group.groupKey)}
               onSave={() => saves.set(group.groupKey, !saves.keys.has(group.groupKey))}
               error={saves.errorFor(group.groupKey)}

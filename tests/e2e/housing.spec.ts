@@ -1,4 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { sampleSnapshots } from "../../shared/housing/fixtures";
 import { enterDemo } from "./demo.helpers";
 import { createProfile } from "./join.helpers";
 import { shoot } from "./screens";
@@ -97,4 +102,83 @@ test("housing: a real profile sees no listings and never the samples", async ({ 
   await shoot(page, "housing-real");
   await page.goto("/housing/sample/sample-a/A1");
   await expect(page.getByText("This sample listing isn't available.")).toBeVisible();
+});
+
+/** The id of this demo's world, read where a person would: in the invitation. */
+async function worldId(page: Page) {
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.getByRole("button", { name: /^Demo: simulated/ }).click();
+  await page.getByRole("button", { name: "Bring a second phone" }).click();
+  await page.getByRole("button", { name: "Share link" }).click();
+  await expect(page.getByRole("status")).toHaveText("Link copied");
+  const link = await page.evaluate(() => navigator.clipboard.readText());
+  // Closing the invitation deals Discover again.
+  await page.getByRole("button", { name: "Close" }).click();
+  await page.getByRole("link", { name: "Housing" }).click();
+  return new URL(link).searchParams.get("demo")!;
+}
+
+/** Writes extra rows straight into the local test database. */
+function addRows(table: string, rows: object[]) {
+  const file = join(mkdtempSync(join(tmpdir(), "housing-")), "rows.jsonl");
+  writeFileSync(file, rows.map((row) => JSON.stringify(row)).join("\n"));
+  execFileSync("npx", ["convex", "import", "--table", table, "--append", "-y", file], { stdio: "pipe" });
+}
+
+test("housing: costs, photos, twelve cards and the way back to the same one", async ({ page }) => {
+  await openHousing(page);
+  const a1 = card(page, A1);
+  await expect(a1).toContainText("Known monthly subtotal: €680");
+  await expect(a1.getByText("€1,200 once")).toBeHidden();
+  await a1.getByText("Costs and details").click();
+  await expect(a1.getByText("€1,200 once")).toBeVisible();
+  await expect(a1.getByText("1 February 2027")).toBeVisible();
+  await shoot(page, "housing-costs");
+  await a1.getByText("Costs and details").click();
+  await expect(a1.getByText("€1,200 once")).toBeHidden();
+
+  await a1.getByRole("button", { name: "Next photo" }).click();
+  await expect(a1.getByRole("img", { name: "Drawing of a kitchen" })).toBeVisible();
+  await expect(a1.getByRole("button", { name: "Next photo" })).toHaveText("2 / 2");
+
+  // The rent filter looks at the rent: €600 passes even if the known subtotal is €680.
+  await page.getByLabel("Max rent per month (€)").fill("600");
+  await expect(cards(page)).toHaveCount(1);
+  await page.getByLabel("Max rent per month (€)").fill("");
+
+  await page.route("**/housing/bathroom.svg", (route) => route.abort());
+  const b1 = card(page, /^Private room in Navigli/);
+  await b1.getByRole("button", { name: "Next photo" }).click();
+  await expect(b1.getByText("Photo unavailable")).toBeVisible();
+  await shoot(page, "housing-broken-photo");
+
+  const world = await worldId(page);
+  const [first] = sampleSnapshots()[0].offers;
+  addRows(
+    "housingOffers",
+    Array.from({ length: 8 }, (_, i) => ({
+      ...first,
+      externalId: `X${i}`,
+      url: `/housing/sample/sample-a/X${i}`,
+      zone: `Zone ${i}`,
+      photos: [],
+      world,
+      status: "active",
+      groupKey: `sample-a:X${i}`,
+      firstSeenAt: 1,
+      lastSeenAt: 1,
+    })),
+  );
+  await expect(cards(page)).toHaveCount(10);
+  await page.getByRole("button", { name: "Show more" }).click();
+  await expect(cards(page)).toHaveCount(12);
+
+  const last = card(page, /^Private room in Zone 7/);
+  await last.getByRole("button", { name: "Save" }).click();
+  await expect(last.getByRole("button", { name: "Saved" })).toBeVisible();
+  await expect(last.getByText("Photo unavailable")).toBeVisible();
+  await page.getByRole("link", { name: "Saved (1)" }).click();
+  await page.getByRole("link", { name: "Back" }).click();
+  await expect(cards(page)).toHaveCount(12);
+  await expect(last).toBeInViewport();
 });

@@ -1,0 +1,36 @@
+.subtotal {
+  font-weight: 700;
+}
+
+.subtotal span {
+  display: block;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.details summary {
+  min-height: var(--touch);
+  align-content: center;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.details dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14.5px;
+}
+
+.details dt {
+  flex: none;
+  color: var(--muted);
+}
+
+.details dd {
+  text-align: right;
+  font-weight: 600;
+}

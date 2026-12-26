@@ -2,7 +2,9 @@ import { ExternalLink, Heart } from "lucide-react";
 import type { ReactNode } from "react";
 import { euros, KIND_LABELS } from "../../../shared/housing/labels";
 import { Button } from "../../components/Button";
+import { Costs } from "./Costs";
 import styles from "./HousingCard.module.css";
+import { Photos } from "./Photos";
 import type { OfferView } from "./types";
 
 export const placeName = (offer: OfferView) => offer.zone ?? "Milan";
@@ -17,18 +19,20 @@ export function SourceLink({ offer }: { offer: OfferView }) {
   );
 }
 
-type Props = { offer: OfferView; saved: boolean; onSave: () => Promise<void>; error: string; children?: ReactNode };
+type Props = {
+  offer: OfferView;
+  saved: boolean;
+  onSave: () => Promise<void>;
+  error: string;
+  /** Only the first card of a list asks for its picture right away. */
+  eager?: boolean;
+  children?: ReactNode;
+};
 
-export function HousingCard({ offer, saved, onSave, error, children }: Props) {
-  const photo = offer.photos[0];
+export function HousingCard({ offer, saved, onSave, error, eager = false, children }: Props) {
   return (
     <article className={styles.card} aria-label={cardName(offer)}>
-      {photo && (
-        <figure className={styles.photo}>
-          <img src={photo.path} alt={photo.alt} loading="lazy" />
-          <figcaption>{photo.credit}</figcaption>
-        </figure>
-      )}
+      <Photos key={`${offer.source}:${offer.externalId}`} photos={offer.photos} eager={eager} />
       <div className={styles.body}>
         {offer.badge && <p className={styles.badge}>{offer.badge}</p>}
         <h2>
@@ -36,6 +40,7 @@ export function HousingCard({ offer, saved, onSave, error, children }: Props) {
         </h2>
         <p>{`${KIND_LABELS[offer.kind]} · ${placeName(offer)}`}</p>
         <p className="muted small">{`From ${offer.sourceName}`}</p>
+        <Costs offer={offer} />
         {children}
         <div className={styles.actions}>
           <Button variant={saved ? "light" : "primary"} aria-pressed={saved} onClick={onSave}>

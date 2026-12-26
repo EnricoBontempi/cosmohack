@@ -79,6 +79,8 @@ Per ogni scheda leggere §§1–4 e le dipendenze. Un compito e un commit ingles
 
 **Prova di fine.** Con 600 + 80 fissi, utenze ignote e deposito 1.200 mostrare 680 parziali, deposito separato e filtro a 600 superato. Testare incluso, stima e importo nullo. Con 12 record di test espandere da 10 a 12, simulare errore immagine, aprire e chiudere dettagli, tornare dai salvati sulla stessa scheda. Nessun testo tagliato ai due formati.
 
+**Esito, 26 dicembre 2026: fatto.** `npm run check` 347 test, `npm run e2e` 63 test sul backend locale, schermate guardate a 390×844 e 360×640. I 12 record di prova entrano con `convex import` nel database locale.
+
 ### H3 · Distanze e punti scelti
 
 **Dipende da H2.** Aggiungere shared/housing/points.ts, distance.ts, selettore in src/screens/housing/, filtri e righe di distanza. Riutilizzare Point, isPoint e distance di [shared/geo.ts](../shared/geo.ts). Nessuna scrittura in positions.
