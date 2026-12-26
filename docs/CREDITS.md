@@ -101,6 +101,55 @@ From Wikimedia Commons, cropped and compressed.
 | [mission-bangkok-yaowarat](https://commons.wikimedia.org/wiki/File:Coming_Through_(Unsplash).jpg) | Ryan Tang ryz0n | CC0 |
 | [mission-lisbon-pasteis](https://commons.wikimedia.org/wiki/File:Tart_telur_Portugis_(Past%C3%A9is_de_nata)_20230409_194702.jpg) | Wiki Farazi | CC0 |
 | [mission-lisbon-ladra](https://commons.wikimedia.org/wiki/File:Feira_da_ladra.jpg) | Carlos Luis M C da Cruz | Public domain |
+| [city-newyork](https://commons.wikimedia.org/wiki/File:Brooklyn_Bridge_-_03.jpg) | Carlos Delgado | CC BY-SA 3.0 |
+| [city-bangkok](https://commons.wikimedia.org/wiki/File:Khong_Bangkok_Noi.jpg) | Poonpun2016 | CC BY-SA 4.0 |
+| [mission-zero-tourists](https://commons.wikimedia.org/wiki/File:Hof,_M%C3%A1rv%C3%A1nystrasse_44,_2026_Krisztinav%C3%A1ros.jpg) | Globetrotter19 | CC BY-SA 4.0 |
+| [mission-last-stop](https://commons.wikimedia.org/wiki/File:An_empty_Train_at_Mishima_Station_2008-05-11.jpg) | Toby Oxborrow | CC BY-SA 2.0 |
+| [mission-milan-panzerotto](https://commons.wikimedia.org/wiki/File:Panzerotti-01.jpg) | matthewreid | CC BY 2.0 |
+| [mission-milan-tram](https://commons.wikimedia.org/wiki/File:Milan_Tram_line_1_(90159).jpg) | Ideophagous | CC BY-SA 4.0 |
+| [mission-milan-dialect](https://commons.wikimedia.org/wiki/File:Mercato_rionale_di_Castegnato_-_formaggi.jpg) | Ensahequ | CC BY-SA 4.0 |
+| [mission-copenhagen-smorrebrod](https://commons.wikimedia.org/wiki/File:Sm%C3%B8rrebr%C3%B8d_in_Copenhagen_01.jpg) | Kritzolina | CC BY-SA 4.0 |
+| [mission-copenhagen-diamond](https://commons.wikimedia.org/wiki/File:The_Black_Diamond_Royal_Danish_Library_Copenhagen_Slotsholmen_2014_01.jpg) | Julian Herzog (Website) | CC BY 4.0 |
+| [mission-berlin-tempelhof](https://commons.wikimedia.org/wiki/File:Aerial_view_of_Tempelhofer_Feld.jpg) | Olivier Cleynen | CC BY 4.0 |
+| [mission-berlin-anmeldung](https://commons.wikimedia.org/wiki/File:Rotes_Rathaus,_Berlin-Mitte,_Fassadendetails_Ostseite,_160213,_ako.jpg) | Ansgar Koreng | CC BY 3.0 de |
+| [mission-berlin-spati](https://commons.wikimedia.org/wiki/File:Sp%C3%A4tkauf_in_Berlin-Kreuzberg.jpg) | Nicolas Bouliane | CC BY-SA 4.0 |
+| [mission-lisbon-fado](https://commons.wikimedia.org/wiki/File:Fado_during_MiniDebConf_Portugal_2023.jpg) | Mind Booster Noori | CC0 |
+| [mission-newyork-bagel](https://commons.wikimedia.org/wiki/File:Montr%C3%A9al_bagel_with_lox.jpg) | Newmila | CC BY-SA 4.0 |
+| [mission-newyork-chess](https://commons.wikimedia.org/wiki/File:Washington_Square_Park_Chess_Players_by_David_Shankbone.jpg) | David Shankbone | CC BY-SA 3.0 |
+| [mission-newyork-idnyc](https://commons.wikimedia.org/wiki/File:Social_Distanced_Waiting_Room,_LSU_Healthcare,_New_Orleans,_Sept_2022_01.jpg) | Infrogmation of New Orleans | CC BY-SA 4.0 |
+| [mission-newyork-comedy](https://commons.wikimedia.org/wiki/File:Stand-up_comedy_-_Stage_-_crop.jpg) | Carlos Delgado | CC BY-SA 3.0 |
+| [mission-newyork-queens](https://commons.wikimedia.org/wiki/File:Momo_2.jpg) | Gaurav Dhwaj Khadka | CC BY-SA 4.0 |
+| [mission-tokyo-ramen](https://commons.wikimedia.org/wiki/File:Ramen_Jump_002.jpg) | Ocdp | CC0 |
+| [mission-tokyo-tram](https://commons.wikimedia.org/wiki/File:Toden_Arakawa_Line.jpg) | Drivephotographer | CC0 |
+| [mission-bangkok-noodles](https://commons.wikimedia.org/wiki/File:Boat_noodles.jpg) | Flickr user Alpha | CC BY-SA 2.0 |
+| [mission-bangkok-chatuchak](https://commons.wikimedia.org/wiki/File:Chatuchak_Park_(I).jpg) | This Photo was taken by Supanut Arunoprayote. Feel free to u | CC BY 4.0 |
+| [mission-mumbai-maidan](https://commons.wikimedia.org/wiki/File:Azad_Maidan_in_Mumbai.jpg) | David.Clay.Photography | CC BY-SA 4.0 |
+| [mission-mumbai-chorbazaar](https://commons.wikimedia.org/wiki/File:Antique_items_at_a_curio_shop_in_Colaba,_Mumbai,_India,_photo_taken_on_February_19,_2019.jpg) | Billjones94 | CC BY-SA 4.0 |
+| [mission-mumbai-marathi](https://commons.wikimedia.org/wiki/File:Marigold_garlands,_Pak_Khlong_Talat_flower_market_Bangkok.jpg) | Gzzz | CC BY-SA 4.0 |
+| [post-milan-lavandai](https://commons.wikimedia.org/wiki/File:Docked_boat_on_canal_Naviglio_Grande_in_Bernate_Ticino_(MI),_Lombardy,_Italy_-_2020-05-24.jpg) | Mænsard vokser | CC BY-SA 4.0 |
+| [post-madrid-campana](https://commons.wikimedia.org/wiki/File:Bocadillo_de_calamares_22.jpg) | Xemenendura | CC BY-SA 4.0 |
+| [post-madrid-tiopio](https://commons.wikimedia.org/wiki/File:Madrid_SkyLine_-_Cerro_del_T%C3%ADo_P%C3%ADo.jpg) | frankblacknoir | CC BY-SA 3.0 |
+| [post-madrid-prado](https://commons.wikimedia.org/wiki/File:El_infante_Carlos_Mar%C3%ADa_Isidro_de_Borb%C3%B3n_(Museo_del_Prado).jpg) | Vicente López Portaña | Public domain |
+| [post-copenhagen-grod](https://commons.wikimedia.org/wiki/File:Bowl_of_porridge_with_spoon.jpg) | Keypunch | CC BY-SA 3.0 |
+| [post-copenhagen-bastard](https://commons.wikimedia.org/wiki/File:Container_the_board_game.webp) | Gary James (@garyjames) | CC BY 3.0 |
+| [post-copenhagen-torvehallerne](https://commons.wikimedia.org/wiki/File:Torvehallerne_2011-09-09.jpg) | Knud Winckelmann | CC BY-SA 3.0 |
+| [post-paris-fournil-didot](https://commons.wikimedia.org/wiki/File:Croissants_au_beurre_(18953292873).jpg) | Herry Wibisono (herryway) | CC0 |
+| [post-paris-aligre](https://commons.wikimedia.org/wiki/File:P1010871_Paris_XII_Place_Aligre_March%C3%A9_Beauvau_reductwk.JPG) | Mbzt | CC BY 3.0 |
+| [post-berlin-claerchens](https://commons.wikimedia.org/wiki/File:Berlin-Spandau-Ballhaus-Tiefwerder.jpg) | Bildarbeiter | CC BY-SA 4.0 |
+| [post-berlin-atrane](https://commons.wikimedia.org/wiki/File:Elegance-cafe-jazz-club-roma-2025.jpg) | Daria.ven | CC BY-SA 4.0 |
+| [post-berlin-mauerpark](https://commons.wikimedia.org/wiki/File:140810_Berlin_Mauerpark.jpg) | Ansgar Koreng | CC BY-SA 3.0 de |
+| [post-lisbon-tasca-chico](https://commons.wikimedia.org/wiki/File:Alfama,_september_2025_05.jpg) | Lidija Antonovic | CC BY-SA 4.0 |
+| [post-lisbon-ler-devagar](https://commons.wikimedia.org/wiki/File:Na_Livraria_Bertrand,_Lisboa.jpg) | Joehawkins | CC BY-SA 4.0 |
+| [post-newyork-bagels](https://commons.wikimedia.org/wiki/File:Shug%27s_Bagels,_Maple_Street,_New_Orleans_28_September_2025_-_Poppy_Seed_Bagel.png) | Infrogmation | CC BY-SA 4.0 |
+| [post-newyork-katz](https://commons.wikimedia.org/wiki/File:Carnegie_pastrami_sandwich.jpg) | star5112 | CC BY-SA 2.0 |
+| [post-newyork-diversity-plaza](https://commons.wikimedia.org/wiki/File:Jackson_Heights_NY_82nd_Street.jpg) | Marcuswoollen | CC BY 3.0 |
+| [post-tokyo-farmers-market](https://commons.wikimedia.org/wiki/File:Farmers_Market_at_UNU_(41906833062).jpg) | Ajay Suresh from New York, NY, USA | CC BY 2.0 |
+| [post-tokyo-mikado](https://commons.wikimedia.org/wiki/File:Nostalgia_Arcade_UFO_Op.3_Austin_TX.jpg) | Reconrabbit | CC0 |
+| [post-tokyo-parasites](https://commons.wikimedia.org/wiki/File:Exhibits_at_Meguro_Parasitological_Museum_4.jpg) | Syced | CC0 |
+| [post-bangkok-lido](https://commons.wikimedia.org/wiki/File:Siam_Sqaure_23-2-2008_P2.JPG) | Sry85 | CC BY 3.0 |
+| [post-bangkok-phanfa](https://commons.wikimedia.org/wiki/File:Bangkok_river_boat_taxi,_Khlong_Saen_Saep,_Bangkok,_Thailand.jpg) | Vyacheslav Argenberg | CC BY 4.0 |
+| [post-mumbai-marinedrive](https://commons.wikimedia.org/wiki/File:Marine_Lines_Mumbai_2021.jpg) | Dr Vikramjit Kakati | CC BY-SA 4.0 |
+| [post-mumbai-jehangir](https://commons.wikimedia.org/wiki/File:Jehangir_Art_Gallery,_art_and_sculptures_in_Mumbai_02.jpg) | Pinakpani | CC BY-SA 4.0 |
 
 ## Maps
 
