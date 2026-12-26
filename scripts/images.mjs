@@ -45,6 +45,25 @@ const POSES = [
   "Arms crossed, head tilted, a slightly amused expression, in a university corridor.",
 ];
 
+const HER_LOOK = "Exceptionally beautiful, with model-like looks: great hair, clear glowing skin, striking eyes, natural makeup, a confident charming smile.";
+const HER_STYLES = [
+  "A fitted summer dress.",
+  "An elegant black top for a night out.",
+  "A fitted ribbed top and high-waisted jeans.",
+  "Sporty and fresh, in a fitted athletic top.",
+  "A stylish leather jacket over a simple fitted top.",
+  "A soft off-the-shoulder knit.",
+];
+const HER_POSES = [
+  "A flattering selfie, head slightly tilted, looking into the camera.",
+  "Standing by the water at golden hour, turned towards the camera, one shoulder forward.",
+  "Sitting at a cafe terrace in the evening, leaning slightly towards the camera.",
+  "Leaning against a wall, hair moved by the wind, looking straight at the camera.",
+  "On a rooftop at sunset, the city behind, looking back over her shoulder.",
+  "Walking towards the camera on a sunny street, laughing.",
+  "Sitting on the grass in a park in warm light, relaxed and smiling.",
+];
+
 function hair({ hair: colour, style, skin }, gender) {
   switch (style) {
     case "hijab": return "a simple hijab covering the hair";
@@ -67,13 +86,17 @@ function personPrompt({ gender, age, homeCity, homeCountry, roots, look, scene }
   // Where most people have light eyes, say so: the model otherwise draws them brown.
   const eyes = !roots && ["DK", "SE", "NO", "FI", "FO"].includes(homeCountry) ? ["blue eyes"] : [];
   const features = [SKIN[look.skin], hair(look, gender), ...eyes, ...(look.more ?? []).map((extra) => EXTRA[extra])].join(", ");
-  const beauty = [0, 2].includes(variety % LOOKS.length);
+  // Every woman gets a flattering profile photo; the others keep the mix of looks.
+  const woman = gender === "woman";
+  const beauty = woman || [0, 2].includes(variety % LOOKS.length);
   return [
     `Candid, unposed smartphone snapshot of a ${age}-year-old ${noun} ${origin}, a university student living in ${cityName}. Clearly an adult.`,
     `Appearance: ${features}. Facial features typical of someone ${roots ? `of ${roots} origin` : `from ${country.of(homeCountry)}`}.`,
     // Real profiles are not all someone showing an object: only one in three keeps its little scene.
-    variety % 3 === 0 ? `${they} ${scene}.` : `${POSES[variety % POSES.length]} Nothing in their hands.`,
-    LOOKS[variety % LOOKS.length],
+    woman
+      ? `${HER_POSES[variety % HER_POSES.length]} Nothing in her hands.`
+      : variety % 3 === 0 ? `${they} ${scene}.` : `${POSES[variety % POSES.length]} Nothing in their hands.`,
+    woman ? `${HER_LOOK} ${HER_STYLES[variety % HER_STYLES.length]}` : LOOKS[variety % LOOKS.length],
     beauty ? "The best photo someone would pick for their own profile. Fully dressed." : "Natural skin texture, a real person and not a retouched model. Fully dressed.",
     "Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression.",
     "Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third.",
