@@ -3,15 +3,16 @@ import { Heart } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { Link } from "react-router";
 import { api } from "../../../convex/_generated/api";
-import { filterGroups } from "../../../shared/housing/filter";
+import { filterGroups, leftOutByRadius } from "../../../shared/housing/filter";
 import { HOUSING_PAGE } from "../../../shared/housing/limits";
 import { Button } from "../../components/Button";
 import { TopBar } from "../../components/TopBar";
 import { UniLifeSwitch } from "../../components/UniLifeSwitch";
+import { Distances } from "./Distances";
 import { Filters } from "./Filters";
 import styles from "./Housing.module.css";
 import { HousingCard } from "./HousingCard";
-import type { HousingStore } from "./store";
+import { filtersOf, type HousingStore } from "./store";
 import { useSaves } from "./useSaves";
 
 export function HousingFeed({ token, store }: { token: string; store: HousingStore }) {
@@ -19,7 +20,10 @@ export function HousingFeed({ token, store }: { token: string; store: HousingSto
   const list = useQuery(api.housing.list, { token });
   const saves = useSaves(token);
   const feed = useRef<HTMLElement>(null);
-  const results = filterGroups(list?.groups ?? [], state);
+  const filters = filtersOf(state);
+  const results = filterGroups(list?.groups ?? [], filters);
+  const leftOut = leftOutByRadius(list?.groups ?? [], filters);
+  const zones = [...new Set(list?.groups.flatMap((group) => group.offers.flatMap((offer) => offer.zone ?? [])))].sort();
   const ready = Boolean(list);
 
   // Back from somewhere else: the same card again, not the first one.
@@ -42,11 +46,12 @@ export function HousingFeed({ token, store }: { token: string; store: HousingSto
     if (list.groups.length === 0) return <p className={styles.empty}>No current listings</p>;
     return (
       <>
-        <Filters store={store} />
+        <Filters store={store} zones={zones} />
+        {leftOut > 0 && <p className="muted small">{`${leftOut} without an exact position ${leftOut === 1 ? "is" : "are"} left out by the radius.`}</p>}
         {results.length === 0 && (
           <div className={styles.empty}>
             <p>No homes match your filters.</p>
-            <Button variant="light" onClick={() => update({ kind: "all", maxRentText: "", maxRentCents: null })}>
+            <Button variant="light" onClick={() => update({ kind: "all", maxRentText: "", maxRentCents: null, zone: null, radiusText: "", radiusMetres: null })}>
               Clear filters
             </Button>
           </div>
@@ -59,7 +64,9 @@ export function HousingFeed({ token, store }: { token: string; store: HousingSto
               saved={saves.keys.has(group.groupKey)}
               onSave={() => saves.set(group.groupKey, !saves.keys.has(group.groupKey))}
               error={saves.errorFor(group.groupKey)}
-            />
+            >
+              <Distances position={offer.position} destinations={state.destinations} />
+            </HousingCard>
           </div>
         ))}
         {results.length > state.shown && (

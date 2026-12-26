@@ -15,11 +15,11 @@ const bathroom = drawing("bathroom", "Drawing of a bathroom");
 
 export const SAMPLE_A: RawA[] = [
   {
-    ...A, id: "A1", type: "room", price_cents: 60_000, district: "Città Studi", link: samplePath("sample-a", "A1"), photos: [room, kitchen],
+    ...A, id: "A1", type: "room", position: { lat: 45.4785, lng: 9.2329, precision: "precise" }, price_cents: 60_000, district: "Città Studi", link: samplePath("sample-a", "A1"), photos: [room, kitchen],
     condo: { type: "fixed", cents: 8_000 }, utilities: { type: "unknown" }, deposit_cents: 120_000, available_from: "2027-02-01", updated_at: Date.UTC(2026, 11, 20),
   },
   {
-    ...A, id: "A2", type: "flat", price_cents: 110_000, district: "Porta Romana", link: samplePath("sample-a", "A2"), photos: [living, kitchen, bathroom],
+    ...A, id: "A2", type: "flat", position: { lat: 45.452, lng: 9.205, precision: "approximate" }, price_cents: 110_000, district: "Porta Romana", link: samplePath("sample-a", "A2"), photos: [living, kitchen, bathroom],
     condo: { type: "included" }, utilities: { type: "estimate", cents: 9_000 }, deposit_cents: 220_000, fee_cents: 0, available_from: "2027-03-01",
   },
   // No link to its own page: it must never be shown.
@@ -28,7 +28,7 @@ export const SAMPLE_A: RawA[] = [
 
 export const SAMPLE_B: RawB[] = [
   {
-    ...B, reference: "B1", category: "PRIVATE_ROOM", rent: "750.00", area: "Navigli", page: samplePath("sample-b", "B1"), images: [room, bathroom],
+    ...B, reference: "B1", geo: { lat: 45.451, lng: 9.172, precision: "precise" }, category: "PRIVATE_ROOM", rent: "750.00", area: "Navigli", page: samplePath("sample-b", "B1"), images: [room, bathroom],
     condo_fees: { type: "included" }, bills: { type: "included" }, deposit: "1500.00",
   },
   {

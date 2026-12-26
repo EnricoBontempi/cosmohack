@@ -182,3 +182,58 @@ test("housing: costs, photos, twelve cards and the way back to the same one", as
   await expect(cards(page)).toHaveCount(12);
   await expect(last).toBeInViewport();
 });
+
+const distances = (page: Page, name: RegExp) => card(page, name).getByRole("list", { name: "Distances" });
+
+test("housing: destinations, radius, and a point of one's own that goes nowhere", async ({ page }) => {
+  const sent: string[] = [];
+  page.on("request", (request) => sent.push(`${request.url()} ${request.postData() ?? ""}`));
+  page.on("websocket", (socket) => socket.on("framesent", (frame) => sent.push(String(frame.payload))));
+  await openHousing(page);
+  await expect(card(page, A1)).toContainText("Choose a destination to see distances.");
+
+  await page.getByText("Area and destinations").click();
+  await page.getByLabel("Add a destination").selectOption({ label: "Politecnico di Milano, Leonardo" });
+  await expect(distances(page, A1)).toContainText(/Straight-line distance: 0\.5 km/);
+  await expect(distances(page, /in Porta Romana/)).toContainText("Approx. distance to area: 3 km");
+  await expect(distances(page, /in Bovisa/)).toContainText("Distance unavailable");
+
+  await page.getByLabel("Radius around the marked one (km)").fill("1");
+  await expect(cards(page)).toHaveCount(1);
+  await expect(page.getByText("2 without an exact position are left out by the radius.")).toBeVisible();
+  // Nonsense keeps the last radius that made sense.
+  await page.getByLabel("Radius around the marked one (km)").fill("1x");
+  await expect(cards(page)).toHaveCount(1);
+  await shoot(page, "housing-radius");
+
+  await page.getByText("Add your own point").click();
+  await page.getByLabel("Name of the point").fill("Zia Pina");
+  await page.getByLabel("Latitude").fill("45.451337");
+  await page.getByLabel("Longitude").fill("9.172337");
+  await page.getByRole("button", { name: "Add point" }).click();
+  await page.getByRole("radio", { name: "Zia Pina" }).check();
+  await expect(card(page, /in Navigli/)).toBeVisible();
+  await expect(cards(page)).toHaveCount(1);
+  await expect(distances(page, /in Navigli/)).toContainText("Zia Pina · Straight-line distance: 0.0 km");
+
+  await card(page, /in Navigli/).getByRole("button", { name: "Save" }).click();
+  await page.getByRole("link", { name: "Saved (1)" }).click();
+  await expect(distances(page, /in Navigli/)).toContainText("Zia Pina · Straight-line distance: 0.0 km");
+  await expect(distances(page, /in Navigli/)).toContainText("Politecnico di Milano, Leonardo");
+  await shoot(page, "housing-saved-distances");
+  await page.getByRole("link", { name: "Back" }).click();
+
+  const stored = await page.evaluate(() => JSON.stringify([localStorage, sessionStorage, location.href]));
+  for (const secret of ["Zia Pina", "45.451337", "9.172337"]) {
+    expect(stored).not.toContain(secret);
+    expect(sent.join("\n")).not.toContain(secret);
+  }
+  expect(sent.length).toBeGreaterThan(0);
+
+  await page.getByText("Area and destinations").click();
+  await page.getByRole("button", { name: "Remove Zia Pina" }).click();
+  await expect(page.getByLabel("Radius around the marked one (km)")).toHaveValue("");
+  await expect(cards(page)).toHaveCount(4);
+  await page.getByLabel("Area").selectOption("Bovisa");
+  await expect(cards(page)).toHaveCount(1);
+});

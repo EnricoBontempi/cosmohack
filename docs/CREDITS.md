@@ -1,5 +1,9 @@
 # Credits
 
+## Data
+
+The position of the Politecnico di Milano Leonardo campus (piazza Leonardo da Vinci 32) comes from the Italian civic address registry, published by [OpenAddresses](https://openaddresses.io) and read from [Overture Maps](https://overturemaps.org) release 2026-12-16.0, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The positions of the made-up homes are invented.
+
 ## Pictures
 
 **The people in the demo are invented and their photos are generated with AI.** They do not show real people, and any resemblance is accidental. Mission, city and feed pictures are generated with AI or come from Wikimedia Commons (listed below). **An illustration shows a theme, never the place in the post**; where the feed shows the real place, it is a photo from Wikimedia Commons, credited under the post and below. Until a photo is generated, the app shows a drawing made by our own script under the same file name.

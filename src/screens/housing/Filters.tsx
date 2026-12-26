@@ -2,6 +2,7 @@ import { parseEuros } from "../../../shared/housing/normalize";
 import { Choice } from "../../components/Choice";
 import { Field } from "../../components/Field";
 import styles from "./Housing.module.css";
+import { Destinations } from "./Destinations";
 import type { HousingStore } from "./store";
 
 const KIND_OPTIONS = [
@@ -10,7 +11,8 @@ const KIND_OPTIONS = [
   { key: "apartment", label: "Apartments" },
 ] as const;
 
-export function Filters({ store: [state, update] }: { store: HousingStore }) {
+export function Filters({ store, zones }: { store: HousingStore; zones: string[] }) {
+  const [state, update] = store;
   const text = state.maxRentText;
   const invalid = text !== "" && parseEuros(text) === undefined;
 
@@ -26,6 +28,18 @@ export function Filters({ store: [state, update] }: { store: HousingStore }) {
       <Field label="Max rent per month (€)" error={invalid}>
         <input inputMode="decimal" value={text} placeholder="Any" onChange={(event) => setRent(event.target.value)} />
       </Field>
+      <details className={styles.more}>
+        <summary>Area and destinations</summary>
+        <Field label="Area">
+          <select value={state.zone ?? ""} onChange={(event) => update({ zone: event.target.value || null })}>
+            <option value="">All areas</option>
+            {zones.map((zone) => (
+              <option key={zone}>{zone}</option>
+            ))}
+          </select>
+        </Field>
+        <Destinations store={store} />
+      </details>
     </div>
   );
 }

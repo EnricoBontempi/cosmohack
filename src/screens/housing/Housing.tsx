@@ -50,7 +50,7 @@ export function Housing({ token, cityId }: { token: string; cityId: CityId }) {
     <HousingBoundary>
       <Routes>
         <Route index element={<HousingFeed token={token} store={store} />} />
-        <Route path="saved" element={<Saved token={token} />} />
+        <Route path="saved" element={<Saved token={token} store={store} />} />
         <Route path="sample/:source/:externalId" element={<Sample token={token} />} />
         <Route path="*" element={<HousingFeed token={token} store={store} />} />
       </Routes>

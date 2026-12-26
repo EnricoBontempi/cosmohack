@@ -1,12 +1,14 @@
 import { Link } from "react-router";
 import { Button } from "../../components/Button";
 import { TopBar } from "../../components/TopBar";
+import { Distances } from "./Distances";
 import styles from "./Housing.module.css";
 import { HousingCard } from "./HousingCard";
+import type { HousingStore } from "./store";
 import { useSaves } from "./useSaves";
 
 /** Every saved home, whatever the filters of the feed say. */
-export function Saved({ token }: { token: string }) {
+export function Saved({ token, store: [state] }: { token: string; store: HousingStore }) {
   const saves = useSaves(token);
   const items = saves.saved?.items;
 
@@ -25,7 +27,9 @@ export function Saved({ token }: { token: string }) {
     return items.map(({ groupKey, offers }, index) => (
       <div key={groupKey} className={styles.item}>
         {offers[0] ? (
-          <HousingCard offer={offers[0]} eager={index === 0} saved onSave={() => saves.set(groupKey, false)} error={saves.errorFor(groupKey)} />
+          <HousingCard offer={offers[0]} eager={index === 0} saved onSave={() => saves.set(groupKey, false)} error={saves.errorFor(groupKey)}>
+            <Distances position={offers[0].position} destinations={state.destinations} />
+          </HousingCard>
         ) : (
           <article className={styles.gone} aria-label="No longer available">
             <p>No longer available</p>

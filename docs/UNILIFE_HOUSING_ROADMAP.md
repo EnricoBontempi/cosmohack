@@ -92,6 +92,8 @@ Per ogni scheda leggere §§1–4 e le dipendenze. Un compito e un commit ingles
 
 **Prova di fine.** Testare punti coincidenti, 0,01° di latitudine (circa 1.113 m), confine esatto, stima e assenza. E2E cambiare destinazione e verificare filtro e distanza anche nei salvati. Verificare che il punto personale non finisca in URL, storage persistente o richieste. Il campus verificato è necessario per chiudere H3, le altre prove restano eseguibili.
 
+**Esito, 26 dicembre 2026: fatto.** Coordinate del campus attivate: civico ufficiale di piazza Leonardo da Vinci 32 (45.47786, 9.22708), registro civici italiano via OpenAddresses e Overture Maps 2026-12-16.0, record `de/ff7680fe-e128-4ead-856f-be05b2266ae7`, CC BY 4.0, verificato il 26 dicembre 2026. È l'accesso su strada, non una porta rilevata sul posto. `npm run check` 353 test, `npm run e2e` 64 test, schermate a 390×844 e 360×640.
+
 ### H4 · Duplicati, scadenze e guasti
 
 **Dipende da H1–H2.** Usare lotti simulati e orologio controllato. Estendere schema, import, convex/model/housing/lifecycle.ts, convex/crons.ts, cleanup, list, saved e relativi avvisi. Eseguibile anche se manca la verifica del campus.

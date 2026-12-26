@@ -25,6 +25,21 @@
   scroll-snap-align: start;
 }
 
+.more {
+  display: block;
+}
+
+.more > summary {
+  min-height: var(--touch);
+  align-content: center;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.more[open] > * {
+  margin-bottom: var(--s2);
+}
+
 .loading {
   flex: none;
   height: 320px;
