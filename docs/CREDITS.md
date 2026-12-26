@@ -2,7 +2,7 @@
 
 ## Pictures
 
-**The people in the demo are invented and their photos are generated with AI.** They do not show real people, and any resemblance is accidental. Photos of missions and cities are generated with AI too, and so are the feed illustrations. **An illustration shows a theme, never the place in the post**; where the feed shows the real place, it is a photo from Wikimedia Commons, credited under the post and below. Until a photo is generated, the app shows a drawing made by our own script under the same file name.
+**The people in the demo are invented and their photos are generated with AI.** They do not show real people, and any resemblance is accidental. Mission, city and feed pictures are generated with AI or come from Wikimedia Commons (listed below). **An illustration shows a theme, never the place in the post**; where the feed shows the real place, it is a photo from Wikimedia Commons, credited under the post and below. Until a photo is generated, the app shows a drawing made by our own script under the same file name.
 
 | Files | What they are | Made by |
 |---|---|---|
@@ -39,6 +39,68 @@ Cropped and compressed from the originals.
 | [tokyo-metropolitan-view](https://commons.wikimedia.org/wiki/File:Tokyo_Metropolitan_Government_Building_No.1_-_Shinjuku,_Tokyo_-_DSC05442.jpg) | Daderot | CC0 |
 | [tokyo-minowabashi](https://commons.wikimedia.org/wiki/File:Minowabashi_Station_-01.jpg) | Aimaimyi | CC BY-SA 3.0 |
 | [tokyo-suehirotei](https://commons.wikimedia.org/wiki/File:Shinjuku_Suehirotei-1.jpg) | 江戸村のとくぞう | CC BY-SA 4.0 |
+
+### Stock photos (missions and feed)
+
+From Wikimedia Commons, cropped and compressed.
+
+| Picture | Author | Licence |
+|---|---|---|
+| [mission-transport-pass](https://commons.wikimedia.org/wiki/File:THSR_entrance_ticket_gate_(East)_on_B1,_Taipei_Main_Station_20260708.jpg) | Bigmorr | CC BY-SA 4.0 |
+| [mission-second-hand](https://commons.wikimedia.org/wiki/File:Marine_Thrift_Shop_provides_convenient,_affordable_shopping_to_SOFA_members_170110-M-TA471-002.jpg) | Cpl. Janessa Pon | Public domain |
+| [mission-live-music](https://commons.wikimedia.org/wiki/File:Florian_Ophala_Wroclaw.jpg) | Ivanu | CC BY-SA 3.0 |
+| [mission-madrid-latina](https://commons.wikimedia.org/wiki/File:(_Tapas_in_Spain,_Madrid_).jpg) | David Adam Kess | CC BY-SA 4.0 |
+| [mission-copenhagen-swim](https://commons.wikimedia.org/wiki/File:Islands_Brygge_Harbour_Bath_-_diver.jpg) | Andy Smith from San Francisco, CA, USA | CC BY-SA 2.0 |
+| [mission-copenhagen-rodgrod](https://commons.wikimedia.org/wiki/File:Rote_Gr%C3%BCtze_mit_Sahne-3.jpg) | Rote_Grütze_mit_Sahne.jpg: Like_the_Grand_Canyon from Bochum | CC BY 2.0 |
+| [mission-paris-canal](https://commons.wikimedia.org/wiki/File:Paris_Canal_St-Martin_%C3%A9cluses_R%C3%A9collets_2013.jpg) | JLPC | CC BY-SA 3.0 |
+| [mission-paris-cinema](https://commons.wikimedia.org/wiki/File:HK_KTD_%E4%B9%9D%E9%BE%8D%E7%81%A3_Kln_Bay_KITEC_%E4%B9%9D%E9%BE%8D%E7%81%A3%E5%9C%8B%E9%9A%9B%E5%B1%95%E8%B2%BF%E4%B8%AD%E5%BF%83_EMax_%E6%98%9F%E5%BD%B1%E5%8C%AF_Metroplex_Cinemas_red_seats_December_2022_Px3.jpg) | Yadmaua FREAIM 05066 | CC BY-SA 4.0 |
+| [mission-paris-caf](https://commons.wikimedia.org/wiki/File:Fostering_Paperwork_-_49533805007.jpg) | perpetual.fostering | CC BY 2.0 |
+| [mission-berlin-doner](https://commons.wikimedia.org/wiki/File:Chicken_D%C3%B6ner_in_Berlin.jpg) | Felipe Tofani | CC BY-SA 2.0 |
+| [mission-lisbon-tram](https://commons.wikimedia.org/wiki/File:Tram_interior_in_Lisbon_-_18_mm.jpg) | Mathieu Marquer | CC BY-SA 2.0 |
+| [mission-lisbon-ferry](https://commons.wikimedia.org/wiki/File:Cacilheiro.jpg) | Pedro Simões from Lisboa, Portugal | CC BY 2.0 |
+| [mission-newyork-ferry](https://commons.wikimedia.org/wiki/File:Staten_Island_Ferry_terminal.jpg) | Daniel Schwen | CC BY-SA 4.0 |
+| [mission-tokyo-arcade](https://commons.wikimedia.org/wiki/File:Tokyo_arcade_game.jpg) | Hawken King from Tokyo, Japan | CC BY 2.0 |
+| [mission-tokyo-rakugo](https://commons.wikimedia.org/wiki/File:Rakugo-sanmafestival.jpg) | vera46 | CC BY 2.0 |
+| [mission-tokyo-taiso](https://commons.wikimedia.org/wiki/File:Rajitaiso_sign_and_phone_booth_Nov_04_2019_04-16PM.jpeg) | Nesnad | CC BY 4.0 |
+| [mission-bangkok-boat](https://commons.wikimedia.org/wiki/File:Bangkok_river_boat_taxi,_Khlong_Saen_Saep,_Bangkok,_Thailand.jpg) | Vyacheslav Argenberg | CC BY 4.0 |
+| [mission-bangkok-spicy](https://commons.wikimedia.org/wiki/File:Som_Tam_green_papaya_salad,_Bangkok,_Thailand.jpg) | Vyacheslav Argenberg | CC BY 4.0 |
+| [mission-mumbai-necklace](https://commons.wikimedia.org/wiki/File:Marine_drive,_Mumbai,_India.jpg) | (WT-en) Ravikiran r at English Wikivoyage | CC BY-SA 4.0 |
+| [mission-mumbai-sassoon](https://commons.wikimedia.org/wiki/File:David_Sassoon_Library.jpg) | Joe Ravi | CC BY-SA 3.0 |
+| [mission-five-words](https://commons.wikimedia.org/wiki/File:Notes_on_a_napkin.jpg) | Andrew Gray | CC BY-SA 3.0 |
+| [mission-loud-bar](https://commons.wikimedia.org/wiki/File:Watching_football_in_jersey_(Unsplash).jpg) | Hiam Augustinho hiamaugustinho | CC0 |
+| [mission-slow-run](https://commons.wikimedia.org/wiki/File:World_Balance_Speed_Runners_M,_2024.jpg) | Bagoto | CC BY-SA 4.0 |
+| [post-milan-hangarbicocca](https://commons.wikimedia.org/wiki/File:HangarBicocca,_vue_du_haut_du_Hangar.jpg) | The42grabber | CC BY-SA 4.0 |
+| [post-milan-montestella](https://commons.wikimedia.org/wiki/File:Monte_stella_027.JPG) | Yorick39 | CC BY-SA 3.0 |
+| [post-milan-quadronno](https://commons.wikimedia.org/wiki/File:Salumeria_Ovello_-_Stierch_03.jpg) | Missvain | CC BY 4.0 |
+| [post-madrid-bigmama](https://commons.wikimedia.org/wiki/File:Len_Skeat_at_Upwell_Jazz_Club_-_Feb_2020.jpg) | CookipediaChef | CC BY-SA 4.0 |
+| [post-madrid-sangines](https://commons.wikimedia.org/wiki/File:Chocolater%C3%ADa_San_Gin%C3%A9s_(10512648395).jpg) | WeI-chieh Chiu from Taipei, Taiwan | CC BY-SA 2.0 |
+| [post-madrid-rastro](https://commons.wikimedia.org/wiki/File:Rastro_-_Ribera_de_Curtidores_-_Madrid_01.jpg) | Javier Perez Montes | CC BY-SA 4.0 |
+| [post-copenhagen-brygge](https://commons.wikimedia.org/wiki/File:Danemark,_Copenhague,_Havnebadet_Islands_Brygge,_(bain_de_port_des_%C3%8Eles_Brygge)_dans_le_Sydhavnen,_du_c%C3%B4t%C3%A9_de_l%27%C3%AEle_d%27Amager_(33207947806).jpg) | Marie Thérèse Hébert & Jean Robert Thibault from Québec, Can | CC BY-SA 2.0 |
+| [post-copenhagen-lafontaine](https://commons.wikimedia.org/wiki/File:D%C3%8DA_INTERNACIONAL_DEL_JAZZ_2020.jpg) | Secretaría de Cultura Ciudad de México | CC BY 2.0 |
+| [post-copenhagen-schonnemann](https://commons.wikimedia.org/wiki/File:Sild.jpg) | Flickr user: cyclone bill http://cyclonebill.blogspot.com/ | CC BY-SA 2.0 |
+| [post-copenhagen-tower](https://commons.wikimedia.org/wiki/File:Kopenhagen_(DK),_Runder_Turm_--_2017_--_1438.jpg) | Dietmar Rabich | CC BY-SA 4.0 |
+| [post-paris-miam-miam](https://commons.wikimedia.org/wiki/File:Sandwich_on_a_cutting_board.jpg) | Revital Salomon | CC BY-SA 4.0 |
+| [post-paris-huchette](https://commons.wikimedia.org/wiki/File:Le_Caveau_de_la_Huchette.jpg) | Richardprins | CC0 |
+| [post-paris-supersonic](https://commons.wikimedia.org/wiki/File:Chavez_-_Alexandra_Palace_260512.jpg) | Black Kite | CC BY-SA 3.0 |
+| [post-paris-vanves](https://commons.wikimedia.org/wiki/File:March%C3%A9_aux_puces_de_la_porte_de_Vanves_Paris.jpg) | Photo Claude TRUONG-NGOC | CC BY-SA 4.0 |
+| [post-paris-champo](https://commons.wikimedia.org/wiki/File:Le_Champollion.JPG) | LPLT | CC BY-SA 3.0 |
+| [post-berlin-tempelhof](https://commons.wikimedia.org/wiki/File:Tempelhofer_Feld_May_2021.jpg) | Coooohen | CC BY-SA 4.0 |
+| [post-lisbon-belem](https://commons.wikimedia.org/wiki/File:Past%C3%A9is_de_Nata_Past%C3%A9is_de_Bel%C3%A9m_(3780458944).jpg) | Yusuke Kawasaki from Tokyo, Japan | CC BY 2.0 |
+| [post-lisbon-principe-real](https://commons.wikimedia.org/wiki/File:JardimPrincipeReal2.JPG) | CorreiaPM | Public domain |
+| [post-lisbon-zdb](https://commons.wikimedia.org/wiki/File:Inside_MAAT_Lisbon_%E2%80%93_Photography_Exhibit_in_the_Oval_Gallery_(54702984107).jpg) | Dale Cruse - 10M views from San Francisco, CA, USA | CC BY 4.0 |
+| [post-lisbon-ladra](https://commons.wikimedia.org/wiki/File:Feira_da_Ladra,_Lisboa,_Jul_2024.jpg) | JnpoJuwan | CC0 |
+| [post-lisbon-cais-sodre](https://commons.wikimedia.org/wiki/File:Old_Arsenal_da_Marinha_and_Doca_da_Caldeirinha,_Cais_do_Sodr%C3%A9,_Lisbon,_Portugal_julesvernex2.jpg) | Jules Verne Times Two | CC BY-SA 4.0 |
+| [post-newyork-jalopy](https://commons.wikimedia.org/wiki/File:Folk_traditional_costume.jpg) | Phantography | CC BY-SA 4.0 |
+| [post-newyork-ferry-terminal](https://commons.wikimedia.org/wiki/File:Staten_Island_Ferry_terminal.jpg) | Daniel Schwen | CC BY-SA 4.0 |
+| [post-newyork-bronx-museum](https://commons.wikimedia.org/wiki/File:Bronx_Museum_Art_jeh.JPG) | Jim.henderson | Public domain |
+| [post-bangkok-boatnoodles](https://commons.wikimedia.org/wiki/File:Noodle_Boat_in_Aberdeen_Promenade.JPG) | Ceeseven | CC BY-SA 4.0 |
+| [post-bangkok-yaowarat](https://commons.wikimedia.org/wiki/File:Yaowarat_at_night_(32455695783).jpg) | Ninara from Helsinki, Finland | CC BY 2.0 |
+| [post-mumbai-cafemadras](https://commons.wikimedia.org/wiki/File:Dosa,idli_and_bade.jpg) | Kanika bhardwaj | CC BY-SA 4.0 |
+| [post-mumbai-g5a](https://commons.wikimedia.org/wiki/File:Baluji-shrivastav-cheltenham-jazz-festival-may-2025.jpg) | ChristopherJClarke | CC BY-SA 4.0 |
+| [mission-madrid-churros](https://commons.wikimedia.org/wiki/File:Chocolater%C3%ADa_San_Gin%C3%A9s_(10512648395).jpg) | WeI-chieh Chiu from Taipei, Taiwan | CC BY-SA 2.0 |
+| [mission-bangkok-yaowarat](https://commons.wikimedia.org/wiki/File:Coming_Through_(Unsplash).jpg) | Ryan Tang ryz0n | CC0 |
+| [mission-lisbon-pasteis](https://commons.wikimedia.org/wiki/File:Tart_telur_Portugis_(Past%C3%A9is_de_nata)_20230409_194702.jpg) | Wiki Farazi | CC0 |
+| [mission-lisbon-ladra](https://commons.wikimedia.org/wiki/File:Feira_da_ladra.jpg) | Carlos Luis M C da Cruz | Public domain |
 
 ## Maps
 

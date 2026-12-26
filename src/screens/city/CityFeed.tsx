@@ -4,7 +4,7 @@ import { Link, useLocation } from "react-router";
 import { cityById, type CityId } from "../../../shared/catalog";
 import { CHECKED_ON, placeByKey, postPhoto, POSTS, SPONSORED, SPONSORED_AFTER } from "../../../shared/feed";
 import { POST_KINDS, type PostData } from "../../../shared/feed/types";
-import { PHOTO_CREDITS } from "../../../shared/feed/credits";
+import { PHOTO_CREDITS, STOCK_PHOTOS } from "../../../shared/feed/credits";
 import { missionByKey, missionPhoto } from "../../../shared/missions";
 import { FindSomeone } from "../../components/FindSomeone";
 import { TabBar } from "../../components/TabBar";
@@ -47,7 +47,8 @@ export function CityFeed({ token, me }: { token: string; me: Me }) {
 
 function Post({ post, me, action }: { post: PostData; me: Me; action: ReactNode }) {
   const place = placeByKey(me.stay.cityId, post.place);
-  const credit = PHOTO_CREDITS[post.key];
+  const stock = STOCK_PHOTOS[post.key];
+  const credit = PHOTO_CREDITS[post.key] ?? stock;
   return (
     <article id={post.key} className={styles.post} aria-label={post.title}>
       <img src={postPhoto(post.key)} alt="" loading="lazy" />
@@ -72,7 +73,7 @@ function Post({ post, me, action }: { post: PostData; me: Me; action: ReactNode 
               <>
                 {"Photo: "}
                 <a href={credit.url} target="_blank" rel="noreferrer">{`${credit.author}, ${credit.license}`}</a>
-                {", cropped."}
+                {stock && !stock.here ? ", cropped. Not this place." : ", cropped."}
               </>
             ) : (
               "The picture is an illustration, not this place."
