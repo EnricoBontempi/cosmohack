@@ -31,6 +31,20 @@ const LOOKS = [
   "Good-looking and sporty, fit and fresh-faced, in sportswear or a simple summer top.",
 ];
 
+const POSES = [
+  "A close selfie at arm's length, face filling much of the frame, the city behind.",
+  "Leaning against a wall in a side street, hands in pockets, looking at the camera.",
+  "Sitting on the grass in a park, leaning back on both hands, squinting in the sun.",
+  "Laughing hard at something off camera, at a table outside in the evening.",
+  "Standing at a viewpoint, turning round to the camera, wind in their hair.",
+  "A portrait at a house party, warm low light, friends only as blurred shapes behind.",
+  "Walking towards the camera across a square, mid-step and smiling.",
+  "Sitting on wide stone steps, chin resting on one hand, a calm look.",
+  "At the beach or by the water on a warm day, in summer clothes, relaxed.",
+  "Looking out of a tram window, half profile, not posing.",
+  "Arms crossed, head tilted, a slightly amused expression, in a university corridor.",
+];
+
 function hair({ hair: colour, style, skin }, gender) {
   switch (style) {
     case "hijab": return "a simple hijab covering the hair";
@@ -54,7 +68,8 @@ function personPrompt({ gender, age, homeCity, homeCountry, roots, look, scene }
   return [
     `Candid, unposed smartphone snapshot of a ${age}-year-old ${noun} ${origin}, a university student living in ${cityName}. Clearly an adult.`,
     `Appearance: ${features}. Facial features typical of someone ${roots ? `of ${roots} origin` : `from ${country.of(homeCountry)}`}.`,
-    `${they} ${scene}.`,
+    // Real profiles are not all someone showing an object: only one in three keeps its little scene.
+    variety % 3 === 0 ? `${they} ${scene}.` : `${POSES[variety % POSES.length]} Nothing in their hands.`,
     LOOKS[variety % LOOKS.length],
     "Natural skin texture, a real person and not a retouched model. Fully dressed.",
     "Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression.",
