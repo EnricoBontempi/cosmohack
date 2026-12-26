@@ -64,7 +64,9 @@ function hair({ hair: colour, style, skin }, gender) {
 function personPrompt({ gender, age, homeCity, homeCountry, roots, look, scene }, cityName, variety) {
   const { noun, they } = GENDER[gender];
   const origin = `from ${homeCity}, ${country.of(homeCountry)}${roots ? `, of ${roots} family origin` : ""}`;
-  const features = [SKIN[look.skin], hair(look, gender), ...(look.more ?? []).map((extra) => EXTRA[extra])].join(", ");
+  // Where most people have light eyes, say so: the model otherwise draws them brown.
+  const eyes = !roots && ["DK", "SE", "NO", "FI", "FO"].includes(homeCountry) ? ["blue eyes"] : [];
+  const features = [SKIN[look.skin], hair(look, gender), ...eyes, ...(look.more ?? []).map((extra) => EXTRA[extra])].join(", ");
   return [
     `Candid, unposed smartphone snapshot of a ${age}-year-old ${noun} ${origin}, a university student living in ${cityName}. Clearly an adult.`,
     `Appearance: ${features}. Facial features typical of someone ${roots ? `of ${roots} origin` : `from ${country.of(homeCountry)}`}.`,
