@@ -11,6 +11,14 @@ Misurato con `npm run build` il 25 dicembre 2026.
 
 Si caricano solo quando servono: feed e posti (19 KB), mappa (44 KB), lettore del QR (50 KB).
 
+## UniLife Housing (26 dicembre 2026)
+
+`npm run check`: 365 test. `npm run e2e`: 66, sul backend locale azzerato. Le prove Housing stanno in `tests/e2e/housing.spec.ts`. JavaScript iniziale: 197,4 KB compressi; Housing si carica a parte (7 KB).
+
+Dove `version.convex.dev` non è raggiungibile, la CLI non scarica il backend locale: nelle prove la versione è stata fissata a `precompiled-2026-12-24-ae41d52` con un precaricamento di Node fuori dalla repository.
+
+Manca la prova su telefoni veri.
+
 ## Consumo di Convex
 
 Da misurare (compito 3.11): 5 demo complete, leggendo *Usage* nella dashboard prima e dopo. Serve l'account Convex del team.

@@ -293,3 +293,83 @@ test("housing: two sources for one home, a failure, a withdrawal and a revocatio
   await page.getByRole("button", { name: "Retry" }).click();
   await expect(page.getByText("Listings unavailable")).toBeVisible();
 });
+
+test("housing: compare two or three saved homes, with the keyboard too", async ({ page }) => {
+  await openHousing(page);
+  await page.getByRole("link", { name: "Saved (0)" }).click();
+  await expect(page.getByRole("button", { name: "Compare" })).toHaveCount(0);
+  await page.goto("/housing/compare");
+  await expect(page.getByText("Choose two or three saved homes to compare.")).toBeVisible();
+  await page.getByRole("link", { name: "Back to saved homes" }).click();
+  await page.getByRole("link", { name: "Browse housing" }).click();
+
+  await page.getByText("Area and destinations").click();
+  await page.getByLabel("Add a destination").selectOption({ label: "Politecnico di Milano, Leonardo" });
+  await page.getByLabel("Add a destination").selectOption({ label: "Luini" });
+  for (let count = 1; count <= 4; count++) {
+    await cards(page).nth(count - 1).getByRole("button", { name: "Save", exact: true }).click();
+    await expect(page.getByRole("link", { name: `Saved (${count})` })).toBeVisible();
+  }
+  await page.getByRole("link", { name: "Saved (4)" }).click();
+
+  const picks = page.getByRole("checkbox", { name: "Compare this home" });
+  await expect(picks).toHaveCount(4);
+  await expect(page.getByRole("button", { name: "Compare" })).toBeDisabled();
+  // The newest save comes first: B2, B1, A2, A1.
+  await picks.nth(1).check();
+  await expect(page.getByRole("button", { name: "Compare" })).toBeDisabled();
+  await picks.nth(2).check();
+  await expect(page.getByRole("link", { name: "Compare" })).toBeVisible();
+  await picks.nth(3).check();
+  await picks.nth(0).click();
+  await expect(picks.nth(0)).not.toBeChecked();
+  await expect(page.getByText("You can compare up to 3 homes.")).toBeVisible();
+  await shoot(page, "housing-pick");
+  await page.getByRole("link", { name: "Compare" }).click();
+
+  const table = page.getByRole("region", { name: "Comparison" });
+  await expect(table.getByRole("columnheader")).toHaveCount(3);
+  for (const row of ["Type", "Area", "Rent per month", "Utilities", "Known monthly subtotal", "Deposit", "Available from", "Luini", "Position", "Source updated", "Source"]) {
+    await expect(table.getByRole("rowheader", { name: row, exact: true })).toBeAttached();
+  }
+  await expect(table.getByRole("row", { name: /^Utilities/ })).toContainText("Not provided");
+  await expect(table.getByRole("row", { name: /^Politecnico/ })).toContainText("Straight-line distance");
+  await expect(table.getByRole("row", { name: /^Politecnico/ })).toContainText("Approx. distance to area");
+  await shoot(page, "housing-compare");
+
+  // Every column opens its own source.
+  const links = table.getByRole("link", { name: "Open sample source" });
+  await expect(links).toHaveCount(3);
+  const hrefs = await links.evaluateAll((all) => all.map((link) => link.getAttribute("href")));
+  expect(new Set(hrefs).size).toBe(3);
+  for (let i = 0; i < 3; i++) {
+    const opened = page.waitForEvent("popup");
+    await links.nth(i).click();
+    const source = await opened;
+    await expect(source.getByText("No home here is real.")).toBeVisible();
+    await source.close();
+  }
+
+  // On the small phone the keyboard reaches the table and scrolls it, names of the rows in sight.
+  await page.setViewportSize({ width: 360, height: 640 });
+  await table.evaluate((element) => element.scrollTo(0, 0));
+  await table.focus();
+  await expect(table).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(() => table.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+  await expect(table.getByRole("rowheader", { name: "Type" })).toBeInViewport();
+  await shoot(page, "housing-compare-scrolled");
+
+  // A home withdrawn while the comparison is open leaves it, with a word.
+  const world = await worldId(page);
+  await page.getByRole("link", { name: "Saved (4)" }).click();
+  await page.getByRole("link", { name: "Compare" }).click();
+  await expect(table.getByRole("columnheader")).toHaveCount(3);
+  run("housingSources:withdrawOffers", { world, source: "sample-a", externalIds: ["A2"] });
+  await expect(page.getByRole("status")).toHaveText("One home is no longer available and left out.");
+  await expect(table.getByRole("columnheader")).toHaveCount(2);
+  await shoot(page, "housing-compare-withdrawn");
+  run("housingSources:withdrawOffers", { world, source: "sample-a", externalIds: ["A1"] });
+  await expect(page.getByText("Choose two or three saved homes to compare.")).toBeVisible();
+});

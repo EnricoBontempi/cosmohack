@@ -39,10 +39,17 @@ See something in the city feed → save it → find a Local → choose the missi
 
 Checked with automated tests in a desktop browser emulating a phone. **Not yet tried on real phones**, camera and location included.
 
+## Housing (UniLife)
+
+*Meet Your Local* and *Housing* are the two sections of **UniLife**. Housing is for Milan only and **every listing in it is made up**: two sample sources, drawings instead of photos, and a sample page where the real source's page would be. No real source is connected, and a real profile sees *Listings unavailable*.
+
+To try it: *Try the demo*, Milan, then **Housing** at the top. Scroll the homes, filter by type and rent, open *Costs and details*, save a few, choose destinations to see straight-line distances, then *Saved* and *Compare* two or three.
+
 ## What is simulated
 
 | What | How it is simulated | Where the app says it |
 |---|---|---|
+| The housing listings and their sources | Invented homes, prices and positions | *Sample listing* on each, and the *Demo: simulated listings* bar |
 | The people in the demo | Invented characters that answer by themselves | The *Demo: simulated people* bar |
 | Their walk to the meeting point | Made-up steps towards the place. Your own location is not used | On the live map |
 | Their scan of your QR | The character "scans" after a few seconds. The code and the server's check are the real ones | Under the QR |

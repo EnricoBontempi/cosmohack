@@ -1,6 +1,6 @@
 # UniLife · Roadmap Housing
 
-Piano del 26 dicembre 2026 sulla base [e32bb56](https://github.com/EnricoBontempi/cosmohack/commit/e32bb569bc82eaf30ffb3e57e29196e6a3a379e8). Solo progettazione. Nessuna fonte è attiva. Questo documento non cambia la coda di lavoro di [AGENTS.md](../AGENTS.md). Eseguire una scheda solo quando il team incarica esplicitamente di lavorare su questo piano.
+Piano del 26 dicembre 2026 sulla base [e32bb56](https://github.com/EnricoBontempi/cosmohack/commit/e32bb569bc82eaf30ffb3e57e29196e6a3a379e8). **Stato: H1–H5 fatti in demo con annunci simulati (26 dicembre 2026). H6–H8 in sospeso. Nessuna fonte reale è attiva.** Questo documento non cambia la coda di lavoro di [AGENTS.md](../AGENTS.md). Eseguire una scheda solo quando il team incarica esplicitamente di lavorare su questo piano.
 
 ## 1. Risultato e confini
 
@@ -120,6 +120,10 @@ Per ogni scheda leggere §§1–4 e le dipendenze. Un compito e un commit ingles
 **Decisioni e stati.** Con 2–3 selezioni abilitare “Compare”, alla quarta spiegare il limite. Colonne scorrevoli con intestazione e nomi di riga visibili, stesso ordine per tipo, zona, canone, extra, subtotale, deposito, commissioni, disponibilità, distanze per ciascun punto, precisione, aggiornamento e fonte apribile. Usare la stessa variante dei salvati. Indicare il cambio se subentra un'altra fonte. Nessuna classifica basata su importi incompleti. Se una scheda scade o viene rimossa, escluderla con avviso. Sotto due o all'apertura diretta senza selezione offrire il ritorno ai salvati.
 
 **Prova di fine.** E2E con 0, 1, 2, 3 e tentativo di 4 selezioni, costi ignoti, distanze diverse, link di ciascuna colonna e ritiro a confronto aperto. Controllare scorrimento e focus da tastiera sul formato piccolo.
+
+**Esito, 26 dicembre 2026: fatto.** `npm run check` 365 test, `npm run e2e` 66 test sul backend locale, schermate guardate a 390×844 e 360×640. JavaScript iniziale 197,4 KB compressi (limite 200). Non ancora provato su telefoni veri.
+
+H6, H7 e H8 sono **in sospeso** fino all'integrazione degli annunci reali: nessun fornitore contattato, nessuna credenziale, nessun adattatore reale.
 
 ### H6 · Qualificare ciascun fornitore ⏳
 

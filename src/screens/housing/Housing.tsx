@@ -4,6 +4,7 @@ import type { CityId } from "../../../shared/catalog";
 import { Button } from "../../components/Button";
 import { TopBar } from "../../components/TopBar";
 import { UniLifeSwitch } from "../../components/UniLifeSwitch";
+import { Compare } from "./Compare";
 import { HousingFeed } from "./HousingFeed";
 import styles from "./Housing.module.css";
 import { Sample } from "./Sample";
@@ -51,6 +52,7 @@ export function Housing({ token, cityId }: { token: string; cityId: CityId }) {
       <Routes>
         <Route index element={<HousingFeed token={token} store={store} />} />
         <Route path="saved" element={<Saved token={token} store={store} />} />
+        <Route path="compare" element={<Compare token={token} store={store} />} />
         <Route path="sample/:source/:externalId" element={<Sample token={token} />} />
         <Route path="*" element={<HousingFeed token={token} store={store} />} />
       </Routes>

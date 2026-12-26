@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { Choice } from "../../../shared/housing/compare";
 import type { Filters } from "../../../shared/housing/filter";
 import type { Destination } from "../../../shared/housing/points";
 import { HOUSING_PAGE } from "../../../shared/housing/limits";
@@ -15,12 +16,14 @@ export type HousingState = {
   activeId: string | null;
   radiusText: string;
   radiusMetres: number | null;
+  /** Saved homes picked to compare, in the order they were picked. */
+  choices: Choice[];
   shown: number;
   /** The card at the top of the feed, to come back to it. */
   anchor: string | null;
 };
 
-const EMPTY: HousingState = { kind: "all", maxRentText: "", maxRentCents: null, zone: null, destinations: [], activeId: null, radiusText: "", radiusMetres: null, shown: HOUSING_PAGE, anchor: null };
+const EMPTY: HousingState = { kind: "all", maxRentText: "", maxRentCents: null, zone: null, destinations: [], activeId: null, radiusText: "", radiusMetres: null, choices: [], shown: HOUSING_PAGE, anchor: null };
 
 // In memory only, so it lasts across sections and is gone with the page. One person in one city at a time.
 let kept: { key: string; state: HousingState } = { key: "", state: EMPTY };
