@@ -112,4 +112,24 @@ describe("old demo worlds", () => {
     expect(text).toContain(real.profileId);
     expect(await fileExists(t, storageId)).toBe(false);
   });
+
+  it("removes the saved homes of one person and, with the world, the sample listings", async () => {
+    const t = newTest();
+    const [first, second] = [newToken(), newToken()];
+    await t.mutation(api.demo.start, { token: first, role: "new" });
+    const { worldId } = (await t.query(api.profiles.me, { token: first }))!;
+    await t.mutation(api.demo.start, { token: second, role: "new", worldId: worldId! });
+    for (const token of [first, second]) await t.mutation(api.housing.setSaved, { token, groupKey: "sample-a:A1", saved: true });
+
+    await t.mutation(api.profiles.deleteMe, { token: first });
+    await finish(t);
+    expect((await everything(t)).housingSaves).toHaveLength(1);
+    expect((await everything(t)).housingOffers).toHaveLength(4);
+
+    vi.advanceTimersByTime(25 * HOUR);
+    await t.mutation(internal.cleanup.oldWorlds, {});
+    await finish(t);
+    const { housingSaves, housingOffers } = await everything(t);
+    expect([housingSaves, housingOffers]).toEqual([[], []]);
+  });
 });

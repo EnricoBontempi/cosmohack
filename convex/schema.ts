@@ -1,5 +1,6 @@
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
+import { offerFields } from "./model/housing/validators";
 import { cityValidator, filtersValidator, genderValidator, meetingValidator, photoValidator, promptValidator, roleValidator } from "./model/validators";
 
 // `world` is "real" or the id of a demo world. Two worlds never see each other.
@@ -181,6 +182,25 @@ export default defineSchema({
     .index("by_world", ["world"])
     .index("by_from_to", ["from", "to"])
     .index("by_to", ["to"]),
+
+  // One row per source and listing. Saves point at `groupKey`, never at a copy of the listing.
+  housingOffers: defineTable({
+    world,
+    ...offerFields,
+    status: v.union(v.literal("active"), v.literal("withdrawn")),
+    groupKey: v.string(),
+    firstSeenAt: v.number(),
+    lastSeenAt: v.number(),
+  })
+    .index("by_world", ["world"])
+    .index("by_key", ["world", "source", "externalId"])
+    .index("by_city", ["world", "cityId", "source", "status"])
+    .index("by_group", ["world", "groupKey", "status"]),
+
+  housingSaves: defineTable({ world, profileId: v.id("profiles"), cityId: cityValidator, groupKey: v.string() })
+    .index("by_world", ["world"])
+    .index("by_save", ["world", "profileId", "cityId", "groupKey"])
+    .index("by_profile", ["profileId"]),
 
   worlds: defineTable({ joined: v.number() }),
 });

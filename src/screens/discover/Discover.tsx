@@ -12,6 +12,7 @@ import { PersonCard, type Card } from "../../components/PersonCard";
 import { SwipeStack, type SwipeHandle } from "../../components/SwipeStack";
 import { TabBar } from "../../components/TabBar";
 import { TopBar } from "../../components/TopBar";
+import { UniLifeSwitch } from "../../components/UniLifeSwitch";
 import { errorCode, errorText } from "../../lib/errors";
 import { useSession, type Me } from "../../lib/session";
 import { useDeck } from "../../lib/useDeck";
@@ -127,6 +128,7 @@ function Deck({ token, me }: { token: string; me: Me }) {
           </button>
         }
       />
+      <UniLifeSwitch />
       <main className={`screen ${styles.discover}`}>
         {!me.paused && (
           <div className={styles.show} role="group" aria-label="Who you see">

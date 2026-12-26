@@ -79,6 +79,7 @@ function traces(ctx: MutationCtx, id: Id<"profiles">) {
     ctx.db.query("compliments").withIndex("by_new", (q) => q.eq("newId", id)),
     ctx.db.query("stamps").withIndex("by_profile_city", (q) => q.eq("profileId", id)),
     ctx.db.query("guided").withIndex("by_local", (q) => q.eq("localId", id)),
+    ctx.db.query("housingSaves").withIndex("by_profile", (q) => q.eq("profileId", id)),
   ];
 }
 
@@ -130,12 +131,13 @@ export const purgeProfile = internalMutation({
 const WORLD_TABLES = [
   "profiles", "stays", "usage", "swipes", "matches", "rounds", "missions",
   "messages", "codes", "positions", "stamps", "guided", "compliments", "blocks", "reports",
+  "housingOffers", "housingSaves",
 ] as const;
 
 /** Guests may have uploaded real pictures: the files go before their rows. */
 async function deleteFiles(ctx: MutationCtx, row: Doc<(typeof WORLD_TABLES)[number]>) {
   if ("photos" in row) {
-    for (const photo of row.photos) if (photo.storageId) await ctx.storage.delete(photo.storageId);
+    for (const photo of row.photos) if ("storageId" in photo && photo.storageId) await ctx.storage.delete(photo.storageId);
   }
   if ("photo" in row && row.photo) await ctx.storage.delete(row.photo.storageId);
 }

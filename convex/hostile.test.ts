@@ -51,6 +51,9 @@ const queries: Record<string, { call: Call; reaches?: boolean }> = {
   "messages.list": { call: (w, token) => w.t.query(api.messages.list, { token, matchId: w.matchId }), reaches: true },
   "passport.get": { call: (w, token) => w.t.query(api.passport.get, { token }) },
   "safety.blocked": { call: (w, token) => w.t.query(api.safety.blocked, { token }) },
+  "housing.list": { call: (w, token) => w.t.query(api.housing.list, { token }) },
+  "housing.saved": { call: (w, token) => w.t.query(api.housing.saved, { token }) },
+  "housing.sample": { call: (w, token) => w.t.query(api.housing.sample, { token, source: "sample-a", externalId: "A1" }) },
 };
 
 // `error` is what a real stranger gets; without it the call only ever touches their own data.
@@ -89,6 +92,7 @@ const mutations: Record<string, { call: Call; error?: string }> = {
   "live.share": { call: (w, token) => w.t.mutation(api.live.share, { token, missionId: w.missionId, lat: 45, lng: 9 }), error: "NOT_FOUND" },
   "live.stop": { call: (w, token) => w.t.mutation(api.live.stop, { token, missionId: w.missionId }), error: "NOT_FOUND" },
   "demo.jumpToMeeting": { call: (w, token) => w.t.mutation(api.demo.jumpToMeeting, { token, missionId: w.missionId }), error: "NOT_FOUND" },
+  "housing.setSaved": { call: (w, token) => w.t.mutation(api.housing.setSaved, { token, groupKey: "sample-a:A1", saved: false }) },
   "wishes.add": { call: (w, token) => w.t.mutation(api.wishes.add, { token, missionKey: "coffee" }) },
   "wishes.remove": { call: (w, token) => w.t.mutation(api.wishes.remove, { token, missionKey: "coffee" }) },
   "profiles.setStudentBadge": { call: (w, token) => w.t.mutation(api.profiles.setStudentBadge, { token, on: true }) },

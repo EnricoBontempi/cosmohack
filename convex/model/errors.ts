@@ -15,7 +15,9 @@ export type ErrorCode =
   | "BAD_TIME"
   | "NOT_NOW"
   | "WORLD_NOT_FOUND"
-  | "WORLD_FULL";
+  | "WORLD_FULL"
+  | "HOUSING_CITY"
+  | "HOUSING_LIMIT";
 
 export function fail(code: ErrorCode, field?: string): never {
   throw new ConvexError(field === undefined ? { code } : { code, field });

@@ -12,6 +12,7 @@
 | `public/feed/posts/*.webp` | One picture per post of the feed: 18 real photos (below) and 62 illustrations | Wikimedia Commons, or the same as above |
 | `public/sample-portal.svg` | The sample "university portal" of the simulated student check: an invented university | Our own |
 | `public/icon.svg` | The app icon | Our own |
+| `public/housing/*.svg` | Drawings of the made-up homes in the Housing demo. No real home | Our own |
 
 The prompts are written by `scripts/images.mjs` and ask for fictional people who do not resemble anyone real or famous. Drawings of missions use [Lucide](https://lucide.dev) icons (ISC).
 

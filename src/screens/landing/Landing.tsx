@@ -2,7 +2,7 @@ import { Layers, MessagesSquare, Stamp } from "lucide-react";
 import { useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
-import { APP_NAME } from "../../../shared/brand";
+import { APP_NAME, UMBRELLA_NAME } from "../../../shared/brand";
 import { CITIES, ROLES } from "../../../shared/catalog";
 import { Button } from "../../components/Button";
 import { DemoChoice } from "../../components/DemoChoice";
@@ -81,6 +81,7 @@ export function Landing() {
         <p className={styles.brand}>
           <img src="/icon.svg" width={34} height={34} alt="" />
           {APP_NAME}
+          <span className={styles.umbrella}>{`part of ${UMBRELLA_NAME}`}</span>
         </p>
         <h1 className={styles.headline}>New city. <br />
           Pick your people.</h1>

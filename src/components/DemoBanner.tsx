@@ -1,6 +1,6 @@
 import { ChevronDown, FlaskConical } from "lucide-react";
 import { useState } from "react";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { errorText } from "../lib/errors";
 import { useSession } from "../lib/session";
 import { Button } from "./Button";
@@ -14,6 +14,7 @@ export function DemoBanner() {
   const navigate = useNavigate();
   const [open, setOpen] = useState<"menu" | "invite" | "city" | null>(null);
   const [error, setError] = useState("");
+  const onHousing = useLocation().pathname.startsWith("/housing");
 
   function close() {
     // A fresh visit deals the cards again, so whoever just joined is on top.
@@ -40,12 +41,12 @@ export function DemoBanner() {
     <>
       <button type="button" className={styles.banner} onClick={() => setOpen("menu")}>
         <FlaskConical size={15} aria-hidden />
-        Demo: simulated people
+        {onHousing ? "Demo: simulated listings" : "Demo: simulated people"}
         <ChevronDown size={16} aria-hidden />
       </button>
       {open === "menu" && (
         <Sheet title="Demo" onClose={close}>
-          <p>These people are made up. The app is real.</p>
+          <p>These people and housing listings are made up. The app is real.</p>
           <Button onClick={() => setOpen("city")}>Change city or role</Button>
           <Button variant="light" onClick={() => setOpen("invite")}>
             Bring a second phone

@@ -1,0 +1,44 @@
+/** One read model for the sample sources of the demo and for the real ones to come. Money is in euro cents. */
+export const KINDS = ["room", "apartment"] as const;
+export type Kind = (typeof KINDS)[number];
+
+export const SOURCE_IDS = ["sample-a", "sample-b"] as const;
+export type SourceId = (typeof SOURCE_IDS)[number];
+
+/** A cost on top of the rent. Unknown is never zero. */
+export type Charge =
+  | { type: "included" }
+  | { type: "fixed"; cents: number }
+  | { type: "estimate"; cents: number }
+  /** Paid apart, but the source gives no amount. */
+  | { type: "excluded" }
+  | { type: "unknown" };
+
+export type Costs = { condo: Charge; utilities: Charge; depositCents?: number; feeCents?: number };
+
+/** `precise` is the building; `approximate` only the area. */
+export type Position = { lat: number; lng: number; precision?: "precise" | "approximate" };
+
+export type Photo = { path: string; alt: string; credit: string; expiresAt?: number };
+
+export type Offer = {
+  source: SourceId;
+  externalId: string;
+  cityId: "milan";
+  kind: Kind;
+  zone?: string;
+  rentCents: number;
+  costs: Costs;
+  /** A local day, "2027-02-01". */
+  availableFrom?: string;
+  position?: Position;
+  photos: Photo[];
+  url: string;
+  /** When the source says it changed it, never when we read it. */
+  sourceUpdatedAt?: number;
+  expiresAt?: number;
+  /** The very same room or home, verified across sources. */
+  unitRef?: string;
+};
+
+export const offerKey = ({ source, externalId }: { source: string; externalId: string }) => `${source}:${externalId}`;

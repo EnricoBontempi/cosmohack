@@ -1,6 +1,6 @@
 .discover {
   gap: 10px;
-  padding-top: 0;
+  padding-top: var(--s2);
   padding-bottom: 12px;
   overflow: hidden;
 }

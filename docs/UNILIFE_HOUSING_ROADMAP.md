@@ -69,6 +69,8 @@ Per ogni scheda leggere §§1–4 e le dipendenze. Un compito e un commit ingles
 
 **Prova di fine.** Test unitari su conversione, link invalido e soglia. Test Convex su doppio import, doppio save, 31° preferito, altro utente nello stesso mondo, altro mondo e cancellazione in convex/deletion.test.ts. E2E da demo Milano verificare 4 schede, camera + massimo 600 → solo A1, salvare, ricaricare, aprire A1 dai salvati in altra scheda e rimuoverla. Reset demo senza preferiti, uscita senza esempi in reale. Verificare anche anonimo e città non coperta. I percorsi sociali esistenti devono passare.
 
+**Esito, 26 dicembre 2026: fatto.** `npm run check` 343 test, `npm run e2e` 62 test sul backend locale, schermate guardate a 390×844 e 360×640. «Canone massimo» guarda il solo canone, spese escluse.
+
 ### H2 · Foto, costi e scorrimento su telefono
 
 **Dipende da H1.** Rendere confrontabili i dettagli economici e fluido il feed. Intervenire in shared/housing/costs.ts, fixtures, HousingCard, HousingFeed, relativi moduli CSS e docs/CREDITS.md per gli asset locali.

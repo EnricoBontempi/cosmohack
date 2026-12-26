@@ -17,6 +17,8 @@ const TEXTS: Record<ErrorCode, string> = {
   NOT_NOW: "Live location only works around the time you meet.",
   WORLD_NOT_FOUND: "This demo has ended. Start your own.",
   WORLD_FULL: "This demo is full. Start your own.",
+  HOUSING_CITY: "Housing is available in Milan only.",
+  HOUSING_LIMIT: "You already saved 30 homes. Remove one to add another.",
 };
 
 export function errorCode(error: unknown): ErrorCode | null {

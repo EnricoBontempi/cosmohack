@@ -24,6 +24,7 @@ import { EditProfile } from "./screens/profile/EditProfile";
 import { Profile } from "./screens/profile/Profile";
 
 // Everything a first visit can do without.
+const Housing = lazy(() => import("./screens/housing/Housing").then((m) => ({ default: m.Housing })));
 const CityFeed = lazy(() => import("./screens/city/CityFeed").then((m) => ({ default: m.CityFeed })));
 const MapScreen = lazy(() => import("./screens/map/MapScreen").then((m) => ({ default: m.MapScreen })));
 const ScannedLink = lazy(() => import("./screens/meet/ScannedLink").then((m) => ({ default: m.ScannedLink })));
@@ -87,6 +88,7 @@ export function App() {
             <Route path="/join" element={outside(<Join />)} />
             <Route path="/discover" element={inside(<Discover />)} />
             <Route path="/city" element={inside(<CityFeed token={token!} me={me!} />)} />
+            <Route path="/housing/*" element={inside(<Housing token={token!} cityId={me?.stay.cityId ?? "milan"} />)} />
             <Route path="/map" element={inside(<MapScreen token={token!} homeCity={me?.stay.cityId ?? "milan"} />)} />
             <Route path="/stamp/:missionId" element={inside(<ScannedLink token={token!} />)} />
             <Route path="/matches" element={inside(<Matches />)} />

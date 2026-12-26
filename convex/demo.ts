@@ -8,6 +8,7 @@ import type { Id } from "./_generated/dataModel";
 import { mutation, type MutationCtx } from "./_generated/server";
 import { requireOpenMission } from "./model/access";
 import { fail } from "./model/errors";
+import { addSampleOffers } from "./model/housing/import";
 import { clearPositions } from "./model/live";
 import { bookWalk } from "./model/plans";
 import { getMe, hashToken } from "./model/session";
@@ -77,6 +78,7 @@ async function createWorld(ctx: MutationCtx): Promise<Id<"worlds">> {
       },
     });
   }
+  await addSampleOffers(ctx, world);
   return world;
 }
 
