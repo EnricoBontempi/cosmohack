@@ -237,3 +237,59 @@ test("housing: destinations, radius, and a point of one's own that goes nowhere"
   await page.getByLabel("Area").selectOption("Bovisa");
   await expect(cards(page)).toHaveCount(1);
 });
+
+/** Calls an internal function of the local test backend, as a source sync would. */
+function run(name: string, args: object) {
+  execFileSync("npx", ["convex", "run", name, JSON.stringify(args)], { stdio: "pipe" });
+}
+
+test("housing: two sources for one home, a failure, a withdrawal and a revocation", async ({ page }) => {
+  await openHousing(page);
+  await card(page, A1).getByRole("button", { name: "Save" }).click();
+  await expect(page.getByRole("link", { name: "Saved (1)" })).toBeVisible();
+  const world = await worldId(page);
+  const [fromA, fromB] = sampleSnapshots();
+  const feed = (snapshot: typeof fromA, offers = snapshot.offers, complete = true) =>
+    run("housingSources:applySnapshot", { world, source: snapshot.source, offers, takenAt: Date.now(), complete });
+  const [a1, a2] = fromA.offers;
+  const [b1, b2] = fromB.offers;
+  const a1Too = { ...b1, rentCents: 62_000, unitRef: "u1" };
+
+  // The same room on both sources: one card, two prices, never mixed.
+  feed(fromA, [{ ...a1, unitRef: "u1" }, a2]);
+  feed(fromB, [a1Too, b2]);
+  await expect(cards(page)).toHaveCount(3);
+  const merged = card(page, /^Private room/);
+  await merged.getByText("Also listed by").click();
+  await expect(merged.getByRole("region")).toHaveCount(1);
+  await expect(merged.getByRole("link", { name: "Open sample source" })).toHaveCount(2);
+  await expect(page.getByRole("link", { name: "Saved (1)" })).toBeVisible();
+  await shoot(page, "housing-merged");
+
+  feed(fromB, [b2], false);
+  await expect(page.getByRole("status")).toContainText("Sample source B didn't update.");
+  await expect(cards(page)).toHaveCount(3);
+  await shoot(page, "housing-failing");
+
+  // Source A takes the room down: the other source's offer stays, with its own link.
+  feed(fromA, [a2]);
+  await page.getByRole("link", { name: "Saved (1)" }).click();
+  await expect(cards(page)).toHaveCount(1);
+  const kept = card(page, /^Private room/);
+  await expect(kept).toContainText("From Sample source B");
+  await expect(kept.getByRole("link", { name: "Open sample source" })).toHaveAttribute("href", /sample-b/);
+
+  run("housingSources:revoke", { world, source: "sample-b" });
+  const gone = page.getByRole("article", { name: "No longer available" });
+  await expect(gone).toBeVisible();
+  await shoot(page, "housing-gone");
+  await gone.getByRole("button", { name: "Remove" }).click();
+  await expect(page.getByText("No saved homes yet.")).toBeVisible();
+
+  await page.getByRole("link", { name: "Back" }).click();
+  run("housingSources:revoke", { world, source: "sample-a" });
+  await expect(page.getByText("Listings unavailable")).toBeVisible();
+  await shoot(page, "housing-unavailable");
+  await page.getByRole("button", { name: "Retry" }).click();
+  await expect(page.getByText("Listings unavailable")).toBeVisible();
+});

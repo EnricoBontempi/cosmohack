@@ -40,6 +40,17 @@
   margin-bottom: var(--s2);
 }
 
+.notice {
+  flex: none;
+  margin: var(--s2) var(--margin) 0;
+  padding: var(--s2) var(--s3);
+  border: 1.5px solid var(--line);
+  border-radius: var(--round-s);
+  background: var(--sheet);
+  font-size: 14px;
+  font-weight: 600;
+}
+
 .loading {
   flex: none;
   height: 320px;

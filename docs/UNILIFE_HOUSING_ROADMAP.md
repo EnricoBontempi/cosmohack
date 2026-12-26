@@ -111,6 +111,8 @@ Per ogni scheda leggere §§1–4 e le dipendenze. Un compito e un commit ingles
 
 **Prova di fine.** Test Convex con tempo simulato appena prima e dopo soglia, import ripetuto e fuori ordine, due camere allo stesso indirizzo, unione dopo il salvataggio, ritiro di una variante poi di entrambe, lotto troncato, zero confermato, guasto e recupero. Verificare che un backup sano mantenga il link giusto, senza duplicare i salvati o ripubblicare contenuti revocati.
 
+**Esito, 26 dicembre 2026: fatto.** Tempo simulato nei test server, lotti simulati con `convex run` nel browser. Gli alias non hanno una tabella: la chiave di un gruppo è sempre quella di una sua offerta, che dopo il ritiro resta come segnaposto senza contenuti. Le fonti di esempio di una demo non hanno sincronizzazione, quindi non diventano vecchie. `npm run check` 363 test, `npm run e2e` 65 test.
+
 ### H5 · Confronto dai preferiti
 
 **Dipende da H2, H3 e H4** per la verifica completa. In src/App.tsx, Saved, Compare e shared/housing/compare.ts aggiungere selezione temporanea per groupKey, limitata ai salvati attivi del profilo. Nessuna nuova tabella.

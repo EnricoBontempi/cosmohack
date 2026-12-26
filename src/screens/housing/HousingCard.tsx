@@ -19,6 +19,25 @@ export function SourceLink({ offer }: { offer: OfferView }) {
   );
 }
 
+function OtherSources({ offers }: { offers: OfferView[] }) {
+  return (
+    <details className={styles.others}>
+      <summary>{`Also listed by ${offers.length === 1 ? offers[0].sourceName : `${offers.length} sources`}`}</summary>
+      {offers.map((offer) => (
+        <section key={`${offer.source}:${offer.externalId}`} aria-label={offer.sourceName}>
+          <Photos photos={offer.photos} eager={false} />
+          <p>
+            <strong>{`${euros(offer.rentCents)} / month`}</strong>
+            {` · ${offer.sourceName}`}
+          </p>
+          <Costs offer={offer} />
+          <SourceLink offer={offer} />
+        </section>
+      ))}
+    </details>
+  );
+}
+
 type Props = {
   offer: OfferView;
   saved: boolean;
@@ -26,10 +45,12 @@ type Props = {
   error: string;
   /** Only the first card of a list asks for its picture right away. */
   eager?: boolean;
+  /** The same home on other sources, each with its own price, pictures and link. */
+  others?: OfferView[];
   children?: ReactNode;
 };
 
-export function HousingCard({ offer, saved, onSave, error, eager = false, children }: Props) {
+export function HousingCard({ offer, saved, onSave, error, eager = false, others = [], children }: Props) {
   return (
     <article className={styles.card} aria-label={cardName(offer)}>
       <Photos key={`${offer.source}:${offer.externalId}`} photos={offer.photos} eager={eager} />
@@ -42,6 +63,7 @@ export function HousingCard({ offer, saved, onSave, error, eager = false, childr
         <p className="muted small">{`From ${offer.sourceName}`}</p>
         <Costs offer={offer} />
         {children}
+        {others.length > 0 && <OtherSources offers={others} />}
         <div className={styles.actions}>
           <Button variant={saved ? "light" : "primary"} aria-pressed={saved} onClick={onSave}>
             <Heart size={18} aria-hidden fill={saved ? "currentColor" : "none"} />

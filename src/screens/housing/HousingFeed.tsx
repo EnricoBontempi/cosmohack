@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { Link } from "react-router";
 import { api } from "../../../convex/_generated/api";
 import { filterGroups, leftOutByRadius } from "../../../shared/housing/filter";
+import { dayText } from "../../../shared/housing/costs";
 import { HOUSING_PAGE } from "../../../shared/housing/limits";
 import { Button } from "../../components/Button";
 import { TopBar } from "../../components/TopBar";
@@ -42,7 +43,16 @@ export function HousingFeed({ token, store }: { token: string; store: HousingSto
 
   function content() {
     if (!list) return <div className={`skeleton ${styles.loading}`} aria-busy="true" />;
-    if (list.state === "unavailable") return <p className={styles.empty}>Listings unavailable</p>;
+    if (list.state === "unavailable") {
+      return (
+        <div className={styles.empty}>
+          <p>Listings unavailable</p>
+          <Button variant="light" onClick={() => window.location.reload()}>
+            Retry
+          </Button>
+        </div>
+      );
+    }
     if (list.groups.length === 0) return <p className={styles.empty}>No current listings</p>;
     return (
       <>
@@ -61,6 +71,7 @@ export function HousingFeed({ token, store }: { token: string; store: HousingSto
             <HousingCard
               offer={offer}
               eager={index === 0}
+              others={group.offers.filter((other) => other !== offer)}
               saved={saves.keys.has(group.groupKey)}
               onSave={() => saves.set(group.groupKey, !saves.keys.has(group.groupKey))}
               error={saves.errorFor(group.groupKey)}
@@ -90,6 +101,11 @@ export function HousingFeed({ token, store }: { token: string; store: HousingSto
         }
       />
       <UniLifeSwitch />
+      {list?.notices.map(({ sourceName, lastSuccessAt }) => (
+        <p key={sourceName} className={styles.notice} role="status">
+          {`${sourceName} didn't update. ${lastSuccessAt === null ? "It never has." : `Last update: ${dayText(lastSuccessAt)}.`} Listings may be missing or old.`}
+        </p>
+      ))}
       <main ref={feed} className={`screen ${styles.feed}`} aria-label="Homes for rent in Milan" tabIndex={0} onScroll={keepPlace}>
         {content()}
       </main>

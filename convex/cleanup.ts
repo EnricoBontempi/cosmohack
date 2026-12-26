@@ -131,7 +131,7 @@ export const purgeProfile = internalMutation({
 const WORLD_TABLES = [
   "profiles", "stays", "usage", "swipes", "matches", "rounds", "missions",
   "messages", "codes", "positions", "stamps", "guided", "compliments", "blocks", "reports",
-  "housingOffers", "housingSaves",
+  "housingOffers", "housingSaves", "housingSources",
 ] as const;
 
 /** Guests may have uploaded real pictures: the files go before their rows. */

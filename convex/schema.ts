@@ -1,6 +1,6 @@
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
-import { offerFields } from "./model/housing/validators";
+import { offerFields, sourceValidator } from "./model/housing/validators";
 import { cityValidator, filtersValidator, genderValidator, meetingValidator, photoValidator, promptValidator, roleValidator } from "./model/validators";
 
 // `world` is "real" or the id of a demo world. Two worlds never see each other.
@@ -187,7 +187,8 @@ export default defineSchema({
   housingOffers: defineTable({
     world,
     ...offerFields,
-    status: v.union(v.literal("active"), v.literal("withdrawn")),
+    // Only `active` is shown. `unverified` went too long without a confirmation.
+    status: v.union(v.literal("active"), v.literal("unverified"), v.literal("withdrawn")),
     groupKey: v.string(),
     firstSeenAt: v.number(),
     lastSeenAt: v.number(),
@@ -195,7 +196,21 @@ export default defineSchema({
     .index("by_world", ["world"])
     .index("by_key", ["world", "source", "externalId"])
     .index("by_city", ["world", "cityId", "source", "status"])
-    .index("by_group", ["world", "groupKey", "status"]),
+    .index("by_group", ["world", "groupKey", "status"])
+    .index("by_unit", ["world", "unitRef"])
+    .index("by_expiry", ["status", "expiresAt"]),
+
+  // How the last reading of each source went. Sample listings of a demo have no row: nothing feeds them.
+  housingSources: defineTable({
+    world,
+    source: sourceValidator,
+    status: v.union(v.literal("ok"), v.literal("failing"), v.literal("revoked")),
+    lastAttemptAt: v.number(),
+    lastSuccessAt: v.optional(v.number()),
+    takenAt: v.optional(v.number()),
+  })
+    .index("by_world", ["world"])
+    .index("by_key", ["world", "source"]),
 
   housingSaves: defineTable({ world, profileId: v.id("profiles"), cityId: cityValidator, groupKey: v.string() })
     .index("by_world", ["world"])

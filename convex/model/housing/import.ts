@@ -3,6 +3,8 @@ import { sampleSnapshots } from "../../../shared/housing/fixtures";
 import { offerKey, type Offer, type SourceId } from "../../../shared/housing/types";
 import type { MutationCtx } from "../../_generated/server";
 import { fail } from "../errors";
+import { joinGroup, leaveGroup } from "./groups";
+import { scheduleExpiry } from "./lifecycle";
 
 /** Inserts or updates each offer of one source, all of them or none. */
 export async function importOffers(ctx: MutationCtx, world: string, source: SourceId, offers: Offer[], now: number) {
@@ -15,14 +17,20 @@ async function upsert(ctx: MutationCtx, world: string, offer: Offer, now: number
     .query("housingOffers")
     .withIndex("by_key", (q) => q.eq("world", world).eq("source", offer.source).eq("externalId", offer.externalId))
     .unique();
-  if (!old) {
-    await ctx.db.insert("housingOffers", { ...offer, world, status: "active", groupKey: offerKey(offer), firstSeenAt: now, lastSeenAt: now });
+  // An older revision than the one we hold says nothing new, except that the listing is still there.
+  if (old && old.sourceUpdatedAt !== undefined && (offer.sourceUpdatedAt ?? 0) < old.sourceUpdatedAt) {
+    if (old.status === "active") await ctx.db.patch("housingOffers", old._id, { lastSeenAt: now });
     return;
   }
-  // An older revision than the one we hold says nothing new.
-  if (old.sourceUpdatedAt !== undefined && (offer.sourceUpdatedAt ?? 0) < old.sourceUpdatedAt) return;
-  const { _id, groupKey, firstSeenAt } = old;
-  await ctx.db.replace("housingOffers", _id, { ...offer, world, status: "active", groupKey, firstSeenAt, lastSeenAt: now });
+  const row = { ...offer, world, status: "active" as const, groupKey: old?.groupKey ?? offerKey(offer), firstSeenAt: old?.firstSeenAt ?? now, lastSeenAt: now };
+  if (old && old.unitRef !== offer.unitRef) {
+    await leaveGroup(ctx, old);
+    row.groupKey = (await ctx.db.get("housingOffers", old._id))!.groupKey;
+  }
+  const id = old ? old._id : await ctx.db.insert("housingOffers", row);
+  if (old) await ctx.db.replace("housingOffers", id, row);
+  await joinGroup(ctx, (await ctx.db.get("housingOffers", id))!);
+  await scheduleExpiry(ctx, id, offer, old);
 }
 
 /** The made-up listings of a new demo world. */

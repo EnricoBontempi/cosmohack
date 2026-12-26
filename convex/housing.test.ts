@@ -81,7 +81,7 @@ describe("housing", () => {
     const t = newTest();
     await demo(t);
     const real = await addPerson(t);
-    expect(await t.query(api.housing.list, { token: real.token })).toEqual({ state: "unavailable", groups: [] });
+    expect(await t.query(api.housing.list, { token: real.token })).toEqual({ state: "unavailable", groups: [], notices: [] });
     await expect(t.mutation(api.housing.setSaved, { token: real.token, groupKey: "sample-a:A1", saved: true })).rejects.toThrow(/NOT_FOUND/);
     expect(await t.query(api.housing.sample, { token: real.token, source: "sample-a", externalId: "A1" })).toBeNull();
   });

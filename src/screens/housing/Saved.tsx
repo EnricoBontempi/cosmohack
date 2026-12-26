@@ -24,15 +24,15 @@ export function Saved({ token, store: [state] }: { token: string; store: Housing
         </div>
       );
     }
-    return items.map(({ groupKey, offers }, index) => (
+    return items.map(({ groupKey, offers, gone }, index) => (
       <div key={groupKey} className={styles.item}>
         {offers[0] ? (
-          <HousingCard offer={offers[0]} eager={index === 0} saved onSave={() => saves.set(groupKey, false)} error={saves.errorFor(groupKey)}>
+          <HousingCard offer={offers[0]} others={offers.slice(1)} eager={index === 0} saved onSave={() => saves.set(groupKey, false)} error={saves.errorFor(groupKey)}>
             <Distances position={offers[0].position} destinations={state.destinations} />
           </HousingCard>
         ) : (
-          <article className={styles.gone} aria-label="No longer available">
-            <p>No longer available</p>
+          <article className={styles.gone} aria-label={gone === "unknown" ? "Availability unknown" : "No longer available"}>
+            <p>{gone === "unknown" ? "Availability unknown" : "No longer available"}</p>
             <Button variant="light" onClick={() => saves.set(groupKey, false)}>
               Remove
             </Button>
