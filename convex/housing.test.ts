@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { api } from "./_generated/api";
 import { sampleSnapshots } from "../shared/housing/fixtures";
-import { HOUSING_SAVES_MAX } from "../shared/housing/limits";
+import { HOUSING_BATCH_MAX, HOUSING_SAVES_MAX } from "../shared/housing/limits";
 import { importOffers } from "./model/housing/import";
 import { addPerson, newTest, newToken, type Test } from "./test.helpers";
 
@@ -43,7 +43,7 @@ describe("housing", () => {
   it("refuses a snapshot over the limit, as a whole", async () => {
     const t = newTest();
     const { source, offers: snapshot } = sampleSnapshots()[0];
-    const many = Array.from({ length: 51 }, (_, i) => ({ ...snapshot[0], externalId: `N${i}` }));
+    const many = Array.from({ length: HOUSING_BATCH_MAX + 1 }, (_, i) => ({ ...snapshot[0], externalId: `N${i}` }));
     await expect(t.run((ctx) => importOffers(ctx, "w", source, many, 1))).rejects.toThrow(/INVALID_INPUT/);
     expect(await offers(t)).toEqual([]);
   });

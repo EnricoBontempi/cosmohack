@@ -1,6 +1,6 @@
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
-import { offerFields, sourceValidator } from "./model/housing/validators";
+import { failureValidator, offerFields, sourceValidator } from "./model/housing/validators";
 import { cityValidator, filtersValidator, genderValidator, meetingValidator, photoValidator, promptValidator, roleValidator } from "./model/validators";
 
 // `world` is "real" or the id of a demo world. Two worlds never see each other.
@@ -204,7 +204,10 @@ export default defineSchema({
   housingSources: defineTable({
     world,
     source: sourceValidator,
-    status: v.union(v.literal("ok"), v.literal("failing"), v.literal("revoked")),
+    // `pending`: switched on, not read yet.
+    status: v.union(v.literal("pending"), v.literal("ok"), v.literal("failing"), v.literal("revoked")),
+    failure: v.optional(failureValidator),
+    runningSince: v.optional(v.number()),
     lastAttemptAt: v.number(),
     lastSuccessAt: v.optional(v.number()),
     takenAt: v.optional(v.number()),

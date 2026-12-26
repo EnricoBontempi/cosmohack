@@ -373,3 +373,23 @@ test("housing: compare two or three saved homes, with the keyboard too", async (
   run("housingSources:withdrawOffers", { world, source: "sample-a", externalIds: ["A1"] });
   await expect(page.getByText("Choose two or three saved homes to compare.")).toBeVisible();
 });
+
+test("housing: a real source shows its own name, conditions and link, and leaves when it is switched off", async ({ page }) => {
+  // Made up, and without photos: tests never ask the real site for anything.
+  const url = "https://milanhousing.it/en/milan/apartmentsrooms/1-p2-0";
+  const home = {
+    source: "milanhousing", externalId: "0", cityId: "milan", kind: "room", zone: "Isola", rentCents: 50_000, availableFrom: "now",
+    costs: { condo: { type: "included" }, utilities: { type: "excluded" } }, photos: [], notes: ["For women only"], url,
+  };
+  await createProfile(page, { city: "Milan", role: "I know this place", nickname: "Nora" });
+  run("housingSources:applySnapshot", { world: "real", source: "milanhousing", offers: [home], takenAt: Date.now(), complete: true });
+  await page.getByRole("link", { name: "Housing" }).click();
+  const real = card(page, /^Private room in Isola, €500/);
+  for (const text of ["From Milan Housing", "For women only", "Available now", "Photo unavailable"]) await expect(real).toContainText(text);
+  await expect(real).not.toContainText("Sample listing");
+  await expect(real.getByRole("link", { name: "Open source" })).toHaveAttribute("href", url);
+  await expect(page.getByText("Rent alone: condo fees, bills and one-off costs are not counted.")).toBeVisible();
+  await shoot(page, "housing-real-source");
+  run("housingSources:revoke", { world: "real", source: "milanhousing" });
+  await expect(page.getByText("Listings unavailable")).toBeVisible();
+});

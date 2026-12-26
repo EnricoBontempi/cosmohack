@@ -11,7 +11,26 @@ Misurato con `npm run build` il 25 dicembre 2026.
 
 Si caricano solo quando servono: feed e posti (19 KB), mappa (44 KB), lettore del QR (50 KB).
 
-## UniLife Housing (26 dicembre 2026)
+## Housing con fonti reali (26 dicembre 2026)
+
+`npm run check`: 380 test. `npm run e2e`: 67. JavaScript iniziale: 197,4 KB compressi; Housing a parte, 7,5 KB. I test ordinari non contattano le fonti.
+
+| Prova sulle fonti vere | Esito |
+|---|---|
+| Acquisizione dal server Convex locale | milanolocare 25 annunci in 15 s, Milan Housing 32 in 39 s |
+| Seconda acquisizione | Stesse 57 righe, nessun doppione: cambia solo l'ora dell'ultimo controllo |
+| 13 schede contro gli originali (6 Milan Housing, 7 milanolocare) | 13 su 13: identificativo, prezzo, tipologia, foto, link |
+| Browser, profilo vero | 57 schede su 57 con la prima foto caricata |
+| Percorso feed → filtro → salva → ricarica → confronta → originale | Riuscito per entrambe le fonti |
+| Schermate a 390×844 e 360×640 | Guardate |
+
+Ritiri, risposte 403, 429, rete assente, pagine mancanti e totali incoerenti sono provati con risposte finte in `convex/housingSync.test.ts`: dal vivo non si sono presentati.
+
+Con `SHOTS_DIR` attivo, «every city has its feed and its map» supera il minuto se gira insieme agli altri: è il tempo degli screenshot. Senza, passa in 25 s.
+
+Mancano: telefoni veri, server Convex pubblicato, più giorni di aggiornamenti.
+
+## UniLife Housing, demo (26 dicembre 2026)
 
 `npm run check`: 365 test. `npm run e2e`: 66, sul backend locale azzerato. Le prove Housing stanno in `tests/e2e/housing.spec.ts`. JavaScript iniziale: 197,4 KB compressi; Housing si carica a parte (7 KB).
 

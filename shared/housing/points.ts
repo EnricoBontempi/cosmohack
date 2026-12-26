@@ -13,6 +13,9 @@ export const CAMPUS: Destination = { id: "campus-leonardo", name: "Politecnico d
 
 export const CAMPUS_CREDIT = "Campus position: Italian civic address registry via OpenAddresses and Overture Maps, CC BY 4.0.";
 
+/** For the sources that give a map pin and no area: see convex/model/housing/milanAreas.ts. */
+export const AREA_CREDIT = "Some area names come from the listing's map position. © OpenStreetMap contributors, ODbL.";
+
 export const DESTINATIONS: Destination[] = [CAMPUS, ...MILAN_PLACES.map(({ key, name, lat, lng }) => ({ id: key, name, lat, lng }))];
 
 export const DESTINATIONS_MAX = 3;

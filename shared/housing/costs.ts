@@ -32,5 +32,6 @@ export const oneOffText = (cents: number | undefined) => (cents === undefined ? 
 
 export function dayText(day: string | number | null): string {
   if (day === null) return "Not provided";
+  if (day === "now") return "Now";
   return new Date(day).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 }

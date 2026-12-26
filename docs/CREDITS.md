@@ -209,6 +209,11 @@ Licences as declared in each package's `package.json`.
 
 [Lucide](https://lucide.dev), through `lucide-react` (ISC).
 
+## Housing
+
+- **Real listings and their photos** belong to [milanolocare](https://www.milanolocare.it) and [Milan Housing](https://milanhousing.it). The app shows the photos from their sites, with credit and a link, and keeps no copy.
+- **Neighbourhood outlines** in `convex/model/housing/milanAreas.ts`: © OpenStreetMap contributors, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), through Overture Maps 2026-12-16.0. That file is a derived database under the same licence.
+
 ## Services
 
 | Service | Used for |

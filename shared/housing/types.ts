@@ -1,8 +1,11 @@
-/** One read model for the sample sources of the demo and for the real ones to come. Money is in euro cents. */
+/** One read model for the sample sources of the demo and for the real ones. Money is in euro cents. */
 export const KINDS = ["room", "apartment"] as const;
 export type Kind = (typeof KINDS)[number];
 
-export const SOURCE_IDS = ["sample-a", "sample-b"] as const;
+export const SAMPLE_IDS = ["sample-a", "sample-b"] as const;
+export const REAL_IDS = ["milanhousing", "milanolocare"] as const;
+export const SOURCE_IDS = [...SAMPLE_IDS, ...REAL_IDS] as const;
+export type RealId = (typeof REAL_IDS)[number];
 export type SourceId = (typeof SOURCE_IDS)[number];
 
 /** A cost on top of the rent. Unknown is never zero. */
@@ -29,10 +32,12 @@ export type Offer = {
   zone?: string;
   rentCents: number;
   costs: Costs;
-  /** A local day, "2027-02-01". */
+  /** A local day, "2027-02-01", or "now" when the source says so. */
   availableFrom?: string;
   position?: Position;
   photos: Photo[];
+  /** Conditions of the source that change who can take it or what it costs. */
+  notes?: string[];
   url: string;
   /** When the source says it changed it, never when we read it. */
   sourceUpdatedAt?: number;

@@ -19,12 +19,14 @@ export function offerView(offer: Doc<"housingOffers">) {
     availableFrom: offer.availableFrom ?? null,
     position: offer.position ?? null,
     photos: offer.photos,
+    notes: offer.notes ?? [],
     url: offer.url,
     sourceUpdatedAt: offer.sourceUpdatedAt ?? null,
+    checkedAt: offer.lastSeenAt,
   };
 }
 
-/** Bounded by construction: two sources, fifty offers each. */
+/** Bounded by construction: a few sources, each with at most one batch. */
 export async function activeOffers(ctx: QueryCtx, world: string) {
   const bySource = await Promise.all(
     SOURCE_IDS.map((source) =>
@@ -37,7 +39,13 @@ export async function activeOffers(ctx: QueryCtx, world: string) {
   return bySource.flat();
 }
 
-/** One card per group, the newest first. Inside it, the offer confirmed last comes first. */
+const idOf = (groupKey: string) => groupKey.slice(groupKey.indexOf(":") + 1);
+const day = (time: number) => Math.floor(time / (24 * 60 * 60 * 1000));
+
+/**
+ * One card per group, the newest day first. Within a day the sources mix, because the order is by listing id
+ * and not by source. Inside a group, the offer confirmed last comes first.
+ */
 export function toGroups(offers: Doc<"housingOffers">[]) {
   const groups = new Map<string, Doc<"housingOffers">[]>();
   for (const offer of offers) groups.set(offer.groupKey, [...(groups.get(offer.groupKey) ?? []), offer]);
@@ -47,5 +55,5 @@ export function toGroups(offers: Doc<"housingOffers">[]) {
       firstSeenAt: Math.min(...variants.map((offer) => offer.firstSeenAt)),
       offers: variants.sort((a, b) => b.lastSeenAt - a.lastSeenAt || a.source.localeCompare(b.source) || a.externalId.localeCompare(b.externalId)).map(offerView),
     }))
-    .sort((a, b) => b.firstSeenAt - a.firstSeenAt || a.groupKey.localeCompare(b.groupKey));
+    .sort((a, b) => day(b.firstSeenAt) - day(a.firstSeenAt) || idOf(a.groupKey).localeCompare(idOf(b.groupKey)) || a.groupKey.localeCompare(b.groupKey));
 }

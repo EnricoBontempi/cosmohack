@@ -2,7 +2,7 @@ import { v } from "convex/values";
 import { SWEEP_BATCH } from "../shared/limits";
 import { internalMutation } from "./_generated/server";
 import * as lifecycle from "./model/housing/lifecycle";
-import { offerFields, sourceValidator } from "./model/housing/validators";
+import { failureValidator, offerFields, sourceValidator } from "./model/housing/validators";
 
 // Internal only: no phone can feed, withdraw or revoke listings.
 
@@ -18,10 +18,10 @@ export const applySnapshot = internalMutation({
 });
 
 export const reportFailure = internalMutation({
-  args: where,
+  args: { ...where, failure: v.optional(failureValidator) },
   returns: v.null(),
-  handler: async (ctx, { world, source }) => {
-    await lifecycle.reportFailure(ctx, world, source);
+  handler: async (ctx, { world, source, failure }) => {
+    await lifecycle.reportFailure(ctx, world, source, failure);
     return null;
   },
 });

@@ -21,12 +21,14 @@ describe("comparing saved homes", () => {
   });
 
   it("lists facts, including unknown ones, for every destination", () => {
-    const offers = [a1, b1].map((offer) => ({ ...offer, zone: offer.zone ?? null, availableFrom: offer.availableFrom ?? null, position: offer.position ?? null, sourceUpdatedAt: null }));
+    const offers = [a1, b1].map((offer) => ({ ...offer, zone: offer.zone ?? null, availableFrom: offer.availableFrom ?? null, position: offer.position ?? null, sourceUpdatedAt: null, checkedAt: Date.UTC(2027, 0, 9), notes: offer === a1 ? ["For women only", "Minimum stay: 12 months"] : [] }));
     const rows = compareRows(offers, [{ id: "x", name: "Campus", lat: 45.4785, lng: 9.2329 }]);
     const cells = Object.fromEntries(rows.map((row) => [row.name, row.cells]));
     expect(cells["Known monthly subtotal"]).toEqual(["€680. Other costs unknown or may vary.", "No certain extras"]);
-    expect(cells["Agency fee"]).toEqual(["Not provided", "Not provided"]);
+    expect(cells["Agency or admin fee"]).toEqual(["Not provided", "Not provided"]);
     expect(cells["Campus"][0]).toBe("Straight-line distance: 0.0 km");
+    expect(cells["Conditions"]).toEqual(["For women only. Minimum stay: 12 months", "Not provided"]);
+    expect(cells["Last checked"][0]).toBe("9 January 2027");
     expect(cells["Position"]).toEqual(["Exact", "Exact"]);
   });
 });

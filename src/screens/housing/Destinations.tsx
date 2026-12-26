@@ -1,7 +1,7 @@
 import { X } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { isPoint } from "../../../shared/geo";
-import { CAMPUS_CREDIT, DESTINATIONS, DESTINATIONS_MAX, type Destination } from "../../../shared/housing/points";
+import { AREA_CREDIT, CAMPUS_CREDIT, DESTINATIONS, DESTINATIONS_MAX, type Destination } from "../../../shared/housing/points";
 import { Button } from "../../components/Button";
 import { Field } from "../../components/Field";
 import styles from "./Destinations.module.css";
@@ -67,6 +67,7 @@ export function Destinations({ store: [state, update] }: { store: HousingStore }
         </Field>
       )}
       <p className="small muted">{CAMPUS_CREDIT}</p>
+      <p className="small muted">{AREA_CREDIT}</p>
     </>
   );
 }

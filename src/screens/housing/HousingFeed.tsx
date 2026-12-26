@@ -80,6 +80,9 @@ export function HousingFeed({ token, store }: { token: string; store: HousingSto
             </HousingCard>
           </div>
         ))}
+        {list.groups.some((group) => group.offers.some((offer) => offer.badge === null)) && (
+          <p className="muted small">Listings and photos belong to their sources. Always check the original before you decide or pay.</p>
+        )}
         {results.length > state.shown && (
           <Button variant="light" onClick={() => update({ shown: state.shown + HOUSING_PAGE })}>
             Show more

@@ -39,6 +39,8 @@ type Comparable = {
   availableFrom: string | null;
   position: Position | null;
   sourceUpdatedAt: number | null;
+  checkedAt: number;
+  notes: string[];
 };
 
 function subtotalText({ rentCents, costs }: Comparable): string {
@@ -62,11 +64,13 @@ export function compareRows(offers: Comparable[], destinations: Destination[]) {
     ["Utilities", (offer) => chargeText(offer.costs.utilities)],
     ["Known monthly subtotal", subtotalText],
     ["Deposit", (offer) => oneOffText(offer.costs.depositCents)],
-    ["Agency fee", (offer) => oneOffText(offer.costs.feeCents)],
+    ["Agency or admin fee", (offer) => oneOffText(offer.costs.feeCents)],
+    ["Conditions", (offer) => offer.notes.join(". ") || "Not provided"],
     ["Available from", (offer) => dayText(offer.availableFrom)],
     ...destinations.map((to): [string, (offer: Comparable) => string] => [to.name, (offer) => distanceText(offer.position, to)]),
     ["Position", precisionText],
     ["Source updated", (offer) => dayText(offer.sourceUpdatedAt)],
+    ["Last checked", (offer) => dayText(offer.checkedAt)],
   ];
   return rows.map(([name, cell]) => ({ name, cells: offers.map(cell) }));
 }

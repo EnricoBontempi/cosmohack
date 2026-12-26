@@ -1,4 +1,4 @@
-import { HOUSING_BATCH_MAX, HOUSING_STALE_MS } from "../../../shared/housing/limits";
+import { HOUSING_BATCH_MAX, HOUSING_STALE_MS, HOUSING_SYNC_LOCK_MS } from "../../../shared/housing/limits";
 import type { Offer, SourceId } from "../../../shared/housing/types";
 import { internal } from "../../_generated/api";
 import type { Doc, Id } from "../../_generated/dataModel";
@@ -28,9 +28,23 @@ async function setSource(ctx: MutationCtx, world: string, source: SourceId, chan
   else await ctx.db.insert("housingSources", { world, source, status: "failing", lastAttemptAt: Date.now(), ...change });
 }
 
-export async function reportFailure(ctx: MutationCtx, world: string, source: SourceId) {
+export async function reportFailure(ctx: MutationCtx, world: string, source: SourceId, failure?: Doc<"housingSources">["failure"]) {
   if ((await sourceRow(ctx, world, source))?.status === "revoked") return;
-  await setSource(ctx, world, source, { status: "failing", lastAttemptAt: Date.now() });
+  await setSource(ctx, world, source, { status: "failing", failure, runningSince: undefined, lastAttemptAt: Date.now() });
+}
+
+/** Switches a source on, also after a revocation. It shows nothing until its first good reading. */
+export async function enable(ctx: MutationCtx, world: string, source: SourceId) {
+  await setSource(ctx, world, source, { status: "pending", failure: undefined, runningSince: undefined });
+}
+
+/** One reading per source at a time, and none for a source that is off or has told us to stay away. */
+export async function beginSync(ctx: MutationCtx, world: string, source: SourceId, now: number) {
+  const row = await sourceRow(ctx, world, source);
+  if (!row || row.status === "revoked" || row.failure === "refused") return false;
+  if (row.runningSince !== undefined && row.runningSince > now - HOUSING_SYNC_LOCK_MS) return false;
+  await ctx.db.patch("housingSources", row._id, { runningSince: now });
+  return true;
 }
 
 export async function applySnapshot(ctx: MutationCtx, world: string, source: SourceId, snapshot: Snapshot) {
@@ -38,13 +52,13 @@ export async function applySnapshot(ctx: MutationCtx, world: string, source: Sou
   const row = await sourceRow(ctx, world, source);
   if (row?.status === "revoked" || takenAt < (row?.takenAt ?? 0)) return;
   // Too long, or empty without a word: something is wrong, so nothing changes.
-  if (offers.length > HOUSING_BATCH_MAX || (offers.length === 0 && !confirmedEmpty)) return await reportFailure(ctx, world, source);
+  if (offers.length > HOUSING_BATCH_MAX || (offers.length === 0 && !confirmedEmpty)) return await reportFailure(ctx, world, source, "changed");
 
   const now = Date.now();
   await importOffers(ctx, world, source, offers, now);
-  if (!complete) return await reportFailure(ctx, world, source);
+  if (!complete) return await reportFailure(ctx, world, source, "changed");
   await withdrawAbsent(ctx, world, source, new Set(offers.map((offer) => offer.externalId)));
-  await setSource(ctx, world, source, { status: "ok", lastAttemptAt: now, lastSuccessAt: now, takenAt });
+  await setSource(ctx, world, source, { status: "ok", failure: undefined, runningSince: undefined, lastAttemptAt: now, lastSuccessAt: now, takenAt });
 }
 
 /** The offers of one source that are still shown or could come back. */

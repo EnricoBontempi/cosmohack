@@ -1,5 +1,6 @@
 import { ExternalLink, Heart } from "lucide-react";
 import type { ReactNode } from "react";
+import { dayText } from "../../../shared/housing/costs";
 import { euros, KIND_LABELS } from "../../../shared/housing/labels";
 import { Button } from "../../components/Button";
 import { Costs } from "./Costs";
@@ -19,6 +20,23 @@ export function SourceLink({ offer }: { offer: OfferView }) {
   );
 }
 
+function availability({ availableFrom }: OfferView): string {
+  if (availableFrom === null) return "Availability not provided";
+  return availableFrom === "now" ? "Available now" : `Available from ${dayText(availableFrom)}`;
+}
+
+/** Conditions of the source that can rule a home out, so they stay in sight. */
+function Notes({ offer }: { offer: OfferView }) {
+  if (offer.notes.length === 0) return null;
+  return (
+    <ul className={styles.notes} aria-label="Conditions">
+      {offer.notes.map((note) => (
+        <li key={note}>{note}</li>
+      ))}
+    </ul>
+  );
+}
+
 function OtherSources({ offers }: { offers: OfferView[] }) {
   return (
     <details className={styles.others}>
@@ -27,9 +45,10 @@ function OtherSources({ offers }: { offers: OfferView[] }) {
         <section key={`${offer.source}:${offer.externalId}`} aria-label={offer.sourceName}>
           <Photos photos={offer.photos} eager={false} />
           <p>
-            <strong>{`${euros(offer.rentCents)} / month`}</strong>
+            <strong>{`${euros(offer.rentCents)} rent / month`}</strong>
             {` · ${offer.sourceName}`}
           </p>
+          <Notes offer={offer} />
           <Costs offer={offer} />
           <SourceLink offer={offer} />
         </section>
@@ -57,9 +76,11 @@ export function HousingCard({ offer, saved, onSave, error, eager = false, others
       <div className={styles.body}>
         {offer.badge && <p className={styles.badge}>{offer.badge}</p>}
         <h2>
-          {euros(offer.rentCents)} <span>/ month</span>
+          {euros(offer.rentCents)} <span>rent / month</span>
         </h2>
         <p>{`${KIND_LABELS[offer.kind]} · ${placeName(offer)}`}</p>
+        <p className="small">{availability(offer)}</p>
+        <Notes offer={offer} />
         <p className="muted small">{`From ${offer.sourceName}`}</p>
         <Costs offer={offer} />
         {children}

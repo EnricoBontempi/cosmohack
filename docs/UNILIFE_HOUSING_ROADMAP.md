@@ -1,6 +1,6 @@
 # UniLife · Roadmap Housing
 
-Piano del 26 dicembre 2026 sulla base [e32bb56](https://github.com/EnricoBontempi/cosmohack/commit/e32bb569bc82eaf30ffb3e57e29196e6a3a379e8). **Stato: H1–H5 fatti in demo con annunci simulati (26 dicembre 2026). H6–H8 in sospeso. Nessuna fonte reale è attiva.** Questo documento non cambia la coda di lavoro di [AGENTS.md](../AGENTS.md). Eseguire una scheda solo quando il team incarica esplicitamente di lavorare su questo piano.
+Piano del 26 dicembre 2026 sulla base [e32bb56](https://github.com/EnricoBontempi/cosmohack/commit/e32bb569bc82eaf30ffb3e57e29196e6a3a379e8). **Stato: H1–H5 fatti in demo con annunci simulati, H6–H8 fatti con due fonti reali (26 dicembre 2026).** Per le fonti vale [HOUSING_SOURCES](HOUSING_SOURCES.md): dove questo documento dice altro (niente scraping, solo fonti con accordo, 50 annunci per fonte), vale quello. Questo documento non cambia la coda di lavoro di [AGENTS.md](../AGENTS.md). Eseguire una scheda solo quando il team incarica esplicitamente di lavorare su questo piano.
 
 ## 1. Risultato e confini
 
@@ -123,9 +123,13 @@ Per ogni scheda leggere §§1–4 e le dipendenze. Un compito e un commit ingles
 
 **Esito, 26 dicembre 2026: fatto.** `npm run check` 365 test, `npm run e2e` 66 test sul backend locale, schermate guardate a 390×844 e 360×640. JavaScript iniziale 197,4 KB compressi (limite 200). Non ancora provato su telefoni veri.
 
-H6, H7 e H8 sono **in sospeso** fino all'integrazione degli annunci reali: nessun fornitore contattato, nessuna credenziale, nessun adattatore reale.
+**H6–H8, esito del 26 dicembre 2026.** Il team ha cambiato la regola: sono ammessi API, feed e scraping consentito dalle condizioni. Fonti reali: milanolocare e Milan Housing, 57 annunci. Differenze dalle schede sotto:
 
-### H6 · Qualificare ciascun fornitore ⏳
+- H6: fonti scelte per condizioni e `robots.txt`, senza accordi scritti. L'autorizzazione resta da chiedere prima di un lancio pubblico.
+- H7: accensione per fonte con un comando interno invece che con credenziali. Lettura ogni 8 ore, 100 annunci per fonte al massimo.
+- H8: nessuna approvazione automatica alla pubblicazione, le fonti restano spente finché il team non le accende. Mancano la prova su telefoni veri e quella da un server pubblicato.
+
+### H6 · Qualificare ciascun fornitore
 
 **Dipendenze e obiettivo.** Indipendente da H1. Il team deve procurare autorizzazione, referente, eventuale budget, credenziali di prova e specifiche. Ripetere per A e B. Area futura docs/HOUSING_SOURCES.md per la sola sintesi pubblicabile. Accordi, chiavi e campioni riservati restano fuori dalla repository pubblica.
 
@@ -140,7 +144,7 @@ H6, H7 e H8 sono **in sospeso** fino all'integrazione degli annunci reali: nessu
 
 **Fine.** Approvata solo la fonte con tutte le prove necessarie e un responsabile della revoca. Un feed senza diritti fotografici può integrare dati solo se ammesso, non soddisfa da solo il requisito fotografico. Se nessuna supera la matrice, consegnare l'elenco dei blocchi e mantenere la demo.
 
-### H7 · Collegare la prima fonte in ambiente isolato ⏳
+### H7 · Collegare la prima fonte in ambiente isolato
 
 **Dipende da H4 e H6 positiva per A.** Serve un ambiente di collaudo autorizzato separato dai dati pubblici. In convex/housingSync.ts, convex/model/housing/providers/, convex/crons.ts e test server aggiungere un solo adattatore conforme alle specifiche ottenute. Nessun nuovo percorso pubblico di importazione.
 
@@ -150,7 +154,7 @@ Credenziali assenti → disabilitata. 401/403 → sospendere e segnalare. 429 �
 
 **Prova di fine.** Test con trasporto simulato per pagine, concorrenza, errori sopra, nessuna chiave nel bundle, nessuna rete partner nei test ordinari. In collaudo eseguire due cicli autorizzati, verificare prezzo, foto, modifica e ritiro rispetto alla fonte. Percorrere feed → filtro → salva → link HTTPS reale. Se non riproducibile, lasciare disattivata e registrare il blocco.
 
-### H8 · Seconda fonte e decisione di rilascio ⏳
+### H8 · Seconda fonte e decisione di rilascio
 
 **Dipende da H1–H7 e da H6 positiva per B.** Ripetere H7 per B con adattatore separato. Intervenire nei provider, configurazione server per fonte, test E2E e README inglese. Descrivere copertura effettiva, limiti, demo e come disattivare una fonte. Nessun deploy manuale.
 

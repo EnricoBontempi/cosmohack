@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { api, internal } from "./_generated/api";
 import { sampleSnapshots } from "../shared/housing/fixtures";
-import { HOUSING_STALE_MS } from "../shared/housing/limits";
+import { HOUSING_BATCH_MAX, HOUSING_STALE_MS } from "../shared/housing/limits";
 import { samplePath } from "../shared/housing/sources";
 import type { Offer, SourceId } from "../shared/housing/types";
 import { addPerson, newTest, type Test } from "./test.helpers";
@@ -122,7 +122,7 @@ describe("snapshots", () => {
   it("changes nothing for a list that is too long or empty without a word", async () => {
     const { t, read } = await setup();
     await apply(t, "sample-a", [offer("sample-a", "A")]);
-    await apply(t, "sample-a", Array.from({ length: 51 }, (_, i) => offer("sample-a", `N${i}`)));
+    await apply(t, "sample-a", Array.from({ length: HOUSING_BATCH_MAX + 1 }, (_, i) => offer("sample-a", `N${i}`)));
     await apply(t, "sample-a", []);
     expect(ids((await read()).groups)).toEqual([["A"]]);
     expect((await read()).notices).toHaveLength(1);

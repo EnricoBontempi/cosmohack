@@ -28,6 +28,7 @@ export function Filters({ store, zones }: { store: HousingStore; zones: string[]
       <Field label="Max rent per month (€)" error={invalid}>
         <input inputMode="decimal" value={text} placeholder="Any" onChange={(event) => setRent(event.target.value)} />
       </Field>
+      <p className="muted small">Rent alone: condo fees, bills and one-off costs are not counted.</p>
       <details className={styles.more}>
         <summary>Area and destinations</summary>
         <Field label="Area">

@@ -1,6 +1,9 @@
 import { v } from "convex/values";
 
-export const sourceValidator = v.union(v.literal("sample-a"), v.literal("sample-b"));
+export const sourceValidator = v.union(v.literal("sample-a"), v.literal("sample-b"), v.literal("milanhousing"), v.literal("milanolocare"));
+export const realSourceValidator = v.union(v.literal("milanhousing"), v.literal("milanolocare"));
+/** Why a reading failed: `refused` means the source said no, and we stop asking. */
+export const failureValidator = v.union(v.literal("refused"), v.literal("busy"), v.literal("unreachable"), v.literal("changed"));
 export const kindValidator = v.union(v.literal("room"), v.literal("apartment"));
 
 const chargeValidator = v.union(
@@ -26,6 +29,7 @@ export const offerFields = {
   availableFrom: v.optional(v.string()),
   position: v.optional(positionValidator),
   photos: v.array(listingPhotoValidator),
+  notes: v.optional(v.array(v.string())),
   url: v.string(),
   sourceUpdatedAt: v.optional(v.number()),
   expiresAt: v.optional(v.number()),
@@ -47,8 +51,11 @@ export const offerViewValidator = v.object({
   availableFrom: v.union(v.string(), v.null()),
   position: v.union(positionValidator, v.null()),
   photos: v.array(listingPhotoValidator),
+  notes: v.array(v.string()),
   url: v.string(),
   sourceUpdatedAt: v.union(v.number(), v.null()),
+  /** The last time we found it on the source. */
+  checkedAt: v.number(),
 });
 
 export const groupValidator = v.object({ groupKey: v.string(), firstSeenAt: v.number(), offers: v.array(offerViewValidator) });

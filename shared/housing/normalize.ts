@@ -1,4 +1,5 @@
-import { isListingUrl, SOURCES } from "./sources.ts";
+import { HOUSING_PHOTOS_MAX } from "./limits.ts";
+import { isListingUrl, isPhotoUrl, SOURCES } from "./sources.ts";
 import type { Charge, Costs, Offer, Photo, Position, SourceId } from "./types.ts";
 
 /** What source A sends: its own ids and amounts in cents. */
@@ -75,16 +76,17 @@ function costs(condo?: Charge, utilities?: Charge, depositCents?: number, feeCen
   };
 }
 
-type Draft = Omit<Offer, "cityId" | "url"> & { url?: string };
+export type Draft = Omit<Offer, "cityId" | "url"> & { url?: string };
 
 /** The same rules for every source: without a price, a kind and a working link there is no listing. */
-function publish(draft: Draft): Offer | null {
+export function publish(draft: Draft): Offer | null {
   const { url, externalId, source, zone, availableFrom, rentCents } = draft;
   if (!externalId || !isAmount(rentCents) || rentCents === 0) return null;
   if (!url || !isListingUrl(url, SOURCES[source], source, externalId)) return null;
-  const offer: Offer = { ...draft, cityId: "milan", url };
+  const offer: Offer = { ...draft, cityId: "milan", url, photos: draft.photos.filter((photo) => isPhotoUrl(photo.path, SOURCES[source])).slice(0, HOUSING_PHOTOS_MAX) };
   if (!zone) delete offer.zone;
-  if (availableFrom !== undefined && !isDay(availableFrom)) delete offer.availableFrom;
+  if (availableFrom !== undefined && availableFrom !== "now" && !isDay(availableFrom)) delete offer.availableFrom;
+  if (offer.notes?.length === 0) delete offer.notes;
   // Missing details stay missing: an undefined field would not be stored.
   for (const key of Object.keys(offer) as (keyof Offer)[]) if (offer[key] === undefined) delete offer[key];
   return offer;
@@ -102,7 +104,7 @@ export function fromSourceA(raw: RawA, source: SourceId = "sample-a"): Offer | n
     costs: costs(raw.condo, raw.utilities, raw.deposit_cents, raw.fee_cents),
     availableFrom: raw.available_from,
     position: raw.position,
-    photos: raw.photos?.slice(0, 5) ?? [],
+    photos: raw.photos ?? [],
     url: raw.link,
     sourceUpdatedAt: raw.updated_at,
     expiresAt: raw.expires_at,
@@ -123,7 +125,7 @@ export function fromSourceB(raw: RawB, source: SourceId = "sample-b"): Offer | n
     costs: costs(raw.condo_fees, raw.bills, parseEuros(raw.deposit ?? ""), parseEuros(raw.agency_fee ?? "")),
     availableFrom: raw.free_on,
     position: raw.geo,
-    photos: raw.images?.slice(0, 5) ?? [],
+    photos: raw.images ?? [],
     url: raw.page,
     sourceUpdatedAt: raw.modified,
     expiresAt: raw.valid_until,

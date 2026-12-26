@@ -10,9 +10,9 @@ export function Costs({ offer }: { offer: OfferView }) {
     ["Condo fees", chargeText(costs.condo)],
     ["Utilities", chargeText(costs.utilities)],
     ["Deposit", oneOffText(costs.depositCents)],
-    ["Agency fee", oneOffText(costs.feeCents)],
-    ["Available from", dayText(offer.availableFrom)],
+    ["Agency or admin fee", oneOffText(costs.feeCents)],
     ["Source updated", dayText(offer.sourceUpdatedAt)],
+    ["Last checked", dayText(offer.checkedAt)],
   ];
   return (
     <>

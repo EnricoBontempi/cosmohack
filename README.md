@@ -41,15 +41,31 @@ Checked with automated tests in a desktop browser emulating a phone. **Not yet t
 
 ## Housing (UniLife)
 
-*Meet Your Local* and *Housing* are the two sections of **UniLife**. Housing is for Milan only and **every listing in it is made up**: two sample sources, drawings instead of photos, and a sample page where the real source's page would be. No real source is connected, and a real profile sees *Listings unavailable*.
+*Meet Your Local* and *Housing* are the two sections of **UniLife**. Housing is for Milan only.
 
-To try it: *Try the demo*, Milan, then **Housing** at the top. Scroll the homes, filter by type and rent, open *Costs and details*, save a few, choose destinations to see straight-line distances, then *Saved* and *Compare* two or three.
+**With a real profile** it shows real homes from two independent sources, [milanolocare](https://www.milanolocare.it) (a letting agency) and [Milan Housing](https://milanhousing.it) (student rooms): price, area, costs, conditions, up to five photos of that home, and a link to the original page. Our server reads them every eight hours; scrolling never does. The photos are loaded from the source and never copied. What a source doesn't say is shown as *Not provided*.
+
+The sources are off until you switch them on. With `npm run dev` running, in another terminal:
+
+```bash
+npx convex run housingSync:enable '{"source":"milanolocare"}'
+```
+
+```bash
+npx convex run housingSync:enable '{"source":"milanhousing"}'
+```
+
+Within a minute, create a profile in Milan and open **Housing**. How the sources were chosen, their limits and how to switch one off: [docs/HOUSING_SOURCES.md](docs/HOUSING_SOURCES.md) (in Italian). Neither source has given written permission yet: ask before a public launch.
+
+**In the demo** every listing is made up and says so: *Try the demo*, Milan, then **Housing** at the top. The two never mix. When a real source fails, a real profile sees a notice or *Listings unavailable*, never a sample.
+
+In both: filter by type, area and rent (the rent alone, without extras), save, see straight-line distances to the places you choose, and compare two or three homes.
 
 ## What is simulated
 
 | What | How it is simulated | Where the app says it |
 |---|---|---|
-| The housing listings and their sources | Invented homes, prices and positions | *Sample listing* on each, and the *Demo: simulated listings* bar |
+| The housing listings in the demo | Invented homes, prices and positions | *Sample listing* on each, and the *Demo: simulated listings* bar |
 | The people in the demo | Invented characters that answer by themselves | The *Demo: simulated people* bar |
 | Their walk to the meeting point | Made-up steps towards the place. Your own location is not used | On the live map |
 | Their scan of your QR | The character "scans" after a few seconds. The code and the server's check are the real ones | Under the QR |
@@ -150,6 +166,7 @@ A longer explanation, in Italian: [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md).
 - A profile is tied to the device and browser: clearing its data loses it.
 - At most 200 candidates are considered per city.
 - Expiry is checked every 15 minutes.
+- Real housing listings come from two operators, not from the whole city, and can be up to eight hours old. If a source is down, up to a day.
 - If many new people upload a photo in the same second, some may have to retry.
 - Nobody visited the places in the feed. The general missions were written from general knowledge.
 
