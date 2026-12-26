@@ -22,9 +22,9 @@ const EXTRA = {
 
 // A real city has all sorts: the looks take turns, so the deck is never all of one kind.
 const LOOKS = [
-  "Strikingly good-looking, the kind of face people notice, with a warm easy smile. Casual student clothes.",
+  "Exceptionally good-looking, with model-like looks: great hair, clear glowing skin, bright eyes, a warm confident smile. Stylish clothes, flattering light.",
   "Average, everyday looks, nothing remarkable. Everyday student clothes.",
-  "Very attractive and confident, a playful direct look at the camera, dressed up for a night out in a stylish, slightly daring but tasteful outfit.",
+  "Exceptionally good-looking and confident, with model-like looks, a flirty direct look at the camera, dressed up in a stylish, slightly daring but tasteful outfit.",
   "A plus-size body and a round face, relaxed and happy. Everyday student clothes.",
   "Attractive in an understated, modest way, a shy smile, simple covered-up clothes.",
   "Not conventionally attractive: awkward, a bit nerdy, uneven features, messy hair, an unflattering angle.",
@@ -67,17 +67,18 @@ function personPrompt({ gender, age, homeCity, homeCountry, roots, look, scene }
   // Where most people have light eyes, say so: the model otherwise draws them brown.
   const eyes = !roots && ["DK", "SE", "NO", "FI", "FO"].includes(homeCountry) ? ["blue eyes"] : [];
   const features = [SKIN[look.skin], hair(look, gender), ...eyes, ...(look.more ?? []).map((extra) => EXTRA[extra])].join(", ");
+  const beauty = [0, 2].includes(variety % LOOKS.length);
   return [
     `Candid, unposed smartphone snapshot of a ${age}-year-old ${noun} ${origin}, a university student living in ${cityName}. Clearly an adult.`,
     `Appearance: ${features}. Facial features typical of someone ${roots ? `of ${roots} origin` : `from ${country.of(homeCountry)}`}.`,
     // Real profiles are not all someone showing an object: only one in three keeps its little scene.
     variety % 3 === 0 ? `${they} ${scene}.` : `${POSES[variety % POSES.length]} Nothing in their hands.`,
     LOOKS[variety % LOOKS.length],
-    "Natural skin texture, a real person and not a retouched model. Fully dressed.",
+    beauty ? "The best photo someone would pick for their own profile. Fully dressed." : "Natural skin texture, a real person and not a retouched model. Fully dressed.",
     "Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression.",
     "Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third.",
     "A completely fictional person who does not resemble anyone real or famous.",
-    "No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces.",
+    `No text, no logos, no watermark, ${beauty ? "" : "no studio light, no glamour pose, no beauty filter, "}no other recognisable faces.`,
   ].join(" ");
 }
 
