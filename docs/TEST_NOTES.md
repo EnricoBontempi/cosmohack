@@ -1,6 +1,27 @@
 # Note di prova
 
-## Peso del primo caricamento
+## UniLife, ingresso unico e nuova Housing (27 dicembre 2026)
+
+`npm run check`: 387 test. `npm run e2e`: 68, sul backend locale azzerato.
+
+| Primo caricamento, versione di produzione | Compresso |
+|---|---|
+| JavaScript iniziale | 114,9 KB (prima 197,4; limite 200) |
+| CSS iniziale | 4,0 KB |
+| Housing, quando si apre | 11,7 KB di JavaScript, 3,2 KB di CSS |
+
+| Prova | Esito |
+|---|---|
+| Versione di produzione in locale con le regole di sicurezza che avrà online (`npm run preview`, `npm run site:check`) | Prima pagina, link diretti, codice, immagini e server rispondono. Nessun blocco del browser |
+| Fonti vere | milanolocare 25 annunci, Milan Housing 32 |
+| Foto vere nella versione di produzione | Orizzontali e verticali a posto, seconda foto e schermo intero. In questo ambiente una parte delle richieste a milanolocare è stata rifiutata dal proxy quando si scorre in fretta: riaprendo gli annunci uno alla volta le foto rispondono. Da rivedere su una rete normale |
+| Ritorno allo stesso punto dopo scheda, salvati, cambio di sezione e ricarica | Automatica, in `housing.spec.ts` |
+| Ospite: salva, prova la demo, crea il profilo, cancella tutto | Automatica, in `housing.spec.ts` |
+| Schermate a 390×844, 360×640, 820×1100, 1360×850 | Guardate. A 360 e 320 pixel niente esce dai bordi nelle schermate principali |
+
+Mancano: telefoni veri, sito pubblicato (vedi [DEPLOY.md](DEPLOY.md)), mappe con le immagini di OpenStreetMap (qui la rete non le raggiunge).
+
+## Peso del primo caricamento, prima del 27 dicembre
 
 Misurato con `npm run build` il 25 dicembre 2026.
 
