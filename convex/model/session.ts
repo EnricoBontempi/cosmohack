@@ -1,6 +1,9 @@
 import type { Doc, Id } from "../_generated/dataModel";
 import type { QueryCtx } from "../_generated/server";
+import { TOKEN_LENGTH } from "../../shared/limits";
 import { fail } from "./errors";
+
+export const isToken = (token: string) => token.length === TOKEN_LENGTH && /^[0-9a-f]+$/.test(token);
 
 /** Only this hash is stored; the key itself never leaves the phone's requests. */
 export async function hashToken(token: string): Promise<string> {

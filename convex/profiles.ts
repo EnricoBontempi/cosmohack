@@ -1,7 +1,7 @@
 import { v, type Infer } from "convex/values";
 import type { CityId, Role } from "../shared/catalog";
 import { cityFromHomeCity } from "../shared/format";
-import { PHOTOS_MAX, TOKEN_LENGTH } from "../shared/limits";
+import { PHOTOS_MAX } from "../shared/limits";
 import { dayOf } from "../shared/rules";
 import { validateFilters, validateIdentity, validatePrompts, validateStay, type IdentityData, type StayData } from "../shared/validate";
 import { internal } from "./_generated/api";
@@ -10,8 +10,9 @@ import { mutation, query, type MutationCtx } from "./_generated/server";
 import { fail } from "./model/errors";
 import { activeMatches } from "./model/matching";
 import { closeMatch } from "./model/missions";
+import { savesOf } from "./model/housing/access";
 import { isNewImage, photoUrl } from "./model/photos";
-import { getMe, hashToken, loadPerson, requireMe } from "./model/session";
+import { getMe, hashToken, isToken, loadPerson, requireMe } from "./model/session";
 import { filtersValidator, genderValidator, meValidator, photoValidator, promptValidator } from "./model/validators";
 
 /** "You know Milan": home is one of our cities and they are not a Local there yet. */
@@ -172,7 +173,7 @@ export const create = mutation({
   args: { token: v.string(), adult: v.boolean(), ...identityArgs, ...stayArgs },
   returns: v.null(),
   handler: async (ctx, { token, adult, cityId, role, university, arriveMonth, leaveMonth, topics, ...identity }) => {
-    if (token.length !== TOKEN_LENGTH || !/^[0-9a-f]+$/.test(token)) fail("INVALID_INPUT", "token");
+    if (!isToken(token)) fail("INVALID_INPUT", "token");
     if (await getMe(ctx, token)) fail("ALREADY_EXISTS");
     if (!adult) fail("NOT_ADULT");
 
@@ -312,6 +313,7 @@ export const deleteMe = mutation({
       .withIndex("by_profile", (q) => q.eq("profileId", me._id))
       .unique();
     if (usage) await ctx.db.delete("usage", usage._id);
+    for (const save of await savesOf(ctx, await hashToken(token))) await ctx.db.delete("savedHomes", save._id);
     await ctx.db.delete("profiles", me._id);
     await ctx.scheduler.runAfter(0, internal.cleanup.purgeProfile, { profileId: me._id });
     return null;

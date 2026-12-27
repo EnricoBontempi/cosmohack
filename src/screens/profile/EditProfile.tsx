@@ -63,7 +63,7 @@ function Editor({ token, me }: { token: string; me: Me }) {
 
   return (
     <>
-      <TopBar title="Edit profile" back="/profile" profile={false} />
+      <TopBar title="Edit profile" back="/profile" />
       <main className="screen">
         <StepYou value={you} onChange={setYou} askAge={false} />
         <StepPhotos value={photos} onChange={setPhotos} />

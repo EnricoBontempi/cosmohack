@@ -15,7 +15,7 @@ const chargeValidator = v.union(
 );
 const costsValidator = v.object({ condo: chargeValidator, utilities: chargeValidator, depositCents: v.optional(v.number()), feeCents: v.optional(v.number()) });
 const positionValidator = v.object({ lat: v.number(), lng: v.number(), precision: v.optional(v.union(v.literal("precise"), v.literal("approximate"))) });
-const listingPhotoValidator = v.object({ path: v.string(), alt: v.string(), credit: v.string(), expiresAt: v.optional(v.number()) });
+const listingPhotoValidator = v.object({ path: v.string(), thumb: v.optional(v.string()), alt: v.string(), credit: v.string(), expiresAt: v.optional(v.number()) });
 
 /** The fields of shared/housing/types.ts, as stored. */
 export const offerFields = {

@@ -66,6 +66,15 @@
   background: var(--ground);
 }
 
+/* In a wide frame a panel is a card in the middle, not a strip along the bottom. */
+@media (min-width: 600px) {
+  :global([data-wide]) .sheet {
+    max-width: 480px;
+    margin: auto;
+    border-radius: var(--round-l);
+  }
+}
+
 @keyframes rise {
   from {
     transform: translateY(100%);

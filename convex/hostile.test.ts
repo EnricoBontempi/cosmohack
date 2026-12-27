@@ -40,8 +40,9 @@ type Call = (w: World, token: string) => Promise<unknown>;
 /**
  * Every public function, with arguments that aim at someone else's data.
  * `reaches` marks the ones that must refuse a real person who is not part of it.
+ * `anyone` marks what works without a profile: looking for a home.
  */
-const queries: Record<string, { call: Call; reaches?: boolean }> = {
+const queries: Record<string, { call: Call; reaches?: boolean; anyone?: boolean }> = {
   "profiles.me": { call: (w, token) => w.t.query(api.profiles.me, { token }) },
   "discover.feed": { call: (w, token) => w.t.query(api.discover.feed, { token, today }) },
   "discover.profile": { call: (w, token) => w.t.query(api.discover.profile, { token, profileId: w.newcomer.profileId }), reaches: true },
@@ -51,13 +52,13 @@ const queries: Record<string, { call: Call; reaches?: boolean }> = {
   "messages.list": { call: (w, token) => w.t.query(api.messages.list, { token, matchId: w.matchId }), reaches: true },
   "passport.get": { call: (w, token) => w.t.query(api.passport.get, { token }) },
   "safety.blocked": { call: (w, token) => w.t.query(api.safety.blocked, { token }) },
-  "housing.list": { call: (w, token) => w.t.query(api.housing.list, { token }) },
-  "housing.saved": { call: (w, token) => w.t.query(api.housing.saved, { token }) },
+  "housing.list": { call: (w, token) => w.t.query(api.housing.list, { token }), anyone: true },
+  "housing.saved": { call: (w, token) => w.t.query(api.housing.saved, { token }), anyone: true },
   "housing.sample": { call: (w, token) => w.t.query(api.housing.sample, { token, source: "sample-a", externalId: "A1" }) },
 };
 
 // `error` is what a real stranger gets; without it the call only ever touches their own data.
-const mutations: Record<string, { call: Call; error?: string }> = {
+const mutations: Record<string, { call: Call; error?: string; anyone?: boolean }> = {
   "profiles.update": { call: (w, token) => w.t.mutation(api.profiles.update, { token, nickname: "Changed" }) },
   "profiles.getUploadUrl": { call: (w, token) => w.t.mutation(api.profiles.getUploadUrl, { token }) },
   "profiles.setPhotos": { call: (w, token) => w.t.mutation(api.profiles.setPhotos, { token, photos: [{ path: "/demo/people/you-new.webp" }] }) },
@@ -92,7 +93,8 @@ const mutations: Record<string, { call: Call; error?: string }> = {
   "live.share": { call: (w, token) => w.t.mutation(api.live.share, { token, missionId: w.missionId, lat: 45, lng: 9 }), error: "NOT_FOUND" },
   "live.stop": { call: (w, token) => w.t.mutation(api.live.stop, { token, missionId: w.missionId }), error: "NOT_FOUND" },
   "demo.jumpToMeeting": { call: (w, token) => w.t.mutation(api.demo.jumpToMeeting, { token, missionId: w.missionId }), error: "NOT_FOUND" },
-  "housing.setSaved": { call: (w, token) => w.t.mutation(api.housing.setSaved, { token, groupKey: "sample-a:A1", saved: false }) },
+  "housing.setSaved": { call: (w, token) => w.t.mutation(api.housing.setSaved, { token, groupKey: "sample-a:A1", saved: false }), anyone: true },
+  "housing.forgetSaved": { call: (w, token) => w.t.mutation(api.housing.forgetSaved, { token }), anyone: true },
   "wishes.add": { call: (w, token) => w.t.mutation(api.wishes.add, { token, missionKey: "coffee" }) },
   "wishes.remove": { call: (w, token) => w.t.mutation(api.wishes.remove, { token, missionKey: "coffee" }) },
   "profiles.setStudentBadge": { call: (w, token) => w.t.mutation(api.profiles.setStudentBadge, { token, on: true }) },
@@ -119,14 +121,27 @@ it("covers every public function", async () => {
       .filter(([, value]) => value?.isPublic)
       .map(([name]) => `${path.slice(2, -3)}.${name}`),
   );
-  expect(exported.sort()).toEqual([...Object.keys(queries), ...Object.keys(mutations), ...Object.keys(entrances)].sort());
+  expect(exported.sort()).toEqual([...Object.keys(queries), ...Object.keys(mutations), ...Object.keys(entrances), "housing.open"].sort());
 });
 
 describe("without a real key", () => {
   it.each(["", "not-a-key", newToken()])("queries answer null and mutations refuse (%#)", async (token) => {
     const w = await world();
-    for (const { call } of Object.values(queries)) expect(await call(w, token)).toBeNull();
-    for (const [name, { call }] of Object.entries(mutations)) await expect(call(w, token), name).rejects.toThrow("NO_PROFILE");
+    for (const { call, anyone } of Object.values(queries)) if (!anyone) expect(await call(w, token)).toBeNull();
+    for (const [name, { call, anyone }] of Object.entries(mutations)) if (!anyone) await expect(call(w, token), name).rejects.toThrow("NO_PROFILE");
+  });
+
+  it("looking for a home takes a well formed key, and shows no demo and nobody's saves", async () => {
+    const w = await world();
+    for (const token of ["", "not-a-key"]) {
+      for (const { call, anyone } of Object.values(queries)) if (anyone) expect(await call(w, token)).toBeNull();
+      for (const { call, anyone } of Object.values(mutations)) if (anyone) await expect(call(w, token)).rejects.toThrow("INVALID_INPUT");
+    }
+    const token = newToken();
+    expect(await queries["housing.list"].call(w, token)).toEqual({ state: "off", groups: [], notices: [] });
+    expect(await queries["housing.saved"].call(w, token)).toEqual({ items: [] });
+    expect(await queries["housing.sample"].call(w, token)).toBeNull();
+    expect(await w.t.query(api.housing.open, {})).toBe(false);
   });
 
   it("does not let an empty or made up key become a person", async () => {

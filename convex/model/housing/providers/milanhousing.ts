@@ -92,7 +92,7 @@ export function parseHome(html: string, id: string, kind: Kind): Offer | null {
   const [included, extra] = [section(page, "Included"), section(page, "To be paid extra")];
   const pin = /setView\(\[(-?[\d.]+), ?(-?[\d.]+)\]/.exec(page);
   const point = pin && { lat: Number(pin[1]), lng: Number(pin[2]) };
-  const pictures = [...page.matchAll(/<li data-thumb="[^"]*" data-src="([^"]+)"/g)].map(([, src]) => src).filter((src) => URL.canParse(src));
+  const pictures = [...page.matchAll(/<li data-thumb="([^"]*)" data-src="([^"]+)"/g)].filter(([, , src]) => URL.canParse(src));
   const [depositCents, feeCents] = [amount(after(conditions, "safe deposit")), amount(after(conditions, "administration fee"))];
   return publish({
     source: "milanhousing",
@@ -109,7 +109,7 @@ export function parseHome(html: string, id: string, kind: Kind): Offer | null {
     availableFrom: parseDay(field(page, "Availability")),
     // They show a pin and no address, so we don't claim it is the door.
     position: point ? { ...point, precision: "approximate" } : undefined,
-    photos: pictures.map((src, index) => ({ path: new URL(src).href, alt: `Photo ${index + 1} of the home`, credit: "Photo: Milan Housing" })),
+    photos: pictures.map(([, thumb, src], index) => ({ path: new URL(src).href, ...(URL.canParse(thumb) ? { thumb: new URL(thumb).href } : {}), alt: `Photo ${index + 1} of the home`, credit: "Photo: Milan Housing" })),
     notes: notesOf(page, conditions, extra),
     url: `${LIST}-${id}`,
   });

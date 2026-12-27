@@ -9,10 +9,10 @@ import { missionByKey } from "../../../shared/missions";
 import { dayOf } from "../../../shared/rules";
 import { Button } from "../../components/Button";
 import { PersonCard, type Card } from "../../components/PersonCard";
+import { SectionBar } from "../../components/SectionBar";
 import { SwipeStack, type SwipeHandle } from "../../components/SwipeStack";
 import { TabBar } from "../../components/TabBar";
 import { TopBar } from "../../components/TopBar";
-import { UniLifeSwitch } from "../../components/UniLifeSwitch";
 import { errorCode, errorText } from "../../lib/errors";
 import { useSession, type Me } from "../../lib/session";
 import { useDeck } from "../../lib/useDeck";
@@ -119,6 +119,7 @@ function Deck({ token, me }: { token: string; me: Me }) {
 
   return (
     <>
+      <SectionBar />
       <TopBar
         title={me.stay.role === "new" ? `Locals in ${city}` : `New in ${city}`}
         action={
@@ -128,7 +129,6 @@ function Deck({ token, me }: { token: string; me: Me }) {
           </button>
         }
       />
-      <UniLifeSwitch />
       <main className={`screen ${styles.discover}`}>
         {!me.paused && (
           <div className={styles.show} role="group" aria-label="Who you see">

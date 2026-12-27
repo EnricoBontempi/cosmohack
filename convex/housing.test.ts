@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { api } from "./_generated/api";
+import { api, internal } from "./_generated/api";
 import { sampleSnapshots } from "../shared/housing/fixtures";
 import { HOUSING_BATCH_MAX, HOUSING_SAVES_MAX } from "../shared/housing/limits";
 import { importOffers } from "./model/housing/import";
+import { hashToken } from "./model/session";
 import { addPerson, newTest, newToken, type Test } from "./test.helpers";
 
 const offers = (t: Test) => t.run((ctx) => ctx.db.query("housingOffers").collect());
-const saves = (t: Test) => t.run((ctx) => ctx.db.query("housingSaves").collect());
+const saves = (t: Test) => t.run((ctx) => ctx.db.query("savedHomes").collect());
 
 async function demo(t: Test, worldId?: string) {
   const token = newToken();
@@ -67,9 +68,10 @@ describe("housing", () => {
   it("stops at thirty saves", async () => {
     const t = newTest();
     const { token, me } = await demo(t);
+    const owner = await hashToken(token);
     await t.run(async (ctx) => {
       for (let i = 0; i < HOUSING_SAVES_MAX; i++) {
-        await ctx.db.insert("housingSaves", { world: me.worldId!, profileId: me.profileId, cityId: "milan", groupKey: `old-${i}` });
+        await ctx.db.insert("savedHomes", { world: me.worldId!, owner, groupKey: `old-${i}` });
       }
     });
     await expect(t.mutation(api.housing.setSaved, { token, groupKey: "sample-a:A1", saved: true })).rejects.toThrow(/HOUSING_LIMIT/);
@@ -81,16 +83,48 @@ describe("housing", () => {
     const t = newTest();
     await demo(t);
     const real = await addPerson(t);
-    expect(await t.query(api.housing.list, { token: real.token })).toEqual({ state: "unavailable", groups: [], notices: [] });
+    expect(await t.query(api.housing.list, { token: real.token })).toEqual({ state: "off", groups: [], notices: [] });
     await expect(t.mutation(api.housing.setSaved, { token: real.token, groupKey: "sample-a:A1", saved: true })).rejects.toThrow(/NOT_FOUND/);
     expect(await t.query(api.housing.sample, { token: real.token, source: "sample-a", externalId: "A1" })).toBeNull();
   });
 
-  it("is for Milan only, and rejects a bad key", async () => {
+  const isola = {
+    source: "milanhousing" as const, externalId: "7", cityId: "milan" as const, kind: "room" as const, zone: "Isola", rentCents: 50_000,
+    costs: { condo: { type: "included" as const }, utilities: { type: "unknown" as const } }, photos: [], url: "https://milanhousing.it/en/milan/apartmentsrooms/1-p2-7",
+  };
+  const feed = (t: Test) => t.mutation(internal.housingSources.applySnapshot, { world: "real", source: "milanhousing", offers: [isola], takenAt: Date.now(), complete: true });
+
+  it("needs no profile, and whoever makes one later keeps the saves", async () => {
     const t = newTest();
-    const away = await addPerson(t, { stay: { cityId: "paris" } });
-    expect((await t.query(api.housing.list, { token: away.token }))!.state).toBe("outside");
-    await expect(t.mutation(api.housing.setSaved, { token: away.token, groupKey: "sample-a:A1", saved: true })).rejects.toThrow(/HOUSING_CITY/);
-    expect(await t.query(api.housing.list, { token: newToken() })).toBeNull();
+    const token = newToken();
+    expect(await t.query(api.housing.open, {})).toBe(false);
+    await feed(t);
+    expect(await t.query(api.housing.open, {})).toBe(true);
+    expect((await t.query(api.housing.list, { token }))!.groups).toHaveLength(1);
+    await t.mutation(api.housing.setSaved, { token, groupKey: "milanhousing:7", saved: true });
+    expect(await keys(t, token)).toEqual(["milanhousing:7"]);
+    expect(await keys(t, newToken())).toEqual([]);
+    expect(JSON.stringify(await saves(t))).not.toContain(token);
+
+    // In Paris too: the homes are in Milan wherever you are.
+    await addPerson(t, { profile: { tokenHash: await hashToken(token) }, stay: { cityId: "paris" } });
+    expect(await keys(t, token)).toEqual(["milanhousing:7"]);
+    await t.mutation(api.profiles.deleteMe, { token });
+    expect(await saves(t)).toEqual([]);
+  });
+
+  it("forgets the saves of one person only", async () => {
+    const t = newTest();
+    await feed(t);
+    const [mine, theirs] = [newToken(), newToken()];
+    for (const token of [mine, theirs]) await t.mutation(api.housing.setSaved, { token, groupKey: "milanhousing:7", saved: true });
+    await t.mutation(api.housing.forgetSaved, { token: mine });
+    expect([await keys(t, mine), await keys(t, theirs)]).toEqual([[], ["milanhousing:7"]]);
+  });
+
+  it("rejects a bad key", async () => {
+    const t = newTest();
+    expect(await t.query(api.housing.list, { token: "nope" })).toBeNull();
+    await expect(t.mutation(api.housing.setSaved, { token: "nope", groupKey: "sample-a:A1", saved: true })).rejects.toThrow(/INVALID_INPUT/);
   });
 });

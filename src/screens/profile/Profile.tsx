@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from "convex/react";
-import { Ban, ChevronRight, GraduationCap, MapPin, Pause, Pencil, Play, SlidersHorizontal, Trash2, UserPlus, type LucideIcon } from "lucide-react";
+import { Ban, GraduationCap, MapPin, Pause, Pencil, Play, SlidersHorizontal, Trash2, UserPlus } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { api } from "../../../convex/_generated/api";
@@ -12,6 +12,7 @@ import { TopBar } from "../../components/TopBar";
 import { errorText } from "../../lib/errors";
 import { useSession, type Me } from "../../lib/session";
 import { Filters } from "../discover/Filters";
+import { Row } from "./Row";
 import { StudentSheet } from "./StudentSheet";
 import styles from "./Profile.module.css";
 
@@ -55,7 +56,7 @@ export function Profile() {
 
   return (
     <>
-      <TopBar title="Profile" back="/discover" profile={false} />
+      <TopBar title="Profile" back="/discover" />
       <main className="screen">
         <div className={styles.card}>
           <PersonCard card={ownCard(me, passport?.role === "local" ? passport.guidedCount : null)} />
@@ -80,7 +81,7 @@ export function Profile() {
       {deleting && (
         <ConfirmSheet
           title="Delete everything"
-          body="This removes your profile, photos, chats and stamps. No undo."
+          body="This removes your profile, photos, chats, stamps and saved homes. No undo."
           confirm="Delete everything"
           keep="Cancel"
           onConfirm={async () => {
@@ -94,17 +95,5 @@ export function Profile() {
       {inviting && <InviteQr me={me} onClose={() => setInviting(false)} />}
       {filtering && <Filters token={token!} role={me.stay.role} value={me.filters} onClose={() => setFiltering(false)} />}
     </>
-  );
-}
-
-function Row({ Icon, label, onClick }: { Icon: LucideIcon; label: string; onClick: () => void }) {
-  return (
-    <li>
-      <button type="button" className={styles.row} onClick={onClick}>
-        <Icon size={20} aria-hidden />
-        {label}
-        <ChevronRight size={20} aria-hidden />
-      </button>
-    </li>
   );
 }

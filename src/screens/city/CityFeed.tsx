@@ -7,6 +7,7 @@ import { POST_KINDS, type PostData } from "../../../shared/feed/types";
 import { PHOTO_CREDITS, STOCK_PHOTOS } from "../../../shared/feed/credits";
 import { missionByKey, missionPhoto } from "../../../shared/missions";
 import { FindSomeone } from "../../components/FindSomeone";
+import { SectionBar } from "../../components/SectionBar";
 import { TabBar } from "../../components/TabBar";
 import type { Me } from "../../lib/session";
 import { useWish } from "../../lib/useWish";
@@ -26,6 +27,7 @@ export function CityFeed({ token, me }: { token: string; me: Me }) {
 
   return (
     <>
+      <SectionBar />
       <div className={styles.city}>
         <main className={styles.feed} tabIndex={0} aria-label={`What people do in ${cityById(cityId)?.name}`}>
           {posts.slice(0, SPONSORED_AFTER).map((post) => <Post key={post.key} post={post} me={me} action={action(post.mission)} />)}

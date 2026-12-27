@@ -2,6 +2,7 @@ import { ChevronDown, FlaskConical } from "lucide-react";
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { errorText } from "../lib/errors";
+import { SECTION_HOME, sectionOf } from "../lib/section";
 import { useSession } from "../lib/session";
 import { Button } from "./Button";
 import styles from "./DemoBanner.module.css";
@@ -14,7 +15,8 @@ export function DemoBanner() {
   const navigate = useNavigate();
   const [open, setOpen] = useState<"menu" | "invite" | "city" | null>(null);
   const [error, setError] = useState("");
-  const onHousing = useLocation().pathname.startsWith("/housing");
+  const section = sectionOf(useLocation().pathname);
+  const onHousing = section === "housing";
 
   function close() {
     // A fresh visit deals the cards again, so whoever just joined is on top.
@@ -26,7 +28,7 @@ export function DemoBanner() {
     try {
       await resetDemo();
       setOpen(null);
-      navigate("/discover");
+      navigate(SECTION_HOME[section]);
     } catch (failure) {
       setError(errorText(failure));
     }
@@ -46,7 +48,7 @@ export function DemoBanner() {
       </button>
       {open === "menu" && (
         <Sheet title="Demo" onClose={close}>
-          <p>These people and housing listings are made up. The app is real.</p>
+          <p>These people and homes are made up. The app is real. Your own profile and saved homes are kept apart.</p>
           <Button onClick={() => setOpen("city")}>Change city or role</Button>
           <Button variant="light" onClick={() => setOpen("invite")}>
             Bring a second phone
@@ -60,7 +62,7 @@ export function DemoBanner() {
           {error && <p className="error" role="alert">{error}</p>}
         </Sheet>
       )}
-      {open === "city" && <DemoChoice key="city" cityId={me?.stay.cityId} onClose={close} />}
+      {open === "city" && <DemoChoice key="city" cityId={me?.stay.cityId} to={SECTION_HOME[section]} onClose={close} />}
       {open === "invite" && me && <InviteQr key="qr" me={me} onClose={close} />}
     </>
   );

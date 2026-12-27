@@ -72,7 +72,7 @@ describe("identity", () => {
     // The old key still works.
     await save("sample-b:B", false);
     expect(await saved()).toEqual([]);
-    expect(await t.run((ctx) => ctx.db.query("housingSaves").collect())).toEqual([]);
+    expect(await t.run((ctx) => ctx.db.query("savedHomes").collect())).toEqual([]);
   });
 
   it("splits them again when the reference changes", async () => {
@@ -177,6 +177,6 @@ describe("revocation and total failure", () => {
     await apply(t, "sample-a", [offer("sample-a", "A")]);
     expect(ids((await read()).groups)).toEqual([["B"]]);
     await t.mutation(internal.housingSources.revoke, { world: "real", source: "sample-b" });
-    expect((await read()).state).toBe("unavailable");
+    expect((await read()).state).toBe("off");
   });
 });

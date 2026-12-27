@@ -79,7 +79,6 @@ function traces(ctx: MutationCtx, id: Id<"profiles">) {
     ctx.db.query("compliments").withIndex("by_new", (q) => q.eq("newId", id)),
     ctx.db.query("stamps").withIndex("by_profile_city", (q) => q.eq("profileId", id)),
     ctx.db.query("guided").withIndex("by_local", (q) => q.eq("localId", id)),
-    ctx.db.query("housingSaves").withIndex("by_profile", (q) => q.eq("profileId", id)),
   ];
 }
 
@@ -131,7 +130,7 @@ export const purgeProfile = internalMutation({
 const WORLD_TABLES = [
   "profiles", "stays", "usage", "swipes", "matches", "rounds", "missions",
   "messages", "codes", "positions", "stamps", "guided", "compliments", "blocks", "reports",
-  "housingOffers", "housingSaves", "housingSources",
+  "housingOffers", "savedHomes", "housingSources",
 ] as const;
 
 /** Guests may have uploaded real pictures: the files go before their rows. */

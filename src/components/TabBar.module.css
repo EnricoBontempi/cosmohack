@@ -1,7 +1,6 @@
 .bar {
   display: grid;
   flex: none;
-  grid-template-columns: repeat(4, 1fr);
   background: var(--sheet);
   box-shadow: 0 -1px 0 var(--line);
 }
@@ -44,4 +43,20 @@
   border: 2px solid var(--sheet);
   border-radius: 50%;
   background: var(--red);
+}
+
+.count {
+  position: absolute;
+  top: -2px;
+  left: calc(50% + 6px);
+  min-width: 19px;
+  padding: 0 5px;
+  border: 2px solid var(--sheet);
+  border-radius: var(--pill);
+  background: var(--ink);
+  color: var(--sheet);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+  text-align: center;
 }

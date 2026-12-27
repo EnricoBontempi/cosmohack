@@ -123,13 +123,13 @@ describe("old demo worlds", () => {
 
     await t.mutation(api.profiles.deleteMe, { token: first });
     await finish(t);
-    expect((await everything(t)).housingSaves).toHaveLength(1);
+    expect((await everything(t)).savedHomes).toHaveLength(1);
     expect((await everything(t)).housingOffers).toHaveLength(4);
 
     vi.advanceTimersByTime(25 * HOUR);
     await t.mutation(internal.cleanup.oldWorlds, {});
     await finish(t);
-    const { housingSaves, housingOffers } = await everything(t);
-    expect([housingSaves, housingOffers]).toEqual([[], []]);
+    const { savedHomes, housingOffers } = await everything(t);
+    expect([savedHomes, housingOffers]).toEqual([[], []]);
   });
 });

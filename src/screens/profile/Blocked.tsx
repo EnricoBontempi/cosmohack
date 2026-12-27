@@ -13,7 +13,7 @@ export function Blocked() {
 
   return (
     <>
-      <TopBar title="Blocked people" back="/profile" profile={false} />
+      <TopBar title="Blocked people" back="/profile" />
       <main className="screen">
         {people?.length === 0 && <p className="muted">You haven't blocked anyone.</p>}
         <ul className={styles.list}>

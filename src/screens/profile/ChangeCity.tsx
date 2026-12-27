@@ -59,7 +59,7 @@ function Editor({ token, me }: { token: string; me: Me }) {
 
   return (
     <div className={styles.page} style={cityTheme(draft.city.cityId)}>
-      <TopBar title="Change city" back="/profile" profile={false} />
+      <TopBar title="Change city" back="/profile" />
       <main className="screen">
         <StepCity value={draft.city} onChange={changeCity} />
         <TopicPicker role={draft.city.role} value={draft.topics} onChange={(topics) => setDraft({ ...draft, topics })} />

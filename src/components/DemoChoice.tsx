@@ -10,7 +10,7 @@ import styles from "./DemoChoice.module.css";
 import { Sheet } from "./Sheet";
 
 /** "Try the demo" only asks where, and who you want to be. */
-export function DemoChoice({ cityId = "milan", onClose }: { cityId?: CityId; onClose: () => void }) {
+export function DemoChoice({ cityId = "milan", to = "/discover", onClose }: { cityId?: CityId; to?: string; onClose: () => void }) {
   const { me, startDemo } = useSession();
   const navigate = useNavigate();
   const [city, setCity] = useState<CityId>(cityId);
@@ -27,7 +27,7 @@ export function DemoChoice({ cityId = "milan", onClose }: { cityId?: CityId; onC
     try {
       await startDemo(role, { cityId: city });
       onClose();
-      navigate("/discover");
+      navigate(to);
     } catch (failure) {
       setError(errorText(failure));
       setBusy(false);

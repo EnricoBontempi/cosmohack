@@ -1,80 +1,135 @@
 .card {
-  flex: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   overflow: hidden;
   border-radius: var(--round-l);
   background: var(--sheet);
   box-shadow: var(--lift);
-  scroll-snap-align: start;
 }
 
 .body {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: 6px;
-  padding: var(--s3) var(--s4) var(--s4);
+  gap: 10px;
+  padding: 14px var(--s4) var(--s4);
 }
 
-.body h2 {
-  font-size: 27px;
-  font-weight: 800;
-}
-
-.body h2 span {
-  font-family: var(--text);
+.price {
+  color: var(--muted);
   font-size: 15px;
   font-weight: 600;
 }
 
+.price strong {
+  color: var(--ink);
+  font-family: var(--title);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+
+.price span {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink);
+}
+
+.body h2 {
+  font-size: 19px;
+}
+
+/* The words of the card open the home too. The buttons stay on top of it. */
+.body h2 a {
+  text-decoration: none;
+}
+
+.body h2 a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.card > :first-child,
+.foot a,
+.pick {
+  z-index: 1;
+}
+
 .badge {
-  align-self: flex-start;
-  padding: 3px 10px;
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 12px;
   border-radius: var(--pill);
   background: var(--city-pop);
   font-size: 13px;
   font-weight: 700;
 }
 
-.notes {
+.heart {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sheet);
+  box-shadow: 0 2px 8px rgb(26 21 35 / .22);
+  color: var(--ink);
+}
+
+.heart[aria-pressed="true"] {
+  color: var(--city);
+}
+
+.conditions {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
-.notes li {
-  padding: 3px 10px;
+.conditions li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
   border-radius: var(--pill);
-  box-shadow: inset 0 0 0 1.5px var(--line);
-  font-size: 13px;
+  background: var(--ground);
+  font-size: 13.5px;
   font-weight: 600;
 }
 
-.others summary {
-  min-height: var(--touch);
-  align-content: center;
-  font-weight: 600;
-  cursor: pointer;
+.conditions .strict {
+  background: var(--city-soft);
 }
 
-.others section {
+.foot {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: var(--s3) 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  margin-top: auto;
+  padding-top: 10px;
   border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 600;
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s2);
-  margin-top: var(--s1);
+.foot p span {
+  display: block;
 }
 
-.actions > * {
-  flex: 1 1 130px;
+.foot a {
+  position: relative;
+  flex: none;
 }
 
 .open {
@@ -82,13 +137,34 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: var(--button);
-  padding: var(--s2) var(--s4);
+  min-height: var(--touch);
+  padding: 0 var(--s4);
   border-radius: var(--pill);
+  background: var(--sheet);
   box-shadow: inset 0 0 0 1.5px var(--line);
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.pick {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--touch);
+  padding: 0 14px;
+  border-radius: var(--round-s);
+  background: var(--ground);
   font-size: 15px;
   font-weight: 600;
-  line-height: 1.15;
-  text-align: center;
-  text-decoration: none;
+}
+
+.pick input {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--city);
 }

@@ -6,6 +6,7 @@ import { cityById } from "../../../shared/catalog";
 import { meetingTime } from "../../../shared/meeting";
 import { missionByKey } from "../../../shared/missions";
 import { Button } from "../../components/Button";
+import { SectionBar } from "../../components/SectionBar";
 import { TabBar } from "../../components/TabBar";
 import { TopBar } from "../../components/TopBar";
 import { MissionIcon } from "../../components/TopicIcon";
@@ -19,6 +20,7 @@ export function Matches() {
 
   return (
     <>
+      <SectionBar />
       <TopBar title="Matches" />
       <main className="screen">
         {matches === undefined && <div className={`skeleton ${styles.loading}`} aria-busy="true" />}

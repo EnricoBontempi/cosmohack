@@ -71,6 +71,18 @@ Ogni funzione pubblica dichiara cosa accetta (`args`) e cosa restituisce (`retur
 
 **Simulato nella demo** (`convex/bots.ts`): il personaggio accetta l'orario, cammina (`walk`) e legge il codice (`scan`) chiamando le stesse funzioni delle persone.
 
+## 9. Housing e l'ingresso di UniLife
+
+**Ingresso** (`src/screens/home/Home.tsx`). Per ogni metà: la strada vera e la demo. Chi è già dentro torna alla sezione dell'ultima volta (`src/lib/section.ts`); il marchio UniLife in alto riporta all'ingresso. I link con `?city=` o `?demo=` aprono direttamente Meet Your Local.
+
+**Senza profilo.** Entrando in Housing il telefono crea la chiave casuale (`ensureRealToken`), la stessa che userà l'eventuale profilo. I salvati stanno in `savedHomes` sotto l'impronta della chiave (`homeSeeker` in `convex/model/housing/access.ts`): per questo restano quando si crea un profilo, e spariscono con *Forget my saved homes* o *Delete everything*. Il server non sa altro di un ospite.
+
+**Una lettura sola.** `src/screens/housing/Housing.tsx` legge annunci e salvati una volta, sopra tutte le schermate: andare e tornare è immediato. I filtri lavorano sul telefono (`shared/housing/filter.ts`), quindi i luoghi scelti non partono mai. Un punto scritto a mano resta in memoria e sparisce ricaricando.
+
+**Tornare allo stesso punto** (`src/screens/housing/store.ts`). Si ricorda quale casa era in alto e a che altezza, non i pixel: funziona anche se nel frattempo la lista è cambiata.
+
+**Foto** (`src/screens/housing/Photo.tsx`). Lo spazio è riservato prima. Una foto di forma simile al riquadro lo riempie, le altre si vedono intere sopra la loro miniatura sfocata. La seconda foto si chiede solo quando qualcuno mostra interesse.
+
 ## 13 domande probabili
 
 1. **Come sapete che sono uno studente?** Non lo sappiamo. Il bollino è simulato e lo dice: nessuno guarda l'immagine.

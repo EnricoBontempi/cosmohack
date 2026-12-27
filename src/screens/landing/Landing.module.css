@@ -42,11 +42,18 @@
 }
 
 .umbrella {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--touch);
   margin-left: auto;
+  padding: 0 14px 0 8px;
+  border-radius: var(--pill);
+  background: rgb(26 21 35 / .55);
   font-family: var(--text);
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
-  opacity: .85;
+  text-decoration: none;
 }
 
 .headline {

@@ -34,7 +34,7 @@ export function ScannedLink({ token }: { token: string }) {
 
   return (
     <>
-      <TopBar title="Your stamp" back="/matches" profile={false} />
+      <TopBar title="Your stamp" back="/matches" />
       <main className="screen" aria-busy={!error}>
         {!error && <p role="status">Checking the code…</p>}
         {error && <p className="error" role="alert">{error}</p>}

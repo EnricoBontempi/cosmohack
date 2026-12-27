@@ -1,17 +1,21 @@
 import { parseEuros } from "../../../shared/housing/normalize";
+import { Button } from "../../components/Button";
 import { Choice } from "../../components/Choice";
 import { Field } from "../../components/Field";
-import styles from "./Housing.module.css";
+import { Sheet, SheetEnd } from "../../components/Sheet";
 import { Destinations } from "./Destinations";
-import type { HousingStore } from "./store";
+import styles from "./Housing.module.css";
+import { NO_FILTERS, panelFilters, type HousingStore } from "./store";
 
-const KIND_OPTIONS = [
-  { key: "all", label: "All" },
-  { key: "room", label: "Rooms" },
-  { key: "apartment", label: "Apartments" },
+const SORTS = [
+  { key: "newest", label: "Newest first" },
+  { key: "rent", label: "Lowest rent" },
 ] as const;
 
-export function Filters({ store, zones }: { store: HousingStore; zones: string[] }) {
+type Props = { store: HousingStore; zones: string[]; found: number; onClose: () => void };
+
+/** What is not in the bar. The feed behind changes at once, and the button says how many homes are left. */
+export function Filters({ store, zones, found, onClose }: Props) {
   const [state, update] = store;
   const text = state.maxRentText;
   const invalid = text !== "" && parseEuros(text) === undefined;
@@ -23,24 +27,33 @@ export function Filters({ store, zones }: { store: HousingStore; zones: string[]
   }
 
   return (
-    <div className={styles.filters}>
-      <Choice label="Type of home" options={KIND_OPTIONS} value={state.kind} onChange={(kind) => update({ kind: kind as typeof state.kind })} />
+    <Sheet title="Filters" onClose={onClose}>
       <Field label="Max rent per month (€)" error={invalid}>
         <input inputMode="decimal" value={text} placeholder="Any" onChange={(event) => setRent(event.target.value)} />
       </Field>
       <p className="muted small">Rent alone: condo fees, bills and one-off costs are not counted.</p>
-      <details className={styles.more}>
-        <summary>Area and destinations</summary>
-        <Field label="Area">
-          <select value={state.zone ?? ""} onChange={(event) => update({ zone: event.target.value || null })}>
-            <option value="">All areas</option>
-            {zones.map((zone) => (
-              <option key={zone}>{zone}</option>
-            ))}
-          </select>
-        </Field>
-        <Destinations store={store} />
-      </details>
-    </div>
+      <Field label="Area">
+        <select value={state.zone ?? ""} onChange={(event) => update({ zone: event.target.value || null })}>
+          <option value="">All areas</option>
+          {zones.map((zone) => (
+            <option key={zone}>{zone}</option>
+          ))}
+        </select>
+      </Field>
+      <h3>Order</h3>
+      <Choice label="Order" options={SORTS} value={state.sort} onChange={(sort) => update({ sort: sort as typeof state.sort })} />
+      <h3>Your places</h3>
+      <Destinations store={store} radius />
+      <SheetEnd>
+        <div className={styles.sheetEnd}>
+          {panelFilters(state) > 0 && (
+            <Button variant="light" onClick={() => update({ ...NO_FILTERS, kind: state.kind })}>
+              Clear
+            </Button>
+          )}
+          <Button onClick={onClose}>{`Show ${found} ${found === 1 ? "home" : "homes"}`}</Button>
+        </div>
+      </SheetEnd>
+    </Sheet>
   );
 }

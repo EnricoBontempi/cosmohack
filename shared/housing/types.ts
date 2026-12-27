@@ -22,7 +22,8 @@ export type Costs = { condo: Charge; utilities: Charge; depositCents?: number; f
 /** `precise` is the building; `approximate` only the area. */
 export type Position = { lat: number; lng: number; precision?: "precise" | "approximate" };
 
-export type Photo = { path: string; alt: string; credit: string; expiresAt?: number };
+/** `thumb` is the small copy the source itself serves: it fills the space while the real picture loads. */
+export type Photo = { path: string; thumb?: string; alt: string; credit: string; expiresAt?: number };
 
 export type Offer = {
   source: SourceId;

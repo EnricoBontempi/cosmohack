@@ -1,7 +1,7 @@
 import { Layers, MessagesSquare, Stamp } from "lucide-react";
 import { useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router";
+import { Link, useNavigate, useSearchParams } from "react-router";
 import { APP_NAME, UMBRELLA_NAME } from "../../../shared/brand";
 import { CITIES, ROLES } from "../../../shared/catalog";
 import { Button } from "../../components/Button";
@@ -34,6 +34,7 @@ function useCitySlides(linked: string | null) {
   return index;
 }
 
+/** The way into Meet Your Local, also from an invitation or a link to a city. */
 export function Landing() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
@@ -81,7 +82,10 @@ export function Landing() {
         <p className={styles.brand}>
           <img src="/icon.svg" width={34} height={34} alt="" />
           {APP_NAME}
-          <span className={styles.umbrella}>{`part of ${UMBRELLA_NAME}`}</span>
+          <Link to="/" className={styles.umbrella}>
+            <img src="/unilife.svg" width={26} height={26} alt="" />
+            {UMBRELLA_NAME}
+          </Link>
         </p>
         <h1 className={styles.headline}>New city. <br />
           Pick your people.</h1>

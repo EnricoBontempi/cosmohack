@@ -1,9 +1,9 @@
 import { useQuery } from "convex/react";
 import { Link, useParams } from "react-router";
 import { api } from "../../../convex/_generated/api";
-import { euros, KIND_LABELS } from "../../../shared/housing/labels";
+import { euros } from "../../../shared/housing/labels";
 import styles from "./Housing.module.css";
-import { placeName } from "./HousingCard";
+import { homeTitle } from "./facts";
 
 /** Stands in for the page of the listing on the source's own site. Not part of the feed. */
 export function Sample({ token }: { token: string }) {
@@ -22,7 +22,7 @@ export function Sample({ token }: { token: string }) {
   return (
     <main className={`screen ${styles.sample}`}>
       <p className={styles.sampleNote}>{`${offer.sourceName} · a made-up website. No home here is real.`}</p>
-      <h1>{`${KIND_LABELS[offer.kind]} in ${placeName(offer)}`}</h1>
+      <h1>{homeTitle(offer)}</h1>
       {offer.photos[0] && <img src={offer.photos[0].path} alt={offer.photos[0].alt} />}
       <dl>
         <dt>Reference</dt>

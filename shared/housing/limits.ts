@@ -8,6 +8,5 @@ export const HOUSING_SYNC_HOURS = 8;
 /** A reading that has not ended after this long is dead, and another may start. */
 export const HOUSING_SYNC_LOCK_MS = 15 * 60 * 1000;
 export const HOUSING_SAVES_MAX = 30;
-export const HOUSING_PAGE = 10;
 /** Without a new confirmation for this long, a listing can't be vouched for. A contract may ask for less. */
 export const HOUSING_STALE_MS = 24 * 60 * 60 * 1000;

@@ -6,6 +6,7 @@ import { api } from "../../../convex/_generated/api";
 import { cityById, type CityId } from "../../../shared/catalog";
 import { missionsIn } from "../../../shared/missions";
 import { Chip } from "../../components/Chip";
+import { SectionBar } from "../../components/SectionBar";
 import { TabBar } from "../../components/TabBar";
 import { TopBar } from "../../components/TopBar";
 import { useSession } from "../../lib/session";
@@ -33,6 +34,7 @@ export function Passport() {
 
   return (
     <>
+      <SectionBar />
       <TopBar title="Passport" />
       <main className="screen" style={cityTheme(passport?.cityId)}>
         {passport === undefined && <div className={`skeleton ${styles.loading}`} aria-busy="true" />}

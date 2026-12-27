@@ -16,7 +16,6 @@ export type ErrorCode =
   | "NOT_NOW"
   | "WORLD_NOT_FOUND"
   | "WORLD_FULL"
-  | "HOUSING_CITY"
   | "HOUSING_LIMIT";
 
 export function fail(code: ErrorCode, field?: string): never {

@@ -1,12 +1,17 @@
-# Meet Your Local
+# UniLife
 
-*Working title.* **Universities assign you a buddy. We let you choose each other.**
+**New city? Find your home. Find your people.**
+
+UniLife helps students settle in a new city. It has two halves:
+
+- **Housing:** scroll rooms and flats in Milan, see real costs and distances, save, compare, and open the original listing. No profile needed.
+- **Meet Your Local:** choose a Local, pick something to do together, meet, and collect the stamp. *Universities assign you a buddy. We let you choose each other.*
 
 Built for Cosmo Hacks 2026, **College+** division.
 
-The app is not online yet. To try it now, run it on your computer (below) and press **Try the demo**.
+UniLife is not online yet. To try it now, run it on your computer (below) and press **Try sample homes** or **Try the demo**. What is missing to publish it: [docs/DEPLOY.md](docs/DEPLOY.md) (in Italian).
 
-![Five screens of the demo: the city feed, choosing a person, the Local walking to the meeting point, the QR code, the city passport](docs/screenshot.png)
+![UniLife on a phone: the first page, the homes, the page of a home, choosing a person, the city passport](docs/screenshot.png)
 
 ## The problem, and who it is for
 
@@ -17,11 +22,11 @@ You move to a new city to study and you know nobody. Buddy programmes assign you
 
 The app is for adults (18+). It is for meeting local people, not for dating.
 
-## The loop
+## Meet Your Local: the loop
 
 See something in the city feed → save it → find a Local → choose the mission together → agree when and where → watch each other arrive → scan the QR → both get the stamp.
 
-## What works
+### What works
 
 - Profile in four steps, with photos resized and stripped of location data on the phone.
 - Swipe on people; a match only when both say yes. Filters that work both ways: women, men, non-binary people or everyone.
@@ -39,13 +44,18 @@ See something in the city feed → save it → find a Local → choose the missi
 
 Checked with automated tests in a desktop browser emulating a phone. **Not yet tried on real phones**, camera and location included.
 
-## Housing (UniLife)
+## Housing
 
-*Meet Your Local* and *Housing* are the two sections of **UniLife**. Housing is for Milan only.
+Milan only, for now. It opens without a profile: the browser gets a random key, and the homes you save belong to it. Create a profile later and they stay. If your university is in Milan, distances start from there.
 
-**With a real profile** it shows real homes from two independent sources, [milanolocare](https://www.milanolocare.it) (a letting agency) and [Milan Housing](https://milanhousing.it) (student rooms): price, area, costs, conditions, up to five photos of that home, and a link to the original page. Our server reads them every eight hours; scrolling never does. The photos are loaded from the source and never copied. What a source doesn't say is shown as *Not provided*.
+- **Homes:** big photos you can swipe or open full screen, rent and known costs, area, availability, and limits such as *For women only*. A picture whose shape doesn't fit is shown whole, never cut or stretched.
+- **Filters** by type, rent, area and distance from up to three places. They stay while the tab is open, and so does your place in the list.
+- **The page of a home:** every cost, what the source doesn't say (*Not provided*), distances, when it was last checked, and the link to the original. It has its own address.
+- **Saved** and **Compare:** two or three homes side by side, with the differences in evidence.
 
-The sources are off until you switch them on. With `npm run dev` running, in another terminal:
+**Real homes** come from two independent sources, [milanolocare](https://www.milanolocare.it) (a letting agency) and [Milan Housing](https://milanhousing.it) (student rooms). Our server reads them every eight hours; scrolling never does. Photos are loaded from the source and never copied.
+
+**The real sources are off until somebody switches them on**, and the app says so. Neither has given written permission yet: don't switch them on in public before asking. On your own computer, with `npm run dev` running, in another terminal:
 
 ```bash
 npx convex run housingSync:enable '{"source":"milanolocare"}'
@@ -55,11 +65,9 @@ npx convex run housingSync:enable '{"source":"milanolocare"}'
 npx convex run housingSync:enable '{"source":"milanhousing"}'
 ```
 
-Within a minute, create a profile in Milan and open **Housing**. How the sources were chosen, their limits and how to switch one off: [docs/HOUSING_SOURCES.md](docs/HOUSING_SOURCES.md) (in Italian). Neither source has given written permission yet: ask before a public launch.
+Within a minute, open the app and press **Browse homes**. How the sources were chosen, their limits and how to switch one off: [docs/HOUSING_SOURCES.md](docs/HOUSING_SOURCES.md) (in Italian).
 
-**In the demo** every listing is made up and says so: *Try the demo*, Milan, then **Housing** at the top. The two never mix. When a real source fails, a real profile sees a notice or *Listings unavailable*, never a sample.
-
-In both: filter by type, area and rent (the rent alone, without extras), save, see straight-line distances to the places you choose, and compare two or three homes.
+**Sample homes** are made up, drawn instead of photographed, and labelled one by one. The two never mix. When a real source fails you see a notice, never a sample.
 
 ## What is simulated
 
@@ -77,9 +85,11 @@ Between two real people nothing else is simulated: the QR, the appointment and t
 
 ## Try it
 
-**Alone:** open the app, press *Try the demo*, pick a city, choose *New here* or *Local*. Say yes to a couple of people, pick a mission, then *Pick a time*. When the other person agrees, press *Demo: skip to 10 min before*, watch them arrive, then *We're together*. The other person is a character that answers by itself.
+**Housing:** press *Try sample homes*. Save two, open *Saved*, tick *Compare this home* on both, then *Compare*.
 
-**With two phones:** in the demo, tap the *Demo* bar at the top, then *Bring a second phone*, and scan the code with the other phone. The two phones need to reach the same server, so this needs a deployed copy (or two browser windows on one computer). Phones give the camera and the location only to pages served over HTTPS.
+**Meet Your Local, alone:** press *Try the demo*, pick a city, choose *New here* or *Local*. Say yes to a couple of people, pick a mission, then *Pick a time*. When the other person agrees, press *Demo: skip to 10 min before*, watch them arrive, then *We're together*. The other person is a character that answers by itself.
+
+**Meet Your Local, with two phones:** in the demo, tap the *Demo* bar at the top, then *Bring a second phone*, and scan the code with the other phone. The two phones need to reach the same server, so this needs a deployed copy (or two browser windows on one computer). Phones give the camera and the location only to pages served over HTTPS.
 
 ## Run it
 
@@ -103,6 +113,12 @@ For the browser tests, stop `npm run dev` first. The first time, also run `npx p
 
 ```bash
 npm run e2e
+```
+
+To try the version that goes online, with the same security rules, keep `npm run dev` running and in another terminal:
+
+```bash
+npm run build && npm run preview
 ```
 
 ## The people and the photos in the demo
@@ -154,6 +170,7 @@ A longer explanation, in Italian: [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md).
 | Only the two people see the appointment and the positions, only in the window | [meeting.test.ts](convex/meeting.test.ts) |
 | Block hides both; three reports hide a profile | [safety.test.ts](convex/safety.test.ts) |
 | Matches and missions expire | [cleanup.test.ts](convex/cleanup.test.ts) |
+| Saved homes belong to one key, and only that key can read or forget them | [housing.test.ts](convex/housing.test.ts), [hostile.test.ts](convex/hostile.test.ts) |
 | Delete removes everything | [deletion.test.ts](convex/deletion.test.ts) |
 
 ## Known limits
@@ -163,7 +180,7 @@ A longer explanation, in Italian: [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md).
 - A web page shares your location only while it is open on the screen.
 - The map needs the network and OpenStreetMap's public tiles, which are fine for a demo and not for heavy traffic.
 - Moderation is by hand.
-- A profile is tied to the device and browser: clearing its data loses it.
+- A profile and the saved homes are tied to the device and browser: clearing its data loses them.
 - At most 200 candidates are considered per city.
 - Expiry is checked every 15 minutes.
 - Real housing listings come from two operators, not from the whole city, and can be up to eight hours old. If a source is down, up to a day.

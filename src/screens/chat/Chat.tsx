@@ -43,11 +43,11 @@ export function Chat() {
     return () => watcher.disconnect();
   }, [open, newest, match?.lastDone?.photo?.url]);
 
-  if (match === undefined) return <TopBar title="Chat" back="/matches" profile={false} />;
+  if (match === undefined) return <TopBar title="Chat" back="/matches" />;
   if (match === null) {
     return (
       <>
-        <TopBar title="Chat" back="/matches" profile={false} />
+        <TopBar title="Chat" back="/matches" />
         <main className={`screen ${styles.closed}`}>
           <h2>This chat is closed.</h2>
           <Button onClick={() => navigate("/matches")}>Back to Matches</Button>
@@ -86,7 +86,7 @@ export function Chat() {
 
   return (
     <>
-      <TopBar title={name} back="/matches" profile={false} action={more} />
+      <TopBar title={name} back="/matches" action={more} />
       <main className={styles.chat}>
         <MissionHeader token={token!} match={match} />
         <div ref={log} className={styles.messages} role="log" aria-label="Messages">

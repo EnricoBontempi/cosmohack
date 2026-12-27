@@ -1,36 +1,41 @@
-.subtotal {
-  font-weight: 700;
+.costs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
 }
 
-.subtotal span {
-  display: block;
-  color: var(--muted);
-  font-size: 13.5px;
-  font-weight: 500;
+.costs dl + h3,
+.costs p + h3 {
+  margin-top: var(--s2);
 }
 
-.details summary {
-  min-height: var(--touch);
-  align-content: center;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.details dl div {
+.costs dl div {
   display: flex;
   justify-content: space-between;
   gap: var(--s3);
-  padding: 6px 0;
+  padding: 9px 0;
   border-top: 1px solid var(--line);
-  font-size: 14.5px;
+  font-size: 15px;
 }
 
-.details dt {
+.costs dt {
   flex: none;
   color: var(--muted);
 }
 
-.details dd {
-  text-align: right;
+.costs dd {
   font-weight: 600;
+  text-align: right;
+}
+
+.costs [data-missing] dd {
+  color: var(--muted);
+  font-weight: 450;
+}
+
+.subtotal {
+  padding: 10px 14px;
+  border-radius: var(--round-s);
+  background: var(--city-soft);
+  font-weight: 700;
 }

@@ -35,7 +35,7 @@ export function setMode(mode: Mode) {
   notify();
 }
 
-/** The key of the real profile, created the first time it is needed. */
+/** The key of the real person, with or without a profile, created the first time it is needed. */
 export function ensureRealToken(): string {
   const token = localStorage.getItem(TOKEN_KEYS.real) ?? newToken();
   localStorage.setItem(TOKEN_KEYS.real, token);

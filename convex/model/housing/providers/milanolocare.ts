@@ -10,7 +10,7 @@ const PAGE = 100;
 const KINDS: Record<string, Kind> = { appartamenti: "apartment", stanze: "room" };
 
 type Term = { id: number; slug: string; name: string };
-type Media = { id: number; source_url: string; media_details?: { sizes?: { large?: { source_url: string } } } };
+type Media = { id: number; source_url: string; media_details?: { sizes?: { large?: { source_url: string }; medium?: { source_url: string } } } };
 export type RawHome = {
   id: number;
   link: string;
@@ -87,12 +87,15 @@ export function toOffer(raw: RawHome, kind: Kind, zone: string | undefined, phot
 
 const gallery = (raw: RawHome) => (raw.acf.galleria_immobile || []).slice(0, HOUSING_PHOTOS_MAX);
 
-async function getPhotos(get: Get, homes: RawHome[]): Promise<Map<number, string>> {
+async function getPhotos(get: Get, homes: RawHome[]): Promise<Map<number, Pick<Photo, "path" | "thumb">>> {
   const ids = [...new Set(homes.flatMap(gallery))];
-  const urls = new Map<number, string>();
+  const urls = new Map<number, Pick<Photo, "path" | "thumb">>();
   for (let start = 0; start < ids.length; start += PAGE) {
     const { rows } = await getList<Media>(get, `media?per_page=${PAGE}&include=${ids.slice(start, start + PAGE).join(",")}&_fields=id,source_url,media_details`);
-    for (const { id, source_url, media_details } of rows) urls.set(id, media_details?.sizes?.large?.source_url ?? source_url);
+    for (const { id, source_url, media_details } of rows) {
+      const thumb = media_details?.sizes?.medium?.source_url;
+      urls.set(id, { path: media_details?.sizes?.large?.source_url ?? source_url, ...(thumb ? { thumb } : {}) });
+    }
   }
   return urls;
 }
@@ -123,8 +126,8 @@ export const readMilanolocare: Provider = async (get, now) => {
   const offers = wanted.flatMap((raw) => {
     const zone = raw.zona.map((id) => zones.get(id)).find((name) => name && /^\p{L}/u.test(name));
     const photos = gallery(raw).flatMap((id, index) => {
-      const path = urls.get(id);
-      return path ? [{ path, alt: `Photo ${index + 1} of the home`, credit: "Photo: milanolocare" }] : [];
+      const picture = urls.get(id);
+      return picture ? [{ ...picture, alt: `Photo ${index + 1} of the home`, credit: "Photo: milanolocare" }] : [];
     });
     const offer = toOffer(raw, kindOf(raw)!, zone, photos);
     if (!offer) skipped++;

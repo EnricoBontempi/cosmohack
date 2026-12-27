@@ -1,0 +1,18 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+
+.list li {
+  display: flex;
+  gap: 6px;
+}
+
+.list svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--city);
+}

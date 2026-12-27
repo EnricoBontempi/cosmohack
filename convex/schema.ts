@@ -215,10 +215,11 @@ export default defineSchema({
     .index("by_world", ["world"])
     .index("by_key", ["world", "source"]),
 
-  housingSaves: defineTable({ world, profileId: v.id("profiles"), cityId: cityValidator, groupKey: v.string() })
+  // `owner` is the hash of the phone's key, as in profiles.tokenHash: looking for a home needs no profile,
+  // and whoever makes one later keeps what they saved.
+  savedHomes: defineTable({ world, owner: v.string(), groupKey: v.string() })
     .index("by_world", ["world"])
-    .index("by_save", ["world", "profileId", "cityId", "groupKey"])
-    .index("by_profile", ["profileId"]),
+    .index("by_owner", ["owner"]),
 
   worlds: defineTable({ joined: v.number() }),
 });

@@ -1,6 +1,6 @@
 # Housing: le fonti reali
 
-Stato al 26 dicembre 2026: **due fonti funzionanti**, provate con acquisizioni vere. Sono spente finché qualcuno non le accende (sotto).
+Stato al 27 dicembre 2026: **due fonti funzionanti**, provate con acquisizioni vere. Sono spente finché qualcuno non le accende (sotto), e **restano spente in pubblico**: nessuna delle due ha dato un'autorizzazione al riuso.
 
 ## Piano seguito
 
@@ -43,7 +43,9 @@ npx convex run housingSync:enable '{"source":"milanolocare"}'
 npx convex run housingSync:enable '{"source":"milanhousing"}'
 ```
 
-Entro un minuto gli annunci compaiono a chi ha un **profilo vero** a Milano (non in demo). Sul server pubblicato si aggiunge `--prod`. Non servono chiavi né variabili.
+Entro un minuto gli annunci compaiono a chiunque apra *Browse homes*, anche senza profilo (mai in demo). Sul server pubblicato si aggiunge `--prod`, **solo con l'autorizzazione scritta della fonte**. Non servono chiavi né variabili.
+
+Con le fonti spente l'app dice *Real homes aren't open here yet* e propone gli annunci simulati.
 
 | Azione | Comando |
 |---|---|
@@ -62,6 +64,8 @@ Entro un minuto gli annunci compaiono a chi ha un **profilo vero** a Milano (non
 - Occupata o muta: altri due tentativi, rispettando `Retry-After` fino a un minuto. Dopo 24 ore senza conferme gli annunci si nascondono.
 - Se risponde 401 o 403 (`failure: "refused"`) si smette di chiedere finché qualcuno non riaccende.
 - Nei log solo conteggi e codici.
+
+Foto: per ogni immagine si salvano due indirizzi della fonte, quella grande e la sua miniatura. La miniatura si vede sfocata mentre arriva l'altra. Una foto che non si carica diventa «Photo unavailable», mai un'immagine generica.
 
 Duplicati: nessun riferimento comune tra le due fonti, quindi **nessuna unione** tra loro. Anche due annunci uguali della stessa agenzia restano due schede.
 

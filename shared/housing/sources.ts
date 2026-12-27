@@ -1,6 +1,6 @@
 import type { SourceId } from "./types.ts";
 
-type Source = { name: string; sample: boolean; hosts: readonly string[] };
+export type Source = { name: string; sample: boolean; hosts: readonly string[] };
 
 /** The samples are made up. A real source lists the only hosts its links and pictures may point to. */
 export const SOURCES: Record<SourceId, Source> = {

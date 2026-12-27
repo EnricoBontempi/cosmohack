@@ -3,16 +3,16 @@ import { Link } from "react-router";
 import { COMPARE_MAX, COMPARE_MIN, compareColumns, isChoiceOf } from "../../../shared/housing/compare";
 import { offerKey } from "../../../shared/housing/types";
 import { Button } from "../../components/Button";
-import { TopBar } from "../../components/TopBar";
-import { Distances } from "./Distances";
+import { SectionBar } from "../../components/SectionBar";
 import styles from "./Housing.module.css";
 import { HousingCard } from "./HousingCard";
-import type { HousingStore } from "./store";
-import { useSaves } from "./useSaves";
+import cardStyles from "./HousingCard.module.css";
+import { HousingTabs } from "./HousingTabs";
+import type { Homes } from "./useHomes";
 
 /** Every saved home, whatever the filters of the feed say. */
-export function Saved({ token, store: [state, update] }: { token: string; store: HousingStore }) {
-  const saves = useSaves(token);
+export function Saved({ homes }: { homes: Homes }) {
+  const { saves, store: [state, update] } = homes;
   const items = saves.saved?.items;
   const [full, setFull] = useState(false);
   const chosen = compareColumns(state.choices, items ?? []).columns.length;
@@ -35,9 +35,10 @@ export function Saved({ token, store: [state, update] }: { token: string; store:
     if (items.length === 0) {
       return (
         <div className={styles.empty}>
-          <p>No saved homes yet.</p>
-          <Link to="/housing" className={styles.headerLink}>
-            Browse housing
+          <h2>No saved homes yet.</h2>
+          <p>Tap the heart on a home to keep it here. Then compare two or three side by side.</p>
+          <Link to="/housing" className={styles.compare}>
+            Browse homes
           </Link>
         </div>
       );
@@ -47,18 +48,27 @@ export function Saved({ token, store: [state, update] }: { token: string; store:
       return (
         <div key={groupKey} className={styles.item}>
           {offers[0] ? (
-            <>
-              <label className={styles.pick}>
+            <HousingCard
+              offer={offers[0]}
+              others={offers.slice(1)}
+              destinations={state.destinations}
+              back="/housing/saved"
+              eager={index === 0}
+              saved
+              onSave={() => remove(item)}
+              error={saves.errorFor(groupKey)}
+            >
+              <label className={cardStyles.pick}>
                 <input type="checkbox" checked={state.choices.some((choice) => isChoiceOf(choice, item))} onChange={(event) => choose(item, event.target.checked)} />
                 Compare this home
               </label>
-              <HousingCard offer={offers[0]} others={offers.slice(1)} eager={index === 0} saved onSave={() => remove(item)} error={saves.errorFor(groupKey)}>
-                <Distances position={offers[0].position} destinations={state.destinations} />
-              </HousingCard>
-            </>
+            </HousingCard>
           ) : (
             <article className={styles.gone} aria-label={gone === "unknown" ? "Availability unknown" : "No longer available"}>
-              <p>{gone === "unknown" ? "Availability unknown" : "No longer available"}</p>
+              <p>
+                {gone === "unknown" ? "Availability unknown" : "No longer available"}
+                <span>{gone === "unknown" ? "Its source hasn't confirmed it for a day." : "It isn't listed here any more."}</span>
+              </p>
               <Button variant="light" onClick={() => remove(item)}>
                 Remove
               </Button>
@@ -71,11 +81,16 @@ export function Saved({ token, store: [state, update] }: { token: string; store:
 
   return (
     <>
-      <TopBar title="Saved homes" back="/housing" />
-      <main className={`screen ${styles.feed}`}>{content()}</main>
+      <SectionBar />
+      <main className={`screen ${styles.feed}`}>
+        <header className={styles.summary}>
+          <h1>Saved homes</h1>
+        </header>
+        {content()}
+      </main>
       {items && items.length > 0 && (
         <div className={styles.compareBar}>
-          <p role="status">{full ? `You can compare up to ${COMPARE_MAX} homes.` : `${chosen} chosen. Pick ${COMPARE_MIN} or ${COMPARE_MAX}.`}</p>
+          <p role="status">{full ? `You can compare up to ${COMPARE_MAX} homes.` : chosen === 0 ? "Pick two or three to compare." : chosen < COMPARE_MIN ? "1 chosen. Pick one or two more." : `${chosen} homes chosen.`}</p>
           {chosen >= COMPARE_MIN ? (
             <Link to="/housing/compare" className={styles.compare}>
               Compare
@@ -85,6 +100,7 @@ export function Saved({ token, store: [state, update] }: { token: string; store:
           )}
         </div>
       )}
+      <HousingTabs homes={homes} />
     </>
   );
 }

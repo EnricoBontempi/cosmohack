@@ -1,6 +1,6 @@
 # UniLife · Roadmap Housing
 
-Piano del 26 dicembre 2026 sulla base [e32bb56](https://github.com/EnricoBontempi/cosmohack/commit/e32bb569bc82eaf30ffb3e57e29196e6a3a379e8). **Stato: H1–H5 fatti in demo con annunci simulati, H6–H8 fatti con due fonti reali (26 dicembre 2026).** Per le fonti vale [HOUSING_SOURCES](HOUSING_SOURCES.md): dove questo documento dice altro (niente scraping, solo fonti con accordo, 50 annunci per fonte), vale quello. Questo documento non cambia la coda di lavoro di [AGENTS.md](../AGENTS.md). Eseguire una scheda solo quando il team incarica esplicitamente di lavorare su questo piano.
+Piano del 26 dicembre 2026 sulla base [e32bb56](https://github.com/EnricoBontempi/cosmohack/commit/e32bb569bc82eaf30ffb3e57e29196e6a3a379e8). **Stato: H1–H5 fatti in demo con annunci simulati, H6–H8 fatti con due fonti reali (26 dicembre 2026).** Per le fonti vale [HOUSING_SOURCES](HOUSING_SOURCES.md): dove questo documento dice altro (niente scraping, solo fonti con accordo, 50 annunci per fonte), vale quello. **Dal 27 dicembre 2026** Housing si apre senza profilo e da qualunque città, ha un ingresso comune con Meet Your Local e una pagina per ogni casa: dove questo documento dice altro valgono [HOW_IT_WORKS §9](HOW_IT_WORKS.md) e il codice. Questo documento non cambia la coda di lavoro di [AGENTS.md](../AGENTS.md). Eseguire una scheda solo quando il team incarica esplicitamente di lavorare su questo piano.
 
 ## 1. Risultato e confini
 

@@ -1,16 +1,21 @@
+import { HOUSING_SAVES_MAX } from "../../../shared/housing/limits";
+import { SOURCE_IDS } from "../../../shared/housing/types";
 import type { QueryCtx } from "../../_generated/server";
 import { fail } from "../errors";
-import { getMe, loadPerson } from "../session";
+import { getMe, hashToken, isToken } from "../session";
 
-/** World, profile and city always come from the key, never from the phone. */
-export async function housingPerson(ctx: QueryCtx, token: string) {
-  const me = await getMe(ctx, token);
-  const person = me && (await loadPerson(ctx, me._id));
-  if (!me || !person) return null;
-  return { world: me.world, profileId: me._id, cityId: person.stay.cityId };
+/** Looking for a home needs a key and no profile. The world still comes from the server: only a demo person sees samples. */
+export async function homeSeeker(ctx: QueryCtx, token: string) {
+  if (!isToken(token)) return null;
+  return { world: (await getMe(ctx, token))?.world ?? "real", owner: await hashToken(token) };
 }
 
-export async function requireHousing(ctx: QueryCtx, token: string) {
-  const person = (await housingPerson(ctx, token)) ?? fail("NO_PROFILE");
-  return person.cityId === "milan" ? { ...person, cityId: person.cityId } : fail("HOUSING_CITY");
+export const requireSeeker = async (ctx: QueryCtx, token: string) => (await homeSeeker(ctx, token)) ?? fail("INVALID_INPUT", "token");
+
+export async function savesOf(ctx: QueryCtx, owner: string) {
+  return await ctx.db
+    .query("savedHomes")
+    .withIndex("by_owner", (q) => q.eq("owner", owner))
+    // Two saves can end up in one group, so there may be more rows than homes.
+    .take(HOUSING_SAVES_MAX * SOURCE_IDS.length);
 }

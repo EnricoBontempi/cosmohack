@@ -106,7 +106,14 @@ img {
   background: var(--ground);
 }
 
-/* On a computer it stays a phone-sized app, on a quiet background in the colour of the city. */
+/* The first page and Housing have pictures to spread out: on a larger screen they take the room they need. */
+@media (min-width: 600px) {
+  .app[data-wide] {
+    --width: min(1140px, 100vw - 2 * 20px);
+  }
+}
+
+/* On a computer the rest stays a phone-sized app, on a quiet background in the colour of the city. */
 @media (min-width: 600px) {
   .app {
     border-radius: var(--corner);

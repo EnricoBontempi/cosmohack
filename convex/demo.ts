@@ -2,7 +2,7 @@ import { v } from "convex/values";
 import { CITIES, type CityId, type Role } from "../shared/catalog";
 import { DEMO_BOTS, demoPhoto, readyProfile, type DemoProfile } from "../shared/demoPeople";
 import { PLACES } from "../shared/feed";
-import { DEMO_JUMP_MS, DEMO_MAX_HUMANS, DEMO_WALK_STEP_MS, TOKEN_LENGTH } from "../shared/limits";
+import { DEMO_JUMP_MS, DEMO_MAX_HUMANS, DEMO_WALK_STEP_MS } from "../shared/limits";
 import { dayOf } from "../shared/rules";
 import type { Id } from "./_generated/dataModel";
 import { mutation, type MutationCtx } from "./_generated/server";
@@ -11,14 +11,14 @@ import { fail } from "./model/errors";
 import { addSampleOffers } from "./model/housing/import";
 import { clearPositions } from "./model/live";
 import { bookWalk } from "./model/plans";
-import { getMe, hashToken } from "./model/session";
+import { getMe, hashToken, isToken } from "./model/session";
 import { cityValidator, roleValidator } from "./model/validators";
 
 export const start = mutation({
   args: { token: v.string(), role: roleValidator, cityId: v.optional(cityValidator), worldId: v.optional(v.string()) },
   returns: v.null(),
   handler: async (ctx, { token, role, cityId = "milan", worldId }) => {
-    if (token.length !== TOKEN_LENGTH || !/^[0-9a-f]+$/.test(token)) fail("INVALID_INPUT", "token");
+    if (!isToken(token)) fail("INVALID_INPUT", "token");
     if (await getMe(ctx, token)) fail("ALREADY_EXISTS");
 
     const world = worldId === undefined ? await createWorld(ctx) : await joinableWorld(ctx, worldId);

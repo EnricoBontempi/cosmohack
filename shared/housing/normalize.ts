@@ -1,5 +1,5 @@
 import { HOUSING_PHOTOS_MAX } from "./limits.ts";
-import { isListingUrl, isPhotoUrl, SOURCES } from "./sources.ts";
+import { isListingUrl, isPhotoUrl, SOURCES, type Source } from "./sources.ts";
 import type { Charge, Costs, Offer, Photo, Position, SourceId } from "./types.ts";
 
 /** What source A sends: its own ids and amounts in cents. */
@@ -78,12 +78,18 @@ function costs(condo?: Charge, utilities?: Charge, depositCents?: number, feeCen
 
 export type Draft = Omit<Offer, "cityId" | "url"> & { url?: string };
 
+const checkedPhotos = (photos: Photo[], source: Source) =>
+  photos
+    .filter((photo) => isPhotoUrl(photo.path, source))
+    .slice(0, HOUSING_PHOTOS_MAX)
+    .map(({ thumb, ...photo }) => (thumb && isPhotoUrl(thumb, source) ? { ...photo, thumb } : photo));
+
 /** The same rules for every source: without a price, a kind and a working link there is no listing. */
 export function publish(draft: Draft): Offer | null {
   const { url, externalId, source, zone, availableFrom, rentCents } = draft;
   if (!externalId || !isAmount(rentCents) || rentCents === 0) return null;
   if (!url || !isListingUrl(url, SOURCES[source], source, externalId)) return null;
-  const offer: Offer = { ...draft, cityId: "milan", url, photos: draft.photos.filter((photo) => isPhotoUrl(photo.path, SOURCES[source])).slice(0, HOUSING_PHOTOS_MAX) };
+  const offer: Offer = { ...draft, cityId: "milan", url, photos: checkedPhotos(draft.photos, SOURCES[source]) };
   if (!zone) delete offer.zone;
   if (availableFrom !== undefined && availableFrom !== "now" && !isDay(availableFrom)) delete offer.availableFrom;
   if (offer.notes?.length === 0) delete offer.notes;

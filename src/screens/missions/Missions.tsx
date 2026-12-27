@@ -183,7 +183,7 @@ export function Missions() {
 
   return (
     <>
-      <TopBar title={name ? `You and ${name}` : "Missions"} back="/matches" profile={false} />
+      <TopBar title={name ? `You and ${name}` : "Missions"} back="/matches" />
       <main className={`screen ${styles.missions}`}>
         {content()}
         {error && <p className="error" role="alert">{error}</p>}

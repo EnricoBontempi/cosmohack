@@ -1,38 +1,47 @@
 .compare {
+  gap: var(--s3);
+  padding: var(--s4) var(--margin) var(--s3);
   overflow: hidden;
-}
-
-.note {
-  flex: none;
-  font-weight: 600;
 }
 
 /* One box scrolls both ways, so the names of rows and columns can stay in sight. */
 .scroll {
-  flex: 1;
+  flex: 0 1 auto;
   min-height: 0;
   overflow: auto;
-  border-radius: var(--round-s);
+  border-radius: var(--round);
   background: var(--sheet);
+  box-shadow: var(--lift);
 }
 
 .table {
+  width: 100%;
   border-spacing: 0;
-  font-size: 14px;
+  font-size: 14.5px;
 }
 
 .table th,
 .table td {
-  padding: var(--s2);
+  padding: 10px;
   border-bottom: 1px solid var(--line);
+  line-height: 1.3;
   text-align: left;
   vertical-align: top;
 }
 
 .table td {
-  min-width: 140px;
-  max-width: 160px;
+  min-width: 142px;
   font-weight: 600;
+}
+
+/* Two homes fit the smallest phone without scrolling sideways. */
+.table[data-columns="2"] td {
+  min-width: 112px;
+}
+
+.table [data-same] td {
+  color: var(--muted);
+  font-weight: 450;
 }
 
 .table thead th,
@@ -40,25 +49,64 @@
   position: sticky;
   z-index: 1;
   top: 0;
-  background: var(--city-soft);
+  background: var(--sheet);
 }
 
-.table thead th span {
+.table thead th a {
+  font-family: var(--title);
+  font-size: 16.5px;
+  text-underline-offset: 3px;
+}
+
+.table thead th span:not(.picture span) {
   display: block;
   color: var(--muted);
   font-size: 12.5px;
   font-weight: 500;
 }
 
+.lowest {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: var(--pill);
+  background: var(--city-pop);
+  font-size: 12px;
+}
+
+.picture {
+  position: relative;
+  height: 74px;
+  margin-bottom: 6px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--line);
+}
+
+.picture button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 0 10px;
+  background: rgb(255 255 255 / .92);
+}
+
 .table tbody th,
 .table thead td {
   position: sticky;
   left: 0;
-  width: 96px;
-  min-width: 96px;
-  max-width: 96px;
+  width: 92px;
+  min-width: 92px;
+  max-width: 92px;
   background: var(--sheet);
   color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
 
@@ -66,6 +114,39 @@
   z-index: 2;
 }
 
-.table .changed {
+.table td > a {
+  height: auto;
+  padding: var(--s2) var(--s3);
+  white-space: normal;
+}
+
+.table thead th .changed {
   color: var(--red);
+}
+
+@media (min-width: 800px) {
+  .compare {
+    padding: var(--s5);
+  }
+
+  .table {
+    table-layout: fixed;
+    font-size: 16px;
+  }
+
+  .table th,
+  .table td {
+    padding: 13px 18px;
+  }
+
+  .table tbody th,
+  .table thead td {
+    width: 200px;
+    max-width: 200px;
+    font-size: 15px;
+  }
+
+  .picture {
+    height: 150px;
+  }
 }

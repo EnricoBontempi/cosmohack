@@ -2,7 +2,17 @@
 
 ## Data
 
-The position of the Politecnico di Milano Leonardo campus (piazza Leonardo da Vinci 32) comes from the Italian civic address registry, published by [OpenAddresses](https://openaddresses.io) and read from [Overture Maps](https://overturemaps.org) release 2026-12-16.0, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The positions of the made-up homes are invented.
+The positions of the six Milan campuses below come from the Italian civic address registry, published by [OpenAddresses](https://openaddresses.io) and read from [Overture Maps](https://overturemaps.org) release 2026-12-16.0, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The positions of the made-up homes are invented.
+
+| University | Address | Overture record |
+|---|---|---|
+| Politecnico di Milano | Piazza Leonardo da Vinci 32 | `ff7680fe-e128-4ead-856f-be05b2266ae7` |
+| Università degli Studi di Milano | Via Festa del Perdono 7 | `3873f550-63c8-41d7-966c-545506e67dd0` |
+| Università Bocconi | Via Roberto Sarfatti 25 | `a47e4194-67cb-46f4-b327-116af5f14729` |
+| Università di Milano-Bicocca | Piazza dell'Ateneo Nuovo 1 | `578871fd-8dab-4428-b0d3-1ba81f0de6f9` |
+| Università Cattolica | Largo Fra Agostino Gemelli 1 | `4da46c96-aa89-4bb1-a102-757b7d166f14` |
+| IULM | Via Carlo Bo 1 | `92be909f-719b-405a-8929-d57e68e2c8ee` |
+
 
 ## Pictures
 

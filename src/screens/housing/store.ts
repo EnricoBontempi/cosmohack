@@ -2,7 +2,6 @@ import { useState } from "react";
 import type { Choice } from "../../../shared/housing/compare";
 import type { Filters } from "../../../shared/housing/filter";
 import type { Destination } from "../../../shared/housing/points";
-import { HOUSING_PAGE } from "../../../shared/housing/limits";
 
 export type HousingState = {
   kind: Filters["kind"];
@@ -10,7 +9,7 @@ export type HousingState = {
   maxRentText: string;
   maxRentCents: number | null;
   zone: string | null;
-  /** The chosen places, never stored or sent anywhere. */
+  sort: "newest" | "rent";
   destinations: Destination[];
   /** The one the radius is measured from. */
   activeId: string | null;
@@ -18,31 +17,70 @@ export type HousingState = {
   radiusMetres: number | null;
   /** Saved homes picked to compare, in the order they were picked. */
   choices: Choice[];
-  shown: number;
-  /** The card at the top of the feed, to come back to it. */
-  anchor: string | null;
 };
 
-const EMPTY: HousingState = { kind: "all", maxRentText: "", maxRentCents: null, zone: null, destinations: [], activeId: null, radiusText: "", radiusMetres: null, choices: [], shown: HOUSING_PAGE, anchor: null };
+/** The card at the top of the feed and how far it was from the edge, to come back to it. */
+type Place = { groupKey: string; offset: number };
 
-// In memory only, so it lasts across sections and is gone with the page. One person in one city at a time.
-let kept: { key: string; state: HousingState } = { key: "", state: EMPTY };
+export const NO_FILTERS = { kind: "all", maxRentText: "", maxRentCents: null, zone: null, radiusText: "", radiusMetres: null } as const;
 
-export function useHousingState(key: string) {
-  const [state, setState] = useState(() => (kept.key === key ? kept.state : EMPTY));
+const KEY = "unilife.housing";
+
+type Kept = { key: string; state: HousingState; place: Place | null };
+let kept: Kept | null = null;
+
+/** A point typed by hand stays in memory: it may be somebody's front door. */
+const isOwn = ({ id }: Destination) => id.startsWith("own-");
+
+function store() {
+  if (!kept) return;
+  const { state } = kept;
+  const destinations = state.destinations.filter((destination) => !isOwn(destination));
+  const lost = destinations.length < state.destinations.length;
+  // Without its point a radius means nothing.
+  const radius = lost ? { activeId: destinations[0]?.id ?? null, radiusText: "", radiusMetres: null } : {};
+  sessionStorage.setItem(KEY, JSON.stringify({ ...kept, state: { ...state, destinations, ...radius } }));
+}
+
+function recall(key: string): Kept | null {
+  if (kept?.key === key) return kept;
+  const saved = JSON.parse(sessionStorage.getItem(KEY) ?? "null") as Kept | null;
+  return saved?.key === key ? saved : null;
+}
+
+/** Filters, choices and place last as long as the tab. One person at a time: another key starts over. */
+export function useHousingState(key: string, first?: Destination) {
+  const [state, setState] = useState<HousingState>(() => {
+    kept = recall(key) ?? {
+      key,
+      place: null,
+      state: { ...NO_FILTERS, sort: "newest", destinations: first ? [first] : [], activeId: first?.id ?? null, choices: [] },
+    };
+    return kept.state;
+  });
   function update(change: Partial<HousingState>) {
-    setState((old) => {
-      const next = { ...old, ...change };
-      kept = { key, state: next };
-      return next;
-    });
+    kept = { ...kept!, state: { ...kept!.state, ...change } };
+    store();
+    setState(kept.state);
   }
   return [state, update] as const;
 }
 
 export type HousingStore = ReturnType<typeof useHousingState>;
 
+export const keptPlace = () => kept?.place ?? null;
+
+/** Does not draw anything again: it is called while the finger scrolls. */
+export function keepPlace(place: Place | null) {
+  if (!kept) return;
+  kept.place = place;
+  store();
+}
+
 export function filtersOf({ kind, maxRentCents, zone, destinations, activeId, radiusMetres }: HousingState): Filters {
   const from = destinations.find(({ id }) => id === activeId);
   return { kind, maxRentCents, zone, radius: from && radiusMetres !== null ? { from, metres: radiusMetres } : null };
 }
+
+/** How many filters are set inside the panel. The type has its own buttons in sight. */
+export const panelFilters = ({ maxRentCents, zone, radiusMetres }: HousingState) => [maxRentCents, zone, radiusMetres].filter((value) => value !== null).length;

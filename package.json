@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "convex dev --start \"vite --host\"",
     "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    "site:check": "node scripts/check-site.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint src shared convex tests",
     "test": "vitest run --project unit --project server",

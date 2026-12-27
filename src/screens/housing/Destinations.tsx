@@ -1,7 +1,7 @@
 import { X } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { isPoint } from "../../../shared/geo";
-import { AREA_CREDIT, CAMPUS_CREDIT, DESTINATIONS, DESTINATIONS_MAX, type Destination } from "../../../shared/housing/points";
+import { AREA_CREDIT, CAMPUS_CREDIT, CAMPUSES, DESTINATIONS, DESTINATIONS_MAX, type Destination } from "../../../shared/housing/points";
 import { Button } from "../../components/Button";
 import { Field } from "../../components/Field";
 import styles from "./Destinations.module.css";
@@ -9,8 +9,16 @@ import type { HousingStore } from "./store";
 
 const NUMBER = /^-?\d+(\.\d+)?$/;
 
-export function Destinations({ store: [state, update] }: { store: HousingStore }) {
+const isCampus = ({ id }: Destination) => CAMPUSES.some((campus) => campus.id === id);
+
+/** Up to three places to measure from. With `radius`, homes can also be kept within a distance of one of them. */
+export function Destinations({ store: [state, update], radius = false }: { store: HousingStore; radius?: boolean }) {
   const { destinations, activeId } = state;
+  const left = DESTINATIONS.filter(({ id }) => !destinations.some((chosen) => chosen.id === id));
+  const groups = [
+    { label: "Universities", places: left.filter(isCampus) },
+    { label: "Around the city", places: left.filter((place) => !isCampus(place)) },
+  ];
   const full = destinations.length >= DESTINATIONS_MAX;
 
   function add(destination: Destination) {
@@ -38,10 +46,14 @@ export function Destinations({ store: [state, update] }: { store: HousingStore }
           <option value="" disabled>
             {full ? "Three chosen. Remove one first." : "Choose a place"}
           </option>
-          {DESTINATIONS.filter(({ id }) => !destinations.some((chosen) => chosen.id === id)).map(({ id, name }) => (
-            <option key={id} value={id}>
-              {name}
-            </option>
+          {groups.map(({ label, places }) => (
+            <optgroup key={label} label={label}>
+              {places.map(({ id, name }) => (
+                <option key={id} value={id}>
+                  {name}
+                </option>
+              ))}
+            </optgroup>
           ))}
         </select>
       </Field>
@@ -51,7 +63,7 @@ export function Destinations({ store: [state, update] }: { store: HousingStore }
           {destinations.map(({ id, name }) => (
             <li key={id}>
               <label>
-                <input type="radio" name="active-destination" checked={id === activeId} onChange={() => update({ activeId: id })} />
+                {radius && <input type="radio" name="active-destination" checked={id === activeId} onChange={() => update({ activeId: id })} />}
                 {name}
               </label>
               <button type="button" aria-label={`Remove ${name}`} onClick={() => remove(id)}>
@@ -61,18 +73,17 @@ export function Destinations({ store: [state, update] }: { store: HousingStore }
           ))}
         </ul>
       )}
-      {destinations.length > 0 && (
+      {radius && destinations.length > 0 && (
         <Field label="Radius around the marked one (km)" error={state.radiusText !== "" && !(NUMBER.test(state.radiusText) && Number(state.radiusText) > 0)}>
           <input inputMode="decimal" value={state.radiusText} placeholder="Any" onChange={(event) => setRadius(event.target.value)} />
         </Field>
       )}
-      <p className="small muted">{CAMPUS_CREDIT}</p>
-      <p className="small muted">{AREA_CREDIT}</p>
+      <p className={`muted ${styles.credit}`}>{`${CAMPUS_CREDIT} ${AREA_CREDIT}`}</p>
     </>
   );
 }
 
-/** A point typed by hand. It lives in memory and goes away with the page. */
+/** A point typed by hand. It lives in memory only: not stored, not sent. */
 function OwnPoint({ onAdd }: { onAdd: (destination: Destination) => void }) {
   const [name, setName] = useState("");
   const [lat, setLat] = useState("");

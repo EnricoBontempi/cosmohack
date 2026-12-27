@@ -24,6 +24,14 @@
   font-weight: 700;
 }
 
+.brand small {
+  display: block;
+  color: var(--muted);
+  font-family: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
 .tagline {
   font-family: var(--title);
   font-size: 30px;

@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { distance } from "../geo.ts";
 import { distanceText, withinRadius } from "./distance.ts";
 import { leftOutByRadius, NO_FILTERS } from "./filter.ts";
-import { CAMPUS } from "./points.ts";
+import { CITIES } from "../catalog.ts";
+import { campusOf, CAMPUSES } from "./points.ts";
 import type { Position } from "./types.ts";
 
 const from = { lat: 45, lng: 9 };
@@ -41,6 +42,13 @@ describe("straight-line distances", () => {
   });
 
   it("has the campus where the city is", () => {
-    expect(distance(CAMPUS, { lat: 45.478, lng: 9.227 })).toBeLessThan(50);
+    expect(distance(campusOf("Politecnico di Milano")!, { lat: 45.478, lng: 9.227 })).toBeLessThan(50);
+  });
+
+  it("has one main seat inside Milan for every university of the catalogue", () => {
+    const universities = CITIES.find((city) => city.key === "milan")!.universities.filter((name) => name !== "Other");
+    expect(CAMPUSES.map((campus) => campus.university).sort()).toEqual([...universities].sort());
+    for (const campus of CAMPUSES) expect(distance(campus, { lat: 45.4642, lng: 9.19 })).toBeLessThan(8_000);
+    expect(campusOf("Other")).toBeUndefined();
   });
 });

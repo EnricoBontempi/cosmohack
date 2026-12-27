@@ -57,7 +57,7 @@ describe("reading the sources", () => {
     await vi.runAllTimersAsync();
     await t.finishInProgressScheduledFunctions();
     expect(net).not.toHaveBeenCalled();
-    expect((await list()).state).toBe("unavailable");
+    expect((await list()).state).toBe("off");
   });
 
   it("brings both sources into one feed, and only into the real world", async () => {
@@ -73,7 +73,7 @@ describe("reading the sources", () => {
       costs: { condo: { type: "fixed", cents: 8_000 }, utilities: { type: "unknown" } }, position: { precision: "precise" },
     });
     // The second picture is not HTTPS, so it is not shown.
-    expect((await offer("milanolocare:900"))!.photos.map((photo) => photo.path)).toEqual(["https://www.milanolocare.it/1-large.jpg"]);
+    expect((await offer("milanolocare:900"))!.photos.map(({ path, thumb }) => [path, thumb])).toEqual([["https://www.milanolocare.it/1-large.jpg", undefined]]);
     // A zero nobody filled in is not a free condo, and an area is not an address.
     expect(await offer("milanolocare:901")).toMatchObject({ kind: "room", availableFrom: "now", costs: { condo: { type: "unknown" } }, position: { precision: "approximate" } });
 
@@ -83,7 +83,7 @@ describe("reading the sources", () => {
       notes: ["For students", "For women only", "Minimum stay: 12 months"], position: { precision: "approximate" }, sourceUpdatedAt: null,
     });
     // Spaces are encoded, and a picture on another site is left out.
-    expect((await offer("milanhousing:11"))!.photos.map((photo) => photo.path)).toEqual(["https://milanhousing.it/upload/room%2011.jpg"]);
+    expect((await offer("milanhousing:11"))!.photos.map(({ path, thumb }) => [path, thumb])).toEqual([["https://milanhousing.it/upload/room%2011.jpg", "https://milanhousing.it/upload/small%2011.jpg"]]);
 
     const demo = "d".repeat(64);
     await t.mutation(api.demo.start, { token: demo, role: "new" });
@@ -190,7 +190,7 @@ describe("when a source misbehaves", () => {
     net.mockClear();
     await read(t, "milanolocare");
     expect(net).not.toHaveBeenCalled();
-    expect((await list()).state).toBe("unavailable");
+    expect((await list()).state).toBe("off");
     await enable(t, "milanolocare");
     expect(await keys()).toHaveLength(2);
   });

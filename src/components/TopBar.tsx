@@ -1,14 +1,11 @@
-import { ArrowLeft, UserRound } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
-import { useSession } from "../lib/session";
 import styles from "./TopBar.module.css";
 
-type Props = { title: string; back?: string; action?: ReactNode; profile?: boolean };
+type Props = { title: string; back?: string; action?: ReactNode };
 
-export function TopBar({ title, back, action, profile = true }: Props) {
-  const { me } = useSession();
-  const photo = me?.photos[0]?.url;
+export function TopBar({ title, back, action }: Props) {
   return (
     <header className={styles.bar}>
       {back && (
@@ -18,11 +15,6 @@ export function TopBar({ title, back, action, profile = true }: Props) {
       )}
       <h1 className={styles.title}>{title}</h1>
       {action}
-      {profile && (
-        <Link to="/profile" className={styles.avatar} aria-label="Your profile">
-          {photo ? <img src={photo} alt="" /> : <UserRound aria-hidden />}
-        </Link>
-      )}
     </header>
   );
 }

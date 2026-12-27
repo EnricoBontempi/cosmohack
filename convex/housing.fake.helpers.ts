@@ -13,7 +13,7 @@ export function fakeList(rooms: Room[], pins = rooms.map((room) => room.id)) {
 }
 
 export function fakeRoom({ id, price = "&euro; 500 ", from = "from 1 March 2027", gender = "mixed", included = ["condominium expenses (subject to balance)"], extra = ["electricity"], deposit = "1000 &euro;" }: Room) {
-  return `<ul id="imageGallery"><li data-thumb="t.jpg" data-src="https://milanhousing.it/upload/room ${id}.jpg"></li><li data-thumb="t.jpg" data-src="https://elsewhere.example/x.jpg"></li></ul>
+  return `<ul id="imageGallery"><li data-thumb="https://milanhousing.it/upload/small ${id}.jpg" data-src="https://milanhousing.it/upload/room ${id}.jpg"></li><li data-thumb="t.jpg" data-src="https://elsewhere.example/x.jpg"></li></ul>
 <ul><li><span><div>Gender</div>${gender}</span></li><li><span><div>Price</div>${price}</span></li><li><span><div>Availability</div>${from}</span></li></ul>
 <h1>ID</h1><h1 style="x" >${id}</h1>
 <div><h2>Conditions</h2><ul>${lines([`safe deposit</span>: <span>${deposit}`, `administration fee</span>: <span>300 &euro;<div class="hidden">more words: 999 &euro;</div>`, "minimum stay</span>: <span>12 months"])}</ul></div>
@@ -46,7 +46,7 @@ export function fakeSites(sites: { homes: ReturnType<typeof fakeHome>[]; total?:
   return (url: string): Response => {
     if (url.includes("/tipologia-immobile")) return json([{ id: 13, slug: "appartamenti" }, { id: 14, slug: "stanze" }, { id: 43, slug: "box-e-posti-auto" }]);
     if (url.includes("/zona")) return json([{ id: 30, name: "- altro -" }, { id: 31, name: "gorla" }]);
-    if (url.includes("/media")) return json([{ id: 1, source_url: "https://www.milanolocare.it/1.jpg", media_details: { sizes: { large: { source_url: "https://www.milanolocare.it/1-large.jpg" } } } }, { id: 2, source_url: "http://www.milanolocare.it/2.jpg" }]);
+    if (url.includes("/media")) return json([{ id: 1, source_url: "https://www.milanolocare.it/1.jpg", media_details: { sizes: { large: { source_url: "https://www.milanolocare.it/1-large.jpg" }, medium: { source_url: "https://elsewhere.example/1.jpg" } } } }, { id: 2, source_url: "http://www.milanolocare.it/2.jpg" }]);
     if (url.includes("/immobile")) return json(sites.homes, sites.total);
     const id = Number(/1-p2-(\d+)$/.exec(url)?.[1]);
     if (!id) return new Response(fakeList(sites.rooms, sites.pins));
