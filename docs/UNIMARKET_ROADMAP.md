@@ -1,8 +1,8 @@
 # UniMarket: roadmap della quarta sezione di UniLife
 
-Stato: **progettata, non implementata** (29 dicembre 2026). Verificata sul codice del commit `ed176e5`, dove Plans è già costruita e le mancano solo le immagini definitive.
+Stato: **completa nel codice (U1-U11), in attesa delle immagini (U12)** (29 dicembre 2026). Il progetto era stato verificato sul codice del commit `ed176e5`, dove Plans è già costruita e le mancano solo le immagini definitive.
 
-Il catalogo dei 100 annunci della dimostrazione è già scritto: [`shared/market/catalog.json`](../shared/market/catalog.json). Le immagini **non** esistono ancora: ci sono i loro 100 prompt.
+Il catalogo dei 100 annunci della dimostrazione è già scritto: [`shared/market/catalog.json`](../shared/market/catalog.json). Le immagini definitive **non** esistono ancora: nell'app ci sono 100 segnaposto, e i 100 prompt.
 
 ## 0. Come si usa
 
@@ -11,6 +11,19 @@ Il catalogo dei 100 annunci della dimostrazione è già scritto: [`shared/market
 - Prima di toccare `convex/`: `node_modules/convex/docs/what-to-use-when.md`, poi la guida che indica.
 - Il modello da imitare è **Plans** ([PLANS_ROADMAP.md](PLANS_ROADMAP.md) e il suo codice). Qui è scritto solo ciò che è diverso o va deciso.
 - Testi dell'app, codice e commit in inglese. I testi tra virgolette sono definitivi.
+
+## Scostamenti dal progetto, fatti scrivendo il codice
+
+| Cosa | Perché |
+|---|---|
+| `listingPhotos` ha anche `requestId`, facoltativo | Un invio ripetuto della stessa foto non deve salvarla due volte |
+| Indice in più `listingPhotos.by_storage`; non creato `by_listing_time` | La pulizia deve sapere se un file è ancora usato; l'altro indice non serviva |
+| `market.get` non restituisce `canWrite` | Dipende dall'ora, e nelle query non c'è `Date.now()`: lo calcola il telefono, il server lo controlla comunque all'invio |
+| La pagina di chi vende mostra gli annunci della città di chi guarda | Il mercato è per città |
+| Ritoccati 7 prompt del catalogo | Chiedevano scritte o potevano far comparire marchi |
+| Il "torna indietro" del modulo si ferma con una voce in più nella cronologia | Il router usato dall'app non sa bloccare la navigazione |
+| Schede del feed con `content-visibility: auto` | Senza, il primo feed scaricava quattro foto invece di due |
+| Sui telefoni bassi la foto del dettaglio è meno alta; a quattro colonne le illustrazioni delle porte stanno sopra i pulsanti | Coprivano il prezzo e i testi |
 
 ## 1. Decisioni di prodotto
 
@@ -581,27 +594,27 @@ Ogni compito finisce con `npm run check` verde. Da U6 in poi anche `npm run e2e`
   Sezione 7.
   *Accettazione*: test per blocco e sblocco nei due ruoli; profilo nascosto; segnalazioni 1, 2, 3 e doppia dalla stessa persona; `marketAdmin.setHidden`; account eliminato di chi vende e di chi compra, con più di `PURGE_BATCH` righe (non resta testo, messaggio, foto, file); scadenza, 30 giorni, bozze; mondo demo svuotato con le foto caricate.
   Commit: `Make UniMarket respect blocks, reports, deletion and cleanup`
-- [ ] **U6. Quarta sezione e feed.** Dipende da: U2, U3.
+- [x] **U6. Quarta sezione e feed.** Dipende da: U2, U3.
   Sezioni 3.1 e 3.2; `Avatar` e hook condivisi.
   *Accettazione*: quattro porte e quattro voci leggibili a 360 px, senza scorrimento orizzontale anche a 320; la sezione si ricorda; iscrizione, dimostrazione e cambio di città tornano a `/market`; indirizzi senza profilo → porta; filtri, posizione, vuoti; foto verticali, quadrate e orizzontali; tastiera sul computer; le altre tre sezioni invariate, con i loro E2E verdi. Se la dimostrazione è ancora vuota si prova con annunci creati dal test.
   Commit: `Open the UniMarket section with its feed`
-- [ ] **U7. Annuncio e chi vende.** Dipende da: U6.
+- [x] **U7. Annuncio e chi vende.** Dipende da: U6.
   Sezioni 3.3 e 3.4.
   *Accettazione*: ogni riga della tabella dei pulsanti; galleria con dito, tastiera e lettore di schermo; altri annunci; nessun elemento di matching; segnalazione che fa sparire l'annuncio; "This isn't here anymore." identico in tutti i casi.
   Commit: `Show a listing and who is selling it`
-- [ ] **U8. Pubblicare e gestire.** Dipende da: U7.
+- [x] **U8. Pubblicare e gestire.** Dipende da: U7.
   Sezione 3.6.
   *Accettazione*: oggetto e kit, vendita e regalo, 1 e 5 foto; anteprima uguale alla scheda; avviso prima di pubblicare; doppio tocco; caricamento fallito e riprovato; errore senza perdita di dati; modifica, stati, rinnovo, rimozione; conflitto tra due schede.
   Commit: `Let people sell and give things away`
-- [ ] **U9. Chat nell'app.** Dipende da: U8, U4.
+- [x] **U9. Chat nell'app.** Dipende da: U8, U4.
   Sezione 3.5.
   *Accettazione*: due browser si scrivono in diretta; righe di sistema; annuncio che cambia, si vende e sparisce mentre si guarda; tastiera del telefono che non copre il campo; puntino; promemoria di sicurezza una volta sola.
   Commit: `Add the UniMarket chats`
-- [ ] **U10. Dimostrazione.** Dipende da: U5, U9.
+- [x] **U10. Dimostrazione.** Dipende da: U5, U9.
   Sezione 8.
   *Accettazione*: 10 annunci per città in un mondo nuovo e nessuno in `"real"`; niente scade in 24 ore con l'orologio finto; ogni domanda ha la sua risposta; primo, secondo e terzo testo libero; con orologio finto tre personaggi diversi entro 60 secondi; vendere, riservare, bloccare, eliminare il mondo o l'account a metà ferma tutto; stato mai cambiato da un personaggio; nessuna risposta in `"real"` né tra due persone vere nella dimostrazione; mediana di `demo.start` su 10 avvii, prima e dopo.
   Commit: `Fill the demo with listings and people who write`
-- [ ] **U11. Percorsi completi e documenti.** Dipende da: U10.
+- [x] **U11. Percorsi completi e documenti.** Dipende da: U10.
   Tutta la sezione 13, comprese build e peso. Documenti: README (quattro sezioni, cosa è simulato, regole, limiti), `docs/HOW_IT_WORKS.md` (una sezione: chat unica per acquirente, cambiamenti, foto in una transazione), `docs/TEST_NOTES.md` (solo risultati veri), `docs/CREDITS.md` (immagini da generare), AGENTS.md (costruita; manca U12). ROADMAP, NIGHT e PLANS_ROADMAP restano come sono.
   Commit: `Cover UniMarket end to end and document it`
 

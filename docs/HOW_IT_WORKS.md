@@ -91,6 +91,16 @@ Ogni funzione pubblica dichiara cosa accetta (`args`) e cosa restituisce (`retur
 
 **Chi vede cosa.** La pagina di un plan è visibile nella città; la chat solo a chi è dentro. Chi è bloccato non compare e non legge; con un blocco uno dei due esce dal plan.
 
+## 11. UniMarket: una chat per acquirente, i cambiamenti, le foto
+
+**Una chat per acquirente e annuncio.** Il primo messaggio passa da `marketChats.start`, che cerca la chat con un indice su annuncio e acquirente e, se non c'è, la crea nella stessa mutation. Due invii insieme leggono lo stesso intervallo dell'indice: Convex rifà il secondo, che trova la chat. Ogni invio porta un `requestId`, così un doppio tocco scrive un messaggio solo.
+
+**I cambiamenti.** Prezzo, titolo e stato stanno nella riga dell'annuncio; quando cambiano, la stessa mutation scrive una riga di sistema nelle chat aperte, e la testata della chat legge l'annuncio dal vivo. Modifica e cambio di stato portano la `version` letta: chi arriva con una versione vecchia riceve "Things moved. Take another look." e non sovrascrive. Vendita e primo messaggio toccano la stessa riga: o la chat nasce prima della vendita, o non nasce.
+
+**La foto in una transazione.** `market.addPhoto` riceve i byte (ridotti sul telefono), controlla peso, firma JPEG e limiti, poi salva file e riga nella stessa mutation: se qualcosa fallisce non resta nessuno dei due. Le foto non pubblicate si cancellano dopo un giorno.
+
+**La demo.** I personaggi (`convex/marketBots.ts`) passano dalle stesse regole delle persone, rispondono con frasi fisse prese dall'annuncio e lavorano solo nei mondi demo. Tra due persone vere nessun messaggio è automatico.
+
 ## 13 domande probabili
 
 1. **Come sapete che sono uno studente?** Non lo sappiamo. Il bollino è simulato e lo dice: nessuno guarda l'immagine.

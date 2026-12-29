@@ -1,5 +1,25 @@
 # Note di prova
 
+## UniMarket (29 dicembre 2026)
+
+`npm run check`: 562 test. `npm run e2e`: 86, tutti verdi, sul backend locale azzerato. I percorsi di UniMarket sono gli 11 di `tests/e2e/market.spec.ts`.
+
+| Prova | Esito |
+|---|---|
+| Demo: esplorare, filtrare, aprire, chi vende, domanda suggerita e testo libero | Passa |
+| Demo: annuncio pubblicato con due foto | Tre chat di tre personaggi entro 60 secondi, l'annuncio resta disponibile |
+| Due persone vere: pubblicare, scrivere, prezzo, riservato, venduto | Passa, i cambiamenti arrivano senza ricaricare, nessun messaggio automatico |
+| Cinque volte: doppio primo messaggio, vendita insieme a un primo messaggio, due modifiche | Una chat sola, nessuna vendita contraddetta, una modifica rifiutata |
+| Blocco, account eliminato, annuncio rimosso, indirizzi di un altro mondo | Passa |
+| `demo.start` sul backend locale, mediana di 10 | 559 ms prima di UniMarket, 604 ms dopo (in un'unica mutation) |
+| JavaScript del primo caricamento, produzione, compresso | 118,3 KB (limite 200; prima 115,1). Una visita a `/plans` non scarica UniMarket |
+| Foto degli annunci al primo feed | 2 |
+| Schermate a 390×844, 360×640, 320×640, 1280×800; home anche a 1024, 1366 e 1920 | Guardate, con i segnaposto. Corrette le sovrapposizioni trovate nella barra delle sezioni, nella home su computer e nel dettaglio sui telefoni bassi |
+
+Un giro completo ha avuto un test esistente (`every city has its feed and its map`) oltre il limite di 60 secondi: da solo e nei giri successivi è passato in circa 30 secondi.
+
+Le immagini degli annunci sono segnaposto (compito U12). **Non provato:** telefoni veri (tastiera, scorrimento a scatti, scelta e rotazione di una foto), rete mobile, caricamento delle foto nel cloud, produzione. Tutte le prove sono in Chromium, su questo computer.
+
 ## Plans (29 dicembre 2026)
 
 `npm run check`: 451 test. `npm run e2e`: 75, tutti verdi, sul backend locale azzerato. Le prove di Plans stanno in `tests/e2e/plans.spec.ts`.

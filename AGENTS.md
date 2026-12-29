@@ -1,12 +1,12 @@
 # Istruzioni per chi scrive il codice
 
-Progetto: **UniLife**, sito web con tre sezioni costruite, **Meet Your Local**, **Housing** e **Plans**, e una quarta progettata, **UniMarket**, hackathon Cosmo Hacks 2026. La repo è **pubblica**.
+Progetto: **UniLife**, sito web con quattro sezioni, **Meet Your Local**, **Housing**, **Plans** e **UniMarket**, hackathon Cosmo Hacks 2026. La repo è **pubblica**.
 
 - Cosa costruire: [docs/PRODOTTO.md](docs/PRODOTTO.md). Le decisioni della sezione 11 sono chiuse.
 - Come e in che ordine: [docs/ROADMAP.md](docs/ROADMAP.md). Dove [docs/NIGHT_2.md](docs/NIGHT_2.md) dice altro, vale NIGHT_2.
 - Come funziona oggi: [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md). Fonti degli annunci: [docs/HOUSING_SOURCES.md](docs/HOUSING_SOURCES.md).
 - Terza sezione, **Plans** (costruita; mancano le immagini definitive, compito I1): [docs/PLANS_ROADMAP.md](docs/PLANS_ROADMAP.md). Quando il compito è Plans, vale quel file e i compiti sono nella sua sezione 12, non nella sezione 7 della roadmap.
-- Quarta sezione, **UniMarket** (solo progettata: roadmap e catalogo, niente codice): [docs/UNIMARKET_ROADMAP.md](docs/UNIMARKET_ROADMAP.md). Quando il compito è UniMarket, vale quel file e i compiti sono nella sua sezione 12.
+- Quarta sezione, **UniMarket** (costruita, compiti U1-U11; mancano le immagini definitive, compito U12): [docs/UNIMARKET_ROADMAP.md](docs/UNIMARKET_ROADMAP.md). Quando il compito è UniMarket, vale quel file e i compiti sono nella sua sezione 12.
 - Sito pubblico: non ancora online. Passi e account mancanti: [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## Un compito alla volta

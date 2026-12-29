@@ -21,6 +21,7 @@ The positions of the six Milan campuses below come from the Italian civic addres
 | Files | What they are | Made by |
 |---|---|---|
 | `public/plans/*.webp` | One picture per plan of the catalogue, 100. **All still placeholders** | Drawings by `scripts/make-placeholders.mjs`, to be replaced by AI pictures from the prompts in `docs/IMAGES.json` |
+| `public/market/*.webp` | One picture per sample listing of UniMarket, 100. **All still placeholders** | Drawings by `scripts/make-placeholders.mjs`, to be replaced by AI pictures from the prompts in `docs/IMAGES.json` |
 | `public/demo/people/*.webp` | 222 portraits of invented people | Drawings by `scripts/make-placeholders.mjs`, replaced by AI photos from the prompts in `docs/IMAGES.json` |
 | `public/missions/*.webp` | One picture per mission | Same |
 | `public/cities/*.webp` | One poster per city | Same |
