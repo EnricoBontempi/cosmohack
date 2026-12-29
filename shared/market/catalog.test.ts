@@ -81,6 +81,12 @@ describe("the catalogue of listings", () => {
     }
   });
 
+  it("says the same condition in the field and in what the seller says", () => {
+    const words = { new: "New.", likeNew: "Like new.", good: "Good.", worn: "Well used." };
+    // Plants are not "good" in words: they are healthy.
+    for (const l of LISTINGS) expect(l.chat.condition.startsWith(words[l.condition]) || l.chat.condition.startsWith("Healthy"), l.id).toBe(true);
+  });
+
   it("has a complete answer to every question of every listing", () => {
     for (const l of LISTINGS) {
       const context: AnswerContext = {
