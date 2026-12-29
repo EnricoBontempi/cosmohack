@@ -23,6 +23,12 @@ const TEXTS: Record<ErrorCode, string> = {
   PLAN_LIMIT: "You already have a lot of plans. Leave or cancel one first.",
   PLAN_TIME: "Pick a time between 30 minutes and 30 days from now.",
   PLAN_PHOTO: "Add a photo of yourself first, so the group can recognise you.",
+  LISTING_CLOSED: "This listing isn't open anymore.",
+  LISTING_LIMIT: "You already have a lot of listings. Remove one, or try again tomorrow.",
+  MARKET_LIMIT: "That's a lot for one day. Come back tomorrow.",
+  TOO_FAST: "Slow down a little, then try again.",
+  PICKUP_DATES: "Choose pick-up days from today, within the next six months.",
+  MARKET_UNAVAILABLE: "UniMarket isn't available for your profile right now.",
 };
 
 export function errorCode(error: unknown): ErrorCode | null {

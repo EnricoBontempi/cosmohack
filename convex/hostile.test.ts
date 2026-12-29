@@ -2,6 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { api } from "./_generated/api";
 import type { Id } from "./_generated/dataModel";
+import { jpeg } from "./market.fake.helpers";
 import { addMatch, addPerson, agree, getMatch, newTest, newToken, type Test } from "./test.helpers";
 
 // A client that calls the server directly, with keys and ids it should not have.
@@ -26,9 +27,24 @@ async function world() {
   });
   await t.mutation(api.plans.join, { token: match.local.token, planId });
   await t.mutation(api.plans.send, { token: match.newcomer.token, planId, text: "private words" });
+  // A listing of one of the two, with its photo.
+  const { photoId } = await t.mutation(api.market.addPhoto, { token: match.newcomer.token, bytes: jpeg(), requestId: "r1" });
+  const listingId = await t.mutation(api.market.create, {
+    token: match.newcomer.token,
+    requestId: "r2",
+    title: "Desk lamp",
+    description: "A lamp that works well.",
+    category: "home",
+    condition: "good",
+    items: [],
+    price: 10,
+    zone: "Piola",
+    pickupFrom: today,
+    photos: [photoId],
+  });
   const stranger = await addPerson(t);
   const outsider = await addPerson(t, { profile: { world: "elsewhere" } });
-  return { t, ...match, missionId: mission!.missionId, planId, stranger, outsider };
+  return { t, ...match, missionId: mission!.missionId, planId, listingId, photoId, stranger, outsider };
 }
 type World = Awaited<ReturnType<typeof world>>;
 
@@ -45,6 +61,7 @@ const identity = {
 };
 const stay = { cityId: "milan", role: "local", university: "Other", topics: ["food"] };
 const filters = { showMe: "everyone", showMeTo: "everyone", languages: [], topics: [] } as const;
+const listing = { title: "Taken", description: "Somebody else's now.", category: "home", condition: "good", items: [], price: 1, zone: "Piola", pickupFrom: today };
 
 type Call = (w: World, token: string) => Promise<unknown>;
 
@@ -68,6 +85,11 @@ const queries: Record<string, { call: Call; reaches?: boolean; anyone?: boolean 
   "plans.person": { call: (w, token) => w.t.query(api.plans.person, { token, planId: w.planId, profileId: w.newcomer.profileId }) },
   "plans.mine": { call: (w, token) => w.t.query(api.plans.mine, { token }) },
   "plans.messages": { call: (w, token) => w.t.query(api.plans.messages, { token, planId: w.planId }), reaches: true },
+  // Listings, like plans, are open to everyone of their world and city.
+  "market.list": { call: (w, token) => w.t.query(api.market.list, { token }) },
+  "market.get": { call: (w, token) => w.t.query(api.market.get, { token, listingId: w.listingId }) },
+  "market.seller": { call: (w, token) => w.t.query(api.market.seller, { token, profileId: w.newcomer.profileId }) },
+  "market.mine": { call: (w, token) => w.t.query(api.market.mine, { token }) },
   "safety.blocked": { call: (w, token) => w.t.query(api.safety.blocked, { token }) },
   "housing.list": { call: (w, token) => w.t.query(api.housing.list, { token }), anyone: true },
   "housing.saved": { call: (w, token) => w.t.query(api.housing.saved, { token }), anyone: true },
@@ -129,6 +151,23 @@ const mutations: Record<string, { call: Call; error?: string; anyone?: boolean }
   "plans.remove": { call: (w, token) => w.t.mutation(api.plans.remove, { token, planId: w.planId, profileId: w.local.profileId }), error: "NOT_FOUND" },
   "plans.cancel": { call: (w, token) => w.t.mutation(api.plans.cancel, { token, planId: w.planId }), error: "NOT_FOUND" },
   "plans.send": { call: (w, token) => w.t.mutation(api.plans.send, { token, planId: w.planId, text: "hi" }), error: "NOT_FOUND" },
+  "market.addPhoto": { call: (w, token) => w.t.mutation(api.market.addPhoto, { token, bytes: jpeg(), requestId: "r3" }) },
+  "market.dropPhoto": { call: (w, token) => w.t.mutation(api.market.dropPhoto, { token, photoId: w.photoId }), error: "NOT_FOUND" },
+  "market.create": {
+    call: (w, token) => w.t.mutation(api.market.create, { token, requestId: "r4", ...listing, photos: [w.photoId] }),
+    error: "INVALID_INPUT",
+  },
+  "market.update": {
+    call: (w, token) => w.t.mutation(api.market.update, { token, listingId: w.listingId, version: 1, ...listing, photos: [w.photoId] }),
+    error: "NOT_FOUND",
+  },
+  "market.setStatus": {
+    call: (w, token) => w.t.mutation(api.market.setStatus, { token, listingId: w.listingId, status: "sold", version: 1 }),
+    error: "NOT_FOUND",
+  },
+  "market.remove": { call: (w, token) => w.t.mutation(api.market.remove, { token, listingId: w.listingId }), error: "NOT_FOUND" },
+  // Anyone of the same world may report a listing: elsewhere is covered below.
+  "market.report": { call: (w, token) => w.t.mutation(api.market.report, { token, listingId: w.listingId, reason: "scam" }) },
   // Anyone in the same world may block or report; people elsewhere are covered below.
   "safety.block": { call: (w, token) => w.t.mutation(api.safety.block, { token, profileId: w.newcomer.profileId }) },
   "safety.unblock": { call: (w, token) => w.t.mutation(api.safety.unblock, { token, profileId: w.newcomer.profileId }) },
@@ -142,7 +181,7 @@ const entrances: Record<string, (w: World, token: string) => Promise<unknown>> =
 };
 
 it("covers every public function", async () => {
-  const modules = import.meta.glob<Record<string, { isPublic?: boolean }>>(["./*.ts", "!./*.test.ts", "!./test.helpers.ts"], { eager: true });
+  const modules = import.meta.glob<Record<string, { isPublic?: boolean }>>(["./*.ts", "!./*.test.ts", "!./test.helpers.ts", "!./*.helpers.ts"], { eager: true });
   const exported = Object.entries(modules).flatMap(([path, module]) =>
     Object.entries(module)
       .filter(([, value]) => value?.isPublic)
@@ -206,6 +245,12 @@ describe("as somebody else", () => {
     await expect(mutations["plans.join"].call(w, w.outsider.token)).rejects.toThrow("NOT_FOUND");
   });
 
+  it("cannot see, report or publish with what is in another world", async () => {
+    const w = await world();
+    for (const name of ["market.get", "market.seller"]) expect(await queries[name].call(w, w.outsider.token), name).toBeNull();
+    await expect(mutations["market.report"].call(w, w.outsider.token)).rejects.toThrow("NOT_FOUND");
+  });
+
   it("cannot block or report someone from another world", async () => {
     const w = await world();
     await expect(mutations["safety.block"].call(w, w.outsider.token)).rejects.toThrow("NOT_FOUND");
@@ -221,6 +266,7 @@ const theirs = async (w: World) =>
       await getMatch(w.t, token, w.matchId),
       await w.t.query(api.messages.list, { token, matchId: w.matchId }),
       await w.t.query(api.plans.messages, { token, planId: w.planId }),
+      await w.t.query(api.market.get, { token, listingId: w.listingId }),
     ]),
   );
 

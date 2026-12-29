@@ -1,6 +1,7 @@
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
 import { failureValidator, offerFields, sourceValidator } from "./model/housing/validators";
+import { categoryValidator, changeValidator, conditionValidator, currencyValidator, listingStatusValidator } from "./model/marketValidators";
 import { cityValidator, filtersValidator, genderValidator, meetingValidator, photoValidator, promptValidator, roleValidator } from "./model/validators";
 
 // `world` is "real" or the id of a demo world. Two worlds never see each other.
@@ -60,6 +61,9 @@ export default defineSchema({
     yesDay: v.string(),
     yesCount: v.number(),
     openMissions: v.number(),
+    // Photos uploaded to UniMarket today.
+    uploadDay: v.optional(v.string()),
+    uploads: v.optional(v.number()),
   })
     .index("by_world", ["world"])
     .index("by_profile", ["profileId"]),
@@ -267,6 +271,90 @@ export default defineSchema({
   })
     .index("by_world", ["world"])
     .index("by_plan", ["planId"])
+    .index("by_from", ["from"]),
+
+  // UniMarket. A listing is one object or one kit, sold or given whole.
+  listings: defineTable({
+    world,
+    cityId: cityValidator,
+    sellerId: v.id("profiles"),
+    requestId: v.string(),
+    title: v.string(),
+    description: v.string(),
+    category: categoryValidator,
+    condition: conditionValidator,
+    // Empty for a single object.
+    items: v.array(v.string()),
+    // A whole number, null for a gift.
+    price: v.union(v.number(), v.null()),
+    currency: currencyValidator,
+    zone: v.string(),
+    // Days of the calendar of the city.
+    pickupFrom: v.string(),
+    pickupTo: v.optional(v.string()),
+    status: listingStatusValidator,
+    hidden: v.boolean(),
+    version: v.number(),
+    expiresAt: v.number(),
+    // Set exactly when the status is sold, expired or removed.
+    closedAt: v.optional(v.number()),
+    // Only the listings of the demo catalogue.
+    catalogId: v.optional(v.string()),
+  })
+    .index("by_world", ["world"])
+    .index("by_city", ["world", "cityId", "status"])
+    .index("by_seller", ["sellerId", "status"])
+    .index("by_seller_time", ["sellerId"])
+    .index("by_seller_request", ["sellerId", "requestId"])
+    .index("by_status_expiresAt", ["status", "expiresAt"])
+    .index("by_status_closedAt", ["status", "closedAt"]),
+
+  // A photo without a listing is a draft. `path` is only in the listings of the catalogue.
+  listingPhotos: defineTable({
+    world,
+    profileId: v.id("profiles"),
+    listingId: v.optional(v.id("listings")),
+    position: v.number(),
+    storageId: v.optional(v.id("_storage")),
+    path: v.optional(v.string()),
+    // So that sending the same photo again does not keep it twice.
+    requestId: v.optional(v.string()),
+  })
+    .index("by_world", ["world"])
+    .index("by_listing", ["listingId", "position"])
+    .index("by_profile", ["profileId", "listingId"])
+    .index("by_storage", ["storageId"]),
+
+  // One per listing and buyer.
+  marketChats: defineTable({
+    world,
+    listingId: v.id("listings"),
+    buyerId: v.id("profiles"),
+    sellerId: v.id("profiles"),
+    lastMessageAt: v.number(),
+    buyerUnread: v.boolean(),
+    sellerUnread: v.boolean(),
+  })
+    .index("by_world", ["world"])
+    .index("by_listing_buyer", ["listingId", "buyerId"])
+    .index("by_buyer", ["buyerId", "lastMessageAt"])
+    .index("by_seller", ["sellerId", "lastMessageAt"])
+    .index("by_buyer_time", ["buyerId"]),
+
+  marketMessages: defineTable({ world, chatId: v.id("marketChats"), from: v.id("profiles"), text: v.string(), requestId: v.string() })
+    .index("by_world", ["world"])
+    .index("by_chat", ["chatId"])
+    .index("by_request", ["chatId", "requestId"])
+    .index("by_from", ["from"]),
+
+  // Kept on the listing, not copied into every chat: a change with fifty buyers is one write.
+  listingEvents: defineTable({ world, listingId: v.id("listings"), change: changeValidator })
+    .index("by_world", ["world"])
+    .index("by_listing", ["listingId"]),
+
+  listingReports: defineTable({ world, listingId: v.id("listings"), from: v.id("profiles"), reason: v.string() })
+    .index("by_world", ["world"])
+    .index("by_listing_from", ["listingId", "from"])
     .index("by_from", ["from"]),
 
   worlds: defineTable({ joined: v.number() }),

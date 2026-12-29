@@ -17,6 +17,8 @@ import type * as housing from "../housing.js";
 import type * as housingSources from "../housingSources.js";
 import type * as housingSync from "../housingSync.js";
 import type * as live from "../live.js";
+import type * as market from "../market.js";
+import type * as marketAdmin from "../marketAdmin.js";
 import type * as matches from "../matches.js";
 import type * as messages from "../messages.js";
 import type * as missions from "../missions.js";
@@ -37,6 +39,9 @@ import type * as model_housing_providers_reader from "../model/housing/providers
 import type * as model_housing_validators from "../model/housing/validators.js";
 import type * as model_housing_views from "../model/housing/views.js";
 import type * as model_live from "../model/live.js";
+import type * as model_market from "../model/market.js";
+import type * as model_marketValidators from "../model/marketValidators.js";
+import type * as model_marketViews from "../model/marketViews.js";
 import type * as model_matching from "../model/matching.js";
 import type * as model_meeting from "../model/meeting.js";
 import type * as model_missions from "../model/missions.js";
@@ -70,6 +75,8 @@ declare const fullApi: ApiFromModules<{
   housingSources: typeof housingSources;
   housingSync: typeof housingSync;
   live: typeof live;
+  market: typeof market;
+  marketAdmin: typeof marketAdmin;
   matches: typeof matches;
   messages: typeof messages;
   missions: typeof missions;
@@ -90,6 +97,9 @@ declare const fullApi: ApiFromModules<{
   "model/housing/validators": typeof model_housing_validators;
   "model/housing/views": typeof model_housing_views;
   "model/live": typeof model_live;
+  "model/market": typeof model_market;
+  "model/marketValidators": typeof model_marketValidators;
+  "model/marketViews": typeof model_marketViews;
   "model/matching": typeof model_matching;
   "model/meeting": typeof model_meeting;
   "model/missions": typeof model_missions;

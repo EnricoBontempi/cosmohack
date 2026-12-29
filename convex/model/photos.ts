@@ -18,6 +18,7 @@ const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 /** Attaching someone else's file and then removing it would delete theirs. */
 async function isFileTaken(ctx: QueryCtx, world: string, storageId: Id<"_storage">): Promise<boolean> {
+  if (await ctx.db.query("listingPhotos").withIndex("by_storage", (q) => q.eq("storageId", storageId)).first()) return true;
   for (const space of new Set(["real", world])) {
     const profiles = await ctx.db.query("profiles").withIndex("by_world", (q) => q.eq("world", space)).collect();
     if (profiles.some((p) => p.photos.some((photo) => photo.storageId === storageId))) return true;

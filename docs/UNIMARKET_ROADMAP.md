@@ -569,7 +569,7 @@ Ogni compito finisce con `npm run check` verde. Da U6 in poi anche `npm run e2e`
 - [x] **U2. Registro immagini e segnaposto.** Dipende da: U1.
   *Accettazione*: `npm run photos:list` e `npm run photos:placeholders` aggiungono 100 voci e 100 file; il confronto con prima mostra **zero** voci, metà o immagini esistenti cambiate; `npm run photos:missing:market` ne elenca 100 ed esce con errore; `npm run photos:missing` si comporta come prima.
   Commit: `Register the UniMarket pictures with placeholders`
-- [ ] **U3. Annunci sul server.** Dipende da: U1.
+- [x] **U3. Annunci sul server.** Dipende da: U1.
   Sezioni 4 (tutte e sei le tabelle), 5 (tutto `market.*`), 6.
   *Accettazione*: un test per ogni riga delle transizioni, ogni errore, ogni limite; stesso `requestId` due volte = un annuncio; `version` vecchia = `STALE` e niente cambia; un file non JPEG o oltre il limite non lascia né file né riga; una foto altrui o già usata non si attacca; annunci di altri mondi e città assenti; `hostile.test.ts` comprende tutte le funzioni nuove.
   Commit: `Add UniMarket listings on the server`

@@ -4,7 +4,7 @@ import type { Doc, Id } from "./_generated/dataModel";
 import { hashToken } from "./model/session";
 import schema from "./schema";
 
-const modules = import.meta.glob(["./**/*.ts", "./_generated/*.js", "!./**/*.test.ts", "!./test.helpers.ts"]);
+const modules = import.meta.glob(["./**/*.ts", "./_generated/*.js", "!./**/*.test.ts", "!./test.helpers.ts", "!./market.fake.helpers.ts"]);
 
 export const newTest = () => convexTest(schema, modules);
 export type Test = ReturnType<typeof newTest>;

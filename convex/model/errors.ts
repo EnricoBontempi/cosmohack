@@ -21,7 +21,13 @@ export type ErrorCode =
   | "PLAN_CLOSED"
   | "PLAN_LIMIT"
   | "PLAN_TIME"
-  | "PLAN_PHOTO";
+  | "PLAN_PHOTO"
+  | "LISTING_CLOSED"
+  | "LISTING_LIMIT"
+  | "MARKET_LIMIT"
+  | "TOO_FAST"
+  | "PICKUP_DATES"
+  | "MARKET_UNAVAILABLE";
 
 export function fail(code: ErrorCode, field?: string): never {
   throw new ConvexError(field === undefined ? { code } : { code, field });
