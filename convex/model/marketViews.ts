@@ -3,6 +3,10 @@ import type { Doc, Id } from "../_generated/dataModel";
 import type { QueryCtx } from "../_generated/server";
 import { photosOf, type Listing } from "./market";
 import { photoUrl } from "./photos";
+import { LISTINGS } from "../../shared/market/catalog";
+
+/** The one question only a listing of the demo catalogue has. It reaches the phone from here. */
+export const specialOf = (listing: Listing) => LISTINGS.find((item) => item.id === listing.catalogId)?.chat.question;
 
 export async function toSeller(ctx: QueryCtx, profileId: Id<"profiles">) {
   const profile = await ctx.db.get("profiles", profileId);

@@ -42,9 +42,12 @@ async function world() {
     pickupFrom: today,
     photos: [photoId],
   });
+  // Somebody else of the same city asks about it.
+  const buyer = await addPerson(t);
+  const chatId = await t.mutation(api.marketChats.start, { token: buyer.token, listingId, text: "Mine?", requestId: "r5" });
   const stranger = await addPerson(t);
   const outsider = await addPerson(t, { profile: { world: "elsewhere" } });
-  return { t, ...match, missionId: mission!.missionId, planId, listingId, photoId, stranger, outsider };
+  return { t, ...match, missionId: mission!.missionId, planId, listingId, photoId, buyer, chatId, stranger, outsider };
 }
 type World = Awaited<ReturnType<typeof world>>;
 
@@ -90,6 +93,10 @@ const queries: Record<string, { call: Call; reaches?: boolean; anyone?: boolean 
   "market.get": { call: (w, token) => w.t.query(api.market.get, { token, listingId: w.listingId }) },
   "market.seller": { call: (w, token) => w.t.query(api.market.seller, { token, profileId: w.newcomer.profileId }) },
   "market.mine": { call: (w, token) => w.t.query(api.market.mine, { token }) },
+  "marketChats.list": { call: (w, token) => w.t.query(api.marketChats.list, { token }) },
+  "marketChats.get": { call: (w, token) => w.t.query(api.marketChats.get, { token, chatId: w.chatId }), reaches: true },
+  "marketChats.messages": { call: (w, token) => w.t.query(api.marketChats.messages, { token, chatId: w.chatId }), reaches: true },
+  "marketChats.hasUnread": { call: (w, token) => w.t.query(api.marketChats.hasUnread, { token }) },
   "safety.blocked": { call: (w, token) => w.t.query(api.safety.blocked, { token }) },
   "housing.list": { call: (w, token) => w.t.query(api.housing.list, { token }), anyone: true },
   "housing.saved": { call: (w, token) => w.t.query(api.housing.saved, { token }), anyone: true },
@@ -168,6 +175,15 @@ const mutations: Record<string, { call: Call; error?: string; anyone?: boolean }
   "market.remove": { call: (w, token) => w.t.mutation(api.market.remove, { token, listingId: w.listingId }), error: "NOT_FOUND" },
   // Anyone of the same world may report a listing: elsewhere is covered below.
   "market.report": { call: (w, token) => w.t.mutation(api.market.report, { token, listingId: w.listingId, reason: "scam" }) },
+  // Anyone of the same world and city may ask about a listing.
+  "marketChats.start": {
+    call: (w, token) => w.t.mutation(api.marketChats.start, { token, listingId: w.listingId, text: "Hi", requestId: "r6" }),
+  },
+  "marketChats.send": {
+    call: (w, token) => w.t.mutation(api.marketChats.send, { token, chatId: w.chatId, text: "Hi", requestId: "r7" }),
+    error: "NOT_FOUND",
+  },
+  "marketChats.markRead": { call: (w, token) => w.t.mutation(api.marketChats.markRead, { token, chatId: w.chatId }), error: "NOT_FOUND" },
   // Anyone in the same world may block or report; people elsewhere are covered below.
   "safety.block": { call: (w, token) => w.t.mutation(api.safety.block, { token, profileId: w.newcomer.profileId }) },
   "safety.unblock": { call: (w, token) => w.t.mutation(api.safety.unblock, { token, profileId: w.newcomer.profileId }) },
@@ -249,6 +265,7 @@ describe("as somebody else", () => {
     const w = await world();
     for (const name of ["market.get", "market.seller"]) expect(await queries[name].call(w, w.outsider.token), name).toBeNull();
     await expect(mutations["market.report"].call(w, w.outsider.token)).rejects.toThrow("NOT_FOUND");
+    await expect(mutations["marketChats.start"].call(w, w.outsider.token)).rejects.toThrow("NOT_FOUND");
   });
 
   it("cannot block or report someone from another world", async () => {

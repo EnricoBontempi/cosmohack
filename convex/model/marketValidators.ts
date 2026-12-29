@@ -72,6 +72,7 @@ export const listingValidator = v.object({
   version: v.number(),
   /** A listing of the demo catalogue: made up. */
   sample: v.boolean(),
+  special: nullableString,
   sellerRole: roleValidator,
   sellerBadge: v.boolean(),
   more: v.array(listingCardValidator),

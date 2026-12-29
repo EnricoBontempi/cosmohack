@@ -1,5 +1,5 @@
 import { v } from "convex/values";
-import { cityById } from "../shared/catalog";
+import { currencyOf } from "../shared/market/money";
 import {
   LISTING_REPORTS_TO_HIDE,
   LISTINGS_LIVE_MAX,
@@ -10,7 +10,6 @@ import {
   MARKET_UPLOADS_PER_DAY,
   PHOTO_MAX_BYTES,
 } from "../shared/limits";
-import { currencyOf } from "../shared/market/money";
 import { LISTING_REPORT_REASONS } from "../shared/market/options";
 import { dayOf } from "../shared/rules";
 import { mutation, query, type QueryCtx } from "./_generated/server";
@@ -18,16 +17,10 @@ import type { Doc } from "./_generated/dataModel";
 import { fail } from "./model/errors";
 import * as rules from "./model/market";
 import { currencyValidator, listingCardValidator, listingValidator, myListingValidator, sellerValidator } from "./model/marketValidators";
-import { photoViews, toCard, toCards, toSeller } from "./model/marketViews";
+import { photoViews, specialOf, toCard, toCards, toSeller } from "./model/marketViews";
 import { photoUrl } from "./model/photos";
-import { getMe, loadPerson, requireMe } from "./model/session";
+import { activeCity, getMe, loadPerson, requireMe } from "./model/session";
 import { cityValidator } from "./model/validators";
-
-/** The city I am in now: listings are read and published there. */
-async function activeCity(ctx: QueryCtx, me: Doc<"profiles">) {
-  const stay = me.activeStayId && (await ctx.db.get("stays", me.activeStayId));
-  return stay ? cityById(stay.cityId)!.key : null;
-}
 
 export const list = query({
   args: { token: v.string() },
@@ -99,6 +92,7 @@ export const get = query({
       photos: await photoViews(ctx, listing._id),
       version: listing.version,
       sample: listing.catalogId !== undefined,
+      special: specialOf(listing) ?? null,
       sellerRole: stay?.role ?? "new",
       sellerBadge: profile.studentBadge !== undefined,
       more: await toCards(ctx, others.filter((other) => other._id !== listing._id), me),

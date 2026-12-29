@@ -1,3 +1,4 @@
+import { cityById } from "../../shared/catalog";
 import type { Doc, Id } from "../_generated/dataModel";
 import type { QueryCtx } from "../_generated/server";
 import { TOKEN_LENGTH } from "../../shared/limits";
@@ -35,4 +36,10 @@ export async function loadPerson(ctx: QueryCtx, profileId: Id<"profiles">): Prom
     .withIndex("by_profile", (q) => q.eq("profileId", profileId))
     .unique();
   return stay && usage ? { profile, stay, usage } : null;
+}
+
+/** The city the person is in now: listings are read and published there, and written to from there. */
+export async function activeCity(ctx: QueryCtx, me: Doc<"profiles">) {
+  const stay = me.activeStayId && (await ctx.db.get("stays", me.activeStayId));
+  return stay ? cityById(stay.cityId)!.key : null;
 }

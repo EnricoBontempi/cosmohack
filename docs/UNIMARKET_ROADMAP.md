@@ -573,7 +573,7 @@ Ogni compito finisce con `npm run check` verde. Da U6 in poi anche `npm run e2e`
   Sezioni 4 (tutte e sei le tabelle), 5 (tutto `market.*`), 6.
   *Accettazione*: un test per ogni riga delle transizioni, ogni errore, ogni limite; stesso `requestId` due volte = un annuncio; `version` vecchia = `STALE` e niente cambia; un file non JPEG o oltre il limite non lascia né file né riga; una foto altrui o già usata non si attacca; annunci di altri mondi e città assenti; `hostile.test.ts` comprende tutte le funzioni nuove.
   Commit: `Add UniMarket listings on the server`
-- [ ] **U4. Chat sul server.** Dipende da: U3.
+- [x] **U4. Chat sul server.** Dipende da: U3.
   Sezione 5 (`marketChats.*`), 3.5, 6.
   *Accettazione*: due acquirenti hanno due chat e non si leggono; riscrivere riapre la stessa; niente chat nuova su un annuncio chiuso, quella esistente vive 7 giorni e poi si legge soltanto; ogni riga dei cambiamenti compare a tutti gli acquirenti con una scrittura sola e non a chi è arrivato dopo; puntino acceso e spento; chi non c'entra riceve lo stesso "non c'è"; limiti.
   Commit: `Add UniMarket chats on the server`
