@@ -43,6 +43,9 @@ const NewPlan = lazy(() => import("./screens/plans/NewPlan").then((m) => ({ defa
 
 const MarketFeed = lazy(() => import("./screens/market/MarketFeed").then((m) => ({ default: m.MarketFeed })));
 
+const ListingDetail = lazy(() => import("./screens/market/ListingDetail").then((m) => ({ default: m.ListingDetail })));
+const Seller = lazy(() => import("./screens/market/Seller").then((m) => ({ default: m.Seller })));
+
 const SECTION_NAME: Record<Section, string> = { meet: APP_NAME, housing: "Housing", plans: PLANS_NAME, market: MARKET_NAME };
 
 /** Updates "last active" once per visit. */
@@ -150,6 +153,8 @@ export function App() {
             <Route path="/plans/:planId/chat" element={atDoor(<PlanRoom token={token!} me={me!} />)} />
             <Route path="/plans/:planId" element={atDoor(<PlanDetail token={token!} me={me!} />)} />
             <Route path="/market" element={atDoor(<MarketFeed token={token!} />)} />
+            <Route path="/market/seller/:profileId" element={atDoor(<Seller token={token!} me={me!} />)} />
+            <Route path="/market/:listingId" element={atDoor(<ListingDetail token={token!} me={me!} />)} />
             <Route path="/map" element={inside(<MapScreen token={token!} homeCity={me?.stay.cityId ?? "milan"} />)} />
             <Route path="/stamp/:missionId" element={inside(<ScannedLink token={token!} />)} />
             <Route path="/matches" element={inside(<Matches />)} />

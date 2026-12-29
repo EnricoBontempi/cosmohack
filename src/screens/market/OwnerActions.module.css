@@ -1,0 +1,22 @@
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s2);
+}
+
+.pair button {
+  min-width: 0;
+  padding-inline: var(--s2);
+  font-size: 14.5px;
+}
+
+.note {
+  font-weight: 700;
+  text-align: center;
+}
