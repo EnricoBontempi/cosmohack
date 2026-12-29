@@ -46,6 +46,10 @@ const MarketFeed = lazy(() => import("./screens/market/MarketFeed").then((m) => 
 const ListingDetail = lazy(() => import("./screens/market/ListingDetail").then((m) => ({ default: m.ListingDetail })));
 const Seller = lazy(() => import("./screens/market/Seller").then((m) => ({ default: m.Seller })));
 
+const NewListing = lazy(() => import("./screens/market/NewListing").then((m) => ({ default: m.NewListing })));
+const EditListing = lazy(() => import("./screens/market/EditListing").then((m) => ({ default: m.EditListing })));
+const MyItems = lazy(() => import("./screens/market/MyItems").then((m) => ({ default: m.MyItems })));
+
 const SECTION_NAME: Record<Section, string> = { meet: APP_NAME, housing: "Housing", plans: PLANS_NAME, market: MARKET_NAME };
 
 /** Updates "last active" once per visit. */
@@ -153,6 +157,9 @@ export function App() {
             <Route path="/plans/:planId/chat" element={atDoor(<PlanRoom token={token!} me={me!} />)} />
             <Route path="/plans/:planId" element={atDoor(<PlanDetail token={token!} me={me!} />)} />
             <Route path="/market" element={atDoor(<MarketFeed token={token!} />)} />
+            <Route path="/market/new" element={atDoor(<NewListing token={token!} me={me!} />)} />
+            <Route path="/market/mine" element={atDoor(<MyItems token={token!} />)} />
+            <Route path="/market/:listingId/edit" element={atDoor(<EditListing token={token!} />)} />
             <Route path="/market/seller/:profileId" element={atDoor(<Seller token={token!} me={me!} />)} />
             <Route path="/market/:listingId" element={atDoor(<ListingDetail token={token!} me={me!} />)} />
             <Route path="/map" element={inside(<MapScreen token={token!} homeCity={me?.stay.cityId ?? "milan"} />)} />
