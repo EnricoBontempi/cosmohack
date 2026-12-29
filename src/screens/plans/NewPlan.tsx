@@ -139,7 +139,7 @@ export function NewPlan({ token, me }: { token: string; me: Me }) {
       <SectionBar />
       <main key="form" className="screen">
         <h1>New plan</h1>
-        <form ref={form} className={styles.form} onSubmit={check} noValidate>
+        <form ref={form} className={styles.form} onSubmit={check} onChange={() => setProblem(null)} noValidate>
           <Field label="Title" error={wrong === "title"}>
             <input value={title} maxLength={PLAN_TITLE_MAX} placeholder="Sunday picnic" onChange={(event) => setTitle(event.target.value)} />
           </Field>

@@ -83,6 +83,14 @@ Ogni funzione pubblica dichiara cosa accetta (`args`) e cosa restituisce (`retur
 
 **Foto** (`src/screens/housing/Photo.tsx`). Lo spazio è riservato prima. Una foto di forma simile al riquadro lo riempie, le altre si vedono intere sopra la loro miniatura sfocata. La seconda foto si chiede solo quando qualcuno mostra interesse.
 
+## 10. Plans: l'ultimo posto e il gruppo che si riempie
+
+**L'ultimo posto.** Il numero di iscritti (`memberCount`) sta nella riga del plan e cambia in una sola funzione, `setMembership` in `convex/model/groupPlans.ts`. Due Join nello stesso istante leggono e scrivono la stessa riga: Convex esegue le mutation come transazioni, rifà quella che ha letto un dato ormai cambiato, e la seconda trova il plan pieno e risponde "Someone just took the last spot.". Non servono lucchetti. Lo prova `tests/e2e/plans.spec.ts` con due browser, cinque volte.
+
+**Il riempimento in demo.** Alla pubblicazione, se il mondo è una demo, il server prenota il primo passo di una tabella oraria (`shared/plans/fill.ts`): ingressi, saluti, due commenti, tutto entro circa 60 secondi. Ogni passo (`convex/planBots.ts`) rilegge il plan e, se è annullato, cominciato o il mondo non c'è più, si ferma; poi prenota il successivo. I personaggi entrano con le stesse funzioni delle persone, quindi le regole valgono anche per loro. Le frasi sono fisse (`shared/plans/script.ts`), nessuna AI e nessuna lettura dei messaggi.
+
+**Chi vede cosa.** La pagina di un plan è visibile nella città; la chat solo a chi è dentro. Chi è bloccato non compare e non legge; con un blocco uno dei due esce dal plan.
+
 ## 13 domande probabili
 
 1. **Come sapete che sono uno studente?** Non lo sappiamo. Il bollino è simulato e lo dice: nessuno guarda l'immagine.

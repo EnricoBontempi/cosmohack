@@ -1,5 +1,7 @@
 # Meet Your Local: definizione del prodotto
 
+> La terza sezione, Plans (attività di gruppo), è descritta in [PLANS_ROADMAP.md](PLANS_ROADMAP.md).
+
 > Aggiornato con la terza estensione ([NIGHT_3.md](NIGHT_3.md)): feed della città, appuntamento, mappa dal vivo, timbro col QR, bollino studente simulato, dieci città.
 
 *Nome provvisorio. Versione 3, 25 dicembre 2026. Cosmo Hacks 2026, divisione College+.*

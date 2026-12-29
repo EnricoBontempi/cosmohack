@@ -1,5 +1,19 @@
 # Note di prova
 
+## Plans (29 dicembre 2026)
+
+`npm run check`: 451 test. `npm run e2e`: 75, tutti verdi, sul backend locale azzerato. Le prove di Plans stanno in `tests/e2e/plans.spec.ts`.
+
+| Prova | Esito |
+|---|---|
+| Plan da 6 creato in demo | Pieno in circa 42 s dalla pubblicazione |
+| Ultimo posto, due browser insieme, 5 volte | Sempre un solo ingresso, l'altro legge il messaggio, 3 di 3 |
+| `demo.start` sul backend locale, mediana di 8 | 314 ms prima di Plans, 488 ms dopo (in un'unica mutation) |
+| JavaScript del primo caricamento, produzione, compresso | 115,1 KB (limite 200). Nessun file di Plans finché la sezione non si apre |
+| Schermate a 390×844, 360×640, 1366×768 | Guardate, con i segnaposto. Niente esce ai lati |
+
+Le immagini del catalogo sono segnaposto: la resa con le immagini vere è da guardare quando arrivano (compito I1). **Nessuna prova su telefoni veri** (tastiera, scorrimento a scatti, caricamento di una foto).
+
 ## UniLife, ingresso unico e nuova Housing (27 dicembre 2026)
 
 `npm run check`: 387 test. `npm run e2e`: 68, sul backend locale azzerato.

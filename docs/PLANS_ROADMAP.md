@@ -436,7 +436,7 @@ Ogni compito finisce con `npm run check` verde. Da D6 in poi anche `npm run e2e`
   Sezione 3.6.
   *Accettazione*: creare con e senza foto; anteprima uguale alla scheda; dati conservati dopo un errore; in demo il gruppo si riempie davanti agli occhi in meno di 60 s.
   Commit: `Let people create their own plan`
-- [ ] **D10. Percorsi completi e documenti.** Dipende da: D9.
+- [x] **D10. Percorsi completi e documenti.** Dipende da: D9.
   Tutti gli E2E della sezione 13. Documenti: README (tre sezioni, cosa è simulato, regole del server, limiti), `docs/HOW_IT_WORKS.md` (sezione nuova: ultimo posto e riempimento), `docs/TEST_NOTES.md` (risultati veri), `docs/CREDITS.md` (immagini generate), `docs/VIDEO.md` se il team vuole mostrarla; in `docs/PRODOTTO.md` solo un rimando a questo file. ROADMAP e NIGHT restano come sono: sono storia.
   Commit: `Cover Plans end to end and document it`
 

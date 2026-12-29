@@ -2,10 +2,11 @@
 
 **New city? Find your home. Find your people.**
 
-UniLife helps students settle in a new city. It has two halves:
+UniLife helps students settle in a new city. It has three sections:
 
 - **Housing:** scroll rooms and flats in Milan, see real costs and distances, save, compare, and open the original listing. No profile needed.
 - **Meet Your Local:** choose a Local, pick something to do together, meet, and collect the stamp. *Universities assign you a buddy. We let you choose each other.*
+- **Plans:** scroll things to do in your city, see who is going and how many spots are left, join and talk in the group chat, or start a plan of your own.
 
 Built for Cosmo Hacks 2026, **College+** division.
 
@@ -69,6 +70,18 @@ Within a minute, open the app and press **Browse homes**. How the sources were c
 
 **Sample homes** are made up, drawn instead of photographed, and labelled one by one. The two never mix. When a real source fails you see a notice, never a sample.
 
+## Plans
+
+A third section, for groups of three to eight.
+
+- **Feed:** one plan per screen, with its picture, day, time, place and spots left.
+- **The page of a plan:** who organises it and who is going, with their profiles. No yes and no, no prompts.
+- **Join** and you are in the group chat at once. Leave and your spot opens up. The organiser can remove somebody or cancel.
+- **Create:** title, description, optional photo, place, day and time in the city's own clock, number of people; a preview, then publish.
+- **Demo:** 100 made-up plans, ten per city, already partly full. A plan you create fills up in less than a minute with simulated people, and the app says they are simulated. Between real people nothing is simulated.
+
+**The 100 pictures of the catalogue are still placeholders.** The plans, their prompts and the import step are ready; the pictures have to be generated and put in `photos-inbox/`, then `npm run photos`. `npm run photos:missing` lists what is missing.
+
 ## What is simulated
 
 | What | How it is simulated | Where the app says it |
@@ -79,6 +92,7 @@ Within a minute, open the app and press **Browse homes**. How the sources were c
 | Their scan of your QR | The character "scans" after a few seconds. The code and the server's check are the real ones | Under the QR |
 | *Demo: skip to 10 min before* | Moves the appointment, so nobody waits for tomorrow | On the button |
 | **Student check, everywhere, not only in the demo** | You pick a screenshot and get the badge. **Nobody checks it.** The picture is not uploaded and not saved: the server only learns that you did it | In the sheet, and the badge reads *Student (simulated)* |
+| Plans in the demo, and the people in them | 100 invented plans; characters join and write fixed sentences on a timer. They do not read your messages | In the group chat, on the page of a plan and in the *Demo* bar |
 | The *Sponsored* post | An invented café, to show how the app could earn: always labelled, never among people, and it still leads to a mission | *Sponsored · invented example* |
 
 Between two real people nothing else is simulated: the QR, the appointment and the live map are the real thing.
@@ -86,6 +100,8 @@ Between two real people nothing else is simulated: the QR, the appointment and t
 ## Try it
 
 **Housing:** press *Try sample homes*. Save two, open *Saved*, tick *Compare this home* on both, then *Compare*.
+
+**Plans:** press *Try Plans*, pick a city, scroll, open a plan and *Join*. Then *Create* one and watch the group fill up.
 
 **Meet Your Local, alone:** press *Try the demo*, pick a city, choose *New here* or *Local*. Say yes to a couple of people, pick a mission, then *Pick a time*. When the other person agrees, press *Demo: skip to 10 min before*, watch them arrive, then *We're together*. The other person is a character that answers by itself.
 
@@ -171,6 +187,9 @@ A longer explanation, in Italian: [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md).
 | Block hides both; three reports hide a profile | [safety.test.ts](convex/safety.test.ts) |
 | Matches and missions expire | [cleanup.test.ts](convex/cleanup.test.ts) |
 | Saved homes belong to one key, and only that key can read or forget them | [housing.test.ts](convex/housing.test.ts), [hostile.test.ts](convex/hostile.test.ts) |
+| A group never has more people than its size, also when two join at once | [plans.test.ts](convex/plans.test.ts), [plans.spec.ts](tests/e2e/plans.spec.ts) |
+| Only the members read the group chat | [plans.test.ts](convex/plans.test.ts), [hostile.test.ts](convex/hostile.test.ts) |
+| A block separates the two inside a group too | [plansSafety.test.ts](convex/plansSafety.test.ts) |
 | Delete removes everything | [deletion.test.ts](convex/deletion.test.ts) |
 
 ## Known limits
@@ -185,6 +204,7 @@ A longer explanation, in Italian: [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md).
 - Expiry is checked every 15 minutes.
 - Real housing listings come from two operators, not from the whole city, and can be up to eight hours old. If a source is down, up to a day.
 - If many new people upload a photo in the same second, some may have to retry.
+- Plans: at most 50 in the feed of a city, no search or filters, no notifications. A chat closes 24 hours after the start and the plan is deleted after 7 days.
 - Nobody visited the places in the feed. The general missions were written from general knowledge.
 
 ## Use of AI
