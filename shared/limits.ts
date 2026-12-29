@@ -58,3 +58,39 @@ export const PLAN_CHAT_AFTER_MS = 24 * HOUR;
 export const PLAN_KEEP_MS = 7 * 24 * HOUR;
 /** Rows one round of the sweep may delete for old plans. */
 export const PLAN_SWEEP_BUDGET = 500;
+
+/** UniMarket. */
+export const LISTING_TITLE_MIN = 3;
+export const LISTING_TITLE_MAX = 60;
+export const LISTING_TEXT_MIN = 10;
+export const LISTING_TEXT_MAX = 500;
+export const KIT_ITEMS_MIN = 2;
+export const KIT_ITEMS_MAX = 12;
+export const KIT_ITEM_MIN = 2;
+export const KIT_ITEM_MAX = 40;
+export const LISTING_PHOTOS_MAX = 5;
+/** Available and reserved together. */
+export const LISTINGS_LIVE_MAX = 10;
+export const LISTINGS_PER_DAY = 10;
+export const MARKET_SHOWN = 150;
+export const MARKET_RESERVED_SHOWN = 50;
+/** Without an end date a listing stays this long after its last publication or edit. */
+export const LISTING_OPEN_MS = 30 * 24 * HOUR;
+export const LISTING_LATEST_DAYS = 180;
+export const MARKET_DRAFT_TTL_MS = 24 * HOUR;
+/** New chats in 24 hours. */
+export const MARKET_CHATS_PER_DAY = 20;
+export const MARKET_MESSAGES_PER_MINUTE = 20;
+export const LISTING_CHANGES_PER_HOUR = 20;
+export const MARKET_UPLOADS_PER_DAY = 60;
+export const MARKET_DRAFT_PHOTOS_MAX = 10;
+export const LISTING_REPORTS_TO_HIDE = 3;
+export const HIDDEN_LISTINGS_TO_STOP = 3;
+export const MARKET_CHATS_SHOWN = 50;
+/** How long a chat can still be written after the listing is closed, and a sold listing can come back. */
+export const LISTING_CHAT_AFTER_MS = 7 * 24 * HOUR;
+/** A closed listing and its chats are deleted this long after. */
+export const LISTING_KEEP_MS = 30 * 24 * HOUR;
+/** Rows one round of the sweep may delete for old listings. */
+export const MARKET_SWEEP_BUDGET = 500;
+export const MARKET_EVENTS_SHOWN = 50;

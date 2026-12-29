@@ -562,7 +562,7 @@ Ogni compito finisce con `npm run check` verde. Da U6 in poi anche `npm run e2e`
 
 ### Si può fare subito
 
-- [ ] **U1. Regole pure.** Dipende da: niente.
+- [x] **U1. Regole pure.** Dipende da: niente.
   `shared/market/*`, limiti, `MARKET_NAME`, validazioni.
   *Accettazione*: i test coprono ogni regola della sezione 9; ogni riga della tabella 3.7, a mezzanotte, a fine mese, a fine anno e nei cambi d'ora, con città davanti e dietro UTC; `isPrice` rifiuta 0, negativi, decimali, `NaN` e oltre il massimo; formato di tutte e 6 le valute; ogni frase di 8.2 per tutti i 100 annunci è completa e senza segnaposto; nessun file di `src/` importa il catalogo.
   Commit: `Add the UniMarket catalogue rules`

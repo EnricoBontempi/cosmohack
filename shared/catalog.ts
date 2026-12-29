@@ -97,7 +97,7 @@ export type ShowFilter = (typeof SHOW_OPTIONS)[number]["key"];
 export const REPORT_REASONS = [
   { key: "fake", label: "Fake profile" },
   { key: "rude", label: "Rude or creepy" },
-  { key: "spam", label: "Spam or selling something" },
+  { key: "spam", label: "Spam or unwanted selling" },
   { key: "unsafe", label: "Felt unsafe in person" },
 ] as const;
 export type ReportReason = (typeof REPORT_REASONS)[number]["key"];

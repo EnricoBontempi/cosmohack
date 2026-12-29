@@ -1,6 +1,17 @@
-import { CITIES, GENDERS, LANGUAGES, PROMPTS, ROLES, SHOW_OPTIONS, TOPICS } from "./catalog";
+import { CITIES, GENDERS, LANGUAGES, PROMPTS, ROLES, SHOW_OPTIONS, TOPICS, type CityId } from "./catalog";
 import { COUNTRIES } from "./countries";
+import { currencyOf } from "./market/money";
+import { CATEGORIES, CONDITIONS } from "./market/options";
+import { isZone } from "./market/zones";
 import {
+  KIT_ITEM_MAX,
+  KIT_ITEM_MIN,
+  KIT_ITEMS_MAX,
+  KIT_ITEMS_MIN,
+  LISTING_TEXT_MAX,
+  LISTING_TEXT_MIN,
+  LISTING_TITLE_MAX,
+  LISTING_TITLE_MIN,
   MESSAGE_MAX,
   NICKNAME_MAX,
   NICKNAME_MIN,
@@ -121,4 +132,45 @@ export function validatePlan(plan: PlanData): string | null {
 
 export function isPlanTime(startsAt: number, now: number): boolean {
   return Number.isInteger(startsAt) && startsAt >= now + PLAN_SOONEST_MS && startsAt <= now + PLAN_LATEST_MS;
+}
+
+/** Trimmed, with runs of empty lines reduced to one. */
+export const cleanText = (text: string) =>
+  text
+    .replace(/\r\n?/g, "\n")
+    .split("\n")
+    .map((line) => line.trimEnd())
+    .join("\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+
+/** One line: a title or a piece of a kit. */
+export const cleanLine = (text: string) => text.replace(/\s+/g, " ").trim();
+
+export const isPrice = (price: number, cityId: CityId) => Number.isSafeInteger(price) && price >= 1 && price <= currencyOf(cityId).max;
+
+export function validateKit(items: string[]): string | null {
+  if (items.length < KIT_ITEMS_MIN || items.length > KIT_ITEMS_MAX) return "items";
+  return items.every((item) => between(cleanLine(item), KIT_ITEM_MIN, KIT_ITEM_MAX)) ? null : "items";
+}
+
+/** The fields of a listing, in the order of the form. No items means a single object. */
+export type ListingData = {
+  title: string;
+  category: string;
+  condition: string;
+  items: string[];
+  description: string;
+  price: number | null;
+  zone: string;
+};
+
+export function validateListing(listing: ListingData, cityId: CityId): string | null {
+  if (!between(cleanLine(listing.title), LISTING_TITLE_MIN, LISTING_TITLE_MAX)) return "title";
+  if (!keys(CATEGORIES).includes(listing.category)) return "category";
+  if (!keys(CONDITIONS).includes(listing.condition)) return "condition";
+  if (listing.items.length > 0 && validateKit(listing.items)) return "items";
+  if (!between(cleanText(listing.description), LISTING_TEXT_MIN, LISTING_TEXT_MAX)) return "description";
+  if (listing.price !== null && !isPrice(listing.price, cityId)) return "price";
+  return isZone(cityId, listing.zone) ? null : "zone";
 }

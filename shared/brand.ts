@@ -5,3 +5,5 @@ export const TAGLINE = "Universities assign you a buddy. We let you choose each 
 export const UMBRELLA_NAME = "UniLife";
 /** The third section, next to Meet Your Local and Housing. The name is still open. */
 export const PLANS_NAME = "Plans";
+/** The fourth section: who leaves passes things on to who arrives. */
+export const MARKET_NAME = "UniMarket";
