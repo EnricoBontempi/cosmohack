@@ -1,9 +1,10 @@
 import { v } from "convex/values";
-import { DEMO_TTL_MS, EXPIRY_WARNING_MS, PURGE_BATCH, SWEEP_BATCH, WORLD_BATCH } from "../shared/limits";
+import { DEMO_TTL_MS, EXPIRY_WARNING_MS, PLAN_KEEP_MS, PLAN_SWEEP_BUDGET, PURGE_BATCH, SWEEP_BATCH, WORLD_BATCH } from "../shared/limits";
 import { liveWindow } from "../shared/meeting";
 import { internal } from "./_generated/api";
 import type { Doc, Id, TableNames } from "./_generated/dataModel";
 import { internalMutation, type MutationCtx } from "./_generated/server";
+import { emptyPlan, setMembership } from "./model/groupPlans";
 import { clearPositions } from "./model/live";
 import { closeMatch, endMission } from "./model/missions";
 
@@ -35,6 +36,47 @@ async function endExpiredMissions(ctx: MutationCtx, now: number) {
   for (const mission of expired) await endMission(ctx, mission, "expired");
 }
 
+async function endStartedPlans(ctx: MutationCtx, now: number) {
+  const started = await ctx.db
+    .query("plans")
+    .withIndex("by_status_startsAt", (q) => q.eq("status", "open").lte("startsAt", now))
+    .take(SWEEP_BATCH);
+  for (const plan of started) await ctx.db.patch("plans", plan._id, { status: "past" });
+}
+
+/** Messages, rows, photo, then the plan itself. */
+async function purgePlan(ctx: MutationCtx, budget: number, plan: Doc<"plans">) {
+  budget = await drain(ctx, budget, ctx.db.query("planMessages").withIndex("by_plan", (q) => q.eq("planId", plan._id)));
+  if (budget === 0) return 0;
+  budget = await drain(ctx, budget, ctx.db.query("planMembers").withIndex("by_plan", (q) => q.eq("planId", plan._id)));
+  if (budget === 0) return 0;
+  if (plan.photo?.storageId) await ctx.storage.delete(plan.photo.storageId);
+  await ctx.db.delete("plans", plan._id);
+  return budget - 1;
+}
+
+/** A week after its start a plan goes, cancelled or not. One round deletes up to a budget, then books the next. */
+async function purgeOldPlans(ctx: MutationCtx, now: number) {
+  let budget = PLAN_SWEEP_BUDGET;
+  for (const status of ["past", "cancelled"] as const) {
+    const old = await ctx.db
+      .query("plans")
+      .withIndex("by_status_startsAt", (q) => q.eq("status", status).lte("startsAt", now - PLAN_KEEP_MS))
+      .take(SWEEP_BATCH);
+    for (const plan of old) if (budget > 0) budget = await purgePlan(ctx, budget, plan);
+  }
+  if (budget === 0) await ctx.scheduler.runAfter(0, internal.cleanup.oldPlans, {});
+}
+
+export const oldPlans = internalMutation({
+  args: {},
+  returns: v.null(),
+  handler: async (ctx) => {
+    await purgeOldPlans(ctx, Date.now());
+    return null;
+  },
+});
+
 export const sweep = internalMutation({
   args: {},
   returns: v.null(),
@@ -43,6 +85,8 @@ export const sweep = internalMutation({
     await closeExpiredMatches(ctx, now);
     await warnExpiringMatches(ctx, now);
     await endExpiredMissions(ctx, now);
+    await endStartedPlans(ctx, now);
+    await purgeOldPlans(ctx, now);
     return null;
   },
 });
@@ -109,6 +153,24 @@ async function purgeMatch(ctx: MutationCtx, budget: number, matchId: Id<"matches
   return budget - 1;
 }
 
+/** Their rows and words in every plan, and what is left of the plans they organised. */
+async function purgePlansOf(ctx: MutationCtx, budget: number, id: Id<"profiles">) {
+  budget = await drain(ctx, budget, ctx.db.query("planMessages").withIndex("by_from", (q) => q.eq("from", id)));
+  if (budget === 0) return 0;
+  const rows = await ctx.db
+    .query("planMembers")
+    .withIndex("by_profile", (q) => q.eq("profileId", id))
+    .take(budget);
+  // Through the rules, so the counter of the group stays right.
+  for (const row of rows) await setMembership(ctx, row.planId, id, null);
+  const organised = await ctx.db
+    .query("plans")
+    .withIndex("by_organiser", (q) => q.eq("organiserId", id))
+    .collect();
+  for (const plan of organised) await emptyPlan(ctx, plan);
+  return budget - rows.length;
+}
+
 export const purgeProfile = internalMutation({
   args: { profileId: v.id("profiles") },
   returns: v.null(),
@@ -117,6 +179,7 @@ export const purgeProfile = internalMutation({
     for (const rows of traces(ctx, profileId)) {
       if (budget > 0) budget = await drain(ctx, budget, rows);
     }
+    if (budget > 0) budget = await purgePlansOf(ctx, budget, profileId);
     while (budget > 0) {
       const match = await oneMatchOf(ctx, profileId);
       if (!match) return null;
@@ -130,7 +193,7 @@ export const purgeProfile = internalMutation({
 const WORLD_TABLES = [
   "profiles", "stays", "usage", "swipes", "matches", "rounds", "missions",
   "messages", "codes", "positions", "stamps", "guided", "compliments", "blocks", "reports",
-  "housingOffers", "savedHomes", "housingSources",
+  "housingOffers", "savedHomes", "housingSources", "plans", "planMembers", "planMessages",
 ] as const;
 
 /** Guests may have uploaded real pictures: the files go before their rows. */
@@ -138,7 +201,8 @@ async function deleteFiles(ctx: MutationCtx, row: Doc<(typeof WORLD_TABLES)[numb
   if ("photos" in row) {
     for (const photo of row.photos) if ("storageId" in photo && photo.storageId) await ctx.storage.delete(photo.storageId);
   }
-  if ("photo" in row && row.photo) await ctx.storage.delete(row.photo.storageId);
+  // A plan of the catalogue has a picture of the app, which is not a file to delete.
+  if ("photo" in row && row.photo?.storageId) await ctx.storage.delete(row.photo.storageId);
 }
 
 /** Empties one demo world, up to the budget. True once nothing of it is left. */

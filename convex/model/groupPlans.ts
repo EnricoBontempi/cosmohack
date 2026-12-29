@@ -1,5 +1,6 @@
 // The rules of Plans. People and demo characters go through these same functions.
 import { PLAN_CHAT_AFTER_MS, PLANS_JOINED_MAX } from "../../shared/limits";
+import { CANCELLED_TITLE } from "../../shared/plans/texts";
 import { validateMessage } from "../../shared/validate";
 import type { Doc, Id } from "../_generated/dataModel";
 import type { MutationCtx, QueryCtx } from "../_generated/server";
@@ -147,4 +148,37 @@ export async function sendToPlan(ctx: MutationCtx, me: Doc<"profiles">, planId: 
   if (validateMessage(text)) fail("INVALID_INPUT", "text");
   if (Date.now() > plan.startsAt + PLAN_CHAT_AFTER_MS) fail("PLAN_CLOSED");
   await ctx.db.insert("planMessages", { world: plan.world, planId, from: me._id, kind: "text", text: text.trim() });
+}
+
+/**
+ * After a block the two cannot stay in the same plan: the organiser keeps theirs and the other one
+ * goes, otherwise whoever blocked goes. Plans that are over are left as they were.
+ */
+export async function separateAfterBlock(ctx: MutationCtx, me: Doc<"profiles">, other: Doc<"profiles">) {
+  for (const plan of await openPlansOf(ctx, me._id)) {
+    if (hasStarted(plan) || (await membershipOf(ctx, plan._id, other._id))?.status !== "joined") continue;
+    const theyGo = plan.organiserId === me._id;
+    const gone = theyGo ? other._id : me._id;
+    await setMembership(ctx, plan._id, gone, theyGo ? "removed" : "left");
+    await note(ctx, plan, gone, theyGo ? "removed" : "left");
+  }
+}
+
+/** Takes away everything the organiser wrote or uploaded. The group and its dates stay until the sweep. */
+export async function emptyPlan(ctx: MutationCtx, plan: Plan) {
+  if (plan.title === CANCELLED_TITLE) return;
+  if (plan.photo?.storageId) await ctx.storage.delete(plan.photo.storageId);
+  await ctx.db.patch("plans", plan._id, { title: CANCELLED_TITLE, description: "", place: { name: "" }, costNote: undefined, photo: undefined });
+}
+
+/** At once when an account goes: nobody keeps reading its plans or counting it in a group. */
+export async function leaveAllOpenPlans(ctx: MutationCtx, me: Id<"profiles">) {
+  for (const plan of await openPlansOf(ctx, me)) {
+    if (plan.organiserId !== me) {
+      await setMembership(ctx, plan._id, me, null);
+      continue;
+    }
+    await emptyPlan(ctx, plan);
+    await ctx.db.patch("plans", plan._id, { status: hasStarted(plan) ? "past" : "cancelled" });
+  }
 }

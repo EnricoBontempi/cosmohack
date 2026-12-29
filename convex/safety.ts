@@ -4,6 +4,7 @@ import { REPORTS_TO_HIDE } from "../shared/limits";
 import type { Doc, Id } from "./_generated/dataModel";
 import { mutation, query, type MutationCtx } from "./_generated/server";
 import { fail } from "./model/errors";
+import { separateAfterBlock } from "./model/groupPlans";
 import { findMatch } from "./model/matching";
 import { closeMatch } from "./model/missions";
 import { getMe, requireMe } from "./model/session";
@@ -34,6 +35,7 @@ async function blockPerson(ctx: MutationCtx, me: Doc<"profiles">, other: Doc<"pr
 
   const match = await findMatch(ctx, me._id, other._id);
   if (match?.status === "active") await closeMatch(ctx, match, "block");
+  await separateAfterBlock(ctx, me, other);
 }
 
 export const block = mutation({

@@ -10,6 +10,7 @@ import { mutation, query, type MutationCtx } from "./_generated/server";
 import { fail } from "./model/errors";
 import { activeMatches } from "./model/matching";
 import { closeMatch } from "./model/missions";
+import { leaveAllOpenPlans } from "./model/groupPlans";
 import { savesOf } from "./model/housing/access";
 import { isNewImage, photoUrl } from "./model/photos";
 import { getMe, hashToken, isToken, loadPerson, requireMe } from "./model/session";
@@ -301,6 +302,8 @@ export const deleteMe = mutation({
       // Read again: closing one can lock a mission that was waiting on another.
       await closeMatch(ctx, (await ctx.db.get("matches", _id))!, "deleted");
     }
+
+    await leaveAllOpenPlans(ctx, me._id);
 
     for (const photo of me.photos) if (photo.storageId) await ctx.storage.delete(photo.storageId);
     const stays = await ctx.db

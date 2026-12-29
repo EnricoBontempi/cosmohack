@@ -412,7 +412,7 @@ Ogni compito finisce con `npm run check` verde. Da D6 in poi anche `npm run e2e`
   Sezioni 4, 5, 6. Il feed e il resto funzionano tra persone in `"real"`, senza demo.
   *Accettazione*: test per ogni riga della tabella della sezione 5, per ogni errore e per ogni passo di `joinPlan`; entrare due volte non occupa due posti; uscire libera il posto; chi è fuori non legge i messaggi; `hostile.test.ts` comprende tutte le funzioni nuove; `memberCount` coincide sempre con le righe `joined`.
   Commit: `Add group plans on the server`
-- [ ] **D4. Sicurezza, eliminazione, pulizia.** Dipende da: D3.
+- [x] **D4. Sicurezza, eliminazione, pulizia.** Dipende da: D3.
   Sezione 7.
   *Accettazione*: test per blocco nei due ruoli, profilo nascosto, account eliminato di chi organizza e di chi partecipa (nessun testo, messaggio o file resta), `open` → `past`, cancellazione dopo 7 giorni a blocchi, mondo demo svuotato con foto di entrambi i tipi.
   Commit: `Make plans respect blocks, deletion and cleanup`
