@@ -1,6 +1,6 @@
 # Meet Your Local: definizione del prodotto
 
-> La terza sezione, Plans (attività di gruppo), è descritta in [PLANS_ROADMAP.md](PLANS_ROADMAP.md).
+> La terza sezione, Plans (attività di gruppo), è descritta in [PLANS_ROADMAP.md](PLANS_ROADMAP.md). La quarta, UniMarket (oggetti tra studenti), è progettata in [UNIMARKET_ROADMAP.md](UNIMARKET_ROADMAP.md).
 
 > Aggiornato con la terza estensione ([NIGHT_3.md](NIGHT_3.md)): feed della città, appuntamento, mappa dal vivo, timbro col QR, bollino studente simulato, dieci città.
 
