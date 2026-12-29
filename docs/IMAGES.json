@@ -5,7 +5,7 @@
     "Run `npm run photos`. It crops, compresses to WebP and replaces the placeholders. No code changes.",
     "Some images missing? Their placeholders stay. Run it again whenever you add more."
   ],
-  "count": 389,
+  "count": 489,
   "images": [
     {
       "file": "city-milan.png",
@@ -3896,6 +3896,1006 @@
       "height": 1200,
       "target": "public/demo/people/you-local.webp",
       "prompt": "Candid, unposed smartphone snapshot of a 23-year-old person with a gender-neutral look from Milan, Italy, a university student living in Milan. Clearly an adult. Appearance: light skin, curly brown hair, everyday glasses. Facial features typical of someone from Italy. Leaning against a wall in a side street, hands in pockets, looking at the camera. Nothing in their hands. Attractive in an understated, modest way, a shy smile, simple covered-up clothes. Natural skin texture, a real person and not a retouched model. Fully dressed. Looks like a friend took it: slightly off-centre, available light, a real and slightly messy background, a genuine expression. Vertical 3:4 photo, head and upper body, the face sharp and in the upper half, nothing important in the bottom third. A completely fictional person who does not resemble anyone real or famous. No text, no logos, no watermark, no studio light, no glamour pose, no beauty filter, no other recognisable faces."
+    },
+    {
+      "file": "plan-milan-castle-picnic.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/milan-castle-picnic.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Focaccia picnic behind the castle\" at Parco Sempione, Milan: a checked blanket on the lawn covered with slabs of golden focaccia, cherry tomatoes, olives and glass bottles of lemonade, hands reaching in, the brick towers of the Sforza Castle beyond the trees. Light: warm evening light through the trees. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Milan and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-milan-duomo-terraces.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/milan-duomo-terraces.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Up among the Duomo's spires\" at Duomo di Milano, Milan: friends walking along the marble rooftop terrace of Milan's Duomo between lace-like Gothic spires and statues, the hazy city below. Light: low golden afternoon sun on pink-white marble. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Milan and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-milan-idroscalo-kayaks.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/milan-idroscalo-kayaks.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Wobbly kayaks at Idroscalo\" at Idroscalo, Milan: three colourful two-seat kayaks bumping into each other on a wide calm artificial lake, paddles in the air and water splashing, green banks and poplars behind. Light: bright clear morning light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Milan and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-milan-lake-como.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/milan-lake-como.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"A day out on Lake Como\" at Milano Cadorna station, Milan: friends leaning on a lakeside railing in Como with ice creams, a small white ferry crossing the deep blue lake, pastel houses and steep green mountains behind. Light: crisp sunny late-morning light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Milan and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-milan-sarpi-dumplings.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/milan-sarpi-dumplings.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Dumpling crawl on Via Paolo Sarpi\" at Via Paolo Sarpi, Milan: bamboo steamers full of steaming dumplings held between friends on a lively pedestrian street, chopsticks lifting one glossy dumpling, strings of red lanterns behind. Light: glowing evening street light, steam lit from behind. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Milan and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-milan-isola-murals.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/milan-isola-murals.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Mural hunt in Isola\" at Piazza Tito Minniti, Milan: two friends photographing a huge invented abstract mural of birds and waves on the side of an old Milanese apartment block, bicycles below, a modern glass tower peeking behind. Light: soft late-afternoon light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Milan and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-milan-martesana-ride.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/milan-martesana-ride.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Bikes along the Martesana canal\" at Cassina de' Pomm, Milan: a small line of friends cycling away along a narrow canal towpath, ivy-covered walls and little iron bridges reflected in green water. Light: fresh morning light with long shadows. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Milan and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-milan-prada-bar-luce.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/milan-prada-bar-luce.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Fondazione Prada, then pastel coffee\" at Fondazione Prada, Milan: friends seen from behind crossing the courtyard of a former distillery beside a gleaming gold-leaf building, long shadows on pale concrete. Light: clean bright afternoon light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Milan and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-milan-bellezza-dance.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/milan-bellezza-dance.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Dance night at an old workers' club\" at Circolo Arci Bellezza, Milan: couples and friends spinning on the wooden floor of an old Italian social club, mirror ball, string lights and faded velvet curtains, skirts and arms in motion blur. Light: warm amber and rose party light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Milan and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-milan-san-siro.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/milan-san-siro.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Match night at San Siro\" at San Siro, Milan: friends seen from behind high in the stands of a vast floodlit football stadium with spiral concrete towers and red roof beams, plain scarves raised, bright green pitch below. Light: dramatic stadium floodlights against a blue-black sky. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Milan and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-madrid-tortilla-contest.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/madrid-tortilla-contest.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Tortilla contest by the lake\" at Casa de Campo lake, Madrid: five thick golden Spanish tortillas on a picnic cloth, one cut open and still creamy, hands holding forks, a lake with a tall fountain and pine trees behind. Light: bright midday light softened by shade. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Madrid and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-madrid-matadero-film.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/madrid-matadero-film.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Film and fierce debate at Matadero\" at Matadero Madrid, Madrid: friends seen from behind walking across the courtyard of early 20th-century brick and stone industrial pavilions towards a softly lit doorway, folding chairs and strings of bulbs. Light: blue hour with warm lamps. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Madrid and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-madrid-flamenco-night.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/madrid-flamenco-night.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Flamenco from the front row\" at Cardamomo, Madrid: a flamenco dancer in a deep red ruffled dress seen from behind mid-turn on a small wooden stage, a guitarist's hands blurred, silhouettes of friends clapping in front. Light: one warm spotlight in a dark intimate room. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Madrid and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-madrid-toledo-day.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/madrid-toledo-day.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Get lost in Toledo for a day\" at Madrid Atocha station, Madrid: friends seen from behind at a viewpoint over Toledo, the walled hilltop city with its Alcázar and cathedral above a bend of the Tagus river. Light: golden late-afternoon light over stone rooftops. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Madrid and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-madrid-pedriza-hike.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/madrid-pedriza-hike.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Granite and views in La Pedriza\" at La Pedriza, Madrid: three hikers with small backpacks climbing between enormous rounded pink granite boulders and pine trees, wide mountain valley beyond. Light: clear mountain morning light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Madrid and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-madrid-malasana-songs.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/madrid-malasana-songs.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Four bars, one song each\" at Plaza del Dos de Mayo, Madrid: a lively narrow street in an old Madrid neighbourhood at night, friends seen from behind arm in arm between glowing bar doorways, a hand holding a small vinyl record. Light: neon pink and warm yellow night light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Madrid and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-madrid-rio-skate.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/madrid-rio-skate.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Roll down Madrid Río\" at Madrid Río, Madrid: friends on roller skates and a longboard seen from behind gliding along a smooth riverside path, one with arms out for balance, a sculptural spiral footbridge ahead. Light: low sun flaring over the river. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Madrid and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-madrid-vallehermoso-tasting.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/madrid-vallehermoso-tasting.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Blind tasting at the market\" at Mercado de Vallehermoso, Madrid: small plates of cheese, anchovies, olives and jamón on a wooden market counter, one hand offering a bite to a friend wearing a plain cloth blindfold seen from the side, colourful produce stalls behind. Light: cosy market lamps. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Madrid and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-madrid-reina-sofia-sketch.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/madrid-reina-sofia-sketch.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Draw badly at the Reina Sofía\" at Museo Reina Sofía, Madrid: friends sitting on the floor of a bright white gallery with sketchbooks on their knees, seen from behind, a large invented cubist-style painting on the wall. Light: soft even museum light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Madrid and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-madrid-circulo-rooftop.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/madrid-circulo-rooftop.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Madrid's rooftops, all at once\" at Círculo de Bellas Artes, Madrid: friends seen from behind leaning on a rooftop railing above Madrid, the curved dome where Gran Vía begins and endless terracotta roofs below, glasses with ice in hand. Light: orange and violet evening sky. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Madrid and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-copenhagen-kodbyen-dinner.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/copenhagen-kodbyen-dinner.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Everyone orders one thing in Kødbyen\" at Kødbyen, Copenhagen: a long table packed with tacos, fried fish, pizza and pickles in front of low white-tiled industrial buildings, many hands sharing plates, candles in jars. Light: blue Nordic dusk with warm candlelight. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Copenhagen and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-copenhagen-picnic-boat.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/copenhagen-picnic-boat.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Captain a picnic boat\" at GoBoat, Islands Brygge, Copenhagen: friends seen from behind around the wooden table of a small open boat in Copenhagen's harbour, smørrebrød, berries and a thermos on the table, colourful waterfront houses gliding past. Light: clear bright midday light on the water. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Copenhagen and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-copenhagen-copenhill-ski.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/copenhagen-copenhill-ski.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Ski down a power plant\" at CopenHill, Copenhagen: two friends in helmets and bright jackets seen from behind at the top of a green artificial ski slope on a sloping silver building, wind turbines and the sea beyond. Light: crisp cool afternoon sun. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Copenhagen and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-copenhagen-louisiana-day.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/copenhagen-louisiana-day.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Art by the sea at Louisiana\" at Louisiana Museum of Modern Art, Copenhagen: friends seen from behind sitting on a sculpture garden lawn above the sea, a large invented abstract bronze sculpture beside them, a low glass and white museum corridor among old trees. Light: soft bright coastal light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Copenhagen and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-copenhagen-hot-tubs.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/copenhagen-hot-tubs.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Hot tub, cold harbour, repeat\" at CopenHot, Copenhagen: friends seen from behind in a round wooden wood-fired hot tub on a harbour quay, steam rising around their shoulders, city lights reflecting on dark calm water. Light: deep blue dusk with warm lantern glow. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Copenhagen and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-copenhagen-superkilen-photos.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/copenhagen-superkilen-photos.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"One park, three colours, your best shot\" at Superkilen, Copenhagen: friends taking photos on a black asphalt square painted with flowing white lines, seen from above and behind, a round fountain and a zone of red and pink paving beyond. Light: graphic hard sunlight and long shadows. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Copenhagen and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-copenhagen-tivoli-rides.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/copenhagen-tivoli-rides.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Rides and lights at Tivoli\" at Tivoli Gardens, Copenhagen: friends seen from behind with candyfloss walking under thousands of small lights in an old-fashioned amusement garden, a swing carousel spinning in the air behind. Light: magical twinkling evening light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Copenhagen and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-copenhagen-dragor-ride.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/copenhagen-dragor-ride.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Pedal to a yellow fishing village\" at Dragør harbour, Copenhagen: bicycles leaning on a yellow-washed cottage with hollyhocks and a red tiled roof on a cobbled lane, friends seen from behind walking to a small fishing harbour. Light: gentle sunny late-morning light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Copenhagen and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-copenhagen-bun-ranking.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/copenhagen-bun-ranking.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"The great cinnamon bun ranking\" at Jægersborggade, Copenhagen: a wooden board with five different glossy cinnamon and cardamom buns cut into pieces, sugar crystals and coffee cups, several hands reaching in, a cosy basement shop street behind. Light: soft morning window light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Copenhagen and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-copenhagen-vega-gig.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/copenhagen-vega-gig.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"A concert none of us know\" at VEGA, Copenhagen: a packed 1950s wood-panelled concert hall from behind the crowd, silhouettes with raised arms, a singer as a small backlit shape on stage. Light: teal and gold stage beams through haze. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Copenhagen and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-paris-cheese-picnic.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/paris-cheese-picnic.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Seven cheeses, one hill\" at Parc des Buttes-Chaumont, Paris: an open picnic of seven different French cheeses, grapes and torn baguette on a linen cloth on a steep green lawn, a small temple on a cliff above a lake behind. Light: honey-coloured evening light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Paris and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-paris-seine-salsa.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/paris-seine-salsa.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Dance by the Seine\" at Jardin Tino-Rossi, Paris: pairs of friends dancing on a small stone amphitheatre right at the edge of the Seine, turned away and blurred by movement, bridges and city lights reflected in the river. Light: pink dusk with warm riverside lamps. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Paris and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-paris-fontainebleau-boulders.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/paris-fontainebleau-boulders.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Climb rocks in Fontainebleau forest\" at Gare de Lyon, Paris: a climber seen from behind reaching for the top of a rounded sandstone boulder, two friends spotting with raised hands beside a crash pad, tall pines and white sand. Light: dappled forest sunlight. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Paris and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-paris-catacombs.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/paris-catacombs.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Underground with the Catacombs\" at Catacombes de Paris, Paris: friends seen from behind in single file in a narrow limestone tunnel holding small torches, damp vaulted stone and an arched doorway ahead. Light: dim golden torchlight fading into shadow. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Paris and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-paris-bouillon-dinner.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/paris-bouillon-dinner.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Dinner like it's 1896\" at Bouillon Chartier, Paris: a table with white paper cloth crowded with steak frites, leeks vinaigrette, snails and profiteroles, hands clinking small glasses, a grand Belle Époque dining hall with globe lamps and mirrors behind. Light: warm glowing globe lamps. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Paris and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-paris-atelier-lumieres.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/paris-atelier-lumieres.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Walk inside a painting\" at Atelier des Lumières, Paris: silhouettes of friends sitting on the floor of a vast dark industrial hall, walls and floor covered in invented swirling projected flowers and brushstrokes. Light: immersive cobalt, violet and gold projections. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Paris and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-paris-marais-hunt.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/paris-marais-hunt.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Clue hunt through the Marais\" at Place des Vosges, Paris: two small teams of friends seen from behind running under red-brick arcades, one holding a folded paper map, a formal square with linden trees and a fountain beside them. Light: playful bright afternoon light through arches. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Paris and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-paris-ourcq-ride.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/paris-ourcq-ride.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Bikes, canal, too many snacks\" at Bassin de la Villette, Paris: friends cycling away along a wide canal quay, a baguette and paper pastry bag in a front basket, plane trees and an old lifting bridge ahead. Light: fresh hazy morning light on water. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Paris and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-paris-night-boat.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/paris-night-boat.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"The city from a night boat\" at Bateaux-Mouches, Paris: friends seen from behind at the stern of an open-top river boat at night, stone bridges with golden lamps ahead and the Eiffel Tower small and softly lit in the distance. Light: gold reflections on a dark river. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Paris and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-paris-montmartre-sketch.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/paris-montmartre-sketch.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Terrible portraits in Montmartre\" at Place du Tertre, Paris: a loose stack of funny unfinished charcoal portraits on a small café table, a hand holding charcoal, friends with sketchpads out of focus, a cobbled hilltop square with easels behind. Light: pearly soft morning light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Paris and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-berlin-fairytale-potluck.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/berlin-fairytale-potluck.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Potluck by the fairy-tale fountain\" at Märchenbrunnen, Volkspark Friedrichshain, Berlin: open lunch boxes with salads, flatbread, dumplings and a chocolate cake on blankets on the grass, hands passing food, a grand neo-baroque fountain with arcades behind. Light: mellow evening light through old trees. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Berlin and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-berlin-schlachtensee.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/berlin-schlachtensee.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Once around the Schlachtensee\" at Schlachtensee, Berlin: friends seen from behind on a shady lakeside path under tall trees, a wooden rowing boat and mirror-still green water beside them. Light: calm morning light with a little mist. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Berlin and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-berlin-teufelsberg.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/berlin-teufelsberg.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Explore the old spy station\" at Teufelsberg, Berlin: friends seen from behind under torn white radar domes on a concrete rooftop, walls covered with invented colourful murals, endless forest and the distant city below. Light: dramatic cloudy afternoon light with sun breaks. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Berlin and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-berlin-tresor-first.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/berlin-tresor-first.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"First techno night, no pressure\" at Tresor, Berlin: silhouettes dancing in a raw concrete industrial basement seen from behind, thick haze, a grid of metal bars and one row of lamps. Light: deep red light and white strobe haze. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Berlin and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-berlin-boulder-evening.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/berlin-boulder-evening.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Fall off small walls together\" at Berta Block, Berlin: a climber seen from behind hanging from bright coloured holds on an indoor bouldering wall, friends sitting on thick mats pointing at the next hold, chalk dust in the air. Light: airy bright hall light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Berlin and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-berlin-potsdam-day.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/berlin-potsdam-day.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Palaces and picnic in Potsdam\" at Sanssouci Palace, Berlin: friends seen from behind climbing the wide central steps between curved vineyard terraces towards a long yellow rococo palace with a green dome. Light: soft golden late-morning light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Berlin and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-berlin-dong-xuan-feast.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/berlin-dong-xuan-feast.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Lunch at the Dong Xuan Center\" at Dong Xuan Center, Berlin: a table covered with steaming bowls of pho, bún chả, fresh herbs, lime and iced coffee, chopsticks from every side, a busy market hall aisle softly blurred behind. Light: bright steam-filled daylight. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Berlin and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-berlin-east-side-photos.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/berlin-east-side-photos.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Photo walk at the East Side Gallery\" at East Side Gallery, Berlin: friends seen from behind taking photos along a long painted concrete wall with invented bold abstract colours, a red-brick double-deck bridge with towers in the distance. Light: warm low sun raking along the wall. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Berlin and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-berlin-philharmonie.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/berlin-philharmonie.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Classical music for first-timers\" at Berliner Philharmonie, Berlin: friends in smart coats seen from behind in the upper seats of a golden tent-shaped concert hall with terraces around the stage, a small orchestra far below. Light: rich golden hall light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Berlin and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-berlin-ping-pong.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/berlin-ping-pong.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Round-the-table ping-pong\" at Helmholtzplatz, Berlin: a circle of friends running around a concrete outdoor ping-pong table, seen from behind and in motion blur, the ball in mid-air, leafy square and old apartment houses behind. Light: lively late-afternoon sunlight. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Berlin and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-lisbon-caparica-volley.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/lisbon-caparica-volley.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Beach volley, then something grilled\" at Praia de São João da Caparica, Lisbon: friends jumping for a volleyball at a net on a wide Atlantic beach, seen from behind, sand flying, long waves and low cliffs in the distance. Light: bright salty afternoon light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Lisbon and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-lisbon-sintra-day.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/lisbon-sintra-day.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Palaces in the mist in Sintra\" at Sintra station, Lisbon: friends seen from behind on a mossy forest path looking up at a red and yellow romantic palace with towers rising out of the mist on a hilltop. Light: soft magical misty morning light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Lisbon and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-lisbon-market-table.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/lisbon-market-table.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"One market, six different dinners\" at Time Out Market, Mercado da Ribeira, Lisbon: a long wooden market-hall table covered in grilled octopus, clams, croquettes, rice and custard tarts on small plates, friends' hands reaching across, a high iron roof above. Light: warm lively market light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Lisbon and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-lisbon-tile-safari.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/lisbon-tile-safari.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Tile safari in Alfama\" at Largo das Portas do Sol, Lisbon: a hand holding a sketchbook with a half-painted blue and white tile pattern in front of a wall of old azulejo tiles, watercolours on a stone ledge, friends seen from behind in a steep lane. Light: clear warm afternoon light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Lisbon and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-lisbon-kizomba-night.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/lisbon-kizomba-night.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Kizomba for total beginners\" at B.Leza, Lisbon: couples dancing close on a crowded floor of a riverside club, turned away and softly blurred, a live band as silhouettes, big windows with river lights. Light: warm magenta and amber stage light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Lisbon and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-lisbon-monsanto-bikes.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/lisbon-monsanto-bikes.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Mountain bikes in Monsanto\" at Monsanto Forest Park, Lisbon: three friends on mountain bikes seen from behind on a dusty pine-forest track, a gap in the trees showing a red suspension bridge and the wide river far below. Light: sun rays through dusty air. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Lisbon and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-lisbon-maat-riverside.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/lisbon-maat-riverside.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Walk on the museum's roof\" at MAAT, Lisbon: friends seen from behind sitting on the curved white-tiled wave-shaped roof of a modern riverside building, the Tagus and a red suspension bridge beyond. Light: glowing peach evening light on glazed tiles. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Lisbon and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-lisbon-estrela-picnic.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/lisbon-estrela-picnic.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Bandstand picnic with a playlist\" at Jardim da Estrela, Lisbon: friends on a colourful blanket with bread, cheese, peaches and lemonade, a small guitar beside them, a green wrought-iron bandstand under huge old trees behind. Light: dreamy golden light through leaves. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Lisbon and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-lisbon-tagus-sail.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/lisbon-tagus-sail.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Sail the Tagus with no experience\" at Doca de Belém, Lisbon: friends seen from behind sitting on the tilted deck of a white sailing boat, sails full of wind, a stone riverside tower and a red suspension bridge along the shore. Light: sparkling warm afternoon light on waves. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Lisbon and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-lisbon-oceanario.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/lisbon-oceanario.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Meet the sunfish\" at Oceanário de Lisboa, Lisbon: silhouettes of four friends in front of an enormous aquarium window, a giant sunfish, rays and shoals of silver fish gliding past. Light: deep luminous blue underwater light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Lisbon and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-newyork-central-park-picnic.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/newyork-central-park-picnic.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Picnic in Central Park\" at Sheep Meadow, Central Park, New York: a generous picnic on a striped blanket: bagels, strawberries, watermelon, cheese, cookies and iced lemonade in jars, friends' hands sharing food, a wide green meadow with trees and Manhattan towers behind. Light: gorgeous golden evening light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to New York and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-newyork-coney-island.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/newyork-coney-island.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Roller coaster, then hot dogs\" at Coney Island, New York: friends seen from behind on a wide wooden boardwalk with hot dogs and mustard in hand, a white wooden roller coaster and a colourful Ferris wheel beside a sandy beach. Light: saturated sunny seaside light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to New York and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-newyork-bridge-pizza.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/newyork-bridge-pizza.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Cross the bridge, earn the pizza\" at Brooklyn Bridge Park, New York: two open pizza boxes on a waterfront bench with friends pulling cheesy slices, the stone towers and cables of the Brooklyn Bridge and lower Manhattan across the river. Light: pink and gold early evening light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to New York and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-newyork-flushing-feast.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/newyork-flushing-feast.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Eat your way through Flushing\" at New World Mall, New York: a food-court table packed with hand-pulled noodles, soup dumplings, skewers, bubble tea and scallion pancakes, chopsticks crossing, glowing blurred stalls behind. Light: bright colourful indoor light with steam. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to New York and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-newyork-governors-bikes.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/newyork-governors-bikes.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Island bikes, skyline breaks\" at Governors Island, New York: friends on bicycles seen from behind riding along a car-free waterfront path, tall grass beside them, the lower Manhattan skyline across the harbour. Light: breezy bright late-morning light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to New York and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-newyork-smalls-jazz.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/newyork-smalls-jazz.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Basement jazz, elbows touching\" at Smalls Jazz Club, New York: a tiny brick basement club seen from the back row, a saxophonist and an upright bass player as warm silhouettes, friends' shoulders and small glasses in the foreground. Light: smoky amber spotlight. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to New York and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-newyork-met-favourites.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/newyork-met-favourites.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"One museum, one favourite each\" at The Metropolitan Museum of Art, New York: friends seen from behind in a vast bright glass-roofed museum hall in front of a small ancient sandstone temple beside a still pool. Light: soft silver daylight through a slanted glass wall. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to New York and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-newyork-ktown-karaoke.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/newyork-ktown-karaoke.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Private room, public shame\" at Koreatown, New York: friends seen from behind on a sofa in a small karaoke room, one standing with a microphone and one arm in the air, tambourine and fried chicken on the table, a blurred glowing screen with no text. Light: electric pink and blue neon light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to New York and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-newyork-bushwick-murals.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/newyork-bushwick-murals.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Bushwick walls and one spray can\" at Jefferson Street station, Bushwick, New York: friends seen from behind walking past a block-long invented mural of giant tropical plants and geometric faces on a brick warehouse, sketchbooks and marker pens in hand. Light: crisp late-afternoon light and bold shadows. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to New York and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-newyork-bear-mountain.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/newyork-bear-mountain.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Leave the city, climb Bear Mountain\" at Bear Mountain State Park, New York: hikers seen from behind sitting on a granite ledge eating sandwiches, a wide river winding between forested mountains and a suspension bridge far below. Light: clear golden autumn-like light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to New York and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-tokyo-teamlab-planets.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/tokyo-teamlab-planets.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Barefoot in a digital garden\" at teamLab Planets, Tokyo: friends seen from behind standing in shallow mirror-like water in a dark immersive room, hundreds of glowing hanging lights reflected endlessly around them. Light: shimmering turquoise, coral and violet light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Tokyo and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-tokyo-takao-hike.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/tokyo-takao-hike.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Up Mount Takao, down for soba\" at Takaosanguchi Station, Tokyo: friends seen from behind on a wooden stepped trail between giant cedar trees with small stone lanterns, layered blue mountains and a hazy Mount Fuji far beyond. Light: fresh morning sun through cedars. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Tokyo and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-tokyo-monja-night.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/tokyo-monja-night.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Cook your own monja, badly\" at Tsukishima Monja Street, Tokyo: sizzling monjayaki bubbling on a teppan hot plate with cabbage, prawns and melting cheese, several hands with tiny metal spatulas scraping the crispy edge. Light: warm cosy restaurant light with rising steam. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Tokyo and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-tokyo-omoide-yakitori.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/tokyo-omoide-yakitori.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Skewers under the train tracks\" at Omoide Yokocho, Tokyo: glistening yakitori skewers smoking over charcoal at a tiny counter, four friends seen from behind squeezed on stools, a very narrow alley of paper lanterns without writing. Light: smoky red and amber lantern light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Tokyo and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-tokyo-shibuya-karaoke.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/tokyo-shibuya-karaoke.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Shibuya karaoke, duets only\" at Shibuya Center-gai, Tokyo: two friends seen from behind sharing one microphone in a small neon karaoke box, others clapping with tambourines, melon sodas on the table, city lights through the window. Light: vibrant cyan and magenta neon. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Tokyo and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-tokyo-yoyogi-picnic.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/tokyo-yoyogi-picnic.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Convenience-store picnic in Yoyogi\" at Yoyogi Park, Tokyo: a blue picnic sheet covered with onigiri, egg sandwiches, mochi, fried chicken and bottled tea in plain packaging, friends with a frisbee behind, wide lawn and big zelkova trees. Light: luminous peach evening light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Tokyo and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-tokyo-sumo-day.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/tokyo-sumo-day.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Sumo from the cheap seats\" at Ryogoku Kokugikan, Tokyo: friends seen from behind with bento boxes high in a round arena, a clay sumo ring under a suspended shrine-like roof far below, two wrestlers as small distant figures. Light: focused bright light on the ring, dim stands. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Tokyo and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-tokyo-nakano-hunt.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/tokyo-nakano-hunt.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"¥500 treasure hunt in Nakano Broadway\" at Nakano Broadway, Tokyo: glass cabinets crammed with colourful retro tin toys, robots and capsule figures of invented characters, hands holding up a small odd toy, friends browsing a narrow arcade behind. Light: nostalgic fluorescent and warm shop light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Tokyo and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-tokyo-swan-race.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/tokyo-swan-race.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Swan boat grand prix\" at Inokashira Park, Tokyo: three white swan-shaped pedal boats racing side by side on a tree-lined pond, friends seen from behind pedalling and pointing ahead, blossom branches over the water. Light: gentle sparkling afternoon light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Tokyo and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-tokyo-fake-food.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/tokyo-fake-food.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Hunt for the best plastic sushi\" at Kappabashi Kitchen Town, Tokyo: rows of incredibly realistic plastic food models: sushi, ramen with floating chopsticks, parfaits and omelettes on shop shelves, a hand comparing one with a pencil drawing. Light: clean bright shop-window daylight. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Tokyo and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-bangkok-muay-thai.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/bangkok-muay-thai.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Muay Thai from the noisy side\" at Rajadamnern Stadium, Bangkok: friends seen from behind in the stands of a round boxing stadium, two Muay Thai fighters as distant figures in the bright ring, one raised knee, arms of the crowd in the air. Light: intense white ring light in a dark arena. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Bangkok and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-bangkok-ayutthaya-day.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/bangkok-ayutthaya-day.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Ruins and river prawns in Ayutthaya\" at Wat Mahathat, Ayutthaya, Bangkok: friends seen from behind walking between weathered red-brick prang towers and rows of ancient seated stone Buddhas, tropical trees and a bright sky. Light: warm hazy morning light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Bangkok and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-bangkok-bang-kachao-ride.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/bangkok-bang-kachao-ride.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Jungle bikes in Bang Kachao\" at Bang Nam Phueng Floating Market, Bangkok: friends cycling in single file away from the camera on a narrow raised path through dense nipa palms, dappled water on both sides. Light: lush green morning light with sun flecks. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Bangkok and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-bangkok-wat-arun-dusk.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/bangkok-wat-arun-dusk.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Temple across the river\" at Wat Arun, Bangkok: friends in light covered clothes seen from behind looking up at the tall central tower of Wat Arun, covered in colourful porcelain flowers, small boats on the river to the side. Light: glowing apricot late-afternoon light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Bangkok and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-bangkok-talat-phlu-crawl.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/bangkok-talat-phlu-crawl.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Ten small bites in Talat Phlu\" at Talat Phlu railway station, Bangkok: golden crispy chive cakes on a giant hot pan, a hand lifting one with chopsticks, bowls of noodles and sweet roti on a metal table, friends on plastic stools by a railway track behind. Light: glowing evening street-food light and steam. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Bangkok and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-bangkok-song-wat-art.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/bangkok-song-wat-art.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Song Wat with a sketchbook\" at Song Wat Road, Bangkok: friends seen from behind sketching a faded pastel Sino-Portuguese shophouse with green shutters, iced coffee and watercolours on a low wall, a sleeping cat in the doorway. Light: soft bright afternoon light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Bangkok and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-bangkok-benjakitti-skywalk.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/bangkok-benjakitti-skywalk.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Skywalk stroll, then mango\" at Benjakitti Park, Bangkok: friends seen from behind on a long curving elevated walkway above lush green wetlands and small round islands, glass skyscrapers mirrored in the water. Light: violet and orange evening glow. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Bangkok and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-bangkok-saxophone-live.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/bangkok-saxophone-live.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Blues night at Victory Monument\" at Saxophone Pub, Bangkok: a cosy two-floor wooden music pub seen from the balcony, a small blues band with saxophone and guitar as silhouettes, friends' raised glasses in the foreground. Light: smoky golden stage light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Bangkok and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-bangkok-ice-skating.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/bangkok-ice-skating.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Ice skating, because it's 34 degrees\" at CentralWorld, Bangkok: a wobbly chain of friends in light jumpers holding hands on a bright indoor ice rink, seen from behind, one sitting on the ice laughing with the face turned away. Light: cool white-blue light with colourful reflections. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Bangkok and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-bangkok-garland-making.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/bangkok-garland-making.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Flower market garlands\" at Pak Khlong Talat, Bangkok: hands threading white jasmine buds, orange marigolds and a purple orchid into a garland over a round tray, heaps of bright flowers in baskets all around. Light: warm bulbs at night on vivid petals. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Bangkok and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-mumbai-elephanta-day.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/mumbai-elephanta-day.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Boat to the island caves\" at Gateway of India, Mumbai: friends seen from behind in a dim rock-cut cave temple with massive carved pillars, light falling on a huge ancient three-headed stone sculpture. Light: shafts of warm daylight in cool stone shadow. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Mumbai and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-mumbai-juhu-frisbee.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/mumbai-juhu-frisbee.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Frisbee, then pav bhaji\" at Juhu Beach, Mumbai: friends leaping for a frisbee on a wide wet sandy beach, seen from behind in silhouette, reflections in the shallow water and glowing food stalls far behind. Light: blazing orange hazy evening sky. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Mumbai and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-mumbai-kebab-crawl.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/mumbai-kebab-crawl.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Kebabs around Minara Masjid\" at Minara Masjid, Mumbai: smoky seekh kebabs turning over glowing charcoal, a plate with roomali roti, onions, lime and mint chutney held between friends, a busy night street with green and gold lights behind. Light: fiery charcoal glow and warm night lights. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Mumbai and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-mumbai-kanheri-hike.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/mumbai-kanheri-hike.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Caves and forest in the middle of Mumbai\" at Kanheri Caves, Mumbai: friends seen from behind climbing worn steps cut into dark basalt beside carved cave entrances, dense green forest below and faint towers on the horizon. Light: soft misty morning light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Mumbai and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-mumbai-regal-film.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/mumbai-regal-film.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Bollywood on one enormous screen\" at Regal Cinema, Mumbai: friends seen from behind in red velvet seats with paper cones of popcorn, a grand Art Deco auditorium, colourful dancing light from a blurred screen without text. Light: rich red and gold cinema glow. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Mumbai and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-mumbai-bandra-murals.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/mumbai-bandra-murals.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Murals and villages in Bandra\" at Chapel Road, Mumbai: a friend seen from behind striking a dramatic pose in front of a large invented mural of a peacock and flowers on an old cottage wall, others holding up phones, a narrow leafy lane with scooters. Light: sunny late-afternoon light with leafy shadows. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Mumbai and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-mumbai-antisocial-gig.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/mumbai-antisocial-gig.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Loud gig, quiet friends\" at antiSOCIAL, Mumbai: a packed industrial-style music venue seen from inside the crowd, hands in the air, a guitarist and drummer as silhouettes on a low stage. Light: electric blue and red beams through haze. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Mumbai and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-mumbai-swati-lunch.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/mumbai-swati-lunch.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"A Gujarati lunch for curious people\" at Swati Snacks, Mumbai: a bright table filled with small steel plates of panki steamed in banana leaf, dhokla, colourful chutneys and chaat, several hands sharing, a simple modern eatery behind. Light: clean cheerful midday light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Mumbai and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-mumbai-carter-road-dance.png",
+      "half": "B",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/mumbai-carter-road-dance.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Learn one Bollywood routine\" at Carter Road Promenade, Mumbai: friends dancing in two rows on a seaside promenade, arms up mid-move, seen from behind with colourful scarves flying, palm trees and the Arabian Sea beyond. Light: joyful pink and gold seaside light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Mumbai and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "plan-mumbai-sewri-flamingos.png",
+      "half": "A",
+      "kind": "plan",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/plans/mumbai-sewri-flamingos.webp",
+      "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Flamingos before breakfast\" at Sewri, Mumbai: friends seen from behind with binoculars at the edge of a tidal mudflat, a great pink flock of flamingos feeding in shallow water, faint cranes and hazy city shapes far away. Light: delicate pink misty sunrise light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Mumbai and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
     }
   ]
 }

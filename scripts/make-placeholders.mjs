@@ -7,10 +7,12 @@ import sharp from "sharp";
 import { CITIES } from "../shared/catalog.ts";
 import { PORTRAITS } from "../shared/demoPeople.ts";
 import { MISSIONS } from "../shared/missions.ts";
+import { ACTIVITIES } from "../shared/plans/catalog.ts";
 import { drawCity } from "./draw/city.mjs";
 import { drawFeed } from "./draw/feed.mjs";
 import { drawMission } from "./draw/mission.mjs";
 import { drawPerson } from "./draw/person.mjs";
+import { drawPlan } from "./draw/plan.mjs";
 import { IMAGES } from "./images.mjs";
 
 const force = process.argv.includes("--force");
@@ -23,6 +25,10 @@ const cityOf = (key) => CITIES.find((city) => city.key === key);
 
 function draw({ id, kind, theme }) {
   if (kind === "city") return drawCity(id.slice("city-".length));
+  if (kind === "plan") {
+    const activity = ACTIVITIES.find((a) => `plan-${a.id}` === id);
+    return drawPlan(activity.category, cityOf(activity.cityId));
+  }
   const [group, name] = theme?.split("/") ?? [];
   if (group === "feed") return drawFeed(name);
   if (kind === "mission" || group === "mission") {

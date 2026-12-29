@@ -405,7 +405,7 @@ Ogni compito finisce con `npm run check` verde. Da D6 in poi anche `npm run e2e`
   `shared/plans/*`, limiti, `PLANS_NAME`, validazioni.
   *Accettazione*: i test coprono tutta la sezione 9 (100, 10 per città, id, titoli, file e prompt unici, persone esistenti e della stessa città, capienze, sovrapposizioni, coordinate vicine alla città, fonti https); `when` a mezzanotte, alle 23 e nei cambi d'ora; `fillTimeline` sotto 60 s per ogni capienza da 3 a 8; nessuna frase ripetuta in un plan; "tonight" solo quando è vero; nessun file di `src/` importa il catalogo.
   Commit: `Add the Plans catalogue rules and demo script`
-- [ ] **D2. Registro immagini e segnaposto.** Dipende da: D1.
+- [x] **D2. Registro immagini e segnaposto.** Dipende da: D1.
   *Accettazione*: `npm run photos:list` e `npm run photos:placeholders` aggiungono 100 voci e 100 file; nessuna immagine o metà esistente cambia; `npm run photos:missing` ne elenca 100 ed esce con errore.
   Commit: `Register the Plans pictures with placeholders`
 - [ ] **D3. Dati e funzioni del server.** Dipende da: D1.
