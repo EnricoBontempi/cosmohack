@@ -3,6 +3,7 @@ import { useState } from "react";
 import { api } from "../../convex/_generated/api";
 import type { Id } from "../../convex/_generated/dataModel";
 import { REPORT_REASONS } from "../../shared/catalog";
+import { BLOCK_IN_PLAN } from "../../shared/plans/texts";
 import { errorText } from "../lib/errors";
 import { Button } from "./Button";
 import { Choice } from "./Choice";
@@ -60,7 +61,7 @@ export function SafetySheet({ token, profileId, name, matchId, onDone, onClose }
       <ConfirmSheet
         key="block"
         title={`Block ${name}?`}
-        body={PROMISE}
+        body={`${PROMISE} ${BLOCK_IN_PLAN}`}
         confirm="Block"
         keep="Cancel"
         onConfirm={() => act(() => block({ token, profileId }))}
@@ -72,7 +73,7 @@ export function SafetySheet({ token, profileId, name, matchId, onDone, onClose }
     return (
       <Sheet key="report" title={`Report ${name}`} onClose={onClose}>
         <Choice label="Reason" options={REPORT_REASONS} value={reason} onChange={setReason} columns={1} />
-        <p>{PROMISE}</p>
+        <p>{`${PROMISE} ${BLOCK_IN_PLAN}`}</p>
         <Button variant="danger" disabled={!reason} onClick={sendReport}>
           Report
         </Button>

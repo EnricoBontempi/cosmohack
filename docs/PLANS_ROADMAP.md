@@ -424,7 +424,7 @@ Ogni compito finisce con `npm run check` verde. Da D6 in poi anche `npm run e2e`
   Sezioni 3.1 e 3.2.
   *Accettazione*: tre porte e tre voci leggibili a 360 px; la sezione si ricorda; dimostrazione e iscrizione arrivano a `/plans`; una scheda per schermata su telefono e computer; tastiera; posti aggiornati senza che le schede saltino; stato vuoto; Meet Your Local e Housing invariate.
   Commit: `Open the Plans section with its feed`
-- [ ] **D7. Pagina del plan e persone.** Dipende da: D6.
+- [x] **D7. Pagina del plan e persone.** Dipende da: D6.
   Sezioni 3.3 e 3.4.
   *Accettazione*: ogni riga della tabella degli stati; profili senza elementi di matching; Join porta alla stanza; ultimo posto perso con il messaggio giusto e la pagina che si aggiorna.
   Commit: `Show a plan and who is going`
