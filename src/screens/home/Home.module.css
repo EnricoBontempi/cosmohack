@@ -377,3 +377,56 @@
     width: min(60%, 260px);
   }
 }
+
+/* Four doors in a row are too narrow for a picture beside the buttons: it gets a band of its own above them. */
+@media (min-width: 1280px) {
+  .housing .actions,
+  .housing .note,
+  .meet .actions,
+  .meet .note,
+  .plans .actions,
+  .plans .note,
+  .market .actions,
+  .market .note {
+    order: 2;
+    width: 100%;
+  }
+
+  .housing .text {
+    position: relative;
+    padding-right: 0;
+  }
+
+  .housing .facade {
+    position: static;
+    align-self: flex-end;
+    width: min(55%, 170px);
+    margin-top: auto;
+  }
+
+  .doors .cover,
+  .doors .postcards {
+    position: relative;
+    order: 1;
+    flex: none;
+    align-self: flex-end;
+    width: 80%;
+    height: 150px;
+  }
+
+  .doors .cover {
+    border-radius: var(--round-l);
+    mask-image: linear-gradient(to top, #000 60%, transparent);
+  }
+
+  .doors .postcards img {
+    top: 56px;
+    width: 100px;
+    height: 122px;
+    border-width: 5px;
+  }
+
+  .doors .door {
+    justify-content: flex-start;
+  }
+}

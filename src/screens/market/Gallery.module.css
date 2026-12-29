@@ -37,3 +37,10 @@
   font-size: 13px;
   font-weight: 700;
 }
+
+/* On a short phone the price stays on screen with the photo. */
+@media (max-height: 700px) {
+  .strip {
+    height: calc(var(--frame) * .34);
+  }
+}

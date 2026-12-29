@@ -9,6 +9,8 @@
   /* What shows while a photo loads, or if it never does. */
   background: var(--city);
   color: var(--sheet);
+  /* A card far down is not drawn, so its photo is not fetched either: lazy loading alone looks much further. */
+  content-visibility: auto;
 }
 
 .card > img {
