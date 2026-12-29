@@ -3,22 +3,22 @@ import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { api } from "../../../convex/_generated/api";
-import { APP_NAME, UMBRELLA_NAME } from "../../../shared/brand";
+import { APP_NAME, PLANS_NAME, UMBRELLA_NAME } from "../../../shared/brand";
 import { Button } from "../../components/Button";
 import { DemoChoice } from "../../components/DemoChoice";
 import { errorText } from "../../lib/errors";
-import { SECTION_HOME } from "../../lib/section";
+import { rememberSection, SECTION_HOME, type Section } from "../../lib/section";
 import { ensureRealToken, setMode, useSession } from "../../lib/session";
 import styles from "./Home.module.css";
 
 const POSTCARDS = ["tokyo", "lisbon", "milan"];
 
-/** The door of UniLife: what it offers, and for each half the real way in and the demo. */
+/** The door of UniLife: what it offers, and for each section the real way in and the demo. */
 export function Home() {
   const navigate = useNavigate();
   const { me, startDemo } = useSession();
   const realHomes = useQuery(api.housing.open);
-  const [choosing, setChoosing] = useState(false);
+  const [choosing, setChoosing] = useState<Section | null>(null);
   const [error, setError] = useState("");
 
   async function sampleHomes() {
@@ -36,8 +36,9 @@ export function Home() {
     navigate(SECTION_HOME.housing);
   }
 
-  function createProfile() {
+  function createProfile(section: Section) {
     setMode("real");
+    rememberSection(section);
     navigate("/join");
   }
 
@@ -98,8 +99,8 @@ export function Home() {
               </Button>
             ) : (
               <>
-                <Button onClick={createProfile}>Create my profile</Button>
-                <Button variant="light" onClick={() => setChoosing(true)}>
+                <Button onClick={() => createProfile("meet")}>Create my profile</Button>
+                <Button variant="light" onClick={() => setChoosing("meet")}>
                   Try the demo
                 </Button>
               </>
@@ -107,9 +108,32 @@ export function Home() {
           </div>
           {!me && <p className={styles.note}>18+. The demo needs no sign-up.</p>}
         </section>
+
+        <section className={`${styles.door} ${styles.plans}`} aria-label={PLANS_NAME}>
+          <img className={styles.cover} src="/plans/newyork-central-park-picnic.webp" alt="" />
+          <div className={styles.text}>
+            <p className={styles.where}>10 cities</p>
+            <h2>{PLANS_NAME}</h2>
+            <p>Small groups, real plans. Pick one and join, or start your own.</p>
+          </div>
+          <div className={styles.actions}>
+            {me ? (
+              <Button onClick={() => navigate(SECTION_HOME.plans)}>
+                {`Open ${PLANS_NAME}`}
+                <ArrowRight size={19} aria-hidden />
+              </Button>
+            ) : (
+              <>
+                <Button onClick={() => setChoosing("plans")}>{`Try ${PLANS_NAME}`}</Button>
+                <Button variant="light" onClick={() => createProfile("plans")}>{`Sign up for ${PLANS_NAME}`}</Button>
+              </>
+            )}
+          </div>
+          {!me && <p className={styles.note}>18+. The demo needs no sign-up.</p>}
+        </section>
       </div>
       {error && <p className="error" role="alert">{error}</p>}
-      {choosing && <DemoChoice onClose={() => setChoosing(false)} />}
+      {choosing && <DemoChoice to={SECTION_HOME[choosing]} onClose={() => setChoosing(null)} />}
     </main>
   );
 }

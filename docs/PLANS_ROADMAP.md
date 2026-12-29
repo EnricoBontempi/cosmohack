@@ -420,7 +420,7 @@ Ogni compito finisce con `npm run check` verde. Da D6 in poi anche `npm run e2e`
   Sezione 8.
   *Accettazione*: un mondo nuovo ha 10 plans futuri per città a qualsiasi ora; due mondi non si vedono; `"real"` è vuoto; con orologio finto un plan da 3, 6 e 8 si riempie e finisce entro 60 s; annullare a metà ferma tutto; una seconda persona che prende un posto non fa superare la capienza; durata di `demo.start` misurata e riportata.
   Commit: `Fill the demo with plans and people who join them`
-- [ ] **D6. Terza sezione e feed.** Dipende da: D5, D2.
+- [x] **D6. Terza sezione e feed.** Dipende da: D5, D2.
   Sezioni 3.1 e 3.2.
   *Accettazione*: tre porte e tre voci leggibili a 360 px; la sezione si ricorda; dimostrazione e iscrizione arrivano a `/plans`; una scheda per schermata su telefono e computer; tastiera; posti aggiornati senza che le schede saltino; stato vuoto; Meet Your Local e Housing invariate.
   Commit: `Open the Plans section with its feed`

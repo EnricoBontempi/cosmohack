@@ -8,6 +8,7 @@ import { ConfirmSheet } from "../../components/ConfirmSheet";
 import { DemoChoice } from "../../components/DemoChoice";
 import { SectionBar } from "../../components/SectionBar";
 import { TopBar } from "../../components/TopBar";
+import { rememberSection } from "../../lib/section";
 import { forgetToken, useSession } from "../../lib/session";
 import styles from "./Profile.module.css";
 import { Row } from "./Row";
@@ -34,7 +35,10 @@ export function Guest() {
           {`Housing works without a profile. The homes you save belong to this browser: clear its data and they are gone. ${APP_NAME} asks for a profile, because other people see it. Make one here and your saved homes stay.`}
         </p>
         <ul className={styles.rows}>
-          <Row Icon={UserPlus} label="Create my profile" onClick={() => navigate("/join")} />
+          <Row Icon={UserPlus} label="Create my profile" onClick={() => {
+            rememberSection("meet");
+            navigate("/join");
+          }} />
           <Row Icon={FlaskConical} label="Try the demo" onClick={() => setOpen("demo")} />
           <Row Icon={Heart} label="Saved homes" onClick={() => navigate("/housing/saved")} />
           <Row Icon={Trash2} label="Forget my saved homes" onClick={() => setOpen("forget")} />

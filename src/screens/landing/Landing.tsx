@@ -8,6 +8,7 @@ import { Button } from "../../components/Button";
 import { DemoChoice } from "../../components/DemoChoice";
 import { CITY_FADE_MS, CITY_SLIDE_MS } from "../../components/motion";
 import { errorText } from "../../lib/errors";
+import { rememberSection } from "../../lib/section";
 import { setMode, useSession } from "../../lib/session";
 import { cityTheme } from "../../lib/theme";
 import styles from "./Landing.module.css";
@@ -51,6 +52,7 @@ export function Landing() {
 
   function createProfile() {
     setMode("real");
+    rememberSection("meet");
     navigate({ pathname: "/join", search: params.toString() });
   }
 

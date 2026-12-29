@@ -1,0 +1,69 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  /* What shows while a photo loads, or if it never does. */
+  background: var(--city);
+  color: var(--sheet);
+}
+
+.card > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The shade keeps the words readable on any picture, a bright one too. */
+.text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 100px 18px 20px;
+  background: linear-gradient(to top, rgb(26 21 35 / .96) 0%, rgb(26 21 35 / .84) 62%, rgb(26 21 35 / 0) 100%);
+}
+
+.text h2 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 29px;
+  font-weight: 800;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15.5px;
+  font-weight: 600;
+}
+
+.line svg {
+  flex: none;
+}
+
+.line span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.badge {
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: var(--pill);
+  background: var(--city-pop);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}

@@ -67,6 +67,15 @@
   object-position: 50% 25%;
 }
 
+/* Three names do not fit side by side on a phone: the long one takes two lines. */
+@media (max-width: 439px) {
+  .option {
+    padding: 0 9px;
+    font-size: 13px;
+    white-space: normal;
+  }
+}
+
 @media (hover: hover) {
   .option:hover {
     color: var(--ink);

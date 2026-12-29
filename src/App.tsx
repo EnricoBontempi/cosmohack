@@ -2,12 +2,12 @@ import { useMutation } from "convex/react";
 import { lazy, Suspense, useEffect, useRef, type ReactNode } from "react";
 import { Navigate, Route, Routes, useLocation, useSearchParams } from "react-router";
 import { api } from "../convex/_generated/api";
-import { APP_NAME, UMBRELLA_NAME } from "../shared/brand";
+import { APP_NAME, PLANS_NAME, UMBRELLA_NAME } from "../shared/brand";
 import { BesideApp } from "./components/BesideApp";
 import { DemoBanner } from "./components/DemoBanner";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { OfflineBanner } from "./components/OfflineBanner";
-import { lastSection, rememberSection, SECTION_HOME, sectionOf } from "./lib/section";
+import { lastSection, rememberSection, SECTION_HOME, sectionOf, type Section } from "./lib/section";
 import { ensureRealToken, setMode, useSession } from "./lib/session";
 import { cityTheme } from "./lib/theme";
 import { Home } from "./screens/home/Home";
@@ -31,6 +31,10 @@ const ChangeCity = lazy(() => import("./screens/profile/ChangeCity").then((m) =>
 const Blocked = lazy(() => import("./screens/profile/Blocked").then((m) => ({ default: m.Blocked })));
 const MatchMoment = lazy(() => import("./components/MatchMoment").then((m) => ({ default: m.MatchMoment })));
 const StampMoment = lazy(() => import("./components/StampMoment").then((m) => ({ default: m.StampMoment })));
+
+const PlansFeed = lazy(() => import("./screens/plans/PlansFeed").then((m) => ({ default: m.PlansFeed })));
+
+const SECTION_NAME: Record<Section, string> = { meet: APP_NAME, housing: "Housing", plans: PLANS_NAME };
 
 /** Updates "last active" once per visit. */
 function useTouch(token: string | null, ready: boolean) {
@@ -82,9 +86,9 @@ function usePlace() {
   const section = sectionOf(pathname);
   useEffect(() => {
     if (pathname === "/") document.title = UMBRELLA_NAME;
-    else document.title = `${section === "housing" ? "Housing" : APP_NAME} · ${UMBRELLA_NAME}`;
-    // The profile belongs to both halves.
-    if (pathname !== "/" && !pathname.startsWith("/profile")) rememberSection(section);
+    else document.title = `${SECTION_NAME[section]} · ${UMBRELLA_NAME}`;
+    // The profile and signing up belong to every section: whoever opens them has already chosen.
+    if (pathname !== "/" && pathname !== "/join" && !pathname.startsWith("/profile")) rememberSection(section);
   }, [pathname, section]);
   return { door: pathname === "/", section };
 }
@@ -108,7 +112,9 @@ export function App() {
   }
 
   const inside = (screen: ReactNode) => (me ? screen : <Navigate to="/meet" replace />);
-  const outside = (screen: ReactNode) => (me ? <Navigate to="/discover" replace /> : screen);
+  const outside = (screen: ReactNode) => (me ? <Navigate to={SECTION_HOME[lastSection()]} replace /> : screen);
+  // Plans needs a profile too, and asks for it at the door of UniLife, where Plans has its own way in.
+  const inPlans = (screen: ReactNode) => (me ? screen : <Navigate to="/" state={{ door: true }} replace />);
   // A link to a city or a demo opens Meet Your Local straight from the first address.
   const wide = section === "housing" || (door && !params.has("city") && !params.has("demo"));
   // The homes are in Milan, wherever you are.
@@ -129,6 +135,7 @@ export function App() {
             <Route path="/discover" element={inside(<Discover />)} />
             <Route path="/city" element={inside(<CityFeed token={token!} me={me!} />)} />
             <Route path="/housing/*" element={<HousingEntry />} />
+            <Route path="/plans" element={inPlans(<PlansFeed token={token!} />)} />
             <Route path="/map" element={inside(<MapScreen token={token!} homeCity={me?.stay.cityId ?? "milan"} />)} />
             <Route path="/stamp/:missionId" element={inside(<ScannedLink token={token!} />)} />
             <Route path="/matches" element={inside(<Matches />)} />

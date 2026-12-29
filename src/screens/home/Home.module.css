@@ -58,6 +58,22 @@
   color: var(--sheet);
 }
 
+.plans {
+  background: #14535A;
+  color: var(--sheet);
+}
+
+.cover {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 36%;
+  height: 100%;
+  object-fit: cover;
+  /* It fades into the colour of the door, under the buttons too. */
+  mask-image: linear-gradient(to bottom, #000 45%, transparent 75%);
+}
+
 /* The words keep clear of the picture. */
 .text {
   position: relative;
@@ -154,12 +170,14 @@
   color: var(--ink);
 }
 
-.meet .actions button {
+.meet .actions button,
+.plans .actions button {
   background: var(--sheet);
   color: var(--ink);
 }
 
-.meet .actions button:nth-child(2) {
+.meet .actions button:nth-child(2),
+.plans .actions button:nth-child(2) {
   background: rgb(26 21 35 / .32);
   box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .75);
   color: var(--sheet);
@@ -176,7 +194,8 @@
   outline-color: var(--ink);
 }
 
-.meet :focus-visible {
+.meet :focus-visible,
+.plans :focus-visible {
   outline-color: #FFD166;
 }
 
@@ -269,7 +288,9 @@
   .housing .actions,
   .housing .note,
   .meet .actions,
-  .meet .note {
+  .meet .note,
+  .plans .actions,
+  .plans .note {
     width: 54%;
   }
 
@@ -300,5 +321,39 @@
     top: 34%;
     width: 170px;
     height: 215px;
+  }
+}
+
+/* Three doors side by side are narrow: the words take the whole width and the pictures stand under them. */
+@media (min-width: 900px) {
+  .meet .text,
+  .plans .text {
+    padding-right: 0;
+  }
+
+  .doors .door {
+    min-height: 500px;
+  }
+
+  .postcards {
+    top: auto;
+    bottom: 0;
+    width: 46%;
+    height: 56%;
+  }
+
+  .postcards img {
+    top: 30%;
+    right: 24px;
+    width: 120px;
+    height: 150px;
+  }
+
+  .cover {
+    top: auto;
+    bottom: 0;
+    width: 46%;
+    height: 56%;
+    mask-image: linear-gradient(to top, #000 60%, transparent);
   }
 }

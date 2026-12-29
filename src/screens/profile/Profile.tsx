@@ -10,8 +10,10 @@ import { PersonCard, type Card } from "../../components/PersonCard";
 import { TabBar } from "../../components/TabBar";
 import { TopBar } from "../../components/TopBar";
 import { errorText } from "../../lib/errors";
+import { lastSection, SECTION_HOME } from "../../lib/section";
 import { useSession, type Me } from "../../lib/session";
 import { Filters } from "../discover/Filters";
+import { PlansTabs } from "../plans/PlansTabs";
 import { Row } from "./Row";
 import { StudentSheet } from "./StudentSheet";
 import styles from "./Profile.module.css";
@@ -56,7 +58,7 @@ export function Profile() {
 
   return (
     <>
-      <TopBar title="Profile" back="/discover" />
+      <TopBar title="Profile" back={SECTION_HOME[lastSection()]} />
       <main className="screen">
         <div className={styles.card}>
           <PersonCard card={ownCard(me, passport?.role === "local" ? passport.guidedCount : null)} />
@@ -77,7 +79,7 @@ export function Profile() {
         </ul>
         {error && <p className="error" role="alert">{error}</p>}
       </main>
-      <TabBar />
+      {lastSection() === "plans" ? <PlansTabs /> : <TabBar />}
       {deleting && (
         <ConfirmSheet
           title="Delete everything"

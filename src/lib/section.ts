@@ -1,10 +1,18 @@
-/** The two halves of UniLife. The phone remembers the last one, so opening the app goes back there. */
-export type Section = "meet" | "housing";
+/** The three sections of UniLife. The phone remembers the last one, so opening the app goes back there. */
+export type Section = "meet" | "housing" | "plans";
 
-export const SECTION_HOME: Record<Section, string> = { meet: "/discover", housing: "/housing" };
+export const SECTION_HOME: Record<Section, string> = { meet: "/discover", housing: "/housing", plans: "/plans" };
 
 const KEY = "unilife.section";
 
-export const sectionOf = (pathname: string): Section => (pathname.startsWith("/housing") ? "housing" : "meet");
-export const lastSection = (): Section => (localStorage.getItem(KEY) === "housing" ? "housing" : "meet");
+export const sectionOf = (pathname: string): Section => {
+  if (pathname.startsWith("/housing")) return "housing";
+  return pathname.startsWith("/plans") ? "plans" : "meet";
+};
+
+export const lastSection = (): Section => {
+  const stored = localStorage.getItem(KEY);
+  return stored === "housing" || stored === "plans" ? stored : "meet";
+};
+
 export const rememberSection = (section: Section) => localStorage.setItem(KEY, section);

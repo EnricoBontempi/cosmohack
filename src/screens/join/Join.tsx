@@ -7,6 +7,7 @@ import { cityById } from "../../../shared/catalog";
 import { validatePrompts } from "../../../shared/validate";
 import { Button } from "../../components/Button";
 import { errorText } from "../../lib/errors";
+import { lastSection, SECTION_HOME } from "../../lib/section";
 import { ensureRealToken } from "../../lib/session";
 import { cityTheme } from "../../lib/theme";
 import { uploadInBackground, type PhotoItem } from "../../lib/upload";
@@ -47,6 +48,9 @@ export function Join() {
   ][step];
   const ready = missing === null;
 
+  // Back to where the sign-up was asked: Plans is asked at the door of UniLife.
+  const back = () => (lastSection() === "plans" ? navigate("/", { state: { door: true } }) : navigate("/meet"));
+
   async function finish() {
     setError("");
     const token = ensureRealToken();
@@ -58,13 +62,13 @@ export function Join() {
     }
     sessionStorage.removeItem(STORE);
     void uploadInBackground(client, token, photos);
-    navigate("/discover", { replace: true });
+    navigate(SECTION_HOME[lastSection()], { replace: true });
   }
 
   return (
     <div className={styles.join} style={cityTheme(draft.city.cityId)}>
       <header className={styles.header}>
-        <button type="button" className={styles.back} aria-label="Back" onClick={() => (step === 0 ? navigate("/meet") : set({ step: step - 1 }))}>
+        <button type="button" className={styles.back} aria-label="Back" onClick={() => (step === 0 ? back() : set({ step: step - 1 }))}>
           <ArrowLeft aria-hidden />
         </button>
         <div className={styles.progress} role="progressbar" aria-label="Your profile" aria-valuemin={1} aria-valuemax={4} aria-valuenow={step + 1}>
