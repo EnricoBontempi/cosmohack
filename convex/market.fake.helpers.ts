@@ -39,9 +39,9 @@ export async function publish(t: Test, who: Pick<Someone, "token">, over: object
   return await t.mutation(api.market.create, { token: who.token, requestId: requestId(), ...fields, photos, ...over });
 }
 
-export const get = (t: Test, who: Someone, listingId: string) => t.query(api.market.get, { token: who.token, listingId });
+export const get = (t: Test, who: Pick<Someone, "token">, listingId: string) => t.query(api.market.get, { token: who.token, listingId });
 export const list = async (t: Test, who: Someone) => (await t.query(api.market.list, { token: who.token }))!.listings.map((l) => l.listingId);
-export const status = async (t: Test, who: Someone, listingId: Id<"listings">, to: "available" | "reserved" | "sold") =>
+export const status = async (t: Test, who: Pick<Someone, "token">, listingId: Id<"listings">, to: "available" | "reserved" | "sold") =>
   t.mutation(api.market.setStatus, { token: who.token, listingId, status: to, version: (await get(t, who, listingId))!.version });
 
 export const dump = (t: Test) =>

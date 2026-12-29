@@ -1,11 +1,13 @@
 import { v } from "convex/values";
 import { MARKET_CHATS_SHOWN, MARKET_EVENTS_SHOWN, MESSAGES_SHOWN } from "../shared/limits";
 import { suggestedQuestions } from "../shared/market/script";
-import { mutation, query, type QueryCtx } from "./_generated/server";
+import { mutation, query, type MutationCtx, type QueryCtx } from "./_generated/server";
 import type { Doc, Id } from "./_generated/dataModel";
 import { fail } from "./model/errors";
 import { canSeeListing, myShields, type Shields } from "./model/market";
 import * as rules from "./model/marketChats";
+import { internal } from "./_generated/api";
+import { ANSWER_AFTER_MS, THANKS_AFTER_MS } from "./marketBots";
 import { chatEntryValidator, chatRowValidator, chatValidator } from "./model/marketValidators";
 import { coverUrl, specialOf, toSeller } from "./model/marketViews";
 import { getMe, requireMe } from "./model/session";
@@ -150,11 +152,20 @@ export const hasUnread = query({
   },
 });
 
+/** The only place that looks at who is a character: writing to one books its answer. */
+async function nudge(ctx: MutationCtx, sent: Awaited<ReturnType<typeof rules.sendInChat>>) {
+  const { chat, other, messageId } = sent;
+  if (other.kind !== "bot" || !messageId) return;
+  const after = chat.sellerId === other._id ? ANSWER_AFTER_MS : THANKS_AFTER_MS;
+  await ctx.scheduler.runAfter(after, internal.marketBots.answer, { chatId: chat._id, messageId });
+}
+
 export const start = mutation({
   args: { token: v.string(), listingId: v.id("listings"), text: v.string(), requestId: v.string() },
   returns: v.id("marketChats"),
   handler: async (ctx, { token, ...first }) => {
     const sent = await rules.startChat(ctx, await requireMe(ctx, token), first);
+    await nudge(ctx, sent);
     return sent.chat._id;
   },
 });
@@ -163,7 +174,7 @@ export const send = mutation({
   args: { token: v.string(), chatId: v.id("marketChats"), text: v.string(), requestId: v.string() },
   returns: v.null(),
   handler: async (ctx, { token, chatId, text, requestId }) => {
-    await rules.sendInChat(ctx, await requireMe(ctx, token), chatId, text, requestId);
+    await nudge(ctx, await rules.sendInChat(ctx, await requireMe(ctx, token), chatId, text, requestId));
     return null;
   },
 });

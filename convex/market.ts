@@ -12,6 +12,8 @@ import {
 } from "../shared/limits";
 import { LISTING_REPORT_REASONS } from "../shared/market/options";
 import { dayOf } from "../shared/rules";
+import { internal } from "./_generated/api";
+import { ASK_AT_MS } from "./marketBots";
 import { mutation, query, type QueryCtx } from "./_generated/server";
 import type { Doc } from "./_generated/dataModel";
 import { fail } from "./model/errors";
@@ -247,7 +249,11 @@ export const create = mutation({
   handler: async (ctx, { token, ...data }) => {
     const me = await requireMe(ctx, token);
     const cityId = (await activeCity(ctx, me)) ?? fail("NO_PROFILE");
-    const { listingId } = await rules.createListing(ctx, me, cityId, data);
+    const { listingId, created } = await rules.createListing(ctx, me, cityId, data);
+    // In a demo, somebody asks about it within the minute.
+    if (created && ctx.db.normalizeId("worlds", me.world)) {
+      await ctx.scheduler.runAfter(ASK_AT_MS[0], internal.marketBots.ask, { listingId, step: 0 });
+    }
     return listingId;
   },
 });

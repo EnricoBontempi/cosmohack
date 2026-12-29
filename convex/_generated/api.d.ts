@@ -19,6 +19,7 @@ import type * as housingSync from "../housingSync.js";
 import type * as live from "../live.js";
 import type * as market from "../market.js";
 import type * as marketAdmin from "../marketAdmin.js";
+import type * as marketBots from "../marketBots.js";
 import type * as marketChats from "../marketChats.js";
 import type * as matches from "../matches.js";
 import type * as messages from "../messages.js";
@@ -79,6 +80,7 @@ declare const fullApi: ApiFromModules<{
   live: typeof live;
   market: typeof market;
   marketAdmin: typeof marketAdmin;
+  marketBots: typeof marketBots;
   marketChats: typeof marketChats;
   matches: typeof matches;
   messages: typeof messages;

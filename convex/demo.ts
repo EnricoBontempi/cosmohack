@@ -7,6 +7,9 @@ import { ACTIVITIES, type Activity } from "../shared/plans/catalog";
 import { hostLine, introLines, seedOf } from "../shared/plans/script";
 import { planStart } from "../shared/plans/when";
 import { dayOf } from "../shared/rules";
+import { LISTINGS, type SampleListing } from "../shared/market/catalog";
+import { expiryOf } from "../shared/market/pickup";
+import { addDays, cityClock } from "../shared/meeting";
 import type { Id } from "./_generated/dataModel";
 import { mutation, type MutationCtx } from "./_generated/server";
 import { requireOpenMission } from "./model/access";
@@ -84,6 +87,7 @@ async function createWorld(ctx: MutationCtx): Promise<Id<"worlds">> {
     profiles.set(bot.demoId, profileId);
   }
   await addPlans(ctx, world, profiles);
+  await addListings(ctx, world, profiles);
   await addSampleOffers(ctx, world);
   return world;
 }
@@ -120,6 +124,42 @@ async function addPlan(ctx: MutationCtx, world: Id<"worlds">, activity: Activity
   for (const [index, text] of [hostLine(host.nickname, seed), ...intros].entries()) {
     await ctx.db.insert("planMessages", { world, planId, from: profiles.get(people[index])!, kind: "text", text });
   }
+}
+
+/** The listings of the catalogue. Added last first, so the first of each city is on top of its feed. */
+async function addListings(ctx: MutationCtx, world: Id<"worlds">, profiles: Map<string, Id<"profiles">>) {
+  const now = Date.now();
+  for (const item of LISTINGS.toReversed()) await addListing(ctx, world, item, profiles.get(item.seller)!, now);
+}
+
+async function addListing(ctx: MutationCtx, world: Id<"worlds">, item: SampleListing, sellerId: Id<"profiles">, now: number) {
+  const { timeZone } = cityById(item.cityId)!;
+  const today = cityClock(now, timeZone).day;
+  const { fromDay, toDay } = item.pickup;
+  const pickup = { from: addDays(today, fromDay), to: toDay === null ? undefined : addDays(today, toDay) };
+  const listingId = await ctx.db.insert("listings", {
+    world,
+    cityId: item.cityId,
+    sellerId,
+    requestId: item.id,
+    title: item.title,
+    description: item.description,
+    category: item.category,
+    condition: item.condition,
+    items: item.items,
+    price: item.price,
+    currency: item.currency,
+    zone: item.zone,
+    pickupFrom: pickup.from,
+    pickupTo: pickup.to,
+    status: "available",
+    hidden: false,
+    version: 1,
+    expiresAt: expiryOf(pickup, now, timeZone),
+    catalogId: item.id,
+  });
+  const path = item.image.target.replace(/^public/, "");
+  await ctx.db.insert("listingPhotos", { world, profileId: sellerId, listingId, position: 0, path });
 }
 
 async function addReadyProfile(ctx: MutationCtx, world: string, role: Role, cityId: CityId, tokenHash: string): Promise<Id<"profiles">> {
