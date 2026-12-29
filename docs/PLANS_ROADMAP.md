@@ -428,7 +428,7 @@ Ogni compito finisce con `npm run check` verde. Da D6 in poi anche `npm run e2e`
   Sezioni 3.3 e 3.4.
   *Accettazione*: ogni riga della tabella degli stati; profili senza elementi di matching; Join porta alla stanza; ultimo posto perso con il messaggio giusto e la pagina che si aggiorna.
   Commit: `Show a plan and who is going`
-- [ ] **D8. Stanza e i miei plans.** Dipende da: D7.
+- [x] **D8. Stanza e i miei plans.** Dipende da: D7.
   Sezioni 3.5 e 3.7.
   *Accettazione*: messaggi e ingressi in diretta su due browser; uscire, togliere, annullare; perdere l'accesso mentre si guarda; tastiera del telefono aperta senza coprire il campo; dichiarazione delle persone simulate.
   Commit: `Add the group chat and my plans`

@@ -1,0 +1,116 @@
+.header {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: var(--s2) var(--margin) var(--s3);
+  background: var(--sheet);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.plan {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  min-height: var(--touch);
+  text-decoration: none;
+}
+
+.plan img {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--round-s);
+  background: var(--city);
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.plan > span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.plan strong,
+.plan span span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+
+/* Eight faces and the count fit a narrow phone by overlapping. */
+.people {
+  display: flex;
+  min-width: 0;
+}
+
+.people li + li {
+  margin-left: -6px;
+}
+
+.people button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: var(--touch);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+}
+
+.count {
+  flex: none;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.system {
+  flex: none;
+  padding: 0 var(--s4);
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.theirs {
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  gap: var(--s2);
+  max-width: 85%;
+}
+
+.theirs > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.theirs p:last-child {
+  max-width: 100%;
+}
+
+.name {
+  padding-left: 4px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.closed {
+  flex: none;
+  padding: var(--s3) var(--margin) var(--s4);
+  color: var(--muted);
+  text-align: center;
+}
