@@ -126,3 +126,11 @@
   background: var(--line);
   color: var(--muted);
 }
+
+/* A suggested question of UniMarket, under the messages. */
+.question {
+  border: 1.5px solid var(--line);
+  border-radius: var(--pill);
+  background: var(--sheet);
+  font-weight: 600;
+}
