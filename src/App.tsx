@@ -39,6 +39,8 @@ const PlanDetail = lazy(() => import("./screens/plans/PlanDetail").then((m) => (
 const PlanRoom = lazy(() => import("./screens/plans/PlanRoom").then((m) => ({ default: m.PlanRoom })));
 const MyPlans = lazy(() => import("./screens/plans/MyPlans").then((m) => ({ default: m.MyPlans })));
 
+const NewPlan = lazy(() => import("./screens/plans/NewPlan").then((m) => ({ default: m.NewPlan })));
+
 const SECTION_NAME: Record<Section, string> = { meet: APP_NAME, housing: "Housing", plans: PLANS_NAME };
 
 /** Updates "last active" once per visit. */
@@ -141,6 +143,7 @@ export function App() {
             <Route path="/city" element={inside(<CityFeed token={token!} me={me!} />)} />
             <Route path="/housing/*" element={<HousingEntry />} />
             <Route path="/plans" element={inPlans(<PlansFeed token={token!} />)} />
+            <Route path="/plans/new" element={inPlans(<NewPlan token={token!} me={me!} />)} />
             <Route path="/plans/mine" element={inPlans(<MyPlans token={token!} />)} />
             <Route path="/plans/:planId/chat" element={inPlans(<PlanRoom token={token!} me={me!} />)} />
             <Route path="/plans/:planId" element={inPlans(<PlanDetail token={token!} me={me!} />)} />

@@ -432,7 +432,7 @@ Ogni compito finisce con `npm run check` verde. Da D6 in poi anche `npm run e2e`
   Sezioni 3.5 e 3.7.
   *Accettazione*: messaggi e ingressi in diretta su due browser; uscire, togliere, annullare; perdere l'accesso mentre si guarda; tastiera del telefono aperta senza coprire il campo; dichiarazione delle persone simulate.
   Commit: `Add the group chat and my plans`
-- [ ] **D9. Creazione.** Dipende da: D8.
+- [x] **D9. Creazione.** Dipende da: D8.
   Sezione 3.6.
   *Accettazione*: creare con e senza foto; anteprima uguale alla scheda; dati conservati dopo un errore; in demo il gruppo si riempie davanti agli occhi in meno di 60 s.
   Commit: `Let people create their own plan`
