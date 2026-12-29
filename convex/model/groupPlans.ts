@@ -2,6 +2,7 @@
 import { PLAN_CHAT_AFTER_MS, PLANS_JOINED_MAX } from "../../shared/limits";
 import { CANCELLED_TITLE } from "../../shared/plans/texts";
 import { validateMessage } from "../../shared/validate";
+import { internal } from "../_generated/api";
 import type { Doc, Id } from "../_generated/dataModel";
 import type { MutationCtx, QueryCtx } from "../_generated/server";
 import { fail } from "./errors";
@@ -92,6 +93,23 @@ function requireUpcoming(plan: Plan) {
   if (plan.status !== "open" || hasStarted(plan)) fail("PLAN_CLOSED");
 }
 
+async function hasWritten(ctx: QueryCtx, profileId: Id<"profiles">, planId: Id<"plans">) {
+  const theirs = await ctx.db
+    .query("planMessages")
+    .withIndex("by_from", (q) => q.eq("from", profileId))
+    .collect();
+  return theirs.some((message) => message.planId === planId && message.kind === "text");
+}
+
+const WELCOME_AFTER_MS = 3000;
+const NOD_AFTER_MS = 4000;
+
+/** In a demo a character answers a real person. In the real app there is nobody to nudge. */
+async function nudgePlanBots(ctx: MutationCtx, person: Doc<"profiles">, plan: Plan, kind: "welcome" | "nod", after: number) {
+  if (plan.world === "real" || person.kind === "bot") return;
+  await ctx.scheduler.runAfter(after, internal.planBots.react, { planId: plan._id, to: person._id, kind });
+}
+
 export async function joinPlan(ctx: MutationCtx, me: Doc<"profiles">, planId: Id<"plans">) {
   const plan = await requirePlan(ctx, me, planId);
   const mine = await membershipOf(ctx, planId, me._id);
@@ -109,6 +127,7 @@ export async function joinPlan(ctx: MutationCtx, me: Doc<"profiles">, planId: Id
 
   await setMembership(ctx, planId, me._id, "joined");
   await note(ctx, plan, me._id, "joined");
+  await nudgePlanBots(ctx, me, plan, "welcome", WELCOME_AFTER_MS);
 }
 
 export async function leavePlan(ctx: MutationCtx, me: Doc<"profiles">, planId: Id<"plans">) {
@@ -147,7 +166,10 @@ export async function sendToPlan(ctx: MutationCtx, me: Doc<"profiles">, planId: 
   if ((await membershipOf(ctx, planId, me._id))?.status !== "joined") fail("NOT_FOUND");
   if (validateMessage(text)) fail("INVALID_INPUT", "text");
   if (Date.now() > plan.startsAt + PLAN_CHAT_AFTER_MS) fail("PLAN_CLOSED");
+  const first = !(await hasWritten(ctx, me._id, planId));
   await ctx.db.insert("planMessages", { world: plan.world, planId, from: me._id, kind: "text", text: text.trim() });
+  // Once: characters do not read, so they cannot hold a conversation.
+  if (first) await nudgePlanBots(ctx, me, plan, "nod", NOD_AFTER_MS);
 }
 
 /**

@@ -416,7 +416,7 @@ Ogni compito finisce con `npm run check` verde. Da D6 in poi anche `npm run e2e`
   Sezione 7.
   *Accettazione*: test per blocco nei due ruoli, profilo nascosto, account eliminato di chi organizza e di chi partecipa (nessun testo, messaggio o file resta), `open` → `past`, cancellazione dopo 7 giorni a blocchi, mondo demo svuotato con foto di entrambi i tipi.
   Commit: `Make plans respect blocks, deletion and cleanup`
-- [ ] **D5. Mondo demo e personaggi.** Dipende da: D4.
+- [x] **D5. Mondo demo e personaggi.** Dipende da: D4.
   Sezione 8.
   *Accettazione*: un mondo nuovo ha 10 plans futuri per città a qualsiasi ora; due mondi non si vedono; `"real"` è vuoto; con orologio finto un plan da 3, 6 e 8 si riempie e finisce entro 60 s; annullare a metà ferma tutto; una seconda persona che prende un posto non fa superare la capienza; durata di `demo.start` misurata e riportata.
   Commit: `Fill the demo with plans and people who join them`

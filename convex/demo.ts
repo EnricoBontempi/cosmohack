@@ -1,8 +1,11 @@
 import { v } from "convex/values";
-import { CITIES, type CityId, type Role } from "../shared/catalog";
+import { CITIES, cityById, type CityId, type Role } from "../shared/catalog";
 import { DEMO_BOTS, demoPhoto, readyProfile, type DemoProfile } from "../shared/demoPeople";
 import { PLACES } from "../shared/feed";
 import { DEMO_JUMP_MS, DEMO_MAX_HUMANS, DEMO_WALK_STEP_MS } from "../shared/limits";
+import { ACTIVITIES, type Activity } from "../shared/plans/catalog";
+import { hostLine, introLines, seedOf } from "../shared/plans/script";
+import { planStart } from "../shared/plans/when";
 import { dayOf } from "../shared/rules";
 import type { Id } from "./_generated/dataModel";
 import { mutation, type MutationCtx } from "./_generated/server";
@@ -62,9 +65,10 @@ const universitiesIn = (cityId: CityId) => CITIES.find((city) => city.key === ci
 
 async function createWorld(ctx: MutationCtx): Promise<Id<"worlds">> {
   const world = await ctx.db.insert("worlds", { joined: 0 });
+  const profiles = new Map<string, Id<"profiles">>();
   for (const [index, bot] of DEMO_BOTS.entries()) {
     const universities = universitiesIn(bot.cityId);
-    await addProfile(ctx, world, bot, {
+    const profileId = await addProfile(ctx, world, bot, {
       // Four in five have the simulated badge, so both kinds of card can be seen.
       profile: { kind: "bot", botReply: bot.reply, ...(index % 5 === 4 ? {} : { studentBadge: "simulated" as const }) },
       stay: {
@@ -77,9 +81,45 @@ async function createWorld(ctx: MutationCtx): Promise<Id<"worlds">> {
         compliments: bot.compliments,
       },
     });
+    profiles.set(bot.demoId, profileId);
   }
+  await addPlans(ctx, world, profiles);
   await addSampleOffers(ctx, world);
   return world;
+}
+
+/** The plans of the catalogue, each with its group and a chat that is already alive. */
+async function addPlans(ctx: MutationCtx, world: Id<"worlds">, profiles: Map<string, Id<"profiles">>) {
+  const now = Date.now();
+  for (const activity of ACTIVITIES) await addPlan(ctx, world, activity, profiles, now);
+}
+
+async function addPlan(ctx: MutationCtx, world: Id<"worlds">, activity: Activity, profiles: Map<string, Id<"profiles">>, now: number) {
+  const people = [activity.organiser, ...activity.participants];
+  const planId = await ctx.db.insert("plans", {
+    world,
+    cityId: activity.cityId,
+    organiserId: profiles.get(activity.organiser)!,
+    title: activity.title,
+    description: activity.description,
+    photo: { path: activity.image.target.replace(/^public/, "") },
+    place: activity.place,
+    startsAt: planStart(activity.when, now, cityById(activity.cityId)!.timeZone),
+    capacity: activity.capacity,
+    memberCount: people.length,
+    costNote: activity.costNote,
+    status: "open",
+    catalogId: activity.id,
+  });
+  for (const demoId of people) await ctx.db.insert("planMembers", { world, planId, profileId: profiles.get(demoId)!, status: "joined" });
+
+  // The organiser says hello, then the first two who joined.
+  const [host, ...first] = people.slice(0, 3).map((demoId) => DEMO_BOTS.find((bot) => bot.demoId === demoId)!);
+  const seed = seedOf(activity.id);
+  const intros = introLines(first.map((bot) => ({ name: bot.nickname, city: bot.homeCity, isNew: bot.role === "new" })), seed);
+  for (const [index, text] of [hostLine(host.nickname, seed), ...intros].entries()) {
+    await ctx.db.insert("planMessages", { world, planId, from: profiles.get(people[index])!, kind: "text", text });
+  }
 }
 
 async function addReadyProfile(ctx: MutationCtx, world: string, role: Role, cityId: CityId, tokenHash: string): Promise<Id<"profiles">> {

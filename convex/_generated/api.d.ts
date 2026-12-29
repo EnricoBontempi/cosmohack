@@ -48,6 +48,7 @@ import type * as model_session from "../model/session.js";
 import type * as model_validators from "../model/validators.js";
 import type * as model_views from "../model/views.js";
 import type * as passport from "../passport.js";
+import type * as planBots from "../planBots.js";
 import type * as plans from "../plans.js";
 import type * as profiles from "../profiles.js";
 import type * as safety from "../safety.js";
@@ -100,6 +101,7 @@ declare const fullApi: ApiFromModules<{
   "model/validators": typeof model_validators;
   "model/views": typeof model_views;
   passport: typeof passport;
+  planBots: typeof planBots;
   plans: typeof plans;
   profiles: typeof profiles;
   safety: typeof safety;

@@ -2,7 +2,9 @@ import { v } from "convex/values";
 import { cityById } from "../shared/catalog";
 import { placeByKey } from "../shared/feed";
 import { MESSAGES_SHOWN, PLAN_CHAT_AFTER_MS, PLANS_JOINED_MAX, PLANS_ORGANISED_MAX, PLANS_SHOWN } from "../shared/limits";
+import { fillSteps } from "../shared/plans/fill";
 import { isPlanTime, validatePlan } from "../shared/validate";
+import { internal } from "./_generated/api";
 import type { Doc, Id } from "./_generated/dataModel";
 import { mutation, query } from "./_generated/server";
 import { fail } from "./model/errors";
@@ -183,6 +185,8 @@ export const create = mutation({
       status: "open",
     });
     await rules.setMembership(ctx, planId, me._id, "joined");
+    // In a demo the group fills up while its organiser watches.
+    if (me.world !== "real") await ctx.scheduler.runAfter(fillSteps(data.capacity)[0].at, internal.planBots.step, { planId, position: 0 });
     return planId;
   },
 });
