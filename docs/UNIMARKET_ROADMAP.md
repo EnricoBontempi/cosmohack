@@ -577,7 +577,7 @@ Ogni compito finisce con `npm run check` verde. Da U6 in poi anche `npm run e2e`
   Sezione 5 (`marketChats.*`), 3.5, 6.
   *Accettazione*: due acquirenti hanno due chat e non si leggono; riscrivere riapre la stessa; niente chat nuova su un annuncio chiuso, quella esistente vive 7 giorni e poi si legge soltanto; ogni riga dei cambiamenti compare a tutti gli acquirenti con una scrittura sola e non a chi è arrivato dopo; puntino acceso e spento; chi non c'entra riceve lo stesso "non c'è"; limiti.
   Commit: `Add UniMarket chats on the server`
-- [ ] **U5. Sicurezza, eliminazione, pulizia.** Dipende da: U4.
+- [x] **U5. Sicurezza, eliminazione, pulizia.** Dipende da: U4.
   Sezione 7.
   *Accettazione*: test per blocco e sblocco nei due ruoli; profilo nascosto; segnalazioni 1, 2, 3 e doppia dalla stessa persona; `marketAdmin.setHidden`; account eliminato di chi vende e di chi compra, con più di `PURGE_BATCH` righe (non resta testo, messaggio, foto, file); scadenza, 30 giorni, bozze; mondo demo svuotato con le foto caricate.
   Commit: `Make UniMarket respect blocks, reports, deletion and cleanup`

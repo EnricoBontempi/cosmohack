@@ -20,7 +20,7 @@ export const jpeg = (size = 32) => {
 let counter = 0;
 export const requestId = () => `request-${++counter}`;
 
-export const addPhoto = async (t: Test, who: Someone) =>
+export const addPhoto = async (t: Test, who: Pick<Someone, "token">) =>
   (await t.mutation(api.market.addPhoto, { token: who.token, bytes: jpeg(), requestId: requestId() })).photoId;
 
 export const fields = {
@@ -34,7 +34,7 @@ export const fields = {
   pickupFrom: TODAY,
 };
 
-export async function publish(t: Test, who: Someone, over: object = {}): Promise<Id<"listings">> {
+export async function publish(t: Test, who: Pick<Someone, "token">, over: object = {}): Promise<Id<"listings">> {
   const photos = "photos" in over ? [] : [await addPhoto(t, who)];
   return await t.mutation(api.market.create, { token: who.token, requestId: requestId(), ...fields, photos, ...over });
 }

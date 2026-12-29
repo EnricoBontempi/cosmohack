@@ -2,6 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { api } from "./_generated/api";
 import type { Id } from "./_generated/dataModel";
+import { publish } from "./market.fake.helpers";
 import { addMatch, addPerson, agree, getMatch, newTest, vote, type Test } from "./test.helpers";
 
 // Nothing anyone reads may change because of what another person does with third people.
@@ -105,4 +106,37 @@ it("every public function declares what it returns", () => {
   const functions = Object.values(modules).flatMap((module) => Object.entries(module).filter(([, value]) => value?.isPublic));
   expect(functions.length).toBeGreaterThan(20);
   for (const [name, fn] of functions) expect(JSON.parse(fn.exportReturns()), name).not.toBeNull();
+});
+
+describe("what UniMarket answers", () => {
+  it("never carries anything of the matching, a token or somebody's request id", async () => {
+    const t = newTest();
+    const seller = await addPerson(t);
+    const buyer = await addPerson(t);
+    const listingId = await publish(t, seller);
+    const chatId = await t.mutation(api.marketChats.start, {
+      token: buyer.token,
+      listingId,
+      text: "Hi",
+      requestId: "private-request",
+    });
+    const answers = [];
+    for (const { token } of [seller, buyer]) {
+      answers.push(
+        await t.query(api.market.list, { token }),
+        await t.query(api.market.get, { token, listingId }),
+        await t.query(api.market.seller, { token, profileId: seller.profileId }),
+        await t.query(api.market.mine, { token }),
+        await t.query(api.marketChats.list, { token }),
+        await t.query(api.marketChats.get, { token, chatId }),
+        await t.query(api.marketChats.messages, { token, chatId }),
+      );
+    }
+    const text = JSON.stringify(answers);
+    // "hidden" on a listing is its own flag, which only its seller can ever see raised.
+    const fields = [...PRIVATE_FIELDS.filter((field) => field !== "hidden"), "tokenHash", "gender", "filters", "prompts", "requestId", "showMe"];
+    for (const field of fields) expect(text).not.toContain(`"${field}":`);
+    expect(text).not.toContain('"hidden":true');
+    expect(text).not.toContain("private-request");
+  });
 });
