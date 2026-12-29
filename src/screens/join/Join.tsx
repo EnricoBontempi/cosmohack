@@ -48,8 +48,8 @@ export function Join() {
   ][step];
   const ready = missing === null;
 
-  // Back to where the sign-up was asked: Plans is asked at the door of UniLife.
-  const back = () => (lastSection() === "plans" ? navigate("/", { state: { door: true } }) : navigate("/meet"));
+  // Back to where the sign-up was asked: Plans and UniMarket are asked at the door of UniLife.
+  const back = () => (lastSection() === "plans" || lastSection() === "market" ? navigate("/", { state: { door: true } }) : navigate("/meet"));
 
   async function finish() {
     setError("");

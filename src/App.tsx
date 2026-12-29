@@ -2,7 +2,7 @@ import { useMutation } from "convex/react";
 import { lazy, Suspense, useEffect, useRef, type ReactNode } from "react";
 import { Navigate, Route, Routes, useLocation, useSearchParams } from "react-router";
 import { api } from "../convex/_generated/api";
-import { APP_NAME, PLANS_NAME, UMBRELLA_NAME } from "../shared/brand";
+import { APP_NAME, MARKET_NAME, PLANS_NAME, UMBRELLA_NAME } from "../shared/brand";
 import { BesideApp } from "./components/BesideApp";
 import { DemoBanner } from "./components/DemoBanner";
 import { ErrorBoundary } from "./components/ErrorBoundary";
@@ -41,7 +41,9 @@ const MyPlans = lazy(() => import("./screens/plans/MyPlans").then((m) => ({ defa
 
 const NewPlan = lazy(() => import("./screens/plans/NewPlan").then((m) => ({ default: m.NewPlan })));
 
-const SECTION_NAME: Record<Section, string> = { meet: APP_NAME, housing: "Housing", plans: PLANS_NAME };
+const MarketFeed = lazy(() => import("./screens/market/MarketFeed").then((m) => ({ default: m.MarketFeed })));
+
+const SECTION_NAME: Record<Section, string> = { meet: APP_NAME, housing: "Housing", plans: PLANS_NAME, market: MARKET_NAME };
 
 /** Updates "last active" once per visit. */
 function useTouch(token: string | null, ready: boolean) {
@@ -120,8 +122,8 @@ export function App() {
 
   const inside = (screen: ReactNode) => (me ? screen : <Navigate to="/meet" replace />);
   const outside = (screen: ReactNode) => (me ? <Navigate to={SECTION_HOME[lastSection()]} replace /> : screen);
-  // Plans needs a profile too, and asks for it at the door of UniLife, where Plans has its own way in.
-  const inPlans = (screen: ReactNode) => (me ? screen : <Navigate to="/" state={{ door: true }} replace />);
+  // Plans and UniMarket need a profile too, and ask for it at the door of UniLife, where each has its own way in.
+  const atDoor = (screen: ReactNode) => (me ? screen : <Navigate to="/" state={{ door: true }} replace />);
   // A link to a city or a demo opens Meet Your Local straight from the first address.
   const wide = section === "housing" || (door && !params.has("city") && !params.has("demo"));
   // The homes are in Milan, wherever you are.
@@ -142,11 +144,12 @@ export function App() {
             <Route path="/discover" element={inside(<Discover />)} />
             <Route path="/city" element={inside(<CityFeed token={token!} me={me!} />)} />
             <Route path="/housing/*" element={<HousingEntry />} />
-            <Route path="/plans" element={inPlans(<PlansFeed token={token!} />)} />
-            <Route path="/plans/new" element={inPlans(<NewPlan token={token!} me={me!} />)} />
-            <Route path="/plans/mine" element={inPlans(<MyPlans token={token!} />)} />
-            <Route path="/plans/:planId/chat" element={inPlans(<PlanRoom token={token!} me={me!} />)} />
-            <Route path="/plans/:planId" element={inPlans(<PlanDetail token={token!} me={me!} />)} />
+            <Route path="/plans" element={atDoor(<PlansFeed token={token!} />)} />
+            <Route path="/plans/new" element={atDoor(<NewPlan token={token!} me={me!} />)} />
+            <Route path="/plans/mine" element={atDoor(<MyPlans token={token!} />)} />
+            <Route path="/plans/:planId/chat" element={atDoor(<PlanRoom token={token!} me={me!} />)} />
+            <Route path="/plans/:planId" element={atDoor(<PlanDetail token={token!} me={me!} />)} />
+            <Route path="/market" element={atDoor(<MarketFeed token={token!} />)} />
             <Route path="/map" element={inside(<MapScreen token={token!} homeCity={me?.stay.cityId ?? "milan"} />)} />
             <Route path="/stamp/:missionId" element={inside(<ScannedLink token={token!} />)} />
             <Route path="/matches" element={inside(<Matches />)} />

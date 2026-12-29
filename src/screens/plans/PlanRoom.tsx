@@ -19,7 +19,7 @@ import type { Me } from "../../lib/session";
 import { useNow } from "../../lib/useNow";
 import { useVisibleHeight } from "../../lib/useVisibleHeight";
 import chat from "../chat/Chat.module.css";
-import { Avatar } from "./Avatar";
+import { Avatar } from "../../components/Avatar";
 import { PlanPerson } from "./PlanPerson";
 import styles from "./PlanRoom.module.css";
 

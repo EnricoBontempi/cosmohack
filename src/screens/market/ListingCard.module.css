@@ -1,0 +1,106 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  /* What shows while a photo loads, or if it never does. */
+  background: var(--city);
+  color: var(--sheet);
+}
+
+.card > img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cover {
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+/* A square or wide photo is shown whole, above the words, over a blurred copy of itself. */
+.card > img.whole {
+  height: 55%;
+  object-fit: contain;
+}
+
+.blur {
+  object-fit: cover;
+  filter: blur(24px) brightness(.7);
+  transform: scale(1.15);
+}
+
+.fallback {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  translate: -50% 0;
+}
+
+/* The shade keeps the words readable on any picture, a bright one too. */
+.text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 90px 18px 18px;
+  background: linear-gradient(to top, rgb(26 21 35 / .96) 0%, rgb(26 21 35 / .84) 64%, rgb(26 21 35 / 0) 100%);
+}
+
+.text h2 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.kind {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.price {
+  font-family: var(--title);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.line > :first-child {
+  flex: none;
+}
+
+.line > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.badge {
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: var(--pill);
+  background: var(--city-pop);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}

@@ -10,10 +10,18 @@ import { DemoChoice } from "./DemoChoice";
 import { InviteQr } from "./InviteQr";
 import { Sheet } from "./Sheet";
 
+const MADE_UP: Record<Section, string> = {
+  meet: "These people and homes are made up.",
+  housing: "These people and homes are made up.",
+  plans: "These people and plans are made up.",
+  market: "These people and listings are made up.",
+};
+
 const BANNER: Record<Section, string> = {
   meet: "Demo: simulated people",
   housing: "Demo: simulated listings",
   plans: "Demo: simulated people and plans",
+  market: "Demo: simulated people and listings",
 };
 
 export function DemoBanner() {
@@ -25,7 +33,7 @@ export function DemoBanner() {
 
   function close() {
     // A fresh visit deals the cards again, so whoever just joined is on top.
-    if (open === "invite") navigate(section === "plans" ? SECTION_HOME.plans : "/discover");
+    if (open === "invite") navigate(section === "plans" || section === "market" ? SECTION_HOME[section] : "/discover");
     setOpen(null);
   }
 
@@ -54,8 +62,7 @@ export function DemoBanner() {
       {open === "menu" && (
         <Sheet title="Demo" onClose={close}>
           <p>
-            {section === "plans" ? "These people and plans are made up." : "These people and homes are made up."} The app is real. Your own profile and saved homes are
-            kept apart.
+            {MADE_UP[section]} The app is real. Your own profile and saved homes are kept apart.
           </p>
           <Button onClick={() => setOpen("city")}>Change city or role</Button>
           <Button variant="light" onClick={() => setOpen("invite")}>

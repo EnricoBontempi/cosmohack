@@ -13,6 +13,7 @@ import { errorText } from "../../lib/errors";
 import { lastSection, SECTION_HOME } from "../../lib/section";
 import { useSession, type Me } from "../../lib/session";
 import { Filters } from "../discover/Filters";
+import { MarketTabs } from "../market/MarketTabs";
 import { PlansTabs } from "../plans/PlansTabs";
 import { Row } from "./Row";
 import { StudentSheet } from "./StudentSheet";
@@ -79,7 +80,7 @@ export function Profile() {
         </ul>
         {error && <p className="error" role="alert">{error}</p>}
       </main>
-      {lastSection() === "plans" ? <PlansTabs /> : <TabBar />}
+      {lastSection() === "plans" ? <PlansTabs /> : lastSection() === "market" ? <MarketTabs token={token!} /> : <TabBar />}
       {deleting && (
         <ConfirmSheet
           title="Delete everything"

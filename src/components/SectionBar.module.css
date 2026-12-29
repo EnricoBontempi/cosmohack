@@ -67,11 +67,21 @@
   object-position: 50% 25%;
 }
 
-/* Three names do not fit side by side on a phone: the long one takes two lines. */
+/* Four names share one row on a phone, down to 320 px: the long one takes two lines. */
 @media (max-width: 439px) {
+  .bar {
+    gap: 2px;
+    padding-inline: 8px;
+  }
+
+  .switch {
+    gap: 2px;
+  }
+
   .option {
-    padding: 0 9px;
-    font-size: 13px;
+    min-width: 44px;
+    padding: 0 5px;
+    font-size: 12.5px;
     white-space: normal;
   }
 }

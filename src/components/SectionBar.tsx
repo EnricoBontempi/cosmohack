@@ -1,11 +1,11 @@
 import { UserRound } from "lucide-react";
 import { Link, useLocation } from "react-router";
-import { APP_NAME, PLANS_NAME, UMBRELLA_NAME } from "../../shared/brand";
+import { APP_NAME, MARKET_NAME, PLANS_NAME, UMBRELLA_NAME } from "../../shared/brand";
 import { useSession } from "../lib/session";
 import { lastSection, SECTION_HOME, sectionOf } from "../lib/section";
 import styles from "./SectionBar.module.css";
 
-/** On top of every main screen: UniLife, its three sections, and you. Changing section changes nothing about who you are. */
+/** On top of every main screen: UniLife, its four sections, and you. Changing section changes nothing about who you are. */
 export function SectionBar() {
   const { me } = useSession();
   const { pathname } = useLocation();
@@ -26,6 +26,9 @@ export function SectionBar() {
         </Link>
         <Link to={SECTION_HOME.plans} className={styles.option} aria-current={section === "plans" ? "page" : undefined}>
           {PLANS_NAME}
+        </Link>
+        <Link to={SECTION_HOME.market} className={styles.option} aria-current={section === "market" ? "page" : undefined}>
+          {MARKET_NAME}
         </Link>
       </nav>
       <Link to="/profile" className={styles.avatar} aria-label="Your profile">

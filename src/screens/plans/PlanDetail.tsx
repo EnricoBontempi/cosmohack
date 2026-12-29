@@ -14,7 +14,7 @@ import { errorText } from "../../lib/errors";
 import type { Me } from "../../lib/session";
 import { useNow } from "../../lib/useNow";
 import { AddPhotoSheet } from "./AddPhotoSheet";
-import { Avatar } from "./Avatar";
+import { Avatar } from "../../components/Avatar";
 import styles from "./PlanDetail.module.css";
 import { PlanPerson } from "./PlanPerson";
 

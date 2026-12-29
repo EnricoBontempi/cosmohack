@@ -3,7 +3,8 @@ import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { api } from "../../../convex/_generated/api";
-import { APP_NAME, PLANS_NAME, UMBRELLA_NAME } from "../../../shared/brand";
+import { SLOGAN } from "../../../shared/market/texts";
+import { APP_NAME, MARKET_NAME, PLANS_NAME, UMBRELLA_NAME } from "../../../shared/brand";
 import { Button } from "../../components/Button";
 import { DemoChoice } from "../../components/DemoChoice";
 import { errorText } from "../../lib/errors";
@@ -126,6 +127,29 @@ export function Home() {
               <>
                 <Button onClick={() => setChoosing("plans")}>{`Try ${PLANS_NAME}`}</Button>
                 <Button variant="light" onClick={() => createProfile("plans")}>{`Sign up for ${PLANS_NAME}`}</Button>
+              </>
+            )}
+          </div>
+          {!me && <p className={styles.note}>18+. The demo needs no sign-up.</p>}
+        </section>
+
+        <section className={`${styles.door} ${styles.market}`} aria-label={MARKET_NAME}>
+          <img className={styles.cover} src="/market/milan-kitchen-kit.webp" alt="" />
+          <div className={styles.text}>
+            <p className={styles.where}>10 cities</p>
+            <h2>{MARKET_NAME}</h2>
+            <p>{`${SLOGAN} Find it nearby, or give it a new home.`}</p>
+          </div>
+          <div className={styles.actions}>
+            {me ? (
+              <Button onClick={() => navigate(SECTION_HOME.market)}>
+                {`Open ${MARKET_NAME}`}
+                <ArrowRight size={19} aria-hidden />
+              </Button>
+            ) : (
+              <>
+                <Button onClick={() => setChoosing("market")}>{`Try ${MARKET_NAME}`}</Button>
+                <Button variant="light" onClick={() => createProfile("market")}>{`Sign up for ${MARKET_NAME}`}</Button>
               </>
             )}
           </div>
