@@ -20,7 +20,7 @@ The positions of the six Milan campuses below come from the Italian civic addres
 
 | Files | What they are | Made by |
 |---|---|---|
-| `public/plans/*.webp` | One picture per plan of the catalogue, 100. 63 are stock photos (listed below, some show a similar place), the others are still placeholders | Drawings by `scripts/make-placeholders.mjs`, to be replaced by AI pictures from the prompts in `docs/IMAGES.json` |
+| `public/plans/*.webp` | One picture per plan of the catalogue, 100. 72 are stock photos (listed below, some show a similar place), the others are still placeholders | Drawings by `scripts/make-placeholders.mjs`, to be replaced by AI pictures from the prompts in `docs/IMAGES.json` |
 | `public/demo/people/*.webp` | 222 portraits of invented people | Drawings by `scripts/make-placeholders.mjs`, replaced by AI photos from the prompts in `docs/IMAGES.json` |
 | `public/missions/*.webp` | One picture per mission | Same |
 | `public/cities/*.webp` | One poster per city | Same |
@@ -229,6 +229,15 @@ From Wikimedia Commons, cropped and compressed.
 | [plan-bangkok-benjakitti-skywalk](https://commons.wikimedia.org/wiki/File:Benjakitti_Forest_Park_(I).jpg) | This Photo was taken by Supanut Arunoprayote. Feel free to u | CC BY 4.0 |
 | [plan-bangkok-saxophone-live](https://commons.wikimedia.org/wiki/File:DZ3_1284_Live_band_performing_on_stage_at_Ban_Noen_Pub_and_Restaurant_in_Rayong_Thailand_with_vibrant_neon_lighting_and_an_energetic_crowd_enjoying_the_show.jpg) | PattayaPatrol | CC BY-SA 4.0 |
 | [plan-bangkok-ice-skating](https://commons.wikimedia.org/wiki/File:Light_and_skaters_on_ice_rink_Aarhus_03.jpg) | Ciara Ní Riain | CC BY-SA 4.0 |
+| [plan-mumbai-elephanta-day](https://commons.wikimedia.org/wiki/File:Elephanta_Caves_in_Mumbai.jpg) | Ranadheerreddy51 | CC BY-SA 4.0 |
+| [plan-mumbai-juhu-frisbee](https://commons.wikimedia.org/wiki/File:Juhu_beach_2019.jpg) | Shishirdasika | CC BY-SA 4.0 |
+| [plan-mumbai-kebab-crawl](https://commons.wikimedia.org/wiki/File:Indian_Chicken_Seekh_Kebab.jpg) | Ishitadsa | CC BY-SA 4.0 |
+| [plan-mumbai-kanheri-hike](https://commons.wikimedia.org/wiki/File:Kanheri_Budhist_Caves_Mumbai_by_Dr_Raju_Kasambe_DSCF0028_(1).jpg) | Dr. Raju Kasambe | CC BY-SA 4.0 |
+| [plan-mumbai-regal-film](https://commons.wikimedia.org/wiki/File:Regal_Cinema,_Mumbai_(70592).jpg) | DesiBoy101 | CC BY 4.0 |
+| [plan-mumbai-bandra-murals](https://commons.wikimedia.org/wiki/File:Entrance_to_Bandra_Fort.jpg) | AlishaAWM | CC BY-SA 4.0 |
+| [plan-mumbai-swati-lunch](https://commons.wikimedia.org/wiki/File:Gujarati_Thali_-_Ahmedabad.jpg) | Nittu Gogoi | CC BY-SA 4.0 |
+| [plan-mumbai-carter-road-dance](https://commons.wikimedia.org/wiki/File:Carter_Road_promenade,_Bandra,_Mumbai.tif) | Wander-earth | CC BY-SA 4.0 |
+| [plan-mumbai-sewri-flamingos](https://commons.wikimedia.org/wiki/File:Sewri_Flamingo_Point_,_Bombay,_India_01.JPG) | Harvinder Chandigarh | CC BY-SA 4.0 |
 
 ## Maps
 
