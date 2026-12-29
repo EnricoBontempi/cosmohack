@@ -15,9 +15,20 @@ async function world() {
   await agree(t, match);
   await t.mutation(api.messages.send, { token: match.newcomer.token, matchId: match.matchId, text: "private words" });
   const { mission } = await getMatch(t, match.newcomer.token, match.matchId);
+  // A plan of one of the two, with the other in it.
+  const planId = await t.mutation(api.plans.create, {
+    token: match.newcomer.token,
+    title: "Secret picnic",
+    description: "A picnic anyone of the city can read about.",
+    startsAt: Date.now() + 24 * 60 * 60 * 1000,
+    capacity: 5,
+    placeName: "The park",
+  });
+  await t.mutation(api.plans.join, { token: match.local.token, planId });
+  await t.mutation(api.plans.send, { token: match.newcomer.token, planId, text: "private words" });
   const stranger = await addPerson(t);
   const outsider = await addPerson(t, { profile: { world: "elsewhere" } });
-  return { t, ...match, missionId: mission!.missionId, stranger, outsider };
+  return { t, ...match, missionId: mission!.missionId, planId, stranger, outsider };
 }
 type World = Awaited<ReturnType<typeof world>>;
 
@@ -51,6 +62,12 @@ const queries: Record<string, { call: Call; reaches?: boolean; anyone?: boolean 
   "live.get": { call: (w, token) => w.t.query(api.live.get, { token, matchId: w.matchId }), reaches: true },
   "messages.list": { call: (w, token) => w.t.query(api.messages.list, { token, matchId: w.matchId }), reaches: true },
   "passport.get": { call: (w, token) => w.t.query(api.passport.get, { token }) },
+  // The plan itself is open to everyone of its world and city: its chat is not.
+  "plans.list": { call: (w, token) => w.t.query(api.plans.list, { token }) },
+  "plans.get": { call: (w, token) => w.t.query(api.plans.get, { token, planId: w.planId }) },
+  "plans.person": { call: (w, token) => w.t.query(api.plans.person, { token, planId: w.planId, profileId: w.newcomer.profileId }) },
+  "plans.mine": { call: (w, token) => w.t.query(api.plans.mine, { token }) },
+  "plans.messages": { call: (w, token) => w.t.query(api.plans.messages, { token, planId: w.planId }), reaches: true },
   "safety.blocked": { call: (w, token) => w.t.query(api.safety.blocked, { token }) },
   "housing.list": { call: (w, token) => w.t.query(api.housing.list, { token }), anyone: true },
   "housing.saved": { call: (w, token) => w.t.query(api.housing.saved, { token }), anyone: true },
@@ -102,6 +119,16 @@ const mutations: Record<string, { call: Call; error?: string; anyone?: boolean }
   "missions.setPhoto": { call: (w, token) => w.t.mutation(api.missions.setPhoto, { token, missionId: w.missionId, storageId: null }), error: "NOT_FOUND" },
   "missions.setShareOk": { call: (w, token) => w.t.mutation(api.missions.setShareOk, { token, missionId: w.missionId, ok: true }), error: "NOT_FOUND" },
   "messages.send": { call: (w, token) => w.t.mutation(api.messages.send, { token, matchId: w.matchId, text: "hi" }), error: "NOT_FOUND" },
+  "plans.create": {
+    call: (w, token) =>
+      w.t.mutation(api.plans.create, { token, title: "Mine", description: "Ten letters at least", startsAt: Date.now() + 3_600_000, capacity: 3, placeName: "Home" }),
+  },
+  // Joining is open to whoever is in the same world: the outsider is refused below.
+  "plans.join": { call: (w, token) => w.t.mutation(api.plans.join, { token, planId: w.planId }) },
+  "plans.leave": { call: (w, token) => w.t.mutation(api.plans.leave, { token, planId: w.planId }), error: "NOT_FOUND" },
+  "plans.remove": { call: (w, token) => w.t.mutation(api.plans.remove, { token, planId: w.planId, profileId: w.local.profileId }), error: "NOT_FOUND" },
+  "plans.cancel": { call: (w, token) => w.t.mutation(api.plans.cancel, { token, planId: w.planId }), error: "NOT_FOUND" },
+  "plans.send": { call: (w, token) => w.t.mutation(api.plans.send, { token, planId: w.planId, text: "hi" }), error: "NOT_FOUND" },
   // Anyone in the same world may block or report; people elsewhere are covered below.
   "safety.block": { call: (w, token) => w.t.mutation(api.safety.block, { token, profileId: w.newcomer.profileId }) },
   "safety.unblock": { call: (w, token) => w.t.mutation(api.safety.unblock, { token, profileId: w.newcomer.profileId }) },
@@ -173,6 +200,12 @@ describe("as somebody else", () => {
     expect(await theirs(w)).toEqual(before);
   });
 
+  it("cannot open or join a plan of another world", async () => {
+    const w = await world();
+    for (const name of ["plans.get", "plans.person"]) expect(await queries[name].call(w, w.outsider.token), name).toBeNull();
+    await expect(mutations["plans.join"].call(w, w.outsider.token)).rejects.toThrow("NOT_FOUND");
+  });
+
   it("cannot block or report someone from another world", async () => {
     const w = await world();
     await expect(mutations["safety.block"].call(w, w.outsider.token)).rejects.toThrow("NOT_FOUND");
@@ -187,6 +220,7 @@ const theirs = async (w: World) =>
       await w.t.query(api.profiles.me, { token }),
       await getMatch(w.t, token, w.matchId),
       await w.t.query(api.messages.list, { token, matchId: w.matchId }),
+      await w.t.query(api.plans.messages, { token, planId: w.planId }),
     ]),
   );
 

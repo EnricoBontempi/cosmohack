@@ -23,6 +23,8 @@ async function isFileTaken(ctx: QueryCtx, world: string, storageId: Id<"_storage
     if (profiles.some((p) => p.photos.some((photo) => photo.storageId === storageId))) return true;
     const missions = await ctx.db.query("missions").withIndex("by_world", (q) => q.eq("world", space)).collect();
     if (missions.some((m) => m.photo?.storageId === storageId)) return true;
+    const plans = await ctx.db.query("plans").withIndex("by_world", (q) => q.eq("world", space)).collect();
+    if (plans.some((p) => p.photo?.storageId === storageId)) return true;
   }
   return false;
 }

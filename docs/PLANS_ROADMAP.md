@@ -408,7 +408,7 @@ Ogni compito finisce con `npm run check` verde. Da D6 in poi anche `npm run e2e`
 - [x] **D2. Registro immagini e segnaposto.** Dipende da: D1.
   *Accettazione*: `npm run photos:list` e `npm run photos:placeholders` aggiungono 100 voci e 100 file; nessuna immagine o metà esistente cambia; `npm run photos:missing` ne elenca 100 ed esce con errore.
   Commit: `Register the Plans pictures with placeholders`
-- [ ] **D3. Dati e funzioni del server.** Dipende da: D1.
+- [x] **D3. Dati e funzioni del server.** Dipende da: D1.
   Sezioni 4, 5, 6. Il feed e il resto funzionano tra persone in `"real"`, senza demo.
   *Accettazione*: test per ogni riga della tabella della sezione 5, per ogni errore e per ogni passo di `joinPlan`; entrare due volte non occupa due posti; uscire libera il posto; chi è fuori non legge i messaggi; `hostile.test.ts` comprende tutte le funzioni nuove; `memberCount` coincide sempre con le righe `joined`.
   Commit: `Add group plans on the server`

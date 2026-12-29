@@ -183,3 +183,68 @@ export const matchDetailValidator = v.object({
     v.null(),
   ),
 });
+
+const planCardFields = {
+  planId: v.id("plans"),
+  cityId: cityValidator,
+  title: v.string(),
+  photoUrl: v.string(),
+  placeName: v.string(),
+  startsAt: v.number(),
+  capacity: v.number(),
+  memberCount: v.number(),
+  cancelled: v.boolean(),
+  past: v.boolean(),
+  mine: v.boolean(),
+  joined: v.boolean(),
+  /** A plan of the demo catalogue: made up. */
+  simulated: v.boolean(),
+};
+export const planCardValidator = v.object(planCardFields);
+
+const planPersonValidator = v.object({
+  profileId: v.id("profiles"),
+  nickname: v.string(),
+  photoUrl: v.union(v.string(), v.null()),
+  organiser: v.boolean(),
+  simulated: v.boolean(),
+});
+
+export const planValidator = v.object({
+  ...planCardFields,
+  description: v.string(),
+  place: v.object({ name: v.string(), address: v.union(v.string(), v.null()), point: v.union(v.object({ lat: v.number(), lng: v.number() }), v.null()) }),
+  costNote: v.union(v.string(), v.null()),
+  status: v.union(v.literal("open"), v.literal("cancelled"), v.literal("past")),
+  removed: v.boolean(),
+  chatClosesAt: v.number(),
+  organiser: v.union(planPersonValidator, v.null()),
+  going: v.array(planPersonValidator),
+});
+
+export const planPersonDetailValidator = v.object({
+  profileId: v.id("profiles"),
+  nickname: v.string(),
+  photoUrls: v.array(v.string()),
+  homeCity: v.string(),
+  homeCountry: v.string(),
+  homeUniversity: v.union(v.string(), v.null()),
+  university: v.string(),
+  cityId: cityValidator,
+  role: roleValidator,
+  languages: v.array(v.string()),
+  topics: v.array(v.string()),
+  studentBadge: v.boolean(),
+  simulated: v.boolean(),
+});
+
+export const planMessageValidator = v.object({
+  id: v.id("planMessages"),
+  kind: v.union(v.literal("text"), v.literal("joined"), v.literal("left"), v.literal("removed"), v.literal("cancelled")),
+  text: v.string(),
+  at: v.number(),
+  mine: v.boolean(),
+  profileId: v.id("profiles"),
+  nickname: v.string(),
+  photoUrl: v.union(v.string(), v.null()),
+});

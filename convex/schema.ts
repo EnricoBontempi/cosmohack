@@ -221,5 +221,53 @@ export default defineSchema({
     .index("by_world", ["world"])
     .index("by_owner", ["owner"]),
 
+  // Plans: small groups for one activity. Not the meetings of model/plans.ts.
+  plans: defineTable({
+    world,
+    cityId: cityValidator,
+    organiserId: v.id("profiles"),
+    title: v.string(),
+    description: v.string(),
+    // Missing: the picture of the city.
+    photo: v.optional(photoValidator),
+    place: v.object({ name: v.string(), address: v.optional(v.string()), lat: v.optional(v.number()), lng: v.optional(v.number()) }),
+    startsAt: v.number(),
+    capacity: v.number(),
+    // Organiser included. Only model/groupPlans.ts changes it, together with planMembers.
+    memberCount: v.number(),
+    costNote: v.optional(v.string()),
+    status: v.union(v.literal("open"), v.literal("cancelled"), v.literal("past")),
+    // Only the plans of the demo catalogue.
+    catalogId: v.optional(v.string()),
+  })
+    .index("by_world", ["world"])
+    .index("by_place_time", ["world", "cityId", "status", "startsAt"])
+    .index("by_status_startsAt", ["status", "startsAt"])
+    .index("by_organiser", ["organiserId", "status"]),
+
+  // One row per plan and person: joining again updates it.
+  planMembers: defineTable({
+    world,
+    planId: v.id("plans"),
+    profileId: v.id("profiles"),
+    status: v.union(v.literal("joined"), v.literal("left"), v.literal("removed")),
+  })
+    .index("by_world", ["world"])
+    .index("by_plan", ["planId", "status"])
+    .index("by_plan_profile", ["planId", "profileId"])
+    .index("by_profile", ["profileId", "status"]),
+
+  planMessages: defineTable({
+    world,
+    planId: v.id("plans"),
+    from: v.id("profiles"),
+    kind: v.union(v.literal("text"), v.literal("joined"), v.literal("left"), v.literal("removed"), v.literal("cancelled")),
+    // Empty unless kind is "text".
+    text: v.string(),
+  })
+    .index("by_world", ["world"])
+    .index("by_plan", ["planId"])
+    .index("by_from", ["from"]),
+
   worlds: defineTable({ joined: v.number() }),
 });

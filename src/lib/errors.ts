@@ -18,6 +18,11 @@ const TEXTS: Record<ErrorCode, string> = {
   WORLD_NOT_FOUND: "This demo has ended. Start your own.",
   WORLD_FULL: "This demo is full. Start your own.",
   HOUSING_LIMIT: "You already saved 30 homes. Remove one to add another.",
+  PLAN_FULL: "Someone just took the last spot.",
+  PLAN_CLOSED: "This plan isn't open anymore.",
+  PLAN_LIMIT: "You already have a lot of plans. Leave or cancel one first.",
+  PLAN_TIME: "Pick a time between 30 minutes and 30 days from now.",
+  PLAN_PHOTO: "Add a photo of yourself first, so the group can recognise you.",
 };
 
 export function errorCode(error: unknown): ErrorCode | null {
