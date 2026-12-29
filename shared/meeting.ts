@@ -1,4 +1,4 @@
-import { LIVE_AFTER_MS, LIVE_BEFORE_MS, PLACE_NAME_MAX } from "./limits";
+import { LIVE_AFTER_MS, LIVE_BEFORE_MS, PLACE_NAME_MAX } from "./limits.ts";
 
 export const liveWindow = (at: number) => ({ from: at - LIVE_BEFORE_MS, to: at + LIVE_AFTER_MS });
 
@@ -26,13 +26,17 @@ export function cityTime(day: string, time: string, timeZone: string): number {
   return wanted - shift(wanted - shift(wanted));
 }
 
-const DAY = 24 * 60 * 60 * 1000;
+/** A day of the calendar, not 24 hours: clocks change twice a year. */
+export function addDays(day: string, days: number): string {
+  return new Date(Date.parse(`${day}T00:00:00Z`) + days * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+}
 
 /** "Today, 18:30", "Tomorrow, 10:00" or "Sat 23 Jan, 10:00", always in the time of the city. */
 export function meetingTime(at: number, now: number, timeZone: string): string {
   const { day, time } = cityClock(at, timeZone);
-  if (day === cityClock(now, timeZone).day) return `Today, ${time}`;
-  if (day === cityClock(now + DAY, timeZone).day) return `Tomorrow, ${time}`;
+  const today = cityClock(now, timeZone).day;
+  if (day === today) return `Today, ${time}`;
+  if (day === addDays(today, 1)) return `Tomorrow, ${time}`;
   const date = new Date(at).toLocaleDateString("en-GB", { timeZone, weekday: "short", day: "numeric", month: "short" });
   return `${date.replace(",", "")}, ${time}`;
 }

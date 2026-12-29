@@ -75,3 +75,12 @@ describe("the stamp code", () => {
     for (const text of ["", "https://example.com/?role=new", "https://example.com/stamp/abc123#SHORT"]) expect(readStampLink(text)).toBeNull();
   });
 });
+
+describe("meetingTime around a change of clocks", () => {
+  test("says tomorrow only for the next day of the calendar", () => {
+    // Milan loses an hour on 28 March 2027: 24 hours after 23:30 on the 27th is already the 29th.
+    const now = Date.parse("2027-03-27T22:30:00Z");
+    expect(meetingTime(Date.parse("2027-03-28T16:00:00Z"), now, "Europe/Rome")).toBe("Tomorrow, 18:00");
+    expect(meetingTime(Date.parse("2027-03-29T16:00:00Z"), now, "Europe/Rome")).toBe("Mon 29 Mar, 18:00");
+  });
+});
