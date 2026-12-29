@@ -1,6 +1,21 @@
 import { CITIES, GENDERS, LANGUAGES, PROMPTS, ROLES, SHOW_OPTIONS, TOPICS } from "./catalog";
 import { COUNTRIES } from "./countries";
-import { MESSAGE_MAX, NICKNAME_MAX, NICKNAME_MIN, PROMPT_MAX } from "./limits";
+import {
+  MESSAGE_MAX,
+  NICKNAME_MAX,
+  NICKNAME_MIN,
+  PLAN_COST_MAX,
+  PLAN_LATEST_MS,
+  PLAN_MAX_PEOPLE,
+  PLAN_MIN_PEOPLE,
+  PLAN_SOONEST_MS,
+  PLAN_TEXT_MAX,
+  PLAN_TEXT_MIN,
+  PLAN_TITLE_MAX,
+  PLAN_TITLE_MIN,
+  PROMPT_MAX,
+} from "./limits";
+import { isPlaceName } from "./meeting";
 
 const HOME_CITY_MAX = 40;
 const HOME_UNIVERSITY_MAX = 80;
@@ -90,4 +105,20 @@ export function validateFilters(filters: FilterData): string | null {
 
 export function validateMessage(text: string): string | null {
   return between(text, 1, MESSAGE_MAX) ? null : "text";
+}
+
+/** A place is either one of ours, by key, or a typed name. Never both. */
+export type PlanData = { title: string; description: string; capacity: number; costNote?: string; placeKey?: string; placeName?: string };
+
+export function validatePlan(plan: PlanData): string | null {
+  if (!between(plan.title, PLAN_TITLE_MIN, PLAN_TITLE_MAX)) return "title";
+  if (!between(plan.description, PLAN_TEXT_MIN, PLAN_TEXT_MAX)) return "description";
+  const typed = plan.placeName !== undefined && isPlaceName(plan.placeName);
+  if (plan.placeKey !== undefined ? plan.placeName !== undefined : !typed) return "place";
+  if (!Number.isInteger(plan.capacity) || plan.capacity < PLAN_MIN_PEOPLE || plan.capacity > PLAN_MAX_PEOPLE) return "capacity";
+  return between(plan.costNote ?? "", 0, PLAN_COST_MAX) ? null : "costNote";
+}
+
+export function isPlanTime(startsAt: number, now: number): boolean {
+  return Number.isInteger(startsAt) && startsAt >= now + PLAN_SOONEST_MS && startsAt <= now + PLAN_LATEST_MS;
 }

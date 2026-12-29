@@ -281,10 +281,10 @@ Nessuna schermata contiene `if (demo)`. Le uniche eccezioni nuove alla sezione 5
 ```
 day      = giorno di oggi in quella città + when.dayOffset
 startsAt = cityTime(day, when.time, timeZone)
-se startsAt < adesso + 2 ore: un giorno di calendario in più, stessa ora
+se startsAt < adesso + 2 ore: un giorno di calendario in più, stessa ora (ripetuto finché serve)
 ```
 
-`dayOffset` va da 0 a 6, quindi solo il giorno 0 può spostarsi. Il giorno in più si aggiunge al calendario e non come 24 ore, per i cambi d'ora. Un mondo vive 24 ore: anche alla fine restano almeno 8 attività future per città. La funzione è pura, `shared/plans/when.ts`.
+`dayOffset` va da 0 a 6, quindi solo il giorno 0 può spostarsi. Il giorno in più si aggiunge al calendario e non come 24 ore, per i cambi d'ora. Un mondo vive 24 ore: anche alla fine restano almeno 6 attività future per città (la prima stesura diceva 8: con gli orari del catalogo, un mondo creato di sera ne conserva 6 o 7). La funzione è pura, `shared/plans/when.ts`.
 
 Il mondo resta isolato: i plans hanno il suo `world`, e un altro mondo non li vede. In `"real"` il catalogo **non** compare mai: lì il feed parte vuoto.
 
@@ -401,7 +401,7 @@ Ogni compito finisce con `npm run check` verde. Da D6 in poi anche `npm run e2e`
 
 ### Si può fare subito
 
-- [ ] **D1. Catalogo e regole pure.** Dipende da: niente.
+- [x] **D1. Catalogo e regole pure.** Dipende da: niente.
   `shared/plans/*`, limiti, `PLANS_NAME`, validazioni.
   *Accettazione*: i test coprono tutta la sezione 9 (100, 10 per città, id, titoli, file e prompt unici, persone esistenti e della stessa città, capienze, sovrapposizioni, coordinate vicine alla città, fonti https); `when` a mezzanotte, alle 23 e nei cambi d'ora; `fillTimeline` sotto 60 s per ogni capienza da 3 a 8; nessuna frase ripetuta in un plan; "tonight" solo quando è vero; nessun file di `src/` importa il catalogo.
   Commit: `Add the Plans catalogue rules and demo script`
