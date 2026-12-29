@@ -3,13 +3,14 @@ import sharp from "sharp";
 import { describe, expect, test } from "vitest";
 import { CITIES } from "../shared/catalog.ts";
 import { DEMO_BOTS } from "../shared/demoPeople.ts";
+import { LISTINGS } from "../shared/market/catalog.ts";
 import { MISSIONS } from "../shared/missions.ts";
 import { ACTIVITIES } from "../shared/plans/catalog.ts";
 import { PHOTO_CREDITS } from "../shared/feed/credits.ts";
 import { POSTS, postPhoto } from "../shared/feed/index.ts";
 import { IMAGES, shareOut } from "./images.mjs";
 
-const MAX_BYTES = { person: 160_000, mission: 160_000, city: 280_000, feed: 230_000, plan: 230_000 };
+const MAX_BYTES = { person: 160_000, mission: 160_000, city: 280_000, feed: 230_000, plan: 230_000, market: 230_000 };
 
 describe("pictures", () => {
   test("there is one for every demo person, mission and city, each with its own name", () => {
@@ -19,6 +20,8 @@ describe("pictures", () => {
     for (const mission of MISSIONS) expect(ids).toContain(`mission-${mission.key}`);
     for (const city of CITIES) expect(ids).toContain(`city-${city.key}`);
     for (const activity of ACTIVITIES) expect(ids).toContain(`plan-${activity.id}`);
+    expect(LISTINGS).toHaveLength(100);
+    for (const listing of LISTINGS) expect(ids).toContain(`market-${listing.id}`);
   });
 
   test("every one is in the app, in WebP and light", async () => {

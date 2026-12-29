@@ -5,7 +5,7 @@
     "Run `npm run photos`. It crops, compresses to WebP and replaces the placeholders. No code changes.",
     "Some images missing? Their placeholders stay. Run it again whenever you add more."
   ],
-  "count": 489,
+  "count": 589,
   "images": [
     {
       "file": "city-milan.png",
@@ -4896,6 +4896,1006 @@
       "height": 1920,
       "target": "public/plans/mumbai-sewri-flamingos.webp",
       "prompt": "Photorealistic, inviting travel-magazine photograph for the activity \"Flamingos before breakfast\" at Sewri, Mumbai: friends seen from behind with binoculars at the edge of a tidal mudflat, a great pink flock of flamingos feeding in shallow water, faint cranes and hazy city shapes far away. Light: delicate pink misty sunrise light. A small group of university-age adults, relaxed and having fun together, natural mixed group, everyday clothes suited to the weather and the activity; nobody poses for the camera and every face is turned away, cropped out or softly out of focus. The setting must feel true to Mumbai and to this kind of place; it is an illustration, so do not copy a real shop front, artwork or performer. Vertical 9:16 composition, eye level, natural lens, shallow depth: the main subject sits between 15% and 60% of the height and inside the central 70% of the width, so it survives a 4:5 or square crop. The bottom 40% is a calm, darker, low-detail continuation of the scene where white text will sit; the top 12% is uncluttered. Rich but natural colours, crisp appetising detail, real textures. No text, letters, numbers, readable signs, logos, brands, watermark, interface elements or borders. No recognisable people, no children in the foreground, no distorted hands."
+    },
+    {
+      "file": "market-milan-kitchen-kit.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/milan-kitchen-kit.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: a compact kitchen set on a pale wooden table: exactly two stainless steel pots with lids, a stack of exactly four plain white plates, a neat bundle of four forks, four knives and four spoons, and one steel colander leaning behind; faint use marks on the pot bases. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft window light from the left. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-milan-engineering-books.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/milan-engineering-books.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: a stack of exactly five thick used textbooks with plain solid covers in dark blue, brick red, grey, green and mustard, completely blank covers and spines, slightly worn corners, a pencil lying on top. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft window light, gentle shadows. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-milan-city-bike.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/milan-city-bike.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one dark green one-speed city bicycle with a steel front basket, lights and a bell, seen fully from the side, leaning on a plain ochre courtyard wall, a few small rust spots on the frame. The item is clearly used, honest wear, but clean and working; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft open shade, even daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-milan-desk-lamp.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/milan-desk-lamp.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one red metal gooseneck desk lamp, switched on with a warm glow, on a light desk against a plain grey wall, a small paint chip on its round base. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: the glow described above in a softly lit room. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-milan-moka-cups.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/milan-moka-cups.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one aluminium three-cup stovetop moka pot, slightly darkened, next to exactly two small plain white espresso cups on white saucers, on a terracotta-coloured kitchen counter. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft window light from the left. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-milan-floor-cushions.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/milan-floor-cushions.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: exactly two large square floor cushions with plain faded blue cotton covers, one lying flat and one leaning on it, on a wooden floor near a window. The item is clearly used, honest wear, but clean and working; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: warm natural daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-milan-drawing-set.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/milan-drawing-set.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one white A3 drawing board with a sliding ruler, exactly two transparent set squares and one metal compass in an open black case, neatly arranged on a dark wooden desk. The item is almost new, with no visible wear; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: clear, soft daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-milan-clothes-rack.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/milan-clothes-rack.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one white metal clothes rack on four small wheels, with five empty wooden hangers, standing in a bright, almost empty student room. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: warm natural daylight, true colours. Vertical 9:16 composition, natural lens, slight depth of field: the whole object sits between 12% and 62% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-milan-italian-novels.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/milan-italian-novels.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: a loose row of exactly six used paperback novels with plain solid pastel covers, completely blank covers and spines, creased spines, on a windowsill beside a small potted plant. The item is clearly used, honest wear, but clean and working; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft window light, gentle shadows. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-milan-board-games.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/milan-board-games.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: exactly three plain unbranded board game boxes in teal, orange and cream without any writing, one open showing blank wooden tiles, and a small deck of cards with a plain pattern, on a round table. Also visible: the boxes are a bit scuffed at the corners. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft natural daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-madrid-paella-kit.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/madrid-paella-kit.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one wide steel paella pan with two red handles, slightly darkened, exactly four small brown clay tapas dishes and one long wooden spoon, on a sunny tiled kitchen table. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft window light from the left. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-madrid-study-chair.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/madrid-study-chair.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one light grey fabric desk chair on five wheels without armrests, slightly faded seat, beside a plain white desk in a sunny room. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: warm natural daylight, true colours. Vertical 9:16 composition, natural lens, slight depth of field: the whole object sits between 12% and 62% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-madrid-spanish-grammar.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/madrid-spanish-grammar.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: exactly three used language-course books of different sizes with plain solid covers in yellow, red and white, completely blank covers and spines, fanned out on a café-style wooden table with an eraser and pencil. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft window light, gentle shadows. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-madrid-bike-lock-pump.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/madrid-bike-lock-pump.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one thick bicycle chain lock in a scuffed black fabric sleeve with exactly two small keys, beside one upright blue floor pump with a round gauge, on a clean concrete floor against a pale wall. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft open shade, even daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-madrid-fan.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/madrid-fan.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one white pedestal fan with a round grille on a slim stand, a light scratch on its round base, in a sunny room with half-closed wooden shutters. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: warm natural daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object sits between 12% and 62% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-madrid-notebooks.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/madrid-notebooks.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: a neat stack of exactly eight unused A5 notebooks with plain solid covers in soft green, white and coral, blank covers, one open on top showing an empty squared page. The item is brand new and unused; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: clear, soft daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-madrid-plates-bowls.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/madrid-plates-bowls.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: a stack of exactly four cream stoneware plates with fine brown specks beside a stack of exactly four matching deep bowls, on a linen cloth in soft light. The item is almost new, with no visible wear; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft window light from the left. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-madrid-string-lights.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/madrid-string-lights.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one loosely coiled string of small warm white fairy lights, switched on, on a wooden shelf against a plain white wall in a dim, cosy room. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: the glow described above in a softly lit room. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-madrid-yoga-mat.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/madrid-yoga-mat.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one plain purple yoga mat, half unrolled on a wooden floor, with a simple black carrying strap beside it, one visibly worn corner. The item is clearly used, honest wear, but clean and working; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft natural daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-madrid-small-bookcase.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/madrid-small-bookcase.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one low solid pine bookcase with exactly three shelves, completely empty, a few small marks on the wood, against a pale wall. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: warm natural daylight, true colours. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-copenhagen-bike-commuter.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/copenhagen-bike-commuter.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one matte black city bicycle with mudguards and a rear rack, seen fully from the side, leaning on a plain pale brick wall in soft northern daylight, light scratches on the rack. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft open shade, even daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-copenhagen-cosy-room-kit.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/copenhagen-cosy-room-kit.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one folded grey wool-blend blanket, exactly two mustard-yellow cushions and one small white table lamp with a warm glow, arranged on a simple wooden bench. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: warm natural daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-copenhagen-rain-gear.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/copenhagen-rain-gear.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one plain yellow hooded rain jacket hanging on a wooden hook beside one pair of black rain trousers, silver reflective strips, no writing, against a pale grey wall. Also visible: one small dark mark on one sleeve of the jacket. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft natural daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object sits between 12% and 62% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-copenhagen-design-books.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/copenhagen-design-books.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: exactly four large hardcover books with plain linen covers in white, grey, terracotta and black, completely blank covers and spines, stacked on a pale desk with a wooden ruler. The item is almost new, with no visible wear; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft window light, gentle shadows. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-copenhagen-dish-rack.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/copenhagen-dish-rack.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one foldable bamboo dish rack with light water stains, open and empty, beside a clean steel sink. The item is clearly used, honest wear, but clean and working; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft window light from the left. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-copenhagen-round-table.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/copenhagen-round-table.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one small white round dining table with four pale wooden legs, one faint cup ring on the top, in a bright, almost empty room with a wooden floor. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: warm natural daylight, true colours. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-copenhagen-desk-organiser.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/copenhagen-desk-organiser.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one light wooden desk organiser with two small drawers, one small empty white magnetic board and exactly six round black magnets on it, on a tidy desk. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: clear, soft daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-copenhagen-thermos-mugs.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/copenhagen-thermos-mugs.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one brushed steel one-litre thermos with a small dent and exactly two steel mugs with lids, on a wooden harbour-side bench in cool daylight, blurred water behind. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft window light from the left. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-copenhagen-bike-panniers.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/copenhagen-bike-panniers.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: exactly two matching grey bicycle panniers with a reflective stripe, slightly faded, standing side by side on a wooden floor against a white wall. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft open shade, even daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-copenhagen-picture-frames.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/copenhagen-picture-frames.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: exactly five empty picture frames, three black and two light wood, of two sizes, leaning in an overlapping row on a wooden floor against a white wall, only blank white paper behind the glass. Also visible: a few light scratches on the wooden frames. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: warm natural daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-paris-tiny-kitchen.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/paris-tiny-kitchen.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one black 24 cm frying pan, one small steel pot with a lid, one wooden chopping board with light marks and one flat steel grater, arranged on a narrow tiled counter. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft window light from the left. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-paris-french-classics.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/paris-french-classics.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: a stack of exactly ten small used paperback books with plain cream, white and pale blue covers, completely blank covers and spines, folded corners, on a zinc-topped café table. The item is clearly used, honest wear, but clean and working; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft window light, gentle shadows. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-paris-folding-table.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/paris-folding-table.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one small light-wood folding wall table mounted on a white wall in its open position, one slightly worn edge, a single plain glass of water on it. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: warm natural daylight, true colours. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-paris-foldable-bike.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/paris-foldable-bike.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one blue folding bicycle with small wheels and a rear rack, unfolded and seen fully from the side, on a clean pale stone courtyard floor, light scratches near the hinge. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft open shade, even daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-paris-wall-mirror.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/paris-wall-mirror.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one tall narrow full-length mirror with a thin black frame leaning against a white wall, reflecting only an empty bright wall and part of a window, nobody in the reflection. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: warm natural daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object sits between 12% and 62% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-paris-lab-kit.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/paris-lab-kit.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one plain white cotton lab coat with a faint blue spot on one pocket, hanging on a hook, and one pair of clear safety glasses on the shelf beside it, no name tag, no writing. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: clear, soft daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object sits between 12% and 62% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-paris-mugs.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/paris-mugs.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: exactly eight mismatched ceramic mugs in plain solid colours, blue, white, green, mustard, pink, grey, black and terracotta, no prints, in two rows on a wooden table. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft window light from the left. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-paris-plants.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/paris-plants.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: exactly three houseplants in simple clay pots: one upright snake plant, one trailing pothos with a dry leaf and one small succulent, on a wooden windowsill in soft daylight. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: warm natural daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-paris-badminton.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/paris-badminton.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: exactly two badminton rackets with plain dark blue frames, exactly five white shuttlecocks and one plain black carrying bag, laid on short green grass. Also visible: the racket grips are visibly a bit worn. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft natural daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-paris-desk-drawers.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/paris-desk-drawers.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one small white metal drawer unit with exactly three drawers on small wheels, visible scratches, standing on a herringbone wooden floor. The item is clearly used, honest wear, but clean and working; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: warm natural daylight, true colours. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-berlin-moving-kit.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/berlin-moving-kit.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one white folding clothes drying rack, one grey bucket with a mop, one coiled white extension lead and a bundle of ten wooden hangers, grouped neatly in an empty bright room. Also visible: one bar of the rack is slightly bent. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: warm natural daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-berlin-old-bike.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/berlin-old-bike.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one old silver ten-speed bicycle with visible rust spots and a clean new chain, seen fully from the side, leaning on a plain grey plaster wall, no graffiti. The item is clearly used, honest wear, but clean and working; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft open shade, even daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-berlin-philosophy-books.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/berlin-philosophy-books.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: a stack of exactly seven used paperback books with plain covers in grey, white, dark red and ochre, completely blank covers and spines, paper bookmarks sticking out, on a dark wooden desk. The item is clearly used, honest wear, but clean and working; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft window light, gentle shadows. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-berlin-pallet-table.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/berlin-pallet-table.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one low coffee table made of two sanded and oiled wooden pallets on four black wheels, a few faint ring marks, on a plain rug in a high-ceilinged room. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: warm natural daylight, true colours. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-berlin-wok-steamer.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/berlin-wok-steamer.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one dark seasoned carbon-steel wok with a wooden handle, one round two-level bamboo steamer slightly darkened and one wooden spatula, on a slate-grey counter. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft window light from the left. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-berlin-winter-duvet.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/berlin-winter-duvet.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one thick folded white winter duvet partly inside a plain grey cotton cover, on a simple bed with a bare mattress, soft window light. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: warm natural daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-berlin-whiteboard.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/berlin-whiteboard.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one clean blank white dry-erase board about 90 by 60 cm with an aluminium frame, exactly four pens in black, blue, red and green and one eraser on its tray, leaning on a wall, nothing written on it. Also visible: a faint grey shadow left in one corner of the board. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: clear, soft daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-berlin-record-crate.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/berlin-record-crate.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: exactly three old sanded wooden fruit crates stacked into a simple shelf, with no stamps or writing, empty, against an off-white wall. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: warm natural daylight, true colours. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-berlin-climbing-shoes.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/berlin-climbing-shoes.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one pair of plain grey and orange velcro climbing shoes without logos, light wear and a trace of chalk, on a wooden bench. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft natural daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-berlin-glass-jars.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/berlin-glass-jars.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: exactly twelve clean empty glass jars with plain metal lids in three sizes, four of each, no labels, lined up in rows on a wooden table with light shining through. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft window light from the left. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-lisbon-terrace-set.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/lisbon-terrace-set.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one small round green metal folding table and exactly two matching folding chairs, slightly chipped paint on one chair, on a tiny sunny tiled balcony, blurred rooftops behind. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: warm natural daylight, true colours. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-lisbon-portuguese-course.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/lisbon-portuguese-course.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: exactly three used books: one large with a plain green cover, one large with a plain yellow cover, one small thick pocket book with a plain red cover, completely blank covers and spines, on a blue and white tiled table. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft window light, gentle shadows. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-lisbon-skateboard.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/lisbon-skateboard.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one complete wooden skateboard with plain natural deck, blank underside and cream wheels, scraped edges, leaning on a pale sunny wall. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft natural daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-lisbon-bike-lights.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/lisbon-bike-lights.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one small black front bicycle light, one small red rear light, both switched on, and one simple black handlebar phone holder without a phone, on a light stone surface. The item is almost new, with no visible wear; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: the glow described above in a softly lit room. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-lisbon-oven-grill-pans.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/lisbon-oven-grill-pans.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one white rectangular ceramic oven dish and one black square cast-iron grill pan with ridges, side by side on a marble kitchen counter. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft window light from the left. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-lisbon-patterned-rug.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/lisbon-patterned-rug.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one flat woven cotton rug with a simple blue and white geometric pattern, about 120 by 170 cm, spread on a wooden floor with one end folded over, a few loose threads. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: warm natural daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-lisbon-book-stand.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/lisbon-book-stand.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one black folding metal book stand holding one open book with softly blurred unreadable pages, and one small white clip-on reading light attached and glowing, on a wooden desk. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: clear, soft daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-lisbon-cork-stools.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/lisbon-cork-stools.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: exactly two matching round stools made of natural cork, one with a tiny dent, side by side on a pale tiled floor near a white wall. The item is almost new, with no visible wear; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: warm natural daylight, true colours. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-lisbon-coffee-set.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/lisbon-coffee-set.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one one-litre glass French press with a steel frame, empty and clean, beside one manual coffee grinder with a wooden body and steel handle, a few coffee beans, on a sunny kitchen table. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft window light from the left. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-lisbon-beach-kit.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/lisbon-beach-kit.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one plain blue beach parasol, open and slightly tilted, and one rolled straw beach mat beneath it, on pale sand, nobody around. Also visible: the parasol pole is slightly bent. The item is clearly used, honest wear, but clean and working; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft natural daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object sits between 12% and 62% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-newyork-dorm-kit.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/newyork-dorm-kit.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one small white table lamp, one woven laundry basket, one plain plastic shower caddy and exactly four low grey fabric storage boxes, one with a scuffed corner, arranged on a neatly made bare bed. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: warm natural daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-newyork-stats-books.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/newyork-stats-books.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: exactly four very thick used hardcover textbooks in total: three stacked, with plain navy, white and green covers and completely blank spines, and the fourth, with an orange cover, lying open in front of them with blurred unreadable text and yellow highlighting, on a desk. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft window light, gentle shadows. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-newyork-fixed-bike.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/newyork-fixed-bike.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one matte white single-speed bicycle with two hand brakes and black tires, seen fully from the side, against a plain red brick wall without graffiti, small paint chips on the frame. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft open shade, even daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-newyork-skillet.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/newyork-skillet.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one black 10-inch cast-iron skillet with a clear glass lid leaning on it, a folded striped kitchen towel beside it, on a worn wooden counter. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft window light from the left. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-newyork-lantern-lamp.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/newyork-lantern-lamp.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one large round white paper lantern lamp, switched on with a warm glow, hanging in the corner of a simple room, white cord visible, one small dent in the paper. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: the glow described above in a softly lit room. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-newyork-index-cards.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/newyork-index-cards.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: a large tidy pile of blank index cards in white, pale yellow, pink and blue, and exactly two small plain cardboard card boxes, on a library-style wooden table, nothing written on the cards. The item is brand new and unused; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: clear, soft daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-newyork-projector-screen.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/newyork-projector-screen.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one white pull-up projection screen on a floor stand, about 60 inches, blank, in a dim living room with a sofa edge visible. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: the glow described above in a softly lit room. Vertical 9:16 composition, natural lens, slight depth of field: the whole object sits between 12% and 62% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-newyork-floating-shelves.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/newyork-floating-shelves.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: exactly two walnut-colored wooden shelves about 24 inches long, exactly four small black metal brackets and one small clear bag of screws, laid out on a light wooden floor. The item is almost new, with no visible wear; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: warm natural daylight, true colours. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-newyork-rice-cooker.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/newyork-rice-cooker.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one small plain white rice cooker with its lid open, one steamer tray and one clear measuring cup beside it, on a clean kitchen counter, no logos or readable buttons. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft window light from the left. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-newyork-fleece-blankets.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/newyork-fleece-blankets.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: a neat folded pile of exactly two fleece blankets, one navy and one grey, slightly pilled, with one cream knitted throw on top, on a wooden chair by a window. The item is clearly used, honest wear, but clean and working; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: warm natural daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-tokyo-one-room-kit.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/tokyo-one-room-kit.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one low light-wood folding table with light scratches, exactly two flat dark blue floor cushions and one small wooden corner shelf, in a compact tidy room with pale mat flooring. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: warm natural daylight, true colours. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-tokyo-kanji-books.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/tokyo-kanji-books.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: exactly two large softcover practice books with plain blank pale blue and pink covers and one small plain white box with a few blank cards showing, a pencil on top, on a low wooden table. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft window light, gentle shadows. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-tokyo-shopping-bike.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/tokyo-shopping-bike.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one cream-coloured city shopping bicycle with a large front basket, rear rack and kickstand, seen fully from the side, on a quiet residential lane against a plain concrete wall, a few scratches, no stickers. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft open shade, even daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-tokyo-bento-set.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/tokyo-bento-set.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: exactly two plain matte black and wood-tone stackable lunch boxes, exactly two pairs of chopsticks in simple cases and one folded indigo wrapping cloth, on a pale wooden table. The item is almost new, with no visible wear; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft window light from the left. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-tokyo-reading-lamp.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/tokyo-reading-lamp.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one small white clip-on lamp with a flexible neck, switched on, clipped to the edge of a wooden shelf, a small mark on the neck, soft evening light. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: the glow described above in a softly lit room. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-tokyo-calligraphy.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/tokyo-calligraphy.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one open shallow wooden box containing exactly two brushes, one black ink stone, one plain ink stick and one metal paperweight, a faint ink stain inside, on a dark cloth, no writing anywhere. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: clear, soft daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-tokyo-kotatsu-blanket.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/tokyo-kotatsu-blanket.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one large thick quilted square blanket in a simple dark red and cream pattern, neatly folded, one visibly repaired seam, on a pale mat floor beside a low table leg. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: warm natural daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-tokyo-room-divider.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/tokyo-room-divider.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one folding bamboo room screen with exactly three panels, one slightly faded, standing in a zigzag in a small bright room. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: warm natural daylight, true colours. Vertical 9:16 composition, natural lens, slight depth of field: the whole object sits between 12% and 62% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-tokyo-ukulele.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/tokyo-ukulele.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one small natural-wood soprano ukulele without any logo, leaning on its plain grey soft case, on a wooden chair by a window. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft natural daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-tokyo-umbrellas.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/tokyo-umbrellas.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: exactly four transparent dome umbrellas with white handles, three closed in a simple metal stand and one open beside it, slightly cloudy plastic, in a small tiled entrance. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: warm natural daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-bangkok-condo-kitchen.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/bangkok-condo-kitchen.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one flat black single induction hob with one fine scratch and no readable markings, one steel pot with a lid on it, one steel ladle and a stack of exactly four plain white bowls, on a light kitchen counter. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft window light from the left. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-bangkok-thai-course.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/bangkok-thai-course.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: exactly two used softcover books, one large with a plain orange cover and one small with a plain teal cover, completely blank covers and spines, on a woven placemat with a pencil. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft window light, gentle shadows. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-bangkok-mini-fan-lamp.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/bangkok-mini-fan-lamp.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one small white desk fan with a built-in round lamp on top, light switched on, slightly yellowed plastic, on a tidy wooden study desk, no logos. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: the glow described above in a softly lit room. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-bangkok-folding-bike.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/bangkok-folding-bike.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one orange folding bicycle with small wheels and a rear rack, unfolded and seen fully from the side, on clean pavement by tropical plants, scratches near the pedals. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft open shade, even daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-bangkok-rattan-chair.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/bangkok-rattan-chair.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one natural rattan armchair with one plain green seat cushion, one loose strand on the back, on a shaded wooden floor beside a potted palm. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: warm natural daylight, true colours. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-bangkok-lunch-tiffin.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/bangkok-lunch-tiffin.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one shiny three-level stainless steel tiffin carrier with a clip handle, closed and upright, beside one folded cotton napkin, on a wooden table. The item is almost new, with no visible wear; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft window light from the left. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-bangkok-laptop-stand.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/bangkok-laptop-stand.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one aluminium laptop stand without a laptop, one compact white wired keyboard with softly blurred keys and one white wired mouse, on a clean light desk, no logos. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: clear, soft daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-bangkok-cotton-hammock.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/bangkok-cotton-hammock.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one cotton hammock with simple cream and blue stripes and rope ends, hung between two wooden posts on a shaded veranda, empty, one small stain near the edge. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: warm natural daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-bangkok-swim-kit.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/bangkok-swim-kit.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one pair of short plain black swimming fins and one plain blue foam kickboard with slight wear on its edge, on light stone tiles beside a pool, nobody around. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft natural daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-bangkok-storage-baskets.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/bangkok-storage-baskets.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: exactly four woven water-hyacinth baskets of increasing size in a row, the largest with one loose handle, on a pale wooden floor. The item is clearly used, honest wear, but clean and working; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: warm natural daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-mumbai-hostel-kit.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/mumbai-hostel-kit.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one plain blue bucket with a matching mug, one white folding clothes stand with a little rust on one joint, one folded striped cotton mat and exactly six small white adhesive hooks, in a simple bright room. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: warm natural daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-mumbai-exam-books.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/mumbai-exam-books.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: a stack of exactly six thick softcover practice books with plain covers in white, blue, yellow and red, completely blank covers and spines, a pencil and eraser on top, on a wooden study desk. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft window light, gentle shadows. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-mumbai-masala-box.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/mumbai-masala-box.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one round stainless steel masala box, open, with exactly seven small empty steel cups inside and one tiny steel spoon, its lightly scratched lid leaning behind, on a wooden table. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft window light from the left. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-mumbai-cycle.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/mumbai-cycle.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one sturdy red single-speed bicycle with faded paint, some rust, a rear carrier and a stand, seen fully from the side, on a quiet lane by a plain pale wall and green plants. The item is clearly used, honest wear, but clean and working; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft open shade, even daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-mumbai-study-table.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/mumbai-study-table.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one small light-wood folding bed table with short metal legs and a tablet slot, one slightly worn corner, standing on a neatly made bed with a plain cotton cover. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: clear, soft daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-mumbai-floor-lamp.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/mumbai-floor-lamp.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one tall floor lamp with a cylindrical woven bamboo shade, switched on and casting soft striped shadows on a plain wall, in the corner of a dim room. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: the glow described above in a softly lit room. Vertical 9:16 composition, natural lens, slight depth of field: the whole object sits between 12% and 62% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-mumbai-chai-set.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/mumbai-chai-set.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one small steel saucepan slightly dark at the base, one small steel strainer and exactly six small ribbed clear tea glasses, empty, on a sunny kitchen shelf. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft window light from the left. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-mumbai-cotton-curtains.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/mumbai-cotton-curtains.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: exactly two cotton curtains with a simple indigo and white geometric block print, slightly faded, hanging by fabric loops at a sunlit window. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: warm natural daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object sits between 12% and 62% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-mumbai-cricket-set.png",
+      "half": "B",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/mumbai-cricket-set.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one plain wooden cricket bat with ball marks and no stickers, exactly two green tennis balls without writing and one set of three plain yellow plastic stumps on a base, on short dry grass. The item is in good second-hand condition, with only light signs of use; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: soft natural daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
+    },
+    {
+      "file": "market-mumbai-pin-board.png",
+      "half": "A",
+      "kind": "market",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "target": "public/market/mumbai-pin-board.webp",
+      "prompt": "Photorealistic second-hand listing photograph taken by a careful student in their own surroundings: one large empty cork notice board about 90 by 60 cm with a thin wooden frame and many tiny pin holes, one small open box of coloured pins below it, leaning on a plain wall, no paper on the board. The item is clearly used, honest wear, but clean and working; show exactly the quantities, colours and marks described, with every listed piece complete and clearly visible. Light: clear, soft daylight. Vertical 9:16 composition, natural lens, slight depth of field: the whole object or set sits between 15% and 55% of the height and inside the central 80% of the width, large enough to be recognised in a small square thumbnail. The bottom 40% is a calm, darker, low-detail continuation of the floor, table or ground where white text will sit; the top 12% is uncluttered. Honest, natural colours and real textures, not a studio advert. Any prop is minimal, softly out of focus and clearly not part of the offer. No people, faces, hands or reflections of people. No text, letters, numbers, price tags, readable titles, logos, brands, watermark, interface elements or borders. No addresses, documents, screens or personal details."
     }
   ]
 }

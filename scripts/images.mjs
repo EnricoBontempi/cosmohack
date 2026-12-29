@@ -4,6 +4,7 @@ import { PORTRAITS, demoPhoto } from "../shared/demoPeople.ts";
 import { PHOTO_CREDITS } from "../shared/feed/credits.ts";
 import { POSTS, postPhoto } from "../shared/feed/index.ts";
 import { MISSIONS, missionPhoto } from "../shared/missions.ts";
+import { LISTINGS } from "../shared/market/catalog.ts";
 import { ACTIVITIES } from "../shared/plans/catalog.ts";
 import { CITY_SCENES, FEED_SCENES, MISSION_SCENES } from "./scenes.mjs";
 
@@ -165,7 +166,10 @@ const feed = CITIES.flatMap((city) =>
 // The prompts are written one by one in the catalogue of plans.
 const plans = ACTIVITIES.map(({ id, image }) => ({ id: `plan-${id}`, kind: "plan", ...TALL, target: image.target, prompt: image.prompt }));
 
-export const IMAGES = [...cities, ...missions, ...feed, ...people, ...plans];
+// And those of UniMarket in its own catalogue.
+const market = LISTINGS.map(({ id, image }) => ({ id: `market-${id}`, kind: "market", ...TALL, target: image.target, prompt: image.prompt }));
+
+export const IMAGES = [...cities, ...missions, ...feed, ...people, ...plans, ...market];
 
 /** Who generates what, A or B. Nobody's list changes when pictures are added: only the new ones are shared out. */
 export function shareOut(images, known) {

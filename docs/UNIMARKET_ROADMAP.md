@@ -566,7 +566,7 @@ Ogni compito finisce con `npm run check` verde. Da U6 in poi anche `npm run e2e`
   `shared/market/*`, limiti, `MARKET_NAME`, validazioni.
   *Accettazione*: i test coprono ogni regola della sezione 9; ogni riga della tabella 3.7, a mezzanotte, a fine mese, a fine anno e nei cambi d'ora, con città davanti e dietro UTC; `isPrice` rifiuta 0, negativi, decimali, `NaN` e oltre il massimo; formato di tutte e 6 le valute; ogni frase di 8.2 per tutti i 100 annunci è completa e senza segnaposto; nessun file di `src/` importa il catalogo.
   Commit: `Add the UniMarket catalogue rules`
-- [ ] **U2. Registro immagini e segnaposto.** Dipende da: U1.
+- [x] **U2. Registro immagini e segnaposto.** Dipende da: U1.
   *Accettazione*: `npm run photos:list` e `npm run photos:placeholders` aggiungono 100 voci e 100 file; il confronto con prima mostra **zero** voci, metà o immagini esistenti cambiate; `npm run photos:missing:market` ne elenca 100 ed esce con errore; `npm run photos:missing` si comporta come prima.
   Commit: `Register the UniMarket pictures with placeholders`
 - [ ] **U3. Annunci sul server.** Dipende da: U1.

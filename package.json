@@ -16,6 +16,7 @@
     "photos:list": "node scripts/list-images.mjs",
     "photos:placeholders": "node scripts/make-placeholders.mjs",
     "photos:missing": "node scripts/missing-photos.mjs",
+    "photos:missing:market": "node scripts/missing-photos.mjs market",
     "check": "npm run typecheck && npm run lint && npm run test"
   },
   "dependencies": {
