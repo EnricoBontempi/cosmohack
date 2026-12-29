@@ -20,7 +20,7 @@ The positions of the six Milan campuses below come from the Italian civic addres
 
 | Files | What they are | Made by |
 |---|---|---|
-| `public/plans/*.webp` | One picture per plan of the catalogue, 100. **All still placeholders** | Drawings by `scripts/make-placeholders.mjs`, to be replaced by AI pictures from the prompts in `docs/IMAGES.json` |
+| `public/plans/*.webp` | One picture per plan of the catalogue, 100. 63 are stock photos (listed below, some show a similar place), the others are still placeholders | Drawings by `scripts/make-placeholders.mjs`, to be replaced by AI pictures from the prompts in `docs/IMAGES.json` |
 | `public/demo/people/*.webp` | 222 portraits of invented people | Drawings by `scripts/make-placeholders.mjs`, replaced by AI photos from the prompts in `docs/IMAGES.json` |
 | `public/missions/*.webp` | One picture per mission | Same |
 | `public/cities/*.webp` | One poster per city | Same |
@@ -56,7 +56,7 @@ Cropped and compressed from the originals.
 | [tokyo-minowabashi](https://commons.wikimedia.org/wiki/File:Minowabashi_Station_-01.jpg) | Aimaimyi | CC BY-SA 3.0 |
 | [tokyo-suehirotei](https://commons.wikimedia.org/wiki/File:Shinjuku_Suehirotei-1.jpg) | 江戸村のとくぞう | CC BY-SA 4.0 |
 
-### Stock photos (missions and feed)
+### Stock photos (missions, feed and plans)
 
 From Wikimedia Commons, cropped and compressed.
 
@@ -166,6 +166,69 @@ From Wikimedia Commons, cropped and compressed.
 | [post-bangkok-phanfa](https://commons.wikimedia.org/wiki/File:Bangkok_river_boat_taxi,_Khlong_Saen_Saep,_Bangkok,_Thailand.jpg) | Vyacheslav Argenberg | CC BY 4.0 |
 | [post-mumbai-marinedrive](https://commons.wikimedia.org/wiki/File:Marine_Lines_Mumbai_2021.jpg) | Dr Vikramjit Kakati | CC BY-SA 4.0 |
 | [post-mumbai-jehangir](https://commons.wikimedia.org/wiki/File:Jehangir_Art_Gallery,_art_and_sculptures_in_Mumbai_02.jpg) | Pinakpani | CC BY-SA 4.0 |
+| [plan-milan-idroscalo-kayaks](https://commons.wikimedia.org/wiki/File:Idroscalo_di_sera_meglio.jpg) | Marcuscalabresus | CC BY-SA 3.0 |
+| [plan-milan-sarpi-dumplings](https://commons.wikimedia.org/wiki/File:Via_paolo_sarpi_-_chinatown_Milano_-_02.JPG) | Stefano Stabile | CC BY-SA 3.0 |
+| [plan-milan-martesana-ride](https://commons.wikimedia.org/wiki/File:Naviglio_Martesana_a_Cernusco_sul_Naviglio.jpg) | Marcuscalabresus | CC BY-SA 4.0 |
+| [plan-milan-prada-bar-luce](https://commons.wikimedia.org/wiki/File:Milano_-_Fondazione_Prada_-_Esterno.jpg) | Ana.milano.foto | CC BY-SA 4.0 |
+| [plan-milan-san-siro](https://commons.wikimedia.org/wiki/File:The_San_Siro_stadium_during_a_Inter_match_in_2019.jpg) | Vincenzo.togni | CC BY-SA 4.0 |
+| [plan-madrid-tortilla-contest](https://commons.wikimedia.org/wiki/File:Tortilla_de_Patatas_(Corte_transversal).jpg) | Tamorlan | CC BY-SA 3.0 |
+| [plan-madrid-toledo-day](https://commons.wikimedia.org/wiki/File:Toledo_Skyline_Panorama,_Spain_-_Dec_2006.jpg) | Diliff | CC BY 2.5 |
+| [plan-madrid-malasana-songs](https://commons.wikimedia.org/wiki/File:Plaza_del_Dos_de_Mayo,_Madrid.jpg) | Nicolas Vigier from Paris, France | CC0 |
+| [plan-madrid-rio-skate](https://commons.wikimedia.org/wiki/File:Madrid_in_May_2017_64.jpg) | Nicolas Vigier | CC0 |
+| [plan-madrid-vallehermoso-tasting](https://commons.wikimedia.org/wiki/File:Mercado_de_Vallehermoso_(interior).jpg) | Triplecaña | CC BY-SA 4.0 |
+| [plan-madrid-reina-sofia-sketch](https://commons.wikimedia.org/wiki/File:Fountain_in_the_courtyard_of_the_Museo_Nacional_Centro_de_Arte_Reina_Sof%C3%ADa.jpg) | Joseolgon | CC BY 4.0 |
+| [plan-madrid-circulo-rooftop](https://commons.wikimedia.org/wiki/File:Azotea_del_Circulo_de_Bellas_Artes,_Madrid.jpg) | Nicolas Vigier | CC0 |
+| [plan-copenhagen-kodbyen-dinner](https://commons.wikimedia.org/wiki/File:Copenhagen,_K%C3%B8dbyen_by_night,_September_2022.jpg) | Terragio67 | CC BY-SA 4.0 |
+| [plan-copenhagen-copenhill-ski](https://commons.wikimedia.org/wiki/File:Amager_Bakke.jpg) | Orf3us | CC BY-SA 4.0 |
+| [plan-copenhagen-louisiana-day](https://commons.wikimedia.org/wiki/File:Louisiana_Museum_Of_Modern_Art_Humleb%C3%A6k_(250195543).jpeg) | Hanlu Cao | CC BY-SA 3.0 |
+| [plan-copenhagen-dragor-ride](https://commons.wikimedia.org/wiki/File:Beghus_Drag%C3%B8r_Harbour.jpg) | NAPkjersti - Kj. Lie | CC BY-SA 3.0 |
+| [plan-copenhagen-vega-gig](https://commons.wikimedia.org/wiki/File:Beach-Please-2022-crowd-stage-lights-night-performance.jpg) | PinkBeachPlanet | CC BY-SA 4.0 |
+| [plan-paris-seine-salsa](https://commons.wikimedia.org/wiki/File:Paris_5e_Jardin_Tino_Rossi_001.JPG) | Moonik | CC BY-SA 3.0 |
+| [plan-paris-fontainebleau-boulders](https://commons.wikimedia.org/wiki/File:Fontainebleau_Boulders_-001.jpg) | Amada44 | Public domain |
+| [plan-paris-catacombs](https://commons.wikimedia.org/wiki/File:Catacumbas,_Par%C3%ADs,_Francia,_2022-11-01,_DD_117-119_HDR.jpg) | Diego Delso | CC BY-SA 4.0 |
+| [plan-paris-bouillon-dinner](https://commons.wikimedia.org/wiki/File:Bouillon_Chartier_-2.JPG) | MOSSOT | CC BY 3.0 |
+| [plan-paris-atelier-lumieres](https://commons.wikimedia.org/wiki/File:Atelier_des_Lumi%C3%A8res_Klimt.jpg) | Caroline Léna Becker | CC BY 3.0 |
+| [plan-paris-marais-hunt](https://commons.wikimedia.org/wiki/File:Place_des_Vosges,_Paris,_porte_du_n%C2%B0_13.JPG) | Coyau | CC BY-SA 3.0 |
+| [plan-paris-ourcq-ride](https://commons.wikimedia.org/wiki/File:Bassin_de_la_Villette,_Paris_04.jpg) | HJ Mitchell | CC BY 4.0 |
+| [plan-paris-night-boat](https://commons.wikimedia.org/wiki/File:Paris_75006_Quai_des_Grands-Augustins_20161109_Bateaux_Mouches_at_night.jpg) | Willem van Valkenburg from Delft, Netherlands | CC BY 2.0 |
+| [plan-berlin-fairytale-potluck](https://commons.wikimedia.org/wiki/File:Maerchenbrunnen_Berlin_Friedrichshain_Froschgruppe.jpg) | Manfred Brückels | CC BY-SA 3.0 |
+| [plan-berlin-schlachtensee](https://commons.wikimedia.org/wiki/File:Schlachtensee_Bootsverleih.jpg) | Fridolin freudenfett | CC BY-SA 4.0 |
+| [plan-berlin-tresor-first](https://commons.wikimedia.org/wiki/File:Tresor_-_Berlin.jpg) | No machine-readable author provided. MichaelBrossmann assume | Public domain |
+| [plan-berlin-boulder-evening](https://commons.wikimedia.org/wiki/File:Severnaya_Stena_Bouldering_Gym_SpB.jpg) | Bondarev.gal | CC BY 4.0 |
+| [plan-berlin-potsdam-day](https://commons.wikimedia.org/wiki/File:20220810_Schloss_Sanssouci_10.jpg) | Flocci Nivis | CC BY 4.0 |
+| [plan-berlin-dong-xuan-feast](https://commons.wikimedia.org/wiki/File:Lichtenberg_Herzbergstra%C3%9Fe_Dong_Xuan_Center-010.jpg) | Fridolin freudenfett (Peter Kuley) | CC BY-SA 3.0 |
+| [plan-berlin-east-side-photos](https://commons.wikimedia.org/wiki/File:Berlin_Wall_near_East_Side_Gallery.JPG) | Pudelek (Marcin Szala) | CC BY-SA 3.0 |
+| [plan-berlin-philharmonie](https://commons.wikimedia.org/wiki/File:Berlin_-_Philharmonie_Kulturforum_Nacht.jpg) | Pedelecs | CC BY-SA 3.0 |
+| [plan-berlin-ping-pong](https://commons.wikimedia.org/wiki/File:Pitch_in_Berlin_on_2026-05-11.jpg) | Shisma | CC0 |
+| [plan-lisbon-caparica-volley](https://commons.wikimedia.org/wiki/File:Caparica_December_2012-4.jpg) | Alvesgaspar | CC BY-SA 3.0 |
+| [plan-lisbon-sintra-day](https://commons.wikimedia.org/wiki/File:Pena_Palace_in_the_mist.jpg) | Alina Chan | CC BY-SA 4.0 |
+| [plan-lisbon-tile-safari](https://commons.wikimedia.org/wiki/File:Azulejos_in_Alfama_(50662580547).jpg) | Sonse | CC BY 2.0 |
+| [plan-lisbon-tagus-sail](https://commons.wikimedia.org/wiki/File:Sailing_in_Tagus.JPG) | Prazeres | CC BY-SA 3.0 |
+| [plan-newyork-central-park-picnic](https://commons.wikimedia.org/wiki/File:Sheep_Meadow_Central_Park_(41250p).jpg) | Rhododendrites | CC BY-SA 4.0 |
+| [plan-newyork-coney-island](https://commons.wikimedia.org/wiki/File:Coney_Island_Cyclone_New_York_September_2016_003.jpg) | King of Hearts | CC BY-SA 4.0 |
+| [plan-newyork-bridge-pizza](https://commons.wikimedia.org/wiki/File:View_of_Manhattan_from_Brooklyn_Bridge_Park,_New_York_City,_20231005_0912_2144.jpg) | Jakub Hałun | CC BY 4.0 |
+| [plan-newyork-governors-bikes](https://commons.wikimedia.org/wiki/File:Bicyclists_enjoy_a_beautiful_day_at_Governors_Island,_riding_past_Castle_Williams_(cf3f2d81-1dd8-b71b-0ba0-44cdcab2f8de).jpg) | NPS | Public domain |
+| [plan-newyork-smalls-jazz](https://commons.wikimedia.org/wiki/File:Smalls_Jazz_Club_(55380817821).jpg) | ajay_suresh | CC BY 4.0 |
+| [plan-newyork-ktown-karaoke](https://commons.wikimedia.org/wiki/File:Karaoke_in_Nha_Trang.jpg) | Christophe95 | CC BY-SA 4.0 |
+| [plan-newyork-bushwick-murals](https://commons.wikimedia.org/wiki/File:Mural_McKibbinSt_2021_Sure_We_Can.jpg) | Wil Fyfordy | CC BY-SA 4.0 |
+| [plan-newyork-bear-mountain](https://commons.wikimedia.org/wiki/File:View_of_Bear_Mountain_from_Bear_Mountain_Bridge_Road.jpg) | Karl Thomas Moore | CC BY-SA 4.0 |
+| [plan-tokyo-teamlab-planets](https://commons.wikimedia.org/wiki/File:Photos_at_teamlab_planets_tokyo.jpg) | Sasa0403 | CC BY-SA 4.0 |
+| [plan-tokyo-takao-hike](https://commons.wikimedia.org/wiki/File:Mount_Takao_-_Trail_1_(9406583901).jpg) | Rob Young from United Kingdom | CC BY 2.0 |
+| [plan-tokyo-monja-night](https://commons.wikimedia.org/wiki/File:Monjayaki_on_Flower_Road,_Koiwa.jpg) | SphericalKat | CC BY 4.0 |
+| [plan-tokyo-omoide-yakitori](https://commons.wikimedia.org/wiki/File:Entrance_to_Omoide_Yokocho.jpg) | Grendelkhan | CC BY-SA 4.0 |
+| [plan-tokyo-yoyogi-picnic](https://commons.wikimedia.org/wiki/File:Picnic_@_Hanami_@_Yoyogi_Park_(13607045753).jpg) | Guilhem Vellut from Annecy, France | CC BY 2.0 |
+| [plan-tokyo-sumo-day](https://commons.wikimedia.org/wiki/File:Ryogoku_Great_Sumo_Hall.jpg) | Steve Cadman | CC BY-SA 2.0 |
+| [plan-tokyo-nakano-hunt](https://commons.wikimedia.org/wiki/File:Nakano_broadway_entrance.JPG) | User:Kentin | CC BY-SA 3.0 |
+| [plan-tokyo-swan-race](https://commons.wikimedia.org/wiki/File:Swan_Boat_(10507765895).jpg) | Yoshikazu TAKADA from Tokyo, Japan | CC BY 2.0 |
+| [plan-tokyo-fake-food](https://commons.wikimedia.org/wiki/File:Plastic_food_samples_by_shelms_in_Yokohama_Chinatown.jpg) | shelms from Chinese restaurant in Yokohama Chinatown in Yama | CC BY-SA 2.0 |
+| [plan-bangkok-ayutthaya-day](https://commons.wikimedia.org/wiki/File:Templo_Mahathat,_Ayutthaya,_Tailandia,_2013-08-23,_DD_06.jpg) | Diego Delso | CC BY-SA 3.0 |
+| [plan-bangkok-bang-kachao-ride](https://commons.wikimedia.org/wiki/File:%E0%B8%9B%E0%B8%B1%E0%B9%88%E0%B8%99%E0%B8%88%E0%B8%B1%E0%B8%81%E0%B8%A3%E0%B8%A2%E0%B8%B2%E0%B8%99%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%81%E0%B8%B0%E0%B9%80%E0%B8%88%E0%B9%89%E0%B8%B2_%E0%B8%AA%E0%B8%A1%E0%B8%B8%E0%B8%97%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B8%A3.jpg) | Naludon77 | CC BY-SA 4.0 |
+| [plan-bangkok-wat-arun-dusk](https://commons.wikimedia.org/wiki/File:The_sculptures_of_two_mythical_giant_demons,_Thotsakan_and_Sahatsadecha,_guarding_the_eastern_gate_of_the_main_chapel_of_Wat_Arun,_Bangkok.jpg) | BerryJ | CC BY-SA 4.0 |
+| [plan-bangkok-talat-phlu-crawl](https://commons.wikimedia.org/wiki/File:Talat_Phlu_Railway_Station.jpg) | Thanapas.som | CC BY-SA 4.0 |
+| [plan-bangkok-song-wat-art](https://commons.wikimedia.org/wiki/File:%E0%B8%95%E0%B8%B6%E0%B8%81%E0%B9%81%E0%B8%82%E0%B8%81%E0%B8%96%E0%B8%99%E0%B8%99%E0%B8%97%E0%B8%A3%E0%B8%87%E0%B8%A7%E0%B8%B2%E0%B8%94_2.jpg) | Dharmadana | CC BY-SA 4.0 |
+| [plan-bangkok-benjakitti-skywalk](https://commons.wikimedia.org/wiki/File:Benjakitti_Forest_Park_(I).jpg) | This Photo was taken by Supanut Arunoprayote. Feel free to u | CC BY 4.0 |
+| [plan-bangkok-saxophone-live](https://commons.wikimedia.org/wiki/File:DZ3_1284_Live_band_performing_on_stage_at_Ban_Noen_Pub_and_Restaurant_in_Rayong_Thailand_with_vibrant_neon_lighting_and_an_energetic_crowd_enjoying_the_show.jpg) | PattayaPatrol | CC BY-SA 4.0 |
+| [plan-bangkok-ice-skating](https://commons.wikimedia.org/wiki/File:Light_and_skaters_on_ice_rink_Aarhus_03.jpg) | Ciara Ní Riain | CC BY-SA 4.0 |
 
 ## Maps
 
