@@ -20,7 +20,7 @@ The positions of the six Milan campuses below come from the Italian civic addres
 
 | Files | What they are | Made by |
 |---|---|---|
-| `public/plans/*.webp` | One picture per plan of the catalogue, 100. 89 are stock photos (listed below, some show a similar place), the others are still placeholders | Drawings by `scripts/make-placeholders.mjs`, to be replaced by AI pictures from the prompts in `docs/IMAGES.json` |
+| `public/plans/*.webp` | One picture per plan of the catalogue, 100. 95 are stock photos (listed below, some show a similar place), the others are still placeholders | Drawings by `scripts/make-placeholders.mjs`, to be replaced by AI pictures from the prompts in `docs/IMAGES.json` |
 | `public/demo/people/*.webp` | 222 portraits of invented people | Drawings by `scripts/make-placeholders.mjs`, replaced by AI photos from the prompts in `docs/IMAGES.json` |
 | `public/missions/*.webp` | One picture per mission | Same |
 | `public/cities/*.webp` | One poster per city | Same |
@@ -255,6 +255,12 @@ From Wikimedia Commons, cropped and compressed.
 | [plan-lisbon-estrela-picnic](https://commons.wikimedia.org/wiki/File:Jardim_da_Estrela_-_Lissabon.JPG) | Stefan Didam - Schmallenberg | CC BY-SA 3.0 |
 | [plan-tokyo-shibuya-karaoke](https://commons.wikimedia.org/wiki/File:Room_601,_Karaoke_Kan,_Tokyo.jpg) | The Ingle Group | CC BY-SA 3.0 |
 | [plan-bangkok-garland-making](https://commons.wikimedia.org/wiki/File:Bangkok,_Thailand,_March_2023_-_Jasmine_phuang_malai_(flower_garland).jpg) | Sharon Hahn Darlin | CC BY 2.0 |
+| [plan-paris-montmartre-sketch](https://commons.wikimedia.org/wiki/File:Basilique_du_Sacr%C3%A9-C%C5%93ur_de_Montmartre_-_Paris_-_GT-01_-_2024.jpg) | Terragio67 | CC BY-SA 4.0 |
+| [plan-lisbon-oceanario](https://commons.wikimedia.org/wiki/File:Lisbon_Oceanarium_-_Fish_(52910522118).jpg) | Anthony Brass | Public domain |
+| [plan-newyork-met-favourites](https://commons.wikimedia.org/wiki/File:The_Temple_of_Dendur_MET_DP240337.jpg) | unknown | CC0 |
+| [plan-milan-bellezza-dance](https://commons.wikimedia.org/wiki/File:The_city%27s_Dancing_Assembly_held_weekly_balls_in_the_second_floor_ballroom._(6e689bb7-5c46-4cf0-840b-f149f3d3ebcb).jpg) | NPS photo | Public domain |
+| [plan-madrid-flamenco-night](https://commons.wikimedia.org/wiki/File:Flamenco_guitar_player.jpg) | Rich Anderson from Denton, United States | CC BY-SA 2.0 |
+| [plan-lisbon-kizomba-night](https://commons.wikimedia.org/wiki/File:Morjim,_Goa,_Dance_party_on_the_beach.jpg) | Vyacheslav Argenberg | CC BY 4.0 |
 
 ## Maps
 
