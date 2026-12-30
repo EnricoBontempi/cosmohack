@@ -20,7 +20,7 @@ The positions of the six Milan campuses below come from the Italian civic addres
 
 | Files | What they are | Made by |
 |---|---|---|
-| `public/plans/*.webp` | One picture per plan of the catalogue, 100. 72 are stock photos (listed below, some show a similar place), the others are still placeholders | Drawings by `scripts/make-placeholders.mjs`, to be replaced by AI pictures from the prompts in `docs/IMAGES.json` |
+| `public/plans/*.webp` | One picture per plan of the catalogue, 100. 89 are stock photos (listed below, some show a similar place), the others are still placeholders | Drawings by `scripts/make-placeholders.mjs`, to be replaced by AI pictures from the prompts in `docs/IMAGES.json` |
 | `public/demo/people/*.webp` | 222 portraits of invented people | Drawings by `scripts/make-placeholders.mjs`, replaced by AI photos from the prompts in `docs/IMAGES.json` |
 | `public/missions/*.webp` | One picture per mission | Same |
 | `public/cities/*.webp` | One poster per city | Same |
@@ -238,6 +238,23 @@ From Wikimedia Commons, cropped and compressed.
 | [plan-mumbai-swati-lunch](https://commons.wikimedia.org/wiki/File:Gujarati_Thali_-_Ahmedabad.jpg) | Nittu Gogoi | CC BY-SA 4.0 |
 | [plan-mumbai-carter-road-dance](https://commons.wikimedia.org/wiki/File:Carter_Road_promenade,_Bandra,_Mumbai.tif) | Wander-earth | CC BY-SA 4.0 |
 | [plan-mumbai-sewri-flamingos](https://commons.wikimedia.org/wiki/File:Sewri_Flamingo_Point_,_Bombay,_India_01.JPG) | Harvinder Chandigarh | CC BY-SA 4.0 |
+| [plan-milan-castle-picnic](https://commons.wikimedia.org/wiki/File:Sempione_Park_Spring_2018_(255819397).jpeg) | Fatjon Aliraj | CC0 |
+| [plan-milan-duomo-terraces](https://commons.wikimedia.org/wiki/File:Duomo_di_Milano_(Milan_Cathedral)_Rooftop.jpg) | Sarah Samoraj | CC BY 4.0 |
+| [plan-milan-lake-como](https://commons.wikimedia.org/wiki/File:Varenna,_Lake_Como_1.jpg) | Ray in Manila | CC BY 2.0 |
+| [plan-madrid-matadero-film](https://commons.wikimedia.org/wiki/File:Matadero_Madrid_2021-01-11_-_50999130343.jpg) | Nicolas Vigier | CC0 |
+| [plan-madrid-pedriza-hike](https://commons.wikimedia.org/wiki/File:Granitformationen,_La_Pedriza_bei_Manzanares_el_Real,_Spanien_IV.jpg) | GerritR | CC BY-SA 4.0 |
+| [plan-copenhagen-picnic-boat](https://commons.wikimedia.org/wiki/File:GoBoat_boats_at_Islands_Brygge,_Copenhagen_Harbour.jpg) | Kristoffer Trolle | CC BY 4.0 |
+| [plan-copenhagen-hot-tubs](https://commons.wikimedia.org/wiki/File:Open_air_zwimming_dok.jpg) | Smiley.toerist | CC BY-SA 3.0 |
+| [plan-copenhagen-superkilen-photos](https://commons.wikimedia.org/wiki/File:Superkilen_hill-top_view.jpg) | Emily | CC BY 2.0 |
+| [plan-copenhagen-tivoli-rides](https://commons.wikimedia.org/wiki/File:Fountain_in_Tivoli_Gardens,_Copenhagen,_20220618_1307_7156.jpg) | Jakub Hałun | CC BY-SA 4.0 |
+| [plan-copenhagen-bun-ranking](https://commons.wikimedia.org/wiki/File:Bakery_products_on_the_counter_of_Jacob%27s_Bakery_%2B_Cafe_2024-04-15.jpg) | Andy Li | CC0 |
+| [plan-paris-cheese-picnic](https://commons.wikimedia.org/wiki/File:Cheese_platter,_french_style_(42231088730).jpg) | Ella Olsson from Stockholm, Sweden | CC BY 2.0 |
+| [plan-berlin-teufelsberg](https://commons.wikimedia.org/wiki/File:NSA-Station_Teufelsberg_(2009).jpg) | Jochen Teufel | CC BY-SA 3.0 |
+| [plan-lisbon-market-table](https://commons.wikimedia.org/wiki/File:Mercado_da_Ribeira,_Time_Out_Market,_Lisbon.jpg) | Sonse | CC BY 2.0 |
+| [plan-lisbon-maat-riverside](https://commons.wikimedia.org/wiki/File:Maat_Museum_%26_%2225_April%22_bridge,_Lisbon.jpg) | Stavros Argyropoulos | CC BY-SA 4.0 |
+| [plan-lisbon-estrela-picnic](https://commons.wikimedia.org/wiki/File:Jardim_da_Estrela_-_Lissabon.JPG) | Stefan Didam - Schmallenberg | CC BY-SA 3.0 |
+| [plan-tokyo-shibuya-karaoke](https://commons.wikimedia.org/wiki/File:Room_601,_Karaoke_Kan,_Tokyo.jpg) | The Ingle Group | CC BY-SA 3.0 |
+| [plan-bangkok-garland-making](https://commons.wikimedia.org/wiki/File:Bangkok,_Thailand,_March_2023_-_Jasmine_phuang_malai_(flower_garland).jpg) | Sharon Hahn Darlin | CC BY 2.0 |
 
 ## Maps
 
